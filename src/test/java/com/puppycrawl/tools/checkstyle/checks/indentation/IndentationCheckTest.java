@@ -1650,6 +1650,22 @@ public class IndentationCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testNestedMethodCallsWithForceStrictCondition() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
+
+        checkConfig.addProperty("basicOffset", "4");
+        checkConfig.addProperty("forceStrictCondition", "true");
+        checkConfig.addProperty("lineWrappingIndentation", "4");
+        checkConfig.addProperty("tabWidth", "4");
+        final String[] expected = {
+            "42:21: " + getCheckMessage(MSG_ERROR, "\"string\"", 20, 12),
+            "48:9: " + getCheckMessage(MSG_ERROR, "\"string\"", 8, 12),
+        };
+        verifyWarns(checkConfig,
+            getPath("InputIndentationNestedMethodCallsWithForceStrictCondition.java"), expected);
+    }
+
+    @Test
     public void testValidArrayInitDefaultIndentWithChecker()
             throws Exception {
         final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
