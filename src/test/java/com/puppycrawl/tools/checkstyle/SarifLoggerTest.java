@@ -101,6 +101,42 @@ public class SarifLoggerTest extends AbstractModuleTestSupport {
                 getPath(inputFile), getPath(expectedReportFile), logger, outStream);
     }
 
+    /**
+     * A module id is free text, so it can carry a quote into every rule id the report
+     * renders. The two violations differ only in column, because a result at column zero
+     * is rendered from a second template, and both templates have to escape.
+     *
+     * @throws IOException if the logger cannot be created
+     */
+    @Test
+    public void testRuleIdWithQuoteIsEscaped() throws IOException {
+        final SarifLogger logger = new SarifLogger(outStream, OutputStreamOptions.CLOSE);
+        logger.auditStarted(null);
+        final Violation withColumn =
+                new Violation(1, 1,
+                        "messages.properties", "ruleId", null, SeverityLevel.ERROR, "my\"id",
+                        getClass(), "found an error");
+        logger.addError(new AuditEvent(this, "Test.java", withColumn));
+        final Violation withoutColumn =
+                new Violation(1, 0,
+                        "messages.properties", "ruleId", null, SeverityLevel.ERROR, "other\"id",
+                        getClass(), "found an error");
+        logger.addError(new AuditEvent(this, "Test.java", withoutColumn));
+        logger.auditFinished(null);
+
+        final String prefix = "com.puppycrawl.tools.checkstyle.SarifLoggerTest#";
+        final String output = outStream.toString(StandardCharsets.UTF_8);
+        assertWithMessage("rule id of a result with a column should be escaped")
+                .that(output)
+                .contains("\"ruleId\": \"" + prefix + "my\\\"id\"");
+        assertWithMessage("rule id of a result without a column should be escaped")
+                .that(output)
+                .contains("\"ruleId\": \"" + prefix + "other\\\"id\"");
+        assertWithMessage("rule id of the rule definition should be escaped")
+                .that(output)
+                .contains("\"id\": \"" + prefix + "my\\\"id\"");
+    }
+
     @Test
     public void testSingleError() throws Exception {
         final String inputFile = "InputSarifLoggerSingleError.java";
@@ -632,6 +668,47 @@ public class SarifLoggerTest extends AbstractModuleTestSupport {
         logger.auditFinished(null);
 
         verifyContent(getPath("ExpectedSarifLoggerMissingResourceException.sarif"), outStream);
+    }
+
+    /**
+     * A rule name and a violation message key reach the report through module metadata, so
+     * neither can be given a JSON metacharacter through a configuration file. They are
+     * injected here with reflection, the same way the two tests above reach their error
+     * paths, so that dropping the escaping at either call site fails a test rather than
+     * only showing up as an unparseable report.
+     *
+     * @throws Exception if the internal state cannot be read
+     */
+    @Test
+    public void testRuleNameAndMessageIdWithQuoteAreEscaped() throws Exception {
+        final SarifLogger logger = new SarifLogger(outStream, OutputStreamOptions.CLOSE);
+
+        final String sourceName = "com.puppycrawl.tools.checkstyle.SarifLoggerTest";
+        final ModuleDetails fakeModule = new ModuleDetails();
+        fakeModule.setName("Fake\"Check");
+        fakeModule.setFullQualifiedName(sourceName);
+        fakeModule.setDescription("Fake check for testing");
+        fakeModule.addToViolationMessages("fake\"message.key");
+
+        @SuppressWarnings("unchecked")
+        final Map<Object, ModuleDetails> ruleMetadata =
+                TestUtil.getInternalState(logger, "ruleMetadata", Map.class);
+        final Class<?> ruleKeyClass = TestUtil.getInnerClassType(SarifLogger.class, "RuleKey");
+        ruleMetadata.put(TestUtil.instantiate(ruleKeyClass, sourceName, null), fakeModule);
+
+        final Violation violation =
+                new Violation(1, 1,
+                        "messages.properties", "fake\"message.key", null, SeverityLevel.ERROR,
+                        null, getClass(), "found an error");
+        logger.addError(new AuditEvent(this, "Test.java", violation));
+        logger.auditFinished(null);
+
+        assertWithMessage("message id should be escaped")
+                .that(outStream.toString(StandardCharsets.UTF_8))
+                .contains("\"id\": \"fake\\\"message.key\"");
+        assertWithMessage("short description of the rule should be escaped")
+                .that(outStream.toString(StandardCharsets.UTF_8))
+                .contains("\"text\": \"Fake\\\"Check\"");
     }
 
     /**
