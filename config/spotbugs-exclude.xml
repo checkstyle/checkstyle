@@ -411,6 +411,7 @@
       <Method name="isOnInterface"/>
       <Method name="isOnMethod"/>
       <Method name="isOnRecord"/>
+      <Method name="isOnRecordComponent"/>
     </Or>
     <Bug pattern="OPM_OVERLY_PERMISSIVE_METHOD"/>
   </Match>
