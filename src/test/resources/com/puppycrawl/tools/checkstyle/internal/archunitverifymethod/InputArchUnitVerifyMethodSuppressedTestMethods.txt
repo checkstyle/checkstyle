@@ -215,7 +215,7 @@ com.puppycrawl.tools.checkstyle.MainTest.testExistingTargetFilePlainOutputNonexi
 com.puppycrawl.tools.checkstyle.MainTest.testExistingTargetFilePlainOutputProperties(org.itsallcode.io.Capturable, org.itsallcode.io.Capturable)
 com.puppycrawl.tools.checkstyle.MainTest.testExistingTargetFilePlainOutputToFile(org.itsallcode.io.Capturable, org.itsallcode.io.Capturable)
 com.puppycrawl.tools.checkstyle.MainTest.testExistingTargetFileWithError(org.itsallcode.io.Capturable, org.itsallcode.io.Capturable)
-com.puppycrawl.tools.checkstyle.MainTest.testExistingTargetFileWithOneErrorAgainstSunCheck(org.itsallcode.io.Capturable, org.itsallcode.io.Capturable)
+com.puppycrawl.tools.checkstyle.MainTest.testExistingTargetFileWithThreeErrorsAgainstSunCheck(org.itsallcode.io.Capturable, org.itsallcode.io.Capturable)
 com.puppycrawl.tools.checkstyle.MainTest.testExistingTargetFileWithViolations(org.itsallcode.io.Capturable, org.itsallcode.io.Capturable)
 com.puppycrawl.tools.checkstyle.MainTest.testExistingTargetFileXmlOutput(org.itsallcode.io.Capturable, org.itsallcode.io.Capturable)
 com.puppycrawl.tools.checkstyle.MainTest.testFileReferenceDuringException(org.itsallcode.io.Capturable)
