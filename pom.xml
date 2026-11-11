@@ -2108,6 +2108,7 @@
                 <include>**/*.xml</include>
               </includes>
               <systemId>config/pitest-suppressions.xsd</systemId>
+            </validationSet>
             <validationSet>
               <validating>true</validating>
               <dir>config/error-prone-suppressions</dir>
@@ -2115,6 +2116,29 @@
                 <include>**/*.xml</include>
               </includes>
               <systemId>config/error-prone-suppressions.xsd</systemId>
+            </validationSet>
+            <validationSet>
+              <validating>true</validating>
+              <dir>config</dir>
+              <includes>
+                <include>benchmark-config.xml</include>
+                <include>benchmark-javadoc-config.xml</include>
+                <include>checkstyle-checks.xml</include>
+                <include>checkstyle-examples-checks.xml</include>
+                <include>checkstyle-examples-suppressions.xml</include>
+                <include>checkstyle-input-checks.xml</include>
+                <include>checkstyle-input-suppressions.xml</include>
+                <include>checkstyle-non-main-files-checks.xml</include>
+                <include>checkstyle-non-main-files-suppressions.xml</include>
+                <include>checkstyle-resources-checks.xml</include>
+                <include>checkstyle-resources-suppressions.xml</include>
+                <include>checkstyle-sevntu-checks.xml</include>
+                <include>import-control-test.xml</include>
+                <include>import-control.xml</include>
+                <include>sevntu-suppressions.xml</include>
+                <include>suppressions-xpath.xml</include>
+                <include>suppressions.xml</include>
+              </includes>
             </validationSet>
             <validationSet>
               <validating>true</validating>
