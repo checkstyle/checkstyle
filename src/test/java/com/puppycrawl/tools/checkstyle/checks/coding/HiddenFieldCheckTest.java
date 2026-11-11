@@ -770,6 +770,46 @@ public class HiddenFieldCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testHiddenFieldLocalClassInStaticContext() throws Exception {
+
+        final String[] expected = {
+            "38:28: " + getCheckMessage(MSG_KEY, "counter"),
+            "41:33: " + getCheckMessage(MSG_KEY, "size"),
+            "58:26: " + getCheckMessage(MSG_KEY, "value"),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputHiddenFieldLocalClassInStaticContext.java"),
+                expected);
+    }
+
+    @Test
+    public void testHiddenFieldLocalClassInLambda() throws Exception {
+
+        final String[] expected = {
+            "30:30: " + getCheckMessage(MSG_KEY, "value"),
+            "47:30: " + getCheckMessage(MSG_KEY, "value"),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputHiddenFieldLocalClassInLambda.java"),
+                expected);
+    }
+
+    @Test
+    public void testHiddenFieldStaticMemberInAnonymous() throws Exception {
+
+        final String[] expected = {
+            "33:21: " + getCheckMessage(MSG_KEY, "value"),
+            "35:34: " + getCheckMessage(MSG_KEY, "value"),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputHiddenFieldStaticMemberInAnonymous.java"),
+                expected);
+    }
+
+    @Test
     public void testHiddenFieldCompactSourceFile() throws Exception {
         final String[] expected = {
             "18:21: " + getCheckMessage(MSG_KEY, "name"),
