@@ -379,11 +379,15 @@ public class JavadocTypeCheck extends AbstractJavadocCheck {
      */
     private void checkTagFormat(DetailNode ast, String tagName, Pattern format) {
         if (format != null && ScopeUtil.isOuterMostType(currentAst)) {
-            String description = "";
             final DetailNode descriptionNode = JavadocUtil.findFirstToken(
                     ast, JavadocCommentsTokenTypes.DESCRIPTION);
-            if (descriptionNode != null) {
-                description = descriptionNode.getFirstChild().getText().trim();
+            final String description;
+            if (descriptionNode == null) {
+                description = "";
+            }
+            else {
+                description =
+                        SummaryJavadocCheck.getContentOfInlineCustomTag(descriptionNode).trim();
             }
             if (!format.matcher(description).find()) {
                 log(currentAst, MSG_TAG_FORMAT, tagName, format.pattern());
