@@ -690,4 +690,40 @@ public class JavadocTypeCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    @Test
+    public void testTagFormatFullDescription() throws Exception {
+        final String[] expected = {
+            "61:1: " + getCheckMessage(MSG_TAG_FORMAT, "@author", "\\S+@\\S+"),
+            "70:1: " + getCheckMessage(MSG_TAG_FORMAT, "@version", "\\d+\\.\\d+"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocTypeTagFormat.java"),
+                expected);
+    }
+
+    @Test
+    public void testTagFormatMultiline() throws Exception {
+        final String[] expected = {
+            "40:1: " + getCheckMessage(MSG_TAG_FORMAT, "@author", "First Line\\s+Second Line"),
+            "40:1: " + getCheckMessage(MSG_TAG_FORMAT, "@version", "^1\\.\\s+0$"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocTypeTagFormatMultiline.java"),
+                expected);
+    }
+
+    @Test
+    public void testTagFormatWhitespaceAndInlineTags() throws Exception {
+        final String authorPattern = "^(First\\s+Second|\\{@code a\\}\\s+\\{@code b\\}"
+                + "|<b>A</b>\\s+<i>B</i>)$";
+        final String[] expected = {
+            "55:1: " + getCheckMessage(MSG_TAG_FORMAT, "@author", authorPattern),
+            "64:1: " + getCheckMessage(MSG_TAG_FORMAT, "@author", authorPattern),
+            "73:1: " + getCheckMessage(MSG_TAG_FORMAT, "@author", authorPattern),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocTypeTagFormatWhitespace.java"),
+                expected);
+    }
+
 }
