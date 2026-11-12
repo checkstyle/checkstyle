@@ -40,6 +40,7 @@ import com.puppycrawl.tools.checkstyle.api.AuditEvent;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.api.Violation;
+import com.puppycrawl.tools.checkstyle.checks.coding.HiddenFieldCheck;
 import com.puppycrawl.tools.checkstyle.checks.coding.UnusedLocalVariableCheck;
 import com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck;
 import com.puppycrawl.tools.checkstyle.checks.naming.MemberNameCheck;
@@ -615,6 +616,37 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParser(
                 getNonCompilablePath("compact/InputSuppressWarningsHolderCompactProperties.java"),
                 CommonUtil.EMPTY_STRING_ARRAY);
+    }
+
+    @Test
+    public void testLastParameterSuppressionRange() throws Exception {
+        final String[] expected = {
+            "21:13: " + getCheckMessage(HiddenFieldCheck.class,
+                    HiddenFieldCheck.MSG_KEY, "size"),
+            "25:29: " + getCheckMessage(HiddenFieldCheck.class,
+                    HiddenFieldCheck.MSG_KEY, "size"),
+            "34:37: " + getCheckMessage(HiddenFieldCheck.class,
+                    HiddenFieldCheck.MSG_KEY, "count"),
+            "40:17: " + getCheckMessage(HiddenFieldCheck.class,
+                    HiddenFieldCheck.MSG_KEY, "size"),
+            "41:17: " + getCheckMessage(HiddenFieldCheck.class,
+                    HiddenFieldCheck.MSG_KEY, "other"),
+            "48:17: " + getCheckMessage(HiddenFieldCheck.class,
+                    HiddenFieldCheck.MSG_KEY, "count"),
+            "50:17: " + getCheckMessage(HiddenFieldCheck.class,
+                    HiddenFieldCheck.MSG_KEY, "other"),
+            "57:17: " + getCheckMessage(HiddenFieldCheck.class,
+                    HiddenFieldCheck.MSG_KEY, "count"),
+            "58:17: " + getCheckMessage(HiddenFieldCheck.class,
+                    HiddenFieldCheck.MSG_KEY, "size"),
+            "65:13: " + getCheckMessage(HiddenFieldCheck.class,
+                    HiddenFieldCheck.MSG_KEY, "extra"),
+            "72:35: " + getCheckMessage(HiddenFieldCheck.class,
+                    HiddenFieldCheck.MSG_KEY, "count"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputSuppressWarningsHolder9.java"),
+                expected);
     }
 
 }
