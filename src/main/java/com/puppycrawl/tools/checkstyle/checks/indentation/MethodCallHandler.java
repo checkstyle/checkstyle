@@ -239,12 +239,114 @@ public class MethodCallHandler extends AbstractExpressionHandler {
                     false, true);
 
                 checkRparenIndent(lparen, rparen);
-                checkWrappingIndentation(getMainAst(), getCallLastNode(getMainAst()));
+                if (isChainedMethodCall()) {
+                    checkChainedCallWrappingIndentation(true);
+                }
+                else {
+                    checkWrappingIndentation(getMainAst(), getCallLastNode(getMainAst()));
+                }
+            }
+            else if (isChainedMethodCall()) {
+                checkChainedCallWrappingIndentation(false);
             }
         }
         else if (isSimpleReturnMethodCall()) {
             checkReturnStatementCallArguments();
         }
+    }
+
+    /**
+     * Validates line wrapping across a chained method call statement segment by segment:
+     * receiver dots against the chain root baseline (when validating a wrapped outer call),
+     * and wrapped arguments inside each chained call against that call segment's own line start.
+     *
+     * @param validateReceiverDots whether receiver dots should be checked against chain root
+     */
+    private void checkChainedCallWrappingIndentation(boolean validateReceiverDots) {
+        final int chainRootIndent = getLineStart(getFirstAstNode(getMainAst()));
+        DetailAST callAst = getMainAst();
+        while (callAst.getType() == TokenTypes.METHOD_CALL) {
+            final DetailAST firstChild = callAst.getFirstChild();
+            if (validateReceiverDots && callAst != getMainAst()) {
+                checkChainedReceiverDotIndent(firstChild, chainRootIndent);
+            }
+            checkChainedCallArgumentsWrapping(callAst, firstChild);
+
+            if (firstChild.getType() != TokenTypes.DOT) {
+                break;
+            }
+            callAst = firstChild.getFirstChild();
+        }
+    }
+
+    /**
+     * Checks indentation of a wrapped dot operator in a chained method call against
+     * the chain root line indentation.
+     *
+     * @param dotAst the first child AST of the call, checked when it is a dot
+     * @param chainRootIndent the indentation level of the chain root line
+     */
+    private void checkChainedReceiverDotIndent(DetailAST dotAst, int chainRootIndent) {
+        if (dotAst.getType() == TokenTypes.DOT && isOnStartOfLine(dotAst)) {
+            final int actualDotIndent = expandedTabsColumnNo(dotAst);
+            final int expectedDotIndent =
+                    chainRootIndent + getContext().getLineWrappingIndentation();
+            final boolean isForceStrict = getContext().isForceStrictCondition();
+            final boolean isStrictInvalid = isForceStrict
+                    && actualDotIndent != expectedDotIndent;
+            final boolean isNonStrictInvalid = !isForceStrict
+                    && actualDotIndent < expectedDotIndent;
+            if (isStrictInvalid || isNonStrictInvalid) {
+                getContext().indentationLog(dotAst, IndentationContext.MSG_ERROR,
+                        dotAst.getText(), actualDotIndent, expectedDotIndent);
+            }
+        }
+    }
+
+    /**
+     * Checks wrapped continuation arguments of a single call segment in a chain
+     * against that segment's own method line indentation.
+     *
+     * @param callAst the method call AST node
+     * @param firstChild the first child of {@code callAst}
+     */
+    private void checkChainedCallArgumentsWrapping(DetailAST callAst, DetailAST firstChild) {
+        final DetailAST callElist = callAst.findFirstToken(TokenTypes.ELIST);
+        final DetailAST callRparen = callAst.findFirstToken(TokenTypes.RPAREN);
+        if (callElist != null
+                && callElist.getFirstChild() != null
+                && !TokenUtil.areOnSameLine(callAst, callRparen)
+                && TokenUtil.areOnSameLine(getFirstAstNode(callElist), callAst)) {
+            final DetailAST callIdent;
+            if (firstChild.getType() == TokenTypes.DOT) {
+                callIdent = firstChild.getLastChild();
+            }
+            else {
+                callIdent = firstChild;
+            }
+            checkWrappingIndentation(
+                    callElist,
+                    callRparen,
+                    getContext().getLineWrappingIndentation(),
+                    getLineStart(callIdent),
+                    LineWrappingHandler.LineWrappingOptions.IGNORE_FIRST_LINE);
+        }
+    }
+
+    /**
+     * Checks if this method call is chained.
+     *
+     * @return true if method call is chained.
+     */
+    private boolean isChainedMethodCall() {
+        boolean chained = false;
+        if (getMainAst().getType() == TokenTypes.METHOD_CALL
+                && getMainAst().getFirstChild().getType() == TokenTypes.DOT) {
+            final DetailAST target = getMainAst().getFirstChild().getFirstChild();
+            chained = target.getType() == TokenTypes.METHOD_CALL
+                    || target.getType() == TokenTypes.LITERAL_NEW;
+        }
+        return chained;
     }
 
     /**

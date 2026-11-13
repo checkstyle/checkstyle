@@ -1804,6 +1804,64 @@ public class IndentationCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testChainedMethodCallsWithWrappedArguments() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
+        checkConfig.addProperty("tabWidth", "4");
+        checkConfig.addProperty("lineWrappingIndentation", "8");
+        checkConfig.addProperty("forceStrictCondition", "true");
+        final String fileName =
+                getPath("InputIndentationChainedMethodCallsWithWrappedArguments.java");
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWarns(checkConfig, fileName, expected);
+    }
+
+    @Test
+    public void testChainedMethodCallsWithWrappedArgumentsNonStrict() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
+        checkConfig.addProperty("tabWidth", "4");
+        checkConfig.addProperty("lineWrappingIndentation", "8");
+        checkConfig.addProperty("forceStrictCondition", "false");
+        final String fileName =
+                getPath("InputIndentationChainedMethodCallsWithWrappedArguments.java");
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWarns(checkConfig, fileName, expected);
+    }
+
+    @Test
+    public void testChainedMethodCallsWithWrappedArgumentsInvalid() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
+        checkConfig.addProperty("tabWidth", "4");
+        checkConfig.addProperty("lineWrappingIndentation", "8");
+        checkConfig.addProperty("forceStrictCondition", "true");
+        final String fileName =
+                getPath("InputIndentationChainedMethodCallsWithWrappedArgumentsInvalid.java");
+        final String[] expected = {
+            "15:21: " + getCheckMessage(MSG_ERROR, "+", 20, 24),
+            "16:13: " + getCheckMessage(MSG_ERROR, ".", 12, 16),
+            "19:21: " + getCheckMessage(MSG_ERROR, "+", 20, 24),
+            "23:21: " + getCheckMessage(MSG_ERROR, "+", 20, 24),
+        };
+        verifyWarns(checkConfig, fileName, expected);
+    }
+
+    @Test
+    public void testChainedMethodCallsWithWrappedArgumentsInvalidNonStrict() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
+        checkConfig.addProperty("tabWidth", "4");
+        checkConfig.addProperty("lineWrappingIndentation", "8");
+        checkConfig.addProperty("forceStrictCondition", "false");
+        final String fileName =
+                getPath("InputIndentationChainedMethodCallsWithWrappedArgumentsInvalid.java");
+        final String[] expected = {
+            "15:21: " + getCheckMessage(MSG_ERROR, "+", 20, 24),
+            "16:13: " + getCheckMessage(MSG_ERROR, ".", 12, 16),
+            "19:21: " + getCheckMessage(MSG_ERROR, "+", 20, 24),
+            "23:21: " + getCheckMessage(MSG_ERROR, "+", 20, 24),
+        };
+        verifyWarns(checkConfig, fileName, expected);
+    }
+
+    @Test
     public void testInvalidArrayInitWithTrueStrictCondition()
             throws Exception {
         final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
