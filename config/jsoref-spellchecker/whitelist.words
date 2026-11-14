@@ -188,7 +188,7 @@ clemens
 Clickable
 Cloneable
 Cloudflare
-cls
+clss
 cmdline
 cmp
 cmt
@@ -1036,6 +1036,7 @@ overridable
 overridealwaysused
 OVERRIDERS
 owasp
+packageandimportstatements
 packageannotation
 packagecomment
 packagedeclaration
@@ -1102,7 +1103,6 @@ Postgresql
 prebuilts
 prefercodeorsnippetjavadocinlinetag
 preferliteraljavadocinlinetag
-prefs
 PRESIZE
 prettyprint
 printf
