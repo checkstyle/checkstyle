@@ -4,48 +4,48 @@
       <check fully-qualified-name="com.puppycrawl.tools.checkstyle.checks.coding.HiddenFieldCheck"
              name="HiddenField"
              parent="com.puppycrawl.tools.checkstyle.TreeWalker">
-         <description>&lt;div&gt;
- Checks that a local variable or a parameter does not shadow
- a field that is defined in the same class.
+         <description>&lt;div&gt;&#xD;
+ Checks that a local variable or a parameter does not shadow&#xD;
+ a field that is defined in the same class.&#xD;
  &lt;/div&gt;
 
- &lt;p&gt;
- It is possible to configure the check to ignore all property setter methods.
- &lt;/p&gt;
-
- &lt;p&gt;
- A method is recognized as a setter if it is in the following form
- &lt;/p&gt;
- &lt;div class="wrapper"&gt;&lt;pre class="prettyprint"&gt;&lt;code&gt;
- ${returnType} set${Name}(${anyType} ${name}) { ... }
- &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-
- &lt;p&gt;
- where ${anyType} is any primitive type, class or interface name;
- ${name} is name of the variable that is being set and ${Name} its
- capitalized form that appears in the method name. By default, it is expected
- that setter returns void, i.e. ${returnType} is 'void'. For example
- &lt;/p&gt;
- &lt;div class="wrapper"&gt;&lt;pre class="prettyprint"&gt;&lt;code&gt;
- void setTime(long time) {  }
- &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-
- &lt;p&gt;
- Any other return types will not let method match a setter pattern. However,
- by setting &lt;em&gt;setterCanReturnItsClass&lt;/em&gt; property to &lt;em&gt;true&lt;/em&gt;
- definition of a setter is expanded, so that setter return type can also be
- a class in which setter is declared. For example
- &lt;/p&gt;
- &lt;div class="wrapper"&gt;&lt;pre class="prettyprint"&gt;&lt;code&gt;
- class PageBuilder {
-   PageBuilder setName(String name) {  }
- }
- &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
-
- &lt;p&gt;
- Such methods are known as chain-setters and a common when Builder-pattern
- is used. Property &lt;em&gt;setterCanReturnItsClass&lt;/em&gt; has effect only if
- &lt;em&gt;ignoreSetter&lt;/em&gt; is set to true.
+ &lt;p&gt;&#xD;
+ It is possible to configure the check to ignore all property setter methods.&#xD;
+ &lt;/p&gt;&#xD;
+&#xD;
+ &lt;p&gt;&#xD;
+ A method is recognized as a setter if it is in the following form&#xD;
+ &lt;/p&gt;&#xD;
+ &lt;div class="wrapper"&gt;&lt;pre class="prettyprint"&gt;&lt;code&gt;&#xD;
+ ${returnType} set${Name}(${anyType} ${name}) { ... }&#xD;
+ &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&#xD;
+&#xD;
+ &lt;p&gt;&#xD;
+ where ${anyType} is any primitive type, class or interface name;&#xD;
+ ${name} is name of the variable that is being set and ${Name} its&#xD;
+ capitalized form that appears in the method name. By default, it is expected&#xD;
+ that setter returns void, i.e. ${returnType} is 'void'. For example&#xD;
+ &lt;/p&gt;&#xD;
+ &lt;div class="wrapper"&gt;&lt;pre class="prettyprint"&gt;&lt;code&gt;&#xD;
+ void setTime(long time) {  }&#xD;
+ &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&#xD;
+&#xD;
+ &lt;p&gt;&#xD;
+ Any other return types will not let method match a setter pattern. However,&#xD;
+ by setting &lt;em&gt;setterCanReturnItsClass&lt;/em&gt; property to &lt;em&gt;true&lt;/em&gt;&#xD;
+ definition of a setter is expanded, so that setter return type can also be&#xD;
+ a class in which setter is declared. For example&#xD;
+ &lt;/p&gt;&#xD;
+ &lt;div class="wrapper"&gt;&lt;pre class="prettyprint"&gt;&lt;code&gt;&#xD;
+ class PageBuilder {&#xD;
+   PageBuilder setName(String name) {  }&#xD;
+ }&#xD;
+ &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&#xD;
+&#xD;
+ &lt;p&gt;&#xD;
+ Such methods are known as chain-setters and a common when Builder-pattern&#xD;
+ is used. Property &lt;em&gt;setterCanReturnItsClass&lt;/em&gt; has effect only if&#xD;
+ &lt;em&gt;ignoreSetter&lt;/em&gt; is set to true.&#xD;
  &lt;/p&gt;</description>
          <properties>
             <property default-value="false" name="ignoreAbstractMethods" type="boolean">
