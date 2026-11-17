@@ -24,12 +24,17 @@ import static com.puppycrawl.tools.checkstyle.checks.coding.RequireThisCheck.MSG
 import static com.puppycrawl.tools.checkstyle.checks.coding.RequireThisCheck.MSG_VARIABLE;
 
 import java.io.File;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Optional;
 import java.util.SortedSet;
+import java.util.stream.Stream;
 
 import org.antlr.v4.runtime.CommonToken;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
 import com.puppycrawl.tools.checkstyle.DetailAstImpl;
@@ -950,6 +955,62 @@ public class RequireThisCheckTest extends AbstractModuleTestSupport {
 
         verifyWithInlineConfigParser(
                 getPath("InputRequireThisAnnotationOverlappingTrue.java"), expected);
+    }
+
+    @ParameterizedTest
+    @MethodSource("patternVariableCases")
+    public void testPatternVariables(String inputFile, String[][] rawExpected) throws Exception {
+        final String[] expected = Arrays.stream(rawExpected)
+                .map(entry -> entry[0] + ": " + getCheckMessage(MSG_VARIABLE, entry[1], ""))
+                .toArray(String[]::new);
+        verifyWithInlineConfigParser(getPath(inputFile), expected);
+    }
+
+    private static Stream<Arguments> patternVariableCases() {
+        return Stream.of(
+            Arguments.of("InputRequireThisPatternVariables.java", new String[][] {
+                {"23:13", "p"},
+                {"27:13", "s"},
+                {"28:13", "n"},
+                {"50:22", "p"},
+                {"58:13", "p"},
+                {"63:38", "p"},
+                {"65:13", "p"},
+                {"71:46", "p"},
+                {"86:13", "p"},
+                {"99:9", "p"},
+            }),
+            Arguments.of("InputRequireThisPatternVariables2.java", new String[][] {
+                {"50:16", "p"},
+                {"57:16", "p"},
+                {"65:28", "p"},
+            }),
+            Arguments.of("InputRequireThisPatternVariables3.java", new String[][] {
+                {"21:21", "p"},
+                {"38:24", "p"},
+                {"46:31", "p"},
+                {"53:30", "p"},
+                {"55:58", "p"},
+                {"60:50", "p"},
+                {"64:25", "p"},
+                {"68:23", "p"},
+                {"73:13", "p"},
+                {"79:23", "p"},
+                {"83:51", "p"},
+            }),
+            Arguments.of("InputRequireThisPatternVariables4.java", new String[][] {
+                {"21:13", "p"},
+                {"23:41", "p"},
+                {"25:13", "p"},
+                {"27:22", "p"},
+                {"37:65", "p"},
+                {"64:9", "p"},
+                {"77:9", "p"},
+                {"93:9", "p"},
+            }),
+            Arguments.of("InputRequireThisPatternVariablesValidateOnlyOverlapping.java",
+                    new String[0][])
+        );
     }
 
 }
