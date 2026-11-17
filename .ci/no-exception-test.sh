@@ -247,9 +247,10 @@ no-exception-samples-ant)
   checkout_from https://github.com/sevntu-checkstyle/checkstyle-samples
   cd .ci-temp/checkstyle-samples/ant-project
 
-  sed -i -e "/<dependencies>/,/<\/dependencies>/ "`
+  sed -i.backup "/<dependencies>/,/<\/dependencies>/ "`
     `"s|name=\"checkstyle\" rev=\".*\""`
     `"|name=\"checkstyle\" rev=\"$CS_POM_VERSION\"|g" ivy.xml
+  rm -f ivy.xml.backup
 
   ant checkstyle
 
@@ -265,8 +266,9 @@ no-exception-samples-gradle)
   checkout_from https://github.com/sevntu-checkstyle/checkstyle-samples
   cd .ci-temp/checkstyle-samples/gradle-project
 
-  sed -i "s/\(project\.ext\.checkstyleVersion = \)'[0-9.]\+'/\\1'${CS_POM_VERSION}'/" \
+  sed -E -i.backup "s/(project\.ext\.checkstyleVersion = )'[0-9.]+'/\1'${CS_POM_VERSION}'/" \
     build.gradle
+  rm -f build.gradle.backup
 
    echo "Checking gradle properties..."
   ./gradlew properties
@@ -285,8 +287,9 @@ no-exception-samples-maven)
   checkout_from https://github.com/sevntu-checkstyle/checkstyle-samples
   cd .ci-temp/checkstyle-samples/maven-project
 
-  sed -i "s|\(<checkstyle.version>\)[0-9.]\+\(</checkstyle.version>\)"`
+  sed -E -i.backup "s|(<checkstyle.version>)[0-9.]+(</checkstyle.version>)"`
   `"|\1${CS_POM_VERSION}\2|" pom.xml
+  rm -f pom.xml.backup
 
 
   echo "Building Maven project..."
