@@ -67,9 +67,12 @@ check-missing-pitests)
   fail=0
   mkdir -p target
 
-  list=($(cat pom.xml | \
+  list=()
+  while IFS= read -r line; do
+    list+=("$line")
+  done < <(cat pom.xml | \
     xmlstarlet sel --ps -N pom="http://maven.apache.org/POM/4.0.0" \
-    -t -v "//pom:profile[./pom:id[contains(text(),'pitest')]]//pom:targetClasses/pom:param"))
+    -t -v "//pom:profile[./pom:id[contains(text(),'pitest')]]//pom:targetClasses/pom:param")
 
   #  Temporary skip for Metadata generator related files for
   #  https://github.com/checkstyle/checkstyle/issues/8761
@@ -863,14 +866,17 @@ check-since-version)
 javac21-exceptional)
   # InputPackageDeclarationEmptyFile - empty file, no ability to put explanation comment
   # beforeexecutionexclusionfilefilter - exceptional hack for examples
-  files=($(grep -RELi --include='*.java' \
+  files=()
+  while IFS= read -r line; do
+    files+=("$line")
+  done < <(grep -RELi --include='*.java' \
         --exclude='module-info.java' \
         --exclude='InputPackageDeclarationEmptyFile.java' \
         --exclude-dir="beforeexecutionexclusionfilefilter" \
         '// non-compiled (syntax|with javac)?\:' \
         src/test/resources-noncompilable \
         src/it/resources-noncompilable \
-        src/xdocs-examples/resources-noncompilable))
+        src/xdocs-examples/resources-noncompilable || true)
   mkdir -p target
   for file in "${files[@]}"
   do
@@ -880,10 +886,13 @@ javac21-exceptional)
     javac -d target "${file}"
   done
 
-  files=($(grep -Rli --include='*.java' ': No package statement for testing purposes.' \
+  files=()
+  while IFS= read -r line; do
+    files+=("$line")
+  done < <(grep -Rli --include='*.java' ': No package statement for testing purposes.' \
         src/test/resources-noncompilable \
         src/it/resources-noncompilable \
-        src/xdocs-examples/resources-noncompilable || true))
+        src/xdocs-examples/resources-noncompilable || true)
   if [[  ${#files[@]} -eq 0 ]]; then
     echo "No Java files to process"
   else
@@ -899,10 +908,13 @@ javac21-exceptional)
   ;;
 
 javac25)
-  files=($(grep -Rli --include='*.java' ': Compilable with Java25' \
+  files=()
+  while IFS= read -r line; do
+    files+=("$line")
+  done < <(grep -Rli --include='*.java' ': Compilable with Java25' \
         src/test/resources-noncompilable \
         src/it/resources-noncompilable \
-        src/xdocs-examples/resources-noncompilable || true))
+        src/xdocs-examples/resources-noncompilable || true)
   if [[  ${#files[@]} -eq 0 ]]; then
     echo "No Java25 files to process"
   else
@@ -1064,18 +1076,17 @@ sonarqube)
   # SONAR_TOKEN=xxxxxx PR_NUMBER=xxxxxx PR_BRANCH_NAME=xxxxxx ./.ci/validation.sh sonarqube
   checkForVariable "SONAR_TOKEN"
 
+  SONAR_PR_VARIABLES=()
   if [[ $PR_NUMBER =~ ^([0-9]+)$ ]]; then
-      SONAR_PR_VARIABLES="-Dsonar.pullrequest.key=$PR_NUMBER"
-      SONAR_PR_VARIABLES+=" -Dsonar.pullrequest.branch=$PR_BRANCH_NAME"
-      SONAR_PR_VARIABLES+=" -Dsonar.pullrequest.base=master"
-      echo "SONAR_PR_VARIABLES: ""$SONAR_PR_VARIABLES"
+      SONAR_PR_VARIABLES+=("-Dsonar.pullrequest.key=$PR_NUMBER")
+      SONAR_PR_VARIABLES+=("-Dsonar.pullrequest.branch=$PR_BRANCH_NAME")
+      SONAR_PR_VARIABLES+=("-Dsonar.pullrequest.base=master")
+      echo "SONAR_PR_VARIABLES: ${SONAR_PR_VARIABLES[*]}"
   fi
 
   export MAVEN_OPTS='-Xmx2g'
-  # until https://github.com/checkstyle/checkstyle/issues/11637
-  # shellcheck disable=SC2086
   ./mvnw -e --no-transfer-progress -Pno-validations clean package sonar:sonar \
-       $SONAR_PR_VARIABLES \
+       "${SONAR_PR_VARIABLES[@]}" \
        -Dsonar.host.url=https://sonarcloud.io \
        -Dsonar.login="$SONAR_TOKEN" \
        -Dsonar.projectKey=org.checkstyle:checkstyle \
