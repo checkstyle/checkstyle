@@ -12,8 +12,7 @@ import java.util.List;
 void main() {
 }
 
-// violation below 'METHOD_DEF statement should not be line-wrapped.'
-@Deprecated
+@Deprecated // violation 'METHOD_DEF statement should not be line-wrapped.'
 int oldSize(List<String> values) {
     return values.size();
 }

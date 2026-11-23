@@ -21,7 +21,7 @@ package com.puppycrawl.tools.checkstyle.checks.whitespace;
 
 import java.util.Set;
 
-import org.jspecify.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
@@ -216,7 +216,8 @@ public class ArrayBracketNoWhitespaceCheck extends AbstractCheck {
      * @return the closest same-line token that follows the bracket, or {@code null}
      *         if no such token exists on that line
      */
-    private static @Nullable DetailAST findNextToken(DetailAST rightBracket) {
+    @Nullable
+    private static DetailAST findNextToken(DetailAST rightBracket) {
         DetailAST candidate = null;
         DetailAST current = rightBracket;
 
@@ -243,7 +244,8 @@ public class ArrayBracketNoWhitespaceCheck extends AbstractCheck {
      * @param current the current AST node being evaluated
      * @return the new best candidate
      */
-    private static @Nullable DetailAST findBestCandidate(@Nullable DetailAST candidate,
+    @Nullable
+    private static DetailAST findBestCandidate(@Nullable DetailAST candidate,
             DetailAST rightBracket, DetailAST current) {
         DetailAST result = candidate;
         final boolean newCandidate = current.getLineNo() == rightBracket.getLineNo()

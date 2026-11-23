@@ -16,8 +16,7 @@ int field = 0;
 @SuppressWarnings("unused")
 int allowedField = 0;
 
-// violation below 'The warning '   ' cannot be suppressed at this location'
-@SuppressWarnings("   ")
+@SuppressWarnings("   ") // violation 'The warning '   ' cannot be suppressed at this location'
 void method(@SuppressWarnings("") int param) { // violation 'The warning '' cannot be suppressed'
     @SuppressWarnings({"unused", ""}) // violation 'The warning '' cannot be suppressed'
     Object local = param;
@@ -29,41 +28,32 @@ void method(@SuppressWarnings("") int param) { // violation 'The warning '' cann
 void main() {
 }
 
-// violation below 'The warning '' cannot be suppressed at this location'
-@SuppressWarnings("")
+@SuppressWarnings("") // violation 'The warning '' cannot be suppressed at this location'
 class Nested {
-    // violation below 'The warning '' cannot be suppressed at this location'
-    @SuppressWarnings("")
+    @SuppressWarnings("") // violation 'The warning '' cannot be suppressed at this location'
     Nested() {
     }
 }
 
-// violation below 'The warning '' cannot be suppressed at this location'
-@SuppressWarnings("")
+@SuppressWarnings("") // violation 'The warning '' cannot be suppressed at this location'
 interface Shape {
 }
 
-// violation below 'The warning '' cannot be suppressed at this location'
-@SuppressWarnings("")
+@SuppressWarnings("") // violation 'The warning '' cannot be suppressed at this location'
 enum Color {
-    // violation below 'The warning '' cannot be suppressed at this location'
-    @SuppressWarnings("")
+    @SuppressWarnings("") // violation 'The warning '' cannot be suppressed at this location'
     RED
 }
 
-// violation below 'The warning '' cannot be suppressed at this location'
-@SuppressWarnings("")
+@SuppressWarnings("") // violation 'The warning '' cannot be suppressed at this location'
 record Point(int x) {
-    // violation below 'The warning '' cannot be suppressed at this location'
-    @SuppressWarnings("")
+    @SuppressWarnings("") // violation 'The warning '' cannot be suppressed at this location'
     Point {
     }
 }
 
-// violation below 'The warning '' cannot be suppressed at this location'
-@SuppressWarnings("")
+@SuppressWarnings("") // violation 'The warning '' cannot be suppressed at this location'
 @interface Marker {
-    // violation below 'The warning '' cannot be suppressed at this location'
-    @SuppressWarnings("")
+    @SuppressWarnings("") // violation 'The warning '' cannot be suppressed at this location'
     String value();
 }

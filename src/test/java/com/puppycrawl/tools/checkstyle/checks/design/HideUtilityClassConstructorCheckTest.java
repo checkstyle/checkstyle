@@ -163,8 +163,8 @@ public class HideUtilityClassConstructorCheckTest
             "10:1: " + getCheckMessage(MSG_KEY),
         };
         verifyWithInlineConfigParser(
-                getPath(
-                    "InputHideUtilityClassConstructorIgnoreAnnotationByFullyQualifiedName.java"),
+                getPath("InputHideUtilityClassConstructor"
+                        + "IgnoreAnnotationByFullyQualifiedName.java"),
                 expected
         );
     }
@@ -190,17 +190,6 @@ public class HideUtilityClassConstructorCheckTest
         verifyWithInlineConfigParser(
                 getNonCompilablePath(
                         "compact/InputHideUtilityClassConstructorCompactSourceFileProperties.java"),
-                expected);
-    }
-
-    @Test
-    public void testIgnoreAnnotationByFullyQualifiedName() throws Exception {
-        final String[] expected = {
-            "10:1: " + getCheckMessage(MSG_KEY),
-        };
-        verifyWithInlineConfigParser(
-                getPath(
-                    "InputHideUtilityClassConstructorIgnoreAnnotationByFullyQualifiedName.java"),
                 expected);
     }
 

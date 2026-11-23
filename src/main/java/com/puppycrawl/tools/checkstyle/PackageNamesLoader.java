@@ -103,16 +103,16 @@ public final class PackageNamesLoader extends XmlLoader {
      * @return the full name of the current package.
      */
     private String getPackageName() {
-        final StringBuilder builder = new StringBuilder(256);
+        final StringBuilder buf = new StringBuilder(256);
         final Iterator<String> iterator = packageStack.descendingIterator();
         while (iterator.hasNext()) {
             final String subPackage = iterator.next();
-            builder.append(subPackage);
+            buf.append(subPackage);
             if (!subPackage.endsWith(".") && iterator.hasNext()) {
-                builder.append('.');
+                buf.append('.');
             }
         }
-        return builder.toString();
+        return buf.toString();
     }
 
     @Override

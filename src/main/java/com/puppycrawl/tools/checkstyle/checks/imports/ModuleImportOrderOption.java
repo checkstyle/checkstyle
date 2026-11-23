@@ -39,7 +39,8 @@ public enum ModuleImportOrderOption {
      *  import static java.io.File.createTempFile;
      * }
      *
-     * @noinspection StaticImport
+     * @noinspection EmptyClass, StaticImport
+     * @noinspectionreason EmptyClass - until IDEA-394242
      * @noinspectionreason StaticImport - until IDEA-394248
      */
     TOP,
@@ -56,7 +57,8 @@ public enum ModuleImportOrderOption {
      *  import module java.sql;
      * }
      *
-     * @noinspection StaticImport
+     * @noinspection EmptyClass, StaticImport
+     * @noinspectionreason EmptyClass - until IDEA-394242
      * @noinspectionreason StaticImport - until IDEA-394248
      */
     BOTTOM,

@@ -68,13 +68,13 @@ public class SeverityLevelTest {
     @Test
     public void testMixedCaseSpaces() {
         assertWithMessage("Invalid getInstance result")
-            .that(SeverityLevel.getInstance("iGnOrE "))
+            .that(SeverityLevel.getInstance("IgnoRe "))
             .isEqualTo(SeverityLevel.IGNORE);
         assertWithMessage("Invalid getInstance result")
-            .that(SeverityLevel.getInstance(" InFo"))
+            .that(SeverityLevel.getInstance(" iNfo"))
             .isEqualTo(SeverityLevel.INFO);
         assertWithMessage("Invalid getInstance result")
-            .that(SeverityLevel.getInstance(" WaRnInG"))
+            .that(SeverityLevel.getInstance(" WarniNg"))
             .isEqualTo(SeverityLevel.WARNING);
         assertWithMessage("Invalid getInstance result")
             .that(SeverityLevel.getInstance("    ERROR "))
@@ -85,13 +85,13 @@ public class SeverityLevelTest {
     @Test
     public void testMixedCaseSpacesWithDifferentLocales() {
         assertWithMessage("Invalid getInstance result")
-            .that(SeverityLevel.getInstance("iGnOrE "))
+            .that(SeverityLevel.getInstance("IgnoRe "))
             .isEqualTo(SeverityLevel.IGNORE);
         assertWithMessage("Invalid getInstance result")
-            .that(SeverityLevel.getInstance(" InFo"))
+            .that(SeverityLevel.getInstance(" iNfo"))
             .isEqualTo(SeverityLevel.INFO);
         assertWithMessage("Invalid getInstance result")
-            .that(SeverityLevel.getInstance(" WaRnInG"))
+            .that(SeverityLevel.getInstance(" WarniNg"))
             .isEqualTo(SeverityLevel.WARNING);
         assertWithMessage("Invalid getInstance result")
             .that(SeverityLevel.getInstance("    ERROR "))
