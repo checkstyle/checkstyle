@@ -1,7 +1,7 @@
 #####################################################################################
 # GitHub Action to run checkstyle with:
 #  config URL
-#  target Java file URL
+#  target java file URL
 #
 # Output is printed in console terminal
 #

@@ -67,10 +67,10 @@ public class ScopeTest {
     @Test
     public void testMixedCaseSpaces() {
         assertWithMessage("Invalid scope")
-            .that(Scope.getInstance("nOtHiNg "))
+            .that(Scope.getInstance("NothinG "))
             .isEqualTo(Scope.NOTHING);
         assertWithMessage("Invalid scope")
-            .that(Scope.getInstance(" pUbLiC"))
+            .that(Scope.getInstance(" PuBlic"))
             .isEqualTo(Scope.PUBLIC);
         assertWithMessage("Invalid scope")
             .that(Scope.getInstance(" ProteCted"))
@@ -79,7 +79,7 @@ public class ScopeTest {
             .that(Scope.getInstance("    PackAge "))
             .isEqualTo(Scope.PACKAGE);
         assertWithMessage("Invalid scope")
-            .that(Scope.getInstance("pRiVaTe   "))
+            .that(Scope.getInstance("privaTe   "))
             .isEqualTo(Scope.PRIVATE);
         assertWithMessage("Invalid scope")
             .that(Scope.getInstance("AnonInner"))
@@ -90,10 +90,10 @@ public class ScopeTest {
     @Test
     public void testMixedCaseSpacesWithDifferentLocale() {
         assertWithMessage("Invalid scope")
-            .that(Scope.getInstance("nOtHiNg "))
+            .that(Scope.getInstance("NothinG "))
             .isEqualTo(Scope.NOTHING);
         assertWithMessage("Invalid scope")
-            .that(Scope.getInstance(" pUbLiC"))
+            .that(Scope.getInstance(" PuBlic"))
             .isEqualTo(Scope.PUBLIC);
         assertWithMessage("Invalid scope")
             .that(Scope.getInstance(" ProteCted"))
@@ -102,7 +102,7 @@ public class ScopeTest {
             .that(Scope.getInstance("    PackAge "))
             .isEqualTo(Scope.PACKAGE);
         assertWithMessage("Invalid scope")
-            .that(Scope.getInstance("pRiVaTe   "))
+            .that(Scope.getInstance("privaTe   "))
             .isEqualTo(Scope.PRIVATE);
         assertWithMessage("Invalid scope")
             .that(Scope.getInstance("AnonInner"))

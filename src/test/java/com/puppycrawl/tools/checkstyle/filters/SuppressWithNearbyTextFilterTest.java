@@ -305,10 +305,9 @@ public class SuppressWithNearbyTextFilterTest extends AbstractModuleTestSupport 
         };
 
         verifyFilterWithInlineConfigParser(
-            getPath(
-                "InputSuppressWithNearbyTextFilterNearbyTextPatternCompactVariableCheckPattern"
-                        + ".java"),
-            violationMessages, removeSuppressed(violationMessages, suppressedMessages)
+                getPath("InputSuppressWithNearbyTextFilterNearbyTextPattern"
+                        + "CompactVariableCheckPattern.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages)
         );
     }
 

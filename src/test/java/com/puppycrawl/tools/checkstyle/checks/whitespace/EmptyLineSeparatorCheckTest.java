@@ -966,9 +966,9 @@ public class EmptyLineSeparatorCheckTest extends AbstractModuleTestSupport {
     public void testNoViolationsOnEmptyLinesBeforeCommentsInterfaces() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
         verifyWithInlineConfigParser(
-            getPath(
-                "InputEmptyLineSeparatorNoViolationOnEmptyLineBeforeCommentsInterfaces.java"),
-            expected);
+                getPath("InputEmptyLineSeparatorNoViolationOnEmptyLineBeforeComments"
+                        + "Interfaces.java"),
+                expected);
     }
 
     @Test

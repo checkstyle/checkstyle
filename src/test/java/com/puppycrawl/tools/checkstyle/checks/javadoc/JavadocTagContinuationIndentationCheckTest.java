@@ -281,9 +281,10 @@ public class JavadocTagContinuationIndentationCheckTest
             "17: " + getCheckMessage(MSG_KEY, 4),
         };
         verifyWithInlineConfigParser(
-            getNonCompilablePath(
-                "compact/InputJavadocTagContinuationIndentationCompactSourceFileDefault.java"),
-            expected);
+                getNonCompilablePath(
+                        "compact/InputJavadocTagContinuationIndentationCompactSourceFile"
+                                + "Default.java"),
+                expected);
     }
 
     @Test
@@ -293,9 +294,10 @@ public class JavadocTagContinuationIndentationCheckTest
             "17: " + getCheckMessage(MSG_KEY, 6),
         };
         verifyWithInlineConfigParser(
-            getNonCompilablePath(
-                "compact/InputJavadocTagContinuationIndentationCompactSourceFileProperties.java"),
-            expected);
+                getNonCompilablePath(
+                        "compact/InputJavadocTagContinuationIndentationCompactSourceFile"
+                                + "Properties.java"),
+                expected);
     }
 
 }

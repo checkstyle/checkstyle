@@ -16,18 +16,15 @@ int field = 0;
 @SuppressWarnings("")
 int emptyAllowed = 0;
 
-// violation below 'The warning 'unchecked' cannot be suppressed at this location'
-@SuppressWarnings({"unused", "unchecked"})
+@SuppressWarnings({"unused", "unchecked"}) // violation 'The warning 'unchecked' cannot be'
 void method() {
 }
 
-// violation below 'The warning 'unchecked' cannot be suppressed at this location'
-@SuppressWarnings(value = "unchecked")
+@SuppressWarnings(value = "unchecked") // violation 'The warning 'unchecked' cannot be'
 void valuePair() {
 }
 
-// violation below 'The warning 'unchecked' cannot be suppressed at this location'
-@java.lang.SuppressWarnings("unchecked")
+@java.lang.SuppressWarnings("unchecked") // violation 'The warning 'unchecked' cannot be'
 void fullyQualified() {
 }
 
@@ -39,8 +36,7 @@ void conditional() {
 void main() {
 }
 
-// violation below 'The warning 'unchecked' cannot be suppressed at this location'
-@SuppressWarnings("unchecked")
+@SuppressWarnings("unchecked") // violation 'The warning 'unchecked' cannot be suppressed'
 class Nested {
     @SuppressWarnings("unused")
     int allowed;

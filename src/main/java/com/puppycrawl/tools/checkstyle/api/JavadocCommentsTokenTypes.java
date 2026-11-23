@@ -27,7 +27,9 @@ import com.puppycrawl.tools.checkstyle.grammar.javadoc.JavadocCommentsLexer;
  *
  * @see <a href="https://docs.oracle.com/javase/8/docs/technotes/tools/unix/javadoc.html">
  *     javadoc - The Java API Documentation Generator</a>
- * @noinspection JavadocLinkAsPlainText
+ * @noinspection JavadocDeclaration, EmptyClass, JavadocLinkAsPlainText
+ * @noinspectionreason JavadocDeclaration - Javadoc is intentional
+ * @noinspectionreason EmptyClass - false positive from Language Injection in snippet block
  * @noinspectionreason JavadocLinkAsPlainText - false positive in snippet block
  */
 @SuppressWarnings({"InvalidInlineTag", "UnrecognisedJavadocTag"})

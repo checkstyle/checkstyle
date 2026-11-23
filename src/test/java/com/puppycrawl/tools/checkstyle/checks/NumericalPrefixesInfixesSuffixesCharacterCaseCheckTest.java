@@ -99,9 +99,10 @@ public class NumericalPrefixesInfixesSuffixesCharacterCaseCheckTest
             "31:15: " + getCheckMessage(MSG_SUFFIX),
         };
         verifyWithInlineConfigParser(
-            getNonCompilablePath(
-                "compact/InputNumericalPrefixesInfixesSuffixesCharacterCaseCompactSourceFile.java"),
-            expected
+                getNonCompilablePath(
+                        "compact/InputNumericalPrefixesInfixesSuffixes"
+                                + "CharacterCaseCompactSourceFile.java"),
+                expected
         );
     }
 

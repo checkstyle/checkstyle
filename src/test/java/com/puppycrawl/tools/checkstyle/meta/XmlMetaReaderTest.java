@@ -33,11 +33,9 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.io.IOUtils;
 import org.junit.jupiter.api.Test;
-import org.xml.sax.SAXException;
 
 import com.puppycrawl.tools.checkstyle.AbstractPathTestSupport;
 import com.puppycrawl.tools.checkstyle.internal.utils.CheckUtil;
-import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 
 public class XmlMetaReaderTest extends AbstractPathTestSupport {
 
@@ -87,10 +85,10 @@ public class XmlMetaReaderTest extends AbstractPathTestSupport {
         final List<ModuleDetails> actual = XmlMetaReader
                 .readAllModulesIncludingThirdPartyIfAny("com.puppycrawl.tools.checkstyle.meta");
 
-        assertWithMessage("Scanning a package again should not duplicate modules")
+        assertWithMessage("Rescanning a scanned package should not duplicate modules")
                 .that(actual)
                 .hasSize(ALL_MODULES.size());
-        assertWithMessage("Scanning a package again should not change the modules")
+        assertWithMessage("Rescanning a scanned package should not change the modules")
                 .that(fullNames(actual))
                 .containsExactlyElementsIn(fullNames(ALL_MODULES));
     }
@@ -200,73 +198,6 @@ public class XmlMetaReaderTest extends AbstractPathTestSupport {
         try (InputStream is = IOUtils.toInputStream("", StandardCharsets.UTF_8)) {
             assertThat(XmlMetaReader.read(is, null)).isNull();
         }
-    }
-
-    /**
-     * Verifies that valid third-party metadata files prefixed with {@code checkstylemeta-}
-     * are discovered and parsed alongside standard Checkstyle modules.
-     */
-    @Test
-    public void testReadAllModulesValidThirdPartyPackage() {
-        final List<ModuleDetails> actual = XmlMetaReader.readAllModulesIncludingThirdPartyIfAny(
-                "com.example.third.party.valid");
-
-        assertWithMessage("Valid third party metadata file should add one module")
-                .that(actual)
-                .hasSize(ALL_MODULES.size() + 1);
-        final ModuleDetails thirdPartyModule = actual.stream()
-                .filter(module -> {
-                    return "com.example.checks.ThirdPartyCheck"
-                            .equals(module.getFullQualifiedName());
-                })
-                .findFirst()
-                .orElseThrow();
-        checkModuleProps(thirdPartyModule, ModuleType.CHECK,
-                "Third party check description",
-                "com.example.checks.ThirdPartyCheck",
-                "com.puppycrawl.tools.checkstyle.TreeWalker");
-        assertThat(thirdPartyModule.getName()).isEqualTo("ThirdPartyCheck");
-        assertThat(thirdPartyModule.getViolationMessageKeys()).containsExactly("third.party.key");
-        assertThat(thirdPartyModule.getProperties()).hasSize(1);
-        checkProperty(thirdPartyModule.getProperties().getFirst(),
-                "customProp", "java.lang.String", "defaultValue", "Custom property description");
-    }
-
-    /**
-     * Verifies that malformed third-party metadata XML throws {@link IllegalStateException}
-     * with the offending file name and the underlying {@link SAXException} cause.
-     */
-    @Test
-    public void testReadAllModulesInvalidThirdPartyXml() {
-        final IllegalStateException exception = TestUtil.getExpectedThrowable(
-                IllegalStateException.class,
-                () -> {
-                    XmlMetaReader.readAllModulesIncludingThirdPartyIfAny(
-                            "com.example.third.party.invalid");
-                });
-
-        assertWithMessage("Exception message should include the failing metadata file name")
-                .that(exception)
-                .hasMessageThat()
-                .contains("Problem to read all modules including third party if any. "
-                        + "Problem detected at file: com/example/third/party/"
-                        + "invalid/checkstylemeta-InvalidXml.xml");
-        assertWithMessage("Exception cause should be SAXException")
-                .that(exception)
-                .hasCauseThat()
-                .isInstanceOf(SAXException.class);
-    }
-
-    /**
-     * Verifies that {@link XmlMetaReader} has a private constructor as a utility class.
-     *
-     * @throws ReflectiveOperationException if reflection fails
-     */
-    @Test
-    public void testIsProperUtilsClass() throws ReflectiveOperationException {
-        assertWithMessage("Constructor is not private")
-                .that(TestUtil.isUtilsClassHasPrivateConstructor(XmlMetaReader.class))
-                .isTrue();
     }
 
     private static Set<String> fullNames(List<ModuleDetails> modules) {

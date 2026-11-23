@@ -61,7 +61,7 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
         final boolean optional = false;
         final SuppressionFilter filter = createSuppressionFilter(fileName, optional);
 
-        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", null);
+        final AuditEvent ev = new AuditEvent(this, "ATest.java", null);
 
         assertWithMessage("Audit event should be excepted when there are no suppressions")
                 .that(filter.accept(ev))
@@ -76,7 +76,7 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
 
         final Violation violation = new Violation(1, 1, null, "msg", null,
                 SeverityLevel.ERROR, null, getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
+        final AuditEvent ev = new AuditEvent(this, "ATest.java", violation);
 
         assertWithMessage("Audit event should be rejected when there is a matching suppression")
                 .that(filter.accept(ev))
@@ -278,22 +278,16 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
 
     @Test
     public void testXpathSuppression() throws Exception {
-        final String[] inputFiles = {
-            "InputSuppressionFilter1.java",
-            "InputSuppressionFilter2.java",
-            "InputSuppressionFilter3.java",
-            "InputSuppressionFilter4.java",
-            "InputSuppressionFilter5.java",
-            "InputSuppressionFilter6.java",
-        };
-        final String pattern = "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$";
-        final String[] expected = {
-            "19:29: " + getCheckMessage(ConstantNameCheck.class, MSG_INVALID_PATTERN,
-                    "different_name_than_suppression", pattern),
-        };
-        final String[] suppressed = CommonUtil.EMPTY_STRING_ARRAY;
-        for (String inputFile : inputFiles) {
-            verifyFilterWithInlineConfigParser(getPath(inputFile), expected, suppressed);
+        for (int test = 1; test <= 6; test++) {
+            final String pattern = "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$";
+            final String[] expected = {
+                "19:29: " + getCheckMessage(ConstantNameCheck.class, MSG_INVALID_PATTERN,
+                        "different_name_than_suppression", pattern),
+            };
+            final String[] suppressed = CommonUtil.EMPTY_STRING_ARRAY;
+            final String path = "InputSuppressionFilter" + test + ".java";
+            verifyFilterWithInlineConfigParser(getPath(path),
+                    expected, suppressed);
         }
     }
 

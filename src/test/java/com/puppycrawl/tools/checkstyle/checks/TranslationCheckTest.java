@@ -30,7 +30,6 @@ import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.Collections;
-import java.util.List;
 import java.util.Set;
 import java.util.SortedSet;
 import java.util.TreeSet;
@@ -66,39 +65,55 @@ public class TranslationCheckTest extends AbstractXmlTestSupport {
 
     @Test
     public void testTranslation() throws Exception {
+        final Configuration checkConfig = createModuleConfig(TranslationCheck.class);
         final String[] expected = {
             "1: " + getCheckMessage(MSG_KEY, "only.english"),
         };
-        verifyWithInlineConfigParser(
-            getPath("messages_keys_de.properties"),
-            getPath("messages_keys.properties"),
+        final File[] propertyFiles = {
+            new File(getPath("messages_test_de.properties")),
+            new File(getPath("messages_test.properties")),
+        };
+        verify(
+            createChecker(checkConfig),
+            propertyFiles,
+            getPath("messages_test_de.properties"),
             expected);
     }
 
     @Test
     public void testKeyWithLineBreaks() throws Exception {
+        final Configuration checkConfig = createModuleConfig(TranslationCheck.class);
         final String[] expected = {
             "1: " + getCheckMessage(MSG_KEY, "key\\nice\\nice"),
         };
-        verifyWithInlineConfigParser(
+        final File[] propertyFiles = {
+            new File(getPath("messages_linebreak_de.properties")),
+            new File(getPath("messages_linebreak.properties")),
+        };
+        verify(
+            createChecker(checkConfig),
+            propertyFiles,
             getPath("messages_linebreak_de.properties"),
-            getPath("messages_linebreak.properties"),
             expected);
     }
 
     @Test
     public void testDifferentBases() throws Exception {
-        verifyWithInlineConfigParser(
-            List.of(
-                getPath("messages_first_de.properties"),
-                getPath("messages_first.properties"),
-                getPath("messages_second.properties"),
-                getPath("messages_second_de.properties")),
-            List.of(
-                List.of("1: " + getCheckMessage(MSG_KEY, "only.english")),
-                List.of(),
-                List.of(),
-                List.of()));
+        final Configuration checkConfig = createModuleConfig(TranslationCheck.class);
+        final String[] expected = {
+            "1: " + getCheckMessage(MSG_KEY, "only.english"),
+        };
+        final File[] propertyFiles = {
+            new File(getPath("messages_test_de.properties")),
+            new File(getPath("messages_test.properties")),
+            new File(getPath("messages_translation.properties")),
+            new File(getPath("messages_translation_de.properties")),
+        };
+        verify(
+            createChecker(checkConfig),
+            propertyFiles,
+            getPath("messages_test_de.properties"),
+            expected);
     }
 
     @Test
@@ -198,8 +213,16 @@ public class TranslationCheckTest extends AbstractXmlTestSupport {
 
     @Test
     public void testOnePropertyFileSet() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(TranslationCheck.class);
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParser(getPath("app-single.properties"), expected);
+        final File[] propertyFiles = {
+            new File(getPath("app-dev.properties")),
+        };
+        verify(
+            createChecker(checkConfig),
+            propertyFiles,
+            getPath("app-dev.properties"),
+            expected);
     }
 
     @Test
@@ -361,10 +384,19 @@ public class TranslationCheckTest extends AbstractXmlTestSupport {
 
     @Test
     public void testIsNotMessagesBundle() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(TranslationCheck.class);
+        checkConfig.addProperty("requiredTranslations", "de");
+
+        final File[] propertyFiles = {
+            new File(getPath("app-dev.properties")),
+            new File(getPath("app-stage.properties")),
+        };
+
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParser(
-            getPath("app-local.properties"),
-            getPath("app-stage.properties"),
+        verify(
+            createChecker(checkConfig),
+            propertyFiles,
+            getPath("app-dev.properties"),
             expected);
     }
 
