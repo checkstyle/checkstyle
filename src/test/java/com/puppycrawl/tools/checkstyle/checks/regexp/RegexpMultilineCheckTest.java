@@ -33,7 +33,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
-import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
 import com.puppycrawl.tools.checkstyle.api.FileText;
 import com.puppycrawl.tools.checkstyle.internal.testmodules.TestLoggingReporter;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
@@ -171,18 +170,17 @@ public class RegexpMultilineCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testNoStackOverflowError() throws Exception {
-        final DefaultConfiguration checkConfig = createModuleConfig(RegexpMultilineCheck.class);
-        // Reference: regex stack overflow test case
-        checkConfig.addProperty("format", "(x|y)*");
-
         final String[] expected = {
             "1: " + getCheckMessage(MSG_STACKOVERFLOW, "(x|y)*"),
         };
 
         final File file = Files.createTempFile(temporaryFolder.toPath(), "junit", null).toFile();
-        Files.writeString(file.toPath(), makeLargeXyString().toString());
+        Files.writeString(file.toPath(),
+                makeLargeXyString() + " // violation 'caused a java.lang.StackOverflowError'");
 
-        verify(checkConfig, file.getPath(), expected);
+        verifyWithInlineConfigParserSeparateConfigAndTarget(
+                getPath("InputRegexpMultilineNoStackOverflowErrorConfig.java"),
+                file.getPath(), expected);
     }
 
     @Test
