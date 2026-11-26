@@ -639,8 +639,6 @@ com.puppycrawl.tools.checkstyle.checks.UniquePropertiesCheckTest.testLineSeparat
 com.puppycrawl.tools.checkstyle.checks.UniquePropertiesCheckTest.testWrongKeyTypeInProperties()
 com.puppycrawl.tools.checkstyle.checks.UpperEllCheckTest.testAcceptableTokens()
 com.puppycrawl.tools.checkstyle.checks.UpperEllCheckTest.testGetRequiredTokens()
-com.puppycrawl.tools.checkstyle.checks.annotation.AnnotationLocationCheckTest.testGetAcceptableTokens()
-com.puppycrawl.tools.checkstyle.checks.annotation.AnnotationLocationCheckTest.testGetRequiredTokens()
 com.puppycrawl.tools.checkstyle.checks.annotation.AnnotationOnSameLineCheckTest.testGetAcceptableTokens()
 com.puppycrawl.tools.checkstyle.checks.annotation.AnnotationOnSameLineCheckTest.testGetRequiredTokens()
 com.puppycrawl.tools.checkstyle.checks.annotation.AnnotationUseStyleCheckTest.testClosingParensOptionValueOf()
