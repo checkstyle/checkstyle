@@ -5,7 +5,6 @@
 InputHiddenField8Enum
 InputHiddenField8NothingHidden
 InputHiddenField8PropertySetter
-InputIndentationAnnotationClosingParenthesisEndsInSameIndentationAsOpen
 
 # Compact source files tested by AllChecksCompactSourceCoverageTest
 InputArrayBracketNoWhitespaceCompact
