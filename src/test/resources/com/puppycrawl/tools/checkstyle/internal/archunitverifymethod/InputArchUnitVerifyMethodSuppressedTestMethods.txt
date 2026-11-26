@@ -769,8 +769,6 @@ com.puppycrawl.tools.checkstyle.checks.coding.UnusedTryResourceShouldBeUnnamedCh
 com.puppycrawl.tools.checkstyle.checks.coding.UseEnhancedSwitchCheckTest.testTokensNotNull()
 com.puppycrawl.tools.checkstyle.checks.coding.VariableDeclarationUsageDistanceCheckTest.testTokensNotNull()
 com.puppycrawl.tools.checkstyle.checks.coding.WhenShouldBeUsedCheckTest.testTokensNotNull()
-com.puppycrawl.tools.checkstyle.checks.design.DesignForExtensionCheckTest.testGetAcceptableTokens()
-com.puppycrawl.tools.checkstyle.checks.design.DesignForExtensionCheckTest.testGetRequiredTokens()
 com.puppycrawl.tools.checkstyle.checks.design.FinalClassCheckTest.testGetAcceptableTokens()
 com.puppycrawl.tools.checkstyle.checks.design.FinalClassCheckTest.testGetRequiredTokens()
 com.puppycrawl.tools.checkstyle.checks.design.FinalClassCheckTest.testImproperToken()
