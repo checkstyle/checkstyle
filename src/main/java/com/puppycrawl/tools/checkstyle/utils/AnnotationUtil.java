@@ -109,7 +109,7 @@ public final class AnnotationUtil {
      */
     public static boolean containsAnnotation(DetailAST ast, Set<String> annotations) {
         if (annotations == null) {
-            throw new IllegalArgumentException("annotations cannot be null");
+            throw new IllegalArgumentException("annotations cannot be null for node " + ast);
         }
         boolean result = false;
         if (!annotations.isEmpty()) {
@@ -167,7 +167,8 @@ public final class AnnotationUtil {
      */
     public static DetailAST getAnnotationHolder(DetailAST ast) {
         if (ast == null) {
-            throw new IllegalArgumentException(THE_AST_IS_NULL);
+            throw new IllegalArgumentException("the ast is null. Pass a parsed "
+                    + DetailAST.class.getSimpleName() + " node.");
         }
 
         final DetailAST annotationHolder;
@@ -209,16 +210,20 @@ public final class AnnotationUtil {
     public static DetailAST getAnnotation(final DetailAST ast,
         String annotation) {
         if (ast == null) {
-            throw new IllegalArgumentException(THE_AST_IS_NULL);
+            String message = THE_AST_IS_NULL;
+            if (!CommonUtil.isBlank(annotation)) {
+                message += " while looking for annotation '" + annotation + "'";
+            }
+            throw new IllegalArgumentException(message);
         }
 
         if (annotation == null) {
-            throw new IllegalArgumentException("the annotation is null");
+            throw new IllegalArgumentException("the annotation is null for node " + ast);
         }
 
         if (CommonUtil.isBlank(annotation)) {
-            throw new IllegalArgumentException(
-                    "the annotation is empty or spaces");
+            throw new IllegalArgumentException("the annotation is empty or spaces for node "
+                    + ast);
         }
 
         return findFirstAnnotation(ast, annotationNode -> {

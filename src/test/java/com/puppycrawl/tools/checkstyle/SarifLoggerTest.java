@@ -517,7 +517,7 @@ public class SarifLoggerTest extends AbstractModuleTestSupport {
                 }, "Exception was expected");
         assertWithMessage("Invalid error message")
             .that(exception.getMessage())
-            .isEqualTo("Parameter outputStreamOptions can not be null");
+            .isEqualTo("Parameter outputStreamOptions can not be null. Use CLOSE or NONE.");
     }
 
     @Test

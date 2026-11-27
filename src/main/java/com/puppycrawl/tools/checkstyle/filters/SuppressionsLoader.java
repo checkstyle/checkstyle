@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.regex.PatternSyntaxException;
 
@@ -105,6 +106,11 @@ public final class SuppressionsLoader extends XmlLoader {
     private static final String DTD_SUPPRESSIONS_NAME_1_2_XPATH =
         "com/puppycrawl/tools/checkstyle/suppressions_1_2_xpath.dtd";
 
+    /** Name of a regular suppression element. */
+    private static final String TAG_NAME_SUPPRESS = "suppress";
+    /** Name of an XPath suppression element. */
+    private static final String TAG_NAME_SUPPRESS_XPATH = "suppress-xpath";
+
     /** File search error message. */
     private static final String UNABLE_TO_FIND_ERROR_MESSAGE = "Unable to find: ";
     /** String literal for attribute name. */
@@ -150,15 +156,27 @@ public final class SuppressionsLoader extends XmlLoader {
                              String qName,
                              Attributes attributes)
             throws SAXException {
-        if ("suppress".equals(qName)) {
+        if (TAG_NAME_SUPPRESS.equals(qName)) {
             // add SuppressFilterElement filter to the filter chain
             final SuppressFilterElement suppress = getSuppressElement(attributes);
             filterChain.addFilter(suppress);
         }
-        else if ("suppress-xpath".equals(qName)) {
+        else if (TAG_NAME_SUPPRESS_XPATH.equals(qName)) {
             final XpathFilterElement filter = getXpathFilter(attributes);
             treeWalkerFilters.add(filter);
         }
+    }
+
+    /**
+     * Describes a suppression element that has no check, ID, or message selector.
+     *
+     * @param elementName the XML element name
+     * @param files the file pattern, or null if the suppression applies to all files
+     * @return the diagnostic message
+     */
+    private static String getMissingSelectorMessage(String elementName, String files) {
+        return "missing checks or id or message attribute for <" + elementName
+                + "> with files pattern " + Objects.toString(files, "(all files)");
     }
 
     /**
@@ -174,13 +192,13 @@ public final class SuppressionsLoader extends XmlLoader {
         final String checks = attributes.getValue(ATTRIBUTE_NAME_CHECKS);
         final String modId = attributes.getValue(ATTRIBUTE_NAME_ID);
         final String message = attributes.getValue(ATTRIBUTE_NAME_MESSAGE);
+        final String files = attributes.getValue(ATTRIBUTE_NAME_FILES);
         if (checks == null && modId == null && message == null) {
             // -@cs[IllegalInstantiation] SAXException is in the overridden method signature
-            throw new SAXException("missing checks or id or message attribute");
+            throw new SAXException(getMissingSelectorMessage(TAG_NAME_SUPPRESS, files));
         }
         final SuppressFilterElement suppress;
         try {
-            final String files = attributes.getValue(ATTRIBUTE_NAME_FILES);
             final String lines = attributes.getValue(ATTRIBUTE_NAME_LINES);
             final String columns = attributes.getValue(ATTRIBUTE_NAME_COLUMNS);
             suppress = new SuppressFilterElement(files, checks, message, modId, lines, columns);
@@ -205,13 +223,13 @@ public final class SuppressionsLoader extends XmlLoader {
         final String checks = attributes.getValue(ATTRIBUTE_NAME_CHECKS);
         final String modId = attributes.getValue(ATTRIBUTE_NAME_ID);
         final String message = attributes.getValue(ATTRIBUTE_NAME_MESSAGE);
+        final String files = attributes.getValue(ATTRIBUTE_NAME_FILES);
         if (checks == null && modId == null && message == null) {
             // -@cs[IllegalInstantiation] SAXException is in the overridden method signature
-            throw new SAXException("missing checks or id or message attribute for suppress-xpath");
+            throw new SAXException(getMissingSelectorMessage(TAG_NAME_SUPPRESS_XPATH, files));
         }
         final XpathFilterElement filter;
         try {
-            final String files = attributes.getValue(ATTRIBUTE_NAME_FILES);
             final String xpathQuery = attributes.getValue(ATTRIBUTE_NAME_QUERY);
             filter = new XpathFilterElement(files, checks, message, modId, xpathQuery);
         }
