@@ -274,11 +274,6 @@
     <Bug pattern="MOM_MISLEADING_OVERLOAD_MODEL"/>
   </Match>
   <Match>
-    <Bug pattern="
-      WEM_WEAK_EXCEPTION_MESSAGING,
-      " />
-  </Match>
-  <Match>
     <!-- Till https://github.com/spotbugs/spotbugs/issues/1601 -->
     <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
   </Match>
@@ -566,5 +561,78 @@
     <Class name="com.puppycrawl.tools.checkstyle.TreeWalker" />
     <Method name="setupChild" />
     <Bug pattern="IAOM_DO_NOT_INCREASE_METHOD_ACCESSIBILITY"/>
+  </Match>
+  <!-- These constructors identify outputStreamOptions as the null argument. -->
+  <Match>
+    <Or>
+      <Class name=
+       "com.puppycrawl.tools.checkstyle.ChecksAndFilesSuppressionFileGeneratorAuditListener"/>
+      <Class name="com.puppycrawl.tools.checkstyle.SarifLogger"/>
+      <Class name="com.puppycrawl.tools.checkstyle.XMLLogger"/>
+      <Class name="com.puppycrawl.tools.checkstyle.XpathFileGeneratorAuditListener"/>
+    </Or>
+    <Method name="&lt;init&gt;" returns="void"
+     params="java.io.OutputStream,
+            com.puppycrawl.tools.checkstyle.AbstractAutomaticBean$OutputStreamOptions"/>
+    <Bug pattern="WEM_WEAK_EXCEPTION_MESSAGING"/>
+  </Match>
+  <!-- The only constructor argument is properties, and this guard rejects null. -->
+  <Match>
+    <Class name="com.puppycrawl.tools.checkstyle.PropertiesExpander"/>
+    <Method name="&lt;init&gt;" params="java.util.Properties" returns="void"/>
+    <Bug pattern="WEM_WEAK_EXCEPTION_MESSAGING"/>
+  </Match>
+  <!-- The null guards identify the argument. Invalid tag messages include its value. -->
+  <Match>
+    <Class name="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo"/>
+    <Or>
+      <Method name="fromText" params="java.lang.String"
+              returns="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo"/>
+      <Method name="fromName" params="java.lang.String"
+              returns="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo"/>
+    </Or>
+    <Bug pattern="WEM_WEAK_EXCEPTION_MESSAGING"/>
+  </Match>
+  <!-- The Ant task identifies the missing input and includes the build-file location. -->
+  <Match>
+    <Class name="com.puppycrawl.tools.checkstyle.ant.CheckstyleAntTask"/>
+    <Method name="execute" params="" returns="void"/>
+    <Bug pattern="WEM_WEAK_EXCEPTION_MESSAGING"/>
+  </Match>
+  <!-- A blank header path has no file name to include in the diagnostic. -->
+  <Match>
+    <Class name=
+     "com.puppycrawl.tools.checkstyle.checks.header.MultiFileRegexpHeaderCheck$HeaderFileMetadata"/>
+    <Method name="createFromFile" params="java.lang.String"
+    returns=
+    "com.puppycrawl.tools.checkstyle.checks.header.MultiFileRegexpHeaderCheck$HeaderFileMetadata"/>
+    <Bug pattern="WEM_WEAK_EXCEPTION_MESSAGING"/>
+  </Match>
+  <!-- The guard rejects a null AST, which is the method's only argument. -->
+  <Match>
+    <Class name="com.puppycrawl.tools.checkstyle.utils.AnnotationUtil"/>
+    <Method name="getAnnotationHolder" returns="com.puppycrawl.tools.checkstyle.api.DetailAST"
+            params="com.puppycrawl.tools.checkstyle.api.DetailAST"/>
+    <Bug pattern="WEM_WEAK_EXCEPTION_MESSAGING"/>
+  </Match>
+  <!-- The constructor identifies level as the null argument. -->
+  <Match>
+    <Class name="com.puppycrawl.tools.checkstyle.api.SeverityLevelCounter"/>
+    <Method name="&lt;init&gt;" returns="void"
+            params="com.puppycrawl.tools.checkstyle.api.SeverityLevel"/>
+    <Bug pattern="WEM_WEAK_EXCEPTION_MESSAGING"/>
+  </Match>
+  <!-- Both exception messages include the rejected Javadoc node. -->
+  <Match>
+    <Or>
+      <Class name=
+       "com.puppycrawl.tools.checkstyle.checks.javadoc.InappropriateJavadocBlockTagsOnFieldCheck"/>
+      <Class name=
+       "com.puppycrawl.tools.checkstyle.checks.javadoc.InappropriateJavadocBlockTagsOnPackageCheck"
+      />
+    </Or>
+    <Method name="getTagName" params="com.puppycrawl.tools.checkstyle.api.DetailNode"
+            returns="java.lang.String"/>
+    <Bug pattern="WEM_WEAK_EXCEPTION_MESSAGING"/>
   </Match>
 </FindBugsFilter>

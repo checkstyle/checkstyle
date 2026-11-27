@@ -26,6 +26,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
@@ -132,10 +133,11 @@ public class PackageObjectFactory implements ModuleFactory {
      */
     public PackageObjectFactory(String packageName, ClassLoader moduleClassLoader) {
         if (moduleClassLoader == null) {
-            throw new IllegalArgumentException(NULL_LOADER_MESSAGE);
+            throw new IllegalArgumentException(NULL_LOADER_MESSAGE + " for package "
+                    + Objects.toString(packageName, "(unspecified)"));
         }
         if (packageName == null) {
-            throw new IllegalArgumentException(NULL_PACKAGE_MESSAGE);
+            throw new IllegalArgumentException(getMissingPackageMessage(moduleClassLoader));
         }
 
         packages = Set.of(packageName);
@@ -151,18 +153,30 @@ public class PackageObjectFactory implements ModuleFactory {
      * @throws IllegalArgumentException if moduleClassLoader is null or packageNames contains null
      */
     public PackageObjectFactory(Set<String> packageNames, ClassLoader moduleClassLoader,
-            ModuleLoadOption moduleLoadOption) {
+                                ModuleLoadOption moduleLoadOption) {
         if (moduleClassLoader == null) {
-            throw new IllegalArgumentException(NULL_LOADER_MESSAGE);
+            throw new IllegalArgumentException(NULL_LOADER_MESSAGE + " for module load option "
+                    + Objects.toString(moduleLoadOption,
+                    ModuleLoadOption.SEARCH_REGISTERED_PACKAGES.name()));
         }
         if (packageNames.contains(null)) {
-            throw new IllegalArgumentException(NULL_PACKAGE_MESSAGE);
+            throw new IllegalArgumentException(getMissingPackageMessage(moduleClassLoader));
         }
 
         // create a copy of the given set, but retain ordering
         packages = new LinkedHashSet<>(packageNames);
         this.moduleClassLoader = moduleClassLoader;
         this.moduleLoadOption = moduleLoadOption;
+    }
+
+    /**
+     * Describes a missing package name for the supplied module class loader.
+     *
+     * @param classLoader the module class loader
+     * @return the diagnostic message
+     */
+    private static String getMissingPackageMessage(ClassLoader classLoader) {
+        return NULL_PACKAGE_MESSAGE + " for class loader " + classLoader.getClass().getName();
     }
 
     /**
