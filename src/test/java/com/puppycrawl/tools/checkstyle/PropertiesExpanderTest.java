@@ -36,7 +36,8 @@ public class PropertiesExpanderTest {
         catch (IllegalArgumentException exc) {
             assertWithMessage("Invalid exception message")
                     .that(exc.getMessage())
-                    .isEqualTo("cannot pass null");
+                    .isEqualTo("properties cannot be null. Pass an empty Properties instance "
+                            + "if no properties are set.");
         }
     }
 
