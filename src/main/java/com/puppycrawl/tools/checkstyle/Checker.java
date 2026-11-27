@@ -27,6 +27,7 @@ import java.io.UnsupportedEncodingException;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -38,6 +39,7 @@ import java.util.stream.Stream;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
+import com.puppycrawl.tools.checkstyle.api.AbstractFileSetCheck;
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
 import com.puppycrawl.tools.checkstyle.api.AuditListener;
 import com.puppycrawl.tools.checkstyle.api.BeforeExecutionFileFilter;
@@ -268,23 +270,21 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
      */
     // -@cs[CyclomaticComplexity] no easy way to split this logic of processing the file
     private void processFiles(List<File> files) throws CheckstyleException {
+        final boolean hasGlobalStatefulCheck = fileSetChecks.stream()
+                .anyMatch(fsc -> fsc.getClass().isAnnotationPresent(GlobalStatefulCheck.class));
         for (final File file : files) {
             String fileName = null;
             final String filePath = file.getPath();
             try {
                 fileName = file.getAbsolutePath();
                 final long timestamp = file.lastModified();
-                if (cacheFile != null && cacheFile.isInCache(fileName, timestamp)
+                final boolean isInCache = cacheFile != null
+                        && cacheFile.isInCache(fileName, timestamp);
+                if (isInCache && !hasGlobalStatefulCheck
                         || !acceptFileStarted(fileName)) {
                     continue;
                 }
-                if (cacheFile != null) {
-                    cacheFile.put(fileName, timestamp);
-                }
-                try (FileAuditCompletion completion = new FileAuditCompletion(fileName)) {
-                    final SortedSet<Violation> fileViolations = processFile(file);
-                    fireErrors(fileName, fileViolations);
-                }
+                processAcceptedFile(file, fileName, timestamp, isInCache);
             }
             // -@cs[IllegalCatch] There is no other way to deliver filename that was under
             // processing. See https://github.com/checkstyle/checkstyle/issues/2285
@@ -309,48 +309,110 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
     }
 
     /**
-     * Processes a file with all FileSetChecks.
+     * Processes a single accepted file, skipping non-global checks on cache hits.
+     *
+     * @param file the file to process.
+     * @param fileName the absolute path of the file.
+     * @param timestamp the last modified timestamp of the file.
+     * @param isInCache whether the file is already present in the cache.
+     * @throws CheckstyleException if error condition within Checkstyle occurs.
+     */
+    private void processAcceptedFile(File file, String fileName, long timestamp, boolean isInCache)
+            throws CheckstyleException {
+        if (isInCache) {
+            final SortedSet<Violation> fileViolations = processFile(file, true);
+            if (!fileViolations.isEmpty()) {
+                try (FileAuditCompletion completion = new FileAuditCompletion(fileName)) {
+                    fireErrors(fileName, fileViolations);
+                }
+            }
+        }
+        else {
+            if (cacheFile != null) {
+                cacheFile.put(fileName, timestamp);
+            }
+            try (FileAuditCompletion completion = new FileAuditCompletion(fileName)) {
+                final SortedSet<Violation> fileViolations = processFile(file, false);
+                fireErrors(fileName, fileViolations);
+            }
+        }
+    }
+
+    /**
+     * Processes a file with applicable FileSetChecks.
      *
      * @param file a file to process.
+     * @param processGlobalChecksOnly whether to process only global stateful checks.
      * @return a sorted set of violations to be logged.
      * @throws CheckstyleException if error condition within Checkstyle occurs.
      * @noinspection ProhibitedExceptionThrown
      * @noinspectionreason ProhibitedExceptionThrown - there is no other way to obey
      *      haltOnException field
      */
-    private SortedSet<Violation> processFile(File file) throws CheckstyleException {
-        final SortedSet<Violation> fileViolations = new TreeSet<>();
-        try {
-            final FileText theText = new FileText(file.getAbsoluteFile(), charset);
-            for (final FileSetCheck fsc : fileSetChecks) {
-                fileViolations.addAll(fsc.process(file, theText));
+    private SortedSet<Violation> processFile(File file, boolean processGlobalChecksOnly)
+            throws CheckstyleException {
+        final List<FileSetCheck> checksToRun;
+        if (processGlobalChecksOnly) {
+            checksToRun = fileSetChecks.stream()
+                    .filter(fsc -> shouldProcessGlobalCheck(fsc, file))
+                    .toList();
+        }
+        else {
+            checksToRun = fileSetChecks;
+        }
+        final SortedSet<Violation> result;
+        if (processGlobalChecksOnly && checksToRun.isEmpty()) {
+            result = Collections.emptySortedSet();
+        }
+        else {
+            final SortedSet<Violation> fileViolations = new TreeSet<>();
+            try {
+                final FileText theText = new FileText(file.getAbsoluteFile(), charset);
+                for (final FileSetCheck fsc : checksToRun) {
+                    fileViolations.addAll(fsc.process(file, theText));
+                }
             }
-        }
-        catch (final IOException ioe) {
-            log.debug("IOException occurred.", ioe);
-            fileViolations.add(new Violation(1,
-                    Definitions.CHECKSTYLE_BUNDLE, EXCEPTION_MSG,
-                    new String[] {ioe.getMessage()}, null, getClass(), null));
-        }
-        // -@cs[IllegalCatch] There is no other way to obey haltOnException field
-        catch (Exception exc) {
-            if (haltOnException) {
-                throw exc;
+            catch (final IOException ioe) {
+                log.debug("IOException occurred.", ioe);
+                fileViolations.add(new Violation(1,
+                        Definitions.CHECKSTYLE_BUNDLE, EXCEPTION_MSG,
+                        new String[] {ioe.getMessage()}, null, getClass(), null));
             }
+            // -@cs[IllegalCatch] There is no other way to obey haltOnException field
+            catch (Exception exc) {
+                if (haltOnException) {
+                    throw exc;
+                }
 
-            log.debug("Exception occurred.", exc);
+                log.debug("Exception occurred.", exc);
 
-            final StringWriter sw = new StringWriter();
-            final PrintWriter pw = new PrintWriter(sw, true);
+                final StringWriter sw = new StringWriter();
+                final PrintWriter pw = new PrintWriter(sw, true);
 
-            exc.printStackTrace(pw);
+                exc.printStackTrace(pw);
 
-            fileViolations.add(new Violation(1,
-                    Definitions.CHECKSTYLE_BUNDLE, EXCEPTION_MSG,
-                    new String[] {sw.getBuffer().toString()},
-                    null, getClass(), null));
+                fileViolations.add(new Violation(1,
+                        Definitions.CHECKSTYLE_BUNDLE, EXCEPTION_MSG,
+                        new String[] {sw.getBuffer().toString()},
+                        null, getClass(), null));
+            }
+            result = fileViolations;
         }
-        return fileViolations;
+        return result;
+    }
+
+    /**
+     * Checks whether a global stateful file set check should process the given file.
+     *
+     * @param fileSetCheck check to inspect.
+     * @param file file to check against extension filters.
+     * @return {@code true} if the check is global stateful and accepts the file.
+     */
+    private static boolean shouldProcessGlobalCheck(FileSetCheck fileSetCheck, File file) {
+        return fileSetCheck.getClass().isAnnotationPresent(GlobalStatefulCheck.class)
+                && (!(fileSetCheck instanceof final AbstractFileSetCheck abstractFileSetCheck)
+                        || CommonUtil.matchesFileExtension(
+                                file, abstractFileSetCheck.getFileExtensions()));
     }
 
     /**

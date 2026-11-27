@@ -159,6 +159,19 @@ public class AbstractFileSetCheckTest extends AbstractModuleTestSupport {
     }
 
     /**
+     * Checks that {@code getFileExtensions} returns an empty array when unset.
+     * Cannot use {@code verify} because it tests {@code AbstractFileSetCheck} accessor directly.
+     */
+    @Test
+    public void testGetFileExtensionsWhenNull() {
+        final DummyFileSetCheck check = new DummyFileSetCheck();
+
+        assertWithMessage("Default file extensions should be empty")
+            .that(check.getFileExtensions())
+            .isEmpty();
+    }
+
+    /**
      * This javadoc exists only to suppress IntelliJ IDEA inspection.
      */
     @Test

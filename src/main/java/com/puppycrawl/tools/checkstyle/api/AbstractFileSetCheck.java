@@ -162,7 +162,14 @@ public abstract class AbstractFileSetCheck
      * @return file extensions that identify the files that pass the filter of this FileSetCheck.
      */
     public String[] getFileExtensions() {
-        return Arrays.copyOf(fileExtensions, fileExtensions.length);
+        final String[] result;
+        if (fileExtensions == null) {
+            result = new String[0];
+        }
+        else {
+            result = Arrays.copyOf(fileExtensions, fileExtensions.length);
+        }
+        return result;
     }
 
     /**
