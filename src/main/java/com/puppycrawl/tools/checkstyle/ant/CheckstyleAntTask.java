@@ -215,7 +215,8 @@ public class CheckstyleAntTask extends Task {
      */
     public void setConfig(String configuration) {
         if (config != null) {
-            throw new BuildException("Attribute 'config' has already been set");
+            throw new BuildException("Attribute 'config' has already been set on task '"
+                    + getDiagnosticTaskName() + '\'', getLocation());
         }
         config = configuration;
     }
@@ -271,11 +272,13 @@ public class CheckstyleAntTask extends Task {
                     && fileSets.isEmpty()
                     && paths.isEmpty()) {
                 throw new BuildException(
-                        "Must specify at least one of 'file' or nested 'fileset' or 'path'.",
+                        "Must specify at least one of 'file' or nested 'fileset' or 'path'"
+                            + " for task '" + getDiagnosticTaskName() + '\'' + '.',
                         getLocation());
             }
             if (config == null) {
-                throw new BuildException("Must specify 'config'.", getLocation());
+                throw new BuildException("Must specify 'config' for task '"
+                        + getDiagnosticTaskName() + '\'' + '.', getLocation());
             }
             realExecute(version);
         }
@@ -284,6 +287,15 @@ public class CheckstyleAntTask extends Task {
             log("Total execution took " + (endTime - startTime) + TIME_SUFFIX,
                 Project.MSG_VERBOSE);
         }
+    }
+
+    /**
+     * Returns the Ant task name for error messages.
+     *
+     * @return the assigned task name, or the default name
+     */
+    private String getDiagnosticTaskName() {
+        return Objects.toString(getTaskName(), "checkstyle");
     }
 
     /**
