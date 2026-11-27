@@ -553,14 +553,15 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
     }
 
     @Test
-    public void testNonExistentPropertyName() {
+    public void testNonExistentPropertyName() throws Exception {
+        final String fileName = "InputConfigurationLoaderNonexistentProperty.xml";
         final CheckstyleException exc =
                 getExpectedThrowable(CheckstyleException.class, () -> {
-                    loadConfiguration("InputConfigurationLoaderNonexistentProperty.xml");
-                }, "exception in expected");
+                    loadConfiguration(fileName);
+                }, "exception is expected");
         assertWithMessage("Invalid exception message")
-            .that(exc.getMessage())
-            .isEqualTo("unable to parse configuration stream");
+                .that(exc.getMessage())
+                .isEqualTo("unable to parse configuration stream (SAXException)");
         assertWithMessage("Expected cause of type SAXException")
             .that(exc.getCause())
             .isInstanceOf(SAXException.class);
