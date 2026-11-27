@@ -274,11 +274,6 @@
     <Bug pattern="MOM_MISLEADING_OVERLOAD_MODEL"/>
   </Match>
   <Match>
-    <Bug pattern="
-      WEM_WEAK_EXCEPTION_MESSAGING,
-      " />
-  </Match>
-  <Match>
     <!-- Till https://github.com/spotbugs/spotbugs/issues/1601 -->
     <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
   </Match>
@@ -566,6 +561,19 @@
     <Class name="com.puppycrawl.tools.checkstyle.TreeWalker" />
     <Method name="setupChild" />
     <Bug pattern="IAOM_DO_NOT_INCREASE_METHOD_ACCESSIBILITY"/>
+  </Match>
+  <!-- FindBugs false positive: both exception messages include the rejected Javadoc node. -->
+  <Match>
+    <Or>
+      <Class name=
+       "com.puppycrawl.tools.checkstyle.checks.javadoc.InappropriateJavadocBlockTagsOnFieldCheck"/>
+      <Class name=
+       "com.puppycrawl.tools.checkstyle.checks.javadoc.InappropriateJavadocBlockTagsOnPackageCheck"
+      />
+    </Or>
+    <Method name="getTagName" params="com.puppycrawl.tools.checkstyle.api.DetailNode"
+            returns="java.lang.String"/>
+    <Bug pattern="WEM_WEAK_EXCEPTION_MESSAGING"/>
   </Match>
   <Match>
     <!-- Until https://github.com/checkstyle/checkstyle/issues/23287

@@ -170,7 +170,7 @@ public class AbstractFileSetCheckTest extends AbstractModuleTestSupport {
                 }, "Expected exception.");
         assertWithMessage("Invalid exception message")
                 .that(exception.getMessage())
-                .isEqualTo("Extensions array can not be null");
+                .isEqualTo("Extensions array can not be null for " + check.getClass().getName());
     }
 
     @Test

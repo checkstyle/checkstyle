@@ -62,7 +62,7 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
                 });
         assertWithMessage("Invalid exception message")
             .that(exc.getMessage())
-            .isEqualTo("the ast is null");
+            .isEqualTo("the ast is null. Pass a parsed DetailAST node.");
     }
 
     @Test
@@ -120,7 +120,7 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
                 });
         assertWithMessage("Invalid exception message")
             .that(exc.getMessage())
-            .isEqualTo("the ast is null");
+            .isEqualTo("the ast is null. Pass a parsed DetailAST node.");
     }
 
     @Test
@@ -136,35 +136,37 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
 
     @Test
     public void testAnnotationNull2() {
+        final DetailAST ast = new DetailAstImpl();
         final IllegalArgumentException exc =
                 getExpectedThrowable(IllegalArgumentException.class, () -> {
-                    AnnotationUtil.getAnnotation(new DetailAstImpl(), null);
+                    AnnotationUtil.getAnnotation(ast, null);
                 });
         assertWithMessage("Invalid exception message")
             .that(exc.getMessage())
-            .isEqualTo("the annotation is null");
+            .isEqualTo("the annotation is null for node " + ast);
     }
 
     @Test
     public void testAnnotationEmpty() {
+        final DetailAST ast = new DetailAstImpl();
         final IllegalArgumentException exc =
                 getExpectedThrowable(IllegalArgumentException.class, () -> {
-                    AnnotationUtil.getAnnotation(new DetailAstImpl(), "");
+                    AnnotationUtil.getAnnotation(ast, "");
                 });
         assertWithMessage("Invalid exception message")
             .that(exc.getMessage())
-            .isEqualTo("the annotation is empty or spaces");
+            .isEqualTo("the annotation is empty or spaces for node " + ast);
     }
 
     @Test
     public void testContainsAnnotationWithNull() {
         final IllegalArgumentException exc =
                 getExpectedThrowable(IllegalArgumentException.class, () -> {
-                    AnnotationUtil.getAnnotation(null, "");
+                    AnnotationUtil.getAnnotation(null, "Override");
                 });
         assertWithMessage("Invalid exception message")
             .that(exc.getMessage())
-            .isEqualTo("the ast is null");
+            .isEqualTo("the ast is null while looking for annotation 'Override'");
     }
 
     @Test
@@ -175,7 +177,7 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
                 });
         assertWithMessage("Invalid exception message")
             .that(exc.getMessage())
-            .isEqualTo("the ast is null");
+            .isEqualTo("the ast is null. Pass a parsed DetailAST node.");
     }
 
     @Test
@@ -188,7 +190,7 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
                 });
         assertWithMessage("Invalid exception message")
             .that(exc.getMessage())
-            .isEqualTo("annotations cannot be null");
+            .isEqualTo("annotations cannot be null for node " + ast);
     }
 
     @Test

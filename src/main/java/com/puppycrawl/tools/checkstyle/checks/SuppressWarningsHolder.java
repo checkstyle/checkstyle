@@ -275,7 +275,7 @@ public class SuppressWarningsHolder extends AbstractCheck {
     public void visitToken(DetailAST ast) {
         // check whether annotation is SuppressWarnings
         // expected children: AT ( IDENT | DOT ) LPAREN <values> RPAREN
-        String identifier = getIdentifier(getNthChild(ast, 1));
+        String identifier = getIdentifier(getNthChild(ast, 1), ast);
         if (identifier.startsWith(JAVA_LANG_PREFIX)) {
             identifier = identifier.substring(JAVA_LANG_PREFIX.length());
         }
@@ -405,20 +405,21 @@ public class SuppressWarningsHolder extends AbstractCheck {
      * Returns the Java identifier represented by an AST.
      *
      * @param ast an AST node for an IDENT or DOT
+     * @param parent the parent of the expected identifier node
      * @return the Java identifier represented by the given AST subtree
      * @throws IllegalArgumentException if the AST is invalid
      */
-    private static String getIdentifier(DetailAST ast) {
+    private static String getIdentifier(DetailAST ast, DetailAST parent) {
         if (ast == null) {
-            throw new IllegalArgumentException("Identifier AST expected, but get null.");
+            throw new IllegalArgumentException("Expected an identifier AST under " + parent);
         }
         final String identifier;
         if (ast.getType() == TokenTypes.IDENT) {
             identifier = ast.getText();
         }
         else {
-            identifier = getIdentifier(ast.getFirstChild()) + "."
-                + getIdentifier(ast.getLastChild());
+            identifier = getIdentifier(ast.getFirstChild(), ast) + "."
+                    + getIdentifier(ast.getLastChild(), ast);
         }
         return identifier;
     }
