@@ -1,6 +1,5 @@
 // First line
 // Second line
-This line doesn't match the pattern
+This line doesn't match the pattern // violation 'Header mismatch'
 // Fourth line
 // Fifth line
-// violation 3 lines above 'Header mismatch'

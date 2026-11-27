@@ -215,7 +215,9 @@ public class CheckstyleAntTask extends Task {
      */
     public void setConfig(String configuration) {
         if (config != null) {
-            throw new BuildException("Attribute 'config' has already been set");
+            final String diagnosticTaskName = Objects.toString(getTaskName(), "checkstyle");
+            throw new BuildException("Attribute 'config' has already been set on task '"
+                    + diagnosticTaskName + '\'', getLocation());
         }
         config = configuration;
     }
