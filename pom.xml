@@ -623,7 +623,7 @@
         <plugin>
           <groupId>com.diffplug.spotless</groupId>
           <artifactId>spotless-maven-plugin</artifactId>
-          <version>3.11.0</version>
+          <version>3.12.0</version>
           <configuration>
             <java>
               <includes>
@@ -2065,6 +2065,7 @@
               <dir>config</dir>
               <excludes>
                 <exclude>archunit-store/**</exclude>
+                <exclude>check-unused-test-inputs-ignore.txt</exclude>
                 <exclude>checker-framework-suppressions/**</exclude>
                 <exclude>codenarc-rules.groovy.txt</exclude>
                 <exclude>google-java-format/**</exclude>
@@ -5021,6 +5022,8 @@
               <excludedMethods>
                 <!-- cause of https://github.com/checkstyle/checkstyle/issues/3605 -->
                 <param>setFeaturesBySystemProperty</param>
+                <param>setAccessExternalDtdBySystemProperty</param>
+                <param>isExternalDtdLoadEnabled</param>
               </excludedMethods>
               <features>
                 <feature>+funmodifiablecollection</feature>
