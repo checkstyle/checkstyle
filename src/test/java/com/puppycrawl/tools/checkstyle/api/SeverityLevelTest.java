@@ -74,7 +74,7 @@ public class SeverityLevelTest {
             .that(SeverityLevel.getInstance(" InFo"))
             .isEqualTo(SeverityLevel.INFO);
         assertWithMessage("Invalid getInstance result")
-            .that(SeverityLevel.getInstance(" WarniNg"))
+            .that(SeverityLevel.getInstance(" WaRnInG"))
             .isEqualTo(SeverityLevel.WARNING);
         assertWithMessage("Invalid getInstance result")
             .that(SeverityLevel.getInstance("    ERROR "))
@@ -91,7 +91,7 @@ public class SeverityLevelTest {
             .that(SeverityLevel.getInstance(" InFo"))
             .isEqualTo(SeverityLevel.INFO);
         assertWithMessage("Invalid getInstance result")
-            .that(SeverityLevel.getInstance(" WarniNg"))
+            .that(SeverityLevel.getInstance(" WaRnInG"))
             .isEqualTo(SeverityLevel.WARNING);
         assertWithMessage("Invalid getInstance result")
             .that(SeverityLevel.getInstance("    ERROR "))
