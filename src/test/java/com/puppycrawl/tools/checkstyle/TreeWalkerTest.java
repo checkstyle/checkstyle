@@ -694,27 +694,12 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
     public void testCreateNewCheckSortedSetOrdersByIdBeforeHashCode() throws Exception {
         TestCheck.clearExecutionOrder();
 
-        // Create two checks of same class with IDs where:
-        // - ID "alpha" < "beta" alphabetically
-        // - hashCode beta(1) < alpha(2) - opposite order!
-        final DefaultConfiguration config1 = createModuleConfig(TestCheck.class);
-        config1.addProperty("id", "alpha");
-
-        final DefaultConfiguration config2 = createModuleConfig(TestCheck.class);
-        config2.addProperty("id", "beta");
-
-        final DefaultConfiguration treeWalkerConfig = createModuleConfig(TreeWalker.class);
-        // Add in reverse alphabetical order - beta first, then alpha
-        treeWalkerConfig.addChild(config2);
-        treeWalkerConfig.addChild(config1);
-
+        // The fixture registers beta first, and its hash code also sorts before alpha's.
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verify(createChecker(treeWalkerConfig), getPath("InputTreeWalker2.java"), expected);
+        verifyWithInlineConfigParser(getPath("InputTreeWalkerCheckExecutionOrder.java"),
+                expected);
 
         final List<String> executionOrder = TestCheck.getExecutionOrder();
-        // With proper sorting (by ID, not hashCode):
-        // "alpha" < "beta" alphabetically, so alpha executes first
-        // Without proper sorting: beta(hash=1) < alpha(hash=2), so beta executes first
         assertWithMessage("Checks should be sorted by ID (alpha before beta), not by hashCode")
                 .that(executionOrder)
                 .containsExactly("alpha", "beta")
