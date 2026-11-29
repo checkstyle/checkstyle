@@ -24,7 +24,7 @@
 
       <p>
         Before importing the project into Visual Studio Code, install the
-        <a href="https://visualstudio.com">
+        <a href="https://marketplace.visualstudio.com/item?itemName-vscjava.vscode-java-pack">
         Extension Pack for Java</a> from the Visual Studio Code Marketplace.
       </p>
 
