@@ -62,8 +62,6 @@ import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
  * </ul>
  *
  * @since 3.0
- * @noinspection EmptyClass
- * @noinspectionreason EmptyClass - until IDEA-394242
  */
 @StatelessCheck
 public class LineLengthCheck extends AbstractFileSetCheck {
