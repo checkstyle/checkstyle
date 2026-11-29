@@ -109,7 +109,6 @@ bestpractices
 bitbucket
 bjrke
 blankspaces
-Blic
 blockandinlinetags
 blockcomment
 blockcommentendposition
@@ -122,7 +121,6 @@ blogspot
 Bludov
 BNOT
 booleanexpressioncomplexity
-bothfiles
 Bpmn
 breadcrumbs
 BSR
@@ -148,7 +146,6 @@ casegroup
 catchparametername
 CComments
 CDATA
-cde
 Cdi
 Cfg
 Cfml
@@ -229,7 +226,6 @@ Contextualizable
 contextualization
 contextualized
 Contextualizing
-courtlink
 covariantequals
 COVEREDRATIO
 cpp
@@ -404,7 +400,6 @@ esslingen
 etsy
 euo
 ev
-Evt
 exceptionoverrides
 exceptionstodocument
 exceptionthrowshouldusecontext
@@ -500,7 +495,6 @@ Fsun
 Ftl
 Ftools
 ftp
-ftpclient
 fullident
 fullname
 func
@@ -553,7 +547,6 @@ Gtk
 gui
 guieffect
 gwt
-gx
 gz
 hadoop
 hamcrest
@@ -596,7 +589,6 @@ Idref
 idx
 ietf
 ifstatements
-Igno
 IGNORETHIS
 igorminar
 Ilja
@@ -776,7 +768,6 @@ jvmargs
 jxr
 kailasam
 Kansara
-kazgroup
 kclee
 KDoc
 keyname
@@ -826,8 +817,6 @@ lowercased
 lparen
 lte
 lucene
-lui
-luiframework
 magicnumber
 mailhost
 mailto
@@ -918,11 +907,9 @@ mvnrepository
 mvnw
 Mycheckstyle
 mycompany
-mycompanychecks
 mycustom
 mycustomtag
 myname
-myproject
 Mysql
 mytag
 NAMEFILE
@@ -944,10 +931,8 @@ nestedtrydepth
 netbeans
 newdomain
 newlineatendoffile
-NEX
 Nfc
 NFF
-Nfo
 nformatter
 Niederhauser
 nikitasavinov
@@ -986,13 +971,11 @@ nonlegacy
 nonnull
 nonrequiredjavadoc
 nonvalidating
-noparentfile
 NOPMD
 noreply
 noscript
 NOSONAR
 nospace
-Nothin
 NOTNULL
 nowarn
 nowhitespaceafter
@@ -1004,7 +987,6 @@ npathcomplexity
 npe
 npm
 nrmancuso
-ntokens
 NTU
 nullcase
 nullcheck
@@ -1077,7 +1059,6 @@ packagestatement
 Pageflow
 Paikin
 Papaioannou
-paraception
 paramcounter
 parameterassignment
 parametername
@@ -1113,7 +1094,6 @@ pinentry
 pipefail
 PIPESTATUS
 pitest
-pkx
 PLHM
 plugin
 Plychee
@@ -1136,7 +1116,6 @@ prettyprint
 printf
 println
 PRINTSTACKTRACE
-priva
 PRMC
 programpractice
 Proguard
@@ -1222,7 +1201,6 @@ romani
 romanivanovjr
 rparen
 rpmfind
-rq
 Rr
 Rsa
 rsh
@@ -1324,7 +1302,6 @@ snyk
 socio
 Sohjiro
 solr
-someoneelse
 sonarcloud
 sonarqube
 sonarsource
@@ -1417,7 +1394,6 @@ testname
 textblock
 textblockgooglestyleformatting
 tfij
-Tfo
 TFOOT
 Thauvin
 thead
@@ -1461,7 +1437,6 @@ tstamp
 tt
 tta
 ttf
-Tvar
 tvf
 tw
 typebodypadding
@@ -1526,7 +1501,6 @@ UUID
 UWF
 uxxxx
 validator
-VALUELONG
 vararg
 variabledeclarationusagedistance
 Veach
@@ -1570,7 +1544,6 @@ Wifi
 wiki
 wikipedia
 wiktionary
-withfile
 withgoogle
 wj
 WOC
@@ -1657,6 +1630,5 @@ yq
 yyyy
 Zbbh
 Zeilenumbruch
-zf
 zh
 ZSH
