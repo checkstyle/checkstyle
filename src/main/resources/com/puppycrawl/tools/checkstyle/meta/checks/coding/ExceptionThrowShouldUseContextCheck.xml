@@ -5,15 +5,28 @@
              name="ExceptionThrowShouldUseContext"
              parent="com.puppycrawl.tools.checkstyle.TreeWalker">
          <description>&lt;div&gt;
- Checks that exception throw statements in catch blocks use context variables.
+ Checks that exception throw statements use context variables.
  &lt;/div&gt;
 
  &lt;p&gt;
- Rationale: When catching an exception and throwing a new exception, it is
- recommended to include contextual information in the new exception constructor
- (such as method parameters, local variables declared outside the catch block, or fields).
- Failing to include context makes troubleshooting and debugging production issues
- significantly harder.
+ Rationale: When throwing a new exception, it is recommended to include contextual
+ information in the new exception constructor (such as method parameters, local
+ variables, or fields). Failing to include context makes troubleshooting and debugging
+ production issues significantly harder.
+ &lt;/p&gt;
+
+ &lt;p&gt;
+ In catch blocks, every throw of a new exception is checked. Outside catch blocks,
+ only throws in conditional branches (&lt;code&gt;if&lt;/code&gt;, &lt;code&gt;switch&lt;/code&gt;, &lt;code&gt;for&lt;/code&gt;,
+ &lt;code&gt;while&lt;/code&gt;, &lt;code&gt;do&lt;/code&gt;) are checked: the branch exists because of a specific
+ value, so the message should say which value caused it. Only a message that is
+ fixed text is checked: a string literal, a concatenation of string literals, or
+ a compile-time constant string. A message that is computed by a method call, or
+ held in a variable, is not checked. A message that names a variable of the
+ branch condition already carries that context and is not reported. A throw in
+ a branch that only tests that a value is null or empty is not reported either:
+ there is no value to report, so the message cannot carry per-invocation
+ context. A throw with no message argument is still reported.
  &lt;/p&gt;</description>
          <message-keys>
             <message-key key="exception.throw.should.use.context"/>
