@@ -88,7 +88,16 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
                 });
         assertWithMessage("Invalid exception message")
             .that(exc2.getMessage())
-            .isEqualTo("fileName can not be null");
+            .isEqualTo("fileName can not be null for configuration myName");
+    }
+
+    @Test
+    public void testCtorNullConfigWithCacheFile() {
+        final IllegalArgumentException exc = getExpectedThrowable(IllegalArgumentException.class,
+                () -> new PropertyCacheFile(null, "cache.txt"));
+        assertWithMessage("Invalid exception message")
+                .that(exc.getMessage())
+                .isEqualTo("config can not be null for cache file cache.txt");
     }
 
     @Test

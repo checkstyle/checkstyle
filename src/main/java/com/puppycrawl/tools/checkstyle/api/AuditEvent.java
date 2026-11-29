@@ -76,7 +76,11 @@ public final class AuditEvent {
      */
     public AuditEvent(Object src, String fileName, Violation violation) {
         if (src == null) {
-            throw new IllegalArgumentException("null source");
+            String message = "null source";
+            if (fileName != null) {
+                message += " for file " + fileName;
+            }
+            throw new IllegalArgumentException(message);
         }
 
         source = src;
