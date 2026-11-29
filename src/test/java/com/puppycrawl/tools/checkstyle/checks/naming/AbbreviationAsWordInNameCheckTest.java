@@ -176,7 +176,7 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
             "58:25: " + getWarningMessage("systematicMETHODName", expectedCapitalCount),
             "79:20: "
                     + getWarningMessage("serialNUMBER", expectedCapitalCount), // not in ignore list
-            "82:28: " + getWarningMessage("s2erialNUMBER",
+            "82:28: " + getWarningMessage("serial2NUMBER",
                     expectedCapitalCount), // no ignore for static
         };
 
@@ -197,7 +197,7 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
             "79:20: "
                 + getWarningMessage("serialNUMBER", expectedCapitalCount), // not in ignore list
             "81:26: "
-                + getWarningMessage("s1erialNUMBER", expectedCapitalCount), // no ignore for final
+                + getWarningMessage("serial1NUMBER", expectedCapitalCount), // no ignore for final
         };
 
         verifyWithInlineConfigParser(
@@ -216,9 +216,9 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
             "58:25: " + getWarningMessage("systematicMETHODName", expectedCapitalCount),
             "79:20: "
                     + getWarningMessage("serialNUMBER", expectedCapitalCount), // not in ignore list
-            "81:26: " + getWarningMessage("s1erialNUMBER",
+            "81:26: " + getWarningMessage("serial1NUMBER",
                     expectedCapitalCount), // no ignore for final
-            "83:28: " + getWarningMessage("s2erialNUMBER",
+            "83:28: " + getWarningMessage("serial2NUMBER",
                     expectedCapitalCount), // no ignore for static
         };
 
@@ -239,7 +239,7 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
             "72:20: "
                     + getWarningMessage("serialNUMBER", expectedCapitalCount), // not in ignore list
             "76:34: " // no ignore for static final
-                    + getWarningMessage("s3erialNUMBER", expectedCapitalCount),
+                    + getWarningMessage("serial3NUMBER", expectedCapitalCount),
             "81:16: "
                     + getWarningMessage("PARAMETER", expectedCapitalCount),
             "86:23: "
@@ -286,10 +286,10 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
             "52:25: " + getWarningMessage("systematicMETHODName", expectedCapitalCount),
             "72:20: "
                     + getWarningMessage("serialNUMBER", expectedCapitalCount), // not in ignore list
-            "75:28: " + getWarningMessage("s2erialNUMBER",
+            "75:28: " + getWarningMessage("serial2NUMBER",
                     expectedCapitalCount), // no ignore for static
             "77:34: " // no ignore for static final
-                    + getWarningMessage("s3erialNUMBER", expectedCapitalCount),
+                    + getWarningMessage("serial3NUMBER", expectedCapitalCount),
             "82:16: "
                     + getWarningMessage("PARAMETER", expectedCapitalCount),
             "87:23: "
@@ -317,10 +317,10 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
             "53:25: " + getWarningMessage("systematicMETHODName", expectedCapitalCount),
             "73:20: "
                     + getWarningMessage("serialNUMBER", expectedCapitalCount), // not in ignore list
-            "75:26: " + getWarningMessage("s1erialNUMBER",
+            "75:26: " + getWarningMessage("serial1NUMBER",
                     expectedCapitalCount), // no ignore for final
             "78:34: " // no ignore for static final
-                    + getWarningMessage("s3erialNUMBER", expectedCapitalCount),
+                    + getWarningMessage("serial3NUMBER", expectedCapitalCount),
             "83:16: "
                     + getWarningMessage("PARAMETER", expectedCapitalCount),
             "88:23: "
@@ -383,9 +383,9 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
             "70:7: " + getWarningMessage("DOWN", expectedCapitalCount),
             "78:16: " + getWarningMessage("NonAAAAbstractClassName26", expectedCapitalCount),
             "80:16: " + getWarningMessage("serialNUMBER", expectedCapitalCount),
-            "82:22: " + getWarningMessage("s1erialNUMBER", expectedCapitalCount),
-            "84:24: " + getWarningMessage("s2erialNUMBER", expectedCapitalCount),
-            "86:30: " + getWarningMessage("s3erialNUMBER", expectedCapitalCount),
+            "82:22: " + getWarningMessage("serial1NUMBER", expectedCapitalCount),
+            "84:24: " + getWarningMessage("serial2NUMBER", expectedCapitalCount),
+            "86:30: " + getWarningMessage("serial3NUMBER", expectedCapitalCount),
             "91:12: " + getWarningMessage("PARAMETER", expectedCapitalCount),
             "96:19: " + getWarningMessage("PARAMETER", expectedCapitalCount),
             "101:18: " + getWarningMessage("PARAMETER", expectedCapitalCount),
