@@ -26,6 +26,7 @@ import org.junit.jupiter.api.Test;
 
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 
 public class ExceptionThrowShouldUseContextCheckTest extends AbstractModuleTestSupport {
 
@@ -39,7 +40,7 @@ public class ExceptionThrowShouldUseContextCheckTest extends AbstractModuleTestS
         final ExceptionThrowShouldUseContextCheck check =
                 new ExceptionThrowShouldUseContextCheck();
         final int[] expected = {
-            TokenTypes.LITERAL_CATCH,
+            TokenTypes.LITERAL_THROW,
         };
         assertWithMessage("Required tokens are invalid")
                 .that(check.getRequiredTokens())
@@ -203,6 +204,315 @@ public class ExceptionThrowShouldUseContextCheckTest extends AbstractModuleTestS
 
         verifyWithInlineConfigParser(
                 getPath("InputExceptionThrowShouldUseContextReceiverParameter.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatch() throws Exception {
+        final String[] expected = {
+            "24:17: " + getCheckMessage(MSG_KEY),
+            "35:24: " + getCheckMessage(MSG_KEY),
+            "44:17: " + getCheckMessage(MSG_KEY),
+            "53:24: " + getCheckMessage(MSG_KEY),
+            "61:24: " + getCheckMessage(MSG_KEY),
+            "68:13: " + getCheckMessage(MSG_KEY),
+            "78:13: " + getCheckMessage(MSG_KEY),
+            "87:13: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatch.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchMoreBranches() throws Exception {
+        final String[] expected = {
+            "24:17: " + getCheckMessage(MSG_KEY),
+            "35:13: " + getCheckMessage(MSG_KEY),
+            "42:13: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchMoreBranches.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchGuards() throws Exception {
+        final String[] expected = {
+            "77:13: " + getCheckMessage(MSG_KEY),
+            "84:13: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchGuards.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchMessages() throws Exception {
+        final String[] expected = {
+            "35:24: " + getCheckMessage(MSG_KEY),
+            "63:24: " + getCheckMessage(MSG_KEY),
+            "71:24: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchMessages.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchEdgeCases() throws Exception {
+        final String[] expected = {
+            "30:17: " + getCheckMessage(MSG_KEY),
+            "58:17: " + getCheckMessage(MSG_KEY),
+            "70:32: " + getCheckMessage(MSG_KEY),
+            "81:17: " + getCheckMessage(MSG_KEY),
+            "89:13: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchEdgeCases.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchBranches() throws Exception {
+        final String[] expected = {
+            "14:13: " + getCheckMessage(MSG_KEY),
+            "21:13: " + getCheckMessage(MSG_KEY),
+            "28:13: " + getCheckMessage(MSG_KEY),
+            "89:13: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchBranches.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchScopes() throws Exception {
+        final String[] expected = {
+            "16:13: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchScopes.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchScopes2() throws Exception {
+        final String[] expected = {
+            "17:17: " + getCheckMessage(MSG_KEY),
+            "27:17: " + getCheckMessage(MSG_KEY),
+            "38:21: " + getCheckMessage(MSG_KEY),
+            "67:17: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchScopes2.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchScopes3() throws Exception {
+        final String[] expected = {
+            "35:13: " + getCheckMessage(MSG_KEY),
+            "45:17: " + getCheckMessage(MSG_KEY),
+            "53:13: " + getCheckMessage(MSG_KEY),
+            "74:45: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchScopes3.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchNestedCatch() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchNestedCatch.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchGuards2() throws Exception {
+        final String[] expected = {
+            "23:13: " + getCheckMessage(MSG_KEY),
+            "72:13: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchGuards2.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchGuards3() throws Exception {
+        final String[] expected = {
+            "23:13: " + getCheckMessage(MSG_KEY),
+            "30:13: " + getCheckMessage(MSG_KEY),
+            "37:13: " + getCheckMessage(MSG_KEY),
+            "51:13: " + getCheckMessage(MSG_KEY),
+            "58:13: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchGuards3.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchGuards4() throws Exception {
+        final String[] expected = {
+            "16:13: " + getCheckMessage(MSG_KEY),
+            "23:13: " + getCheckMessage(MSG_KEY),
+            "30:13: " + getCheckMessage(MSG_KEY),
+            "37:13: " + getCheckMessage(MSG_KEY),
+            "44:13: " + getCheckMessage(MSG_KEY),
+            "51:13: " + getCheckMessage(MSG_KEY),
+            "58:13: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchGuards4.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchGuardsNonCompilable() throws Exception {
+        final String[] expected = {
+            "18:13: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getNonCompilablePath(
+                        "InputExceptionThrowShouldUseContextNonCatchGuardsNonCompilable.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchMessages2() throws Exception {
+        final String[] expected = {
+            "51:13: " + getCheckMessage(MSG_KEY),
+            "65:13: " + getCheckMessage(MSG_KEY),
+            "72:13: " + getCheckMessage(MSG_KEY),
+            "80:13: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchMessages2.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchMessages3() throws Exception {
+        final String[] expected = {
+            "81:17: " + getCheckMessage(MSG_KEY),
+            "91:17: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchMessages3.java"),
+                expected);
+    }
+
+    @Test
+    public void testCompactSourceScopes() throws Exception {
+        final String[] expected = {
+            "16:16: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getNonCompilablePath(
+                        "compact/InputExceptionThrowShouldUseContextCompactSourceScopes.java"),
+                expected);
+    }
+
+    @Test
+    public void testCompactSourceNonCatch() throws Exception {
+        final String[] expected = {
+            "17:9: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getNonCompilablePath(
+                        "compact/InputExceptionThrowShouldUseContextCompactSourceNonCatch.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchBranches2() throws Exception {
+        final String[] expected = {
+            "15:13: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchBranches2.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchGuards5() throws Exception {
+        final String[] expected = {
+            "21:13: " + getCheckMessage(MSG_KEY),
+            "28:13: " + getCheckMessage(MSG_KEY),
+            "35:13: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchGuards5.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchMessages4() throws Exception {
+        final String[] expected = {
+            "21:17: " + getCheckMessage(MSG_KEY),
+            "47:13: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchMessages4.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchScopes4() throws Exception {
+        final String[] expected = {
+            "19:21: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchScopes4.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchScopes5() throws Exception {
+        final String[] expected = {
+            "19:21: " + getCheckMessage(MSG_KEY),
+            "28:21: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchScopes5.java"),
+                expected);
+    }
+
+    @Test
+    public void testNonCatchScopes6() throws Exception {
+        final String[] expected = {
+            "17:62: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextNonCatchScopes6.java"),
                 expected);
     }
 
