@@ -885,6 +885,20 @@ section#Properties .wrapper table td a {
     gap: 7px;
   }
 
+  #breadcrumbs .breadcrumb,
+  #breadcrumbs .breadcrumb li,
+  #breadcrumbs .breadcrumb span {
+    font-size: 12px;
+  }
+
+  #breadcrumbs .breadcrumb {
+    gap: 4px;
+  }
+
+  #breadcrumbs .breadcrumb .divider {
+    padding: 0 2px;
+  }
+
   #breadcrumbs {
     position: sticky;
     border-radius: 3px;
