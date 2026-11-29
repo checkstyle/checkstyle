@@ -55,6 +55,16 @@ public class AuditEventTest {
     }
 
     @Test
+    public void testNoSourceWithFile() {
+        final IllegalArgumentException ex = getExpectedThrowable(IllegalArgumentException.class,
+                () -> new AuditEvent(null, "fileName"),
+                "IllegalArgumentException expected");
+        assertWithMessage("Invalid exception message")
+                .that(ex.getMessage())
+                .isEqualTo("null source for file fileName");
+    }
+
+    @Test
     public void testFullConstructor() {
         final Violation violation = new Violation(1, 2, 3, "bundle", "key", null,
                 SeverityLevel.ERROR, "moduleId", getClass(), "customMessage");
