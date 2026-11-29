@@ -107,7 +107,7 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testInvalidCharset() throws Exception {
         final DefaultConfiguration checkConfig = createModuleConfig(HeaderCheck.class);
-        checkConfig.addProperty("headerFile", getPath("InputHeaderjava.header"));
+        checkConfig.addProperty("headerFile", getPath("InputHeaderJava.header"));
         checkConfig.addProperty("charset", "UNKNOWN-8859-1");
         final CheckstyleException ex = getExpectedThrowable(CheckstyleException.class,
                 () -> createChecker(checkConfig));
@@ -182,16 +182,16 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
                         + " set of rules."),
         };
         verifyWithInlineConfigParserSeparateConfigAndTarget(
-                getPath("InputHeaderjava2NotMatchConfig.java"),
-                getPath("InputHeaderjava2NotMatch.header"), expected);
+                getPath("InputHeaderJava2NotMatchConfig.java"),
+                getPath("InputHeaderJava2NotMatch.header"), expected);
     }
 
     @Test
     public void testIgnore() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
         verifyWithInlineConfigParserSeparateConfigAndTarget(
-                getPath("InputHeaderjava2IgnoreConfig.java"),
-                getPath("InputHeaderjava2.header"), expected);
+                getPath("InputHeaderJava2IgnoreConfig.java"),
+                getPath("InputHeaderJava2.header"), expected);
     }
 
     @Test
@@ -227,7 +227,7 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testCacheHeaderFile() throws Exception {
         final DefaultConfiguration checkConfig = createModuleConfig(HeaderCheck.class);
-        checkConfig.addProperty("headerFile", getPath("InputHeaderjava.header"));
+        checkConfig.addProperty("headerFile", getPath("InputHeaderJava.header"));
 
         final DefaultConfiguration checkerConfig = createRootConfig(checkConfig);
         final File cacheFile = Files.createTempFile(temporaryFolder.toPath(), "junit", null)
@@ -267,8 +267,8 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
     public void testIgnoreLinesSorted() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
         verifyWithInlineConfigParserSeparateConfigAndTarget(
-                getPath("InputHeaderjava3IgnoreLinesSortedConfig.java"),
-                getPath("InputHeaderjava3.header"), expected);
+                getPath("InputHeaderJava3IgnoreLinesSortedConfig.java"),
+                getPath("InputHeaderJava3.header"), expected);
     }
 
     @Test
@@ -303,7 +303,7 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testExternalResource() throws Exception {
         final HeaderCheck check = new HeaderCheck();
-        final URI uri = CommonUtil.getUriByFilename(getPath("InputHeaderjava.header"));
+        final URI uri = CommonUtil.getUriByFilename(getPath("InputHeaderJava.header"));
         check.setHeaderFile(uri);
         final Set<String> results = check.getExternalResourceLocations();
         assertWithMessage("Invalid result size")
