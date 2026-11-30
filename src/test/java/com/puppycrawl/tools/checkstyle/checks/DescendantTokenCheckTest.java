@@ -402,6 +402,12 @@ public class DescendantTokenCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Inspect the counts immediately after {@code beginTree} because {@code visitToken}
+     * resets them again before reporting violations.
+     *
+     * @throws Exception if the input cannot be parsed or the counts cannot be inspected
+     */
     @Test
     public void testClearState() throws Exception {
         final DescendantTokenCheck check = new DescendantTokenCheck();

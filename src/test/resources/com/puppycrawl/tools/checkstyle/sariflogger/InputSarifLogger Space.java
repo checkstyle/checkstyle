@@ -9,6 +9,6 @@
 
 package com.puppycrawl.tools.checkstyle.sariflogger;
 
-class InputSarifLoggerSpace {
-    // Error here
-}
+/*
+ * Error here
+ */
