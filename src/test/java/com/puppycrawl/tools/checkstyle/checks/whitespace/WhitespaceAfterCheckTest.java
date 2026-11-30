@@ -532,4 +532,13 @@ public class WhitespaceAfterCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    @Test
+    public void testAllSlashesComment() throws Exception {
+        final String[] expected = {
+            "10:5: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "//"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputWhitespaceAfterAllSlashesComment.java"),
+                expected);
+    }
 }
