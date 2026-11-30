@@ -9,6 +9,8 @@ import org.junit.jupiter.api.TestFactory;
 import org.junit.jupiter.api.TestTemplate;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.api.DynamicTest;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.RepeatedTest;
 
 /** Test valid test method names. */
@@ -56,7 +58,8 @@ public class InputGoogleMethodNameValidTest {
     }
 
     @TestFactory
-    void testingTest_factory() {
+    Stream<DynamicTest> testingTest_factory() {
+      return Stream.empty();
     }
 
     @Test
