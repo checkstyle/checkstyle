@@ -103,7 +103,7 @@ public class CodeSelectorPresentationTest extends AbstractPathTestSupport {
     }
 
     @Test
-    public void testDetailASTNoSelection() {
+    public void testDetailAstNoSelection() {
         final DetailAST leaf = tree.getFirstChild();
         final CodeSelectorPresentation selector = new CodeSelectorPresentation(leaf,
                 linesToPosition);
