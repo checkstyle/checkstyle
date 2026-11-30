@@ -255,9 +255,9 @@ public class XdocsPagesTest {
         "running.xml",
         "checks.xml",
         "property-types.xml",
-        "google-style.xml",
+        "google-style.xml.vm",
         "openjdk-style.xml",
-        "sun-style.xml",
+        "sun-style.xml.vm",
         "doc-comments-style.xml",
         "style-configs.xml",
         "writing-filters.xml",
@@ -267,7 +267,7 @@ public class XdocsPagesTest {
         "idea.xml",
         "beginning-development.xml",
         "writing-checks.xml",
-        "config.xml",
+        "config.xml.vm",
         "report-issue.xml",
         "result-reports.xml",
         "xpath.xml",
@@ -735,11 +735,11 @@ public class XdocsPagesTest {
                 final String nameString = name.getNodeValue();
                 final String subsectionId = id.getNodeValue();
                 final String expectedId;
-                if ("google-style.xml".equals(fileName)) {
+                if ("google-style.xml.vm".equals(fileName)) {
                     sectionName = "Google";
                     expectedId = (sectionName + "_" + nameString).replace(' ', '_');
                 }
-                else if ("sun-style.xml".equals(fileName)) {
+                else if ("sun-style.xml.vm".equals(fileName)) {
                     sectionName = "Sun";
                     expectedId = (sectionName + "_" + nameString).replace(' ', '_');
                 }
@@ -933,7 +933,7 @@ public class XdocsPagesTest {
     public void testAllCheckSectionsEx() throws Exception {
         final ModuleFactory moduleFactory = TestUtil.getPackageObjectFactory();
 
-        final Path path = Path.of(XdocUtil.DIRECTORY_PATH + "/config.xml");
+        final Path path = Path.of(XdocUtil.DIRECTORY_PATH + "/config.xml.vm");
         final String fileName = path.getFileName().toString();
 
         final NodeList sources = getTagSourcesNode(path, "section");
