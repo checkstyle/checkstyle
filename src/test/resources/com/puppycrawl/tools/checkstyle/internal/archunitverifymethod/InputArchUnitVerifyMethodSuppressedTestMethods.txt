@@ -1229,7 +1229,6 @@ com.puppycrawl.tools.checkstyle.gui.BaseCellEditorTest.testFireEditingStoppedAnd
 com.puppycrawl.tools.checkstyle.gui.BaseCellEditorTest.testStopCellEditing()
 com.puppycrawl.tools.checkstyle.gui.BaseCellEditorTest.testToString()
 com.puppycrawl.tools.checkstyle.gui.CodeSelectorPresentationTest.testDetailASTLeafSelection()
-com.puppycrawl.tools.checkstyle.gui.CodeSelectorPresentationTest.testDetailASTNoSelection()
 com.puppycrawl.tools.checkstyle.gui.CodeSelectorPresentationTest.testDetailASTSelection()
 com.puppycrawl.tools.checkstyle.gui.CodeSelectorPresentationTest.testDetailNodeLeafSelection()
 com.puppycrawl.tools.checkstyle.gui.CodeSelectorPresentationTest.testDetailNodeSelection()
