@@ -307,6 +307,7 @@ public final class CheckUtil {
      *
      * @param ast the token of the method/constructor.
      * @return the access modifier of the method/constructor.
+     * @throws IllegalArgumentException if the AST has no required MODIFIERS child
      */
     public static AccessModifierOption getAccessModifierFromModifiersToken(DetailAST ast) {
         AccessModifierOption accessModifier;
@@ -315,6 +316,10 @@ public final class CheckUtil {
         }
         else {
             final DetailAST modsToken = ast.findFirstToken(TokenTypes.MODIFIERS);
+            if (modsToken == null) {
+                throw new IllegalArgumentException("Expected a MODIFIERS child for AST node "
+                        + ast);
+            }
             accessModifier = getAccessModifierFromModifiersTokenDirectly(modsToken);
         }
 
@@ -336,13 +341,9 @@ public final class CheckUtil {
      *
      * @param modifiersToken token of type {@code TokenTypes#MODIFIERS}.
      * @return {@code AccessModifierOption}.
-     * @throws IllegalArgumentException when expected non-null modifiersToken with type 'MODIFIERS'
      */
     private static AccessModifierOption getAccessModifierFromModifiersTokenDirectly(
             DetailAST modifiersToken) {
-        if (modifiersToken == null) {
-            throw new IllegalArgumentException("expected non-null AST-token with type 'MODIFIERS'");
-        }
 
         AccessModifierOption accessModifier = AccessModifierOption.PACKAGE;
         for (DetailAST token = modifiersToken.getFirstChild(); token != null;
