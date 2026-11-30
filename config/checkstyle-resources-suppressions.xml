@@ -117,6 +117,10 @@
   <suppress checks="OuterTypeFilename"
     files="src/it/resources/.*/InputFileName3\.java"/>
 
+  <!-- The filename contains a space to test URI encoding in SARIF reports. -->
+  <suppress checks="OuterTypeFilename"
+    files="/sariflogger/InputSarifLogger Space\.java$"/>
+
   <!-- intentional problem for testing -->
   <suppress id="noTrailingWhitespace"
     files="rule462horizontalwhitespace/InputWhitespaceTrailingWhitespace\.java"/>
