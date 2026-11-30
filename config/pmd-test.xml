@@ -49,6 +49,10 @@
     <exclude name="JUnitUseExpected"/>
     <!-- will be addressed in https://github.com/checkstyle/checkstyle/projects/5 -->
     <exclude name="NonThreadSafeSingleton"/>
+    <!-- We have many tests where conditional assertions are intentional.
+         Extracting this part into a helper method would only move the control flow outside
+         the test method without making the test easier to understand. -->
+    <exclude name="ControlFlowInTest" />
   </rule>
 
   <rule ref="category/java/design.xml/NcssCount">
