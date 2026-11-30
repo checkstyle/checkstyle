@@ -402,6 +402,13 @@ public class DescendantTokenCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * We cannot reproduce situation when visitToken is called and leaveToken is not.
+     * So, we have to use reflection to be sure that even in such situation
+     * state of the field will be cleared.
+     *
+     * @throws Exception when code tested throws exception
+     */
     @Test
     public void testClearState() throws Exception {
         final DescendantTokenCheck check = new DescendantTokenCheck();
