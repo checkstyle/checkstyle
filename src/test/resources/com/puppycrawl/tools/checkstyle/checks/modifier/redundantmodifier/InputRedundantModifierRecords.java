@@ -65,5 +65,13 @@ final record testRecord(int a) { // violation 'Redundant 'final' modifier.'
 record anotherRecord(int b) {
 
     record nestedRecord(int a, int p) {
+        final void method() {} // violation 'Redundant 'final' modifier.'
+
+        @java.lang.SafeVarargs()
+        final <T> void varargs(T... args) {}
+    }
+
+    class NonFinalClass {
+        final void method() {}
     }
 }
