@@ -14,6 +14,10 @@
   <suppress id="lineLength" files="noncompilable-input-paths.txt"/>
 
 
+  <!-- Exercise a single-line comment that ends at EOF. -->
+  <suppress checks="NewlineAtEndOfFile"
+            files="/whitespaceafter/InputWhitespaceAfterAllSlashesComment\.java"/>
+
   <!-- Input files for NewlineAtEndOfFileCheckTest, intentional no new line at the end. -->
   <suppress checks="NewlineAtEndOfFile"
              files="/test/.*/InputNewlineAtEndOfFile.*\.(java|txt)"/>
