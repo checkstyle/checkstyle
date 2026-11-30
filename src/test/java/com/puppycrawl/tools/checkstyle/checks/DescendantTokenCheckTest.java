@@ -402,6 +402,11 @@ public class DescendantTokenCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Checks the internal token counts directly to verify that {@code beginTree} clears them.
+     *
+     * @throws Exception if parsing fails
+     */
     @Test
     public void testClearState() throws Exception {
         final DescendantTokenCheck check = new DescendantTokenCheck();
