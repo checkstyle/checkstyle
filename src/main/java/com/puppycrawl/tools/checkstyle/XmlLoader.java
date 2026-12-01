@@ -21,6 +21,7 @@ package com.puppycrawl.tools.checkstyle;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.Locale;
 import java.util.Map;
 
 import javax.xml.parsers.ParserConfigurationException;
@@ -80,8 +81,22 @@ public class XmlLoader extends DefaultHandler {
         parser.parse(inputSource);
     }
 
+    /**
+     * Resolves the DTD of a known public id from the classpath. Any other external entity,
+     * including the DTD referenced by a {@code DOCTYPE} declaration, is left to the parser
+     * only if it is a local file or external DTD load is enabled. A validating parser fetches
+     * that DTD regardless of the features set by
+     * {@link LoadExternalDtdFeatureProvider#setFeaturesBySystemProperty(SAXParserFactory)},
+     * so this check prevents its retrieval over the network. It is done here and not through
+     * a parser property, as not every JAXP implementation supports such properties.
+     *
+     * @param publicId the public identifier of the external entity, or {@code null}
+     * @param systemId the system identifier of the external entity, or {@code null}
+     * @return the input source of a known DTD, or {@code null} to let the parser resolve it
+     * @throws SAXException if the entity is not a local file and external DTD load is disabled
+     */
     @Override
-    public InputSource resolveEntity(String publicId, String systemId) {
+    public InputSource resolveEntity(String publicId, String systemId) throws SAXException {
         InputSource inputSource = null;
         if (publicId != null) {
             final String dtdResourceName = publicIdToResourceNameMap.get(publicId);
@@ -92,12 +107,34 @@ public class XmlLoader extends DefaultHandler {
                 inputSource = new InputSource(dtdIs);
             }
         }
+        if (inputSource == null && systemId != null && !isLocalFile(systemId)
+                && !LoadExternalDtdFeatureProvider.isExternalDtdLoadEnabled()) {
+            // -@cs[IllegalInstantiation] SAXException is in the overridden method signature
+            throw new SAXException("Loading of external DTD '" + systemId
+                + "' is not allowed, only local files are permitted unless system property '"
+                + LoadExternalDtdFeatureProvider.ENABLE_EXTERNAL_DTD_LOAD
+                + "' is set to true");
+        }
         return inputSource;
     }
 
     @Override
     public void error(SAXParseException exception) throws SAXException {
         throw exception;
+    }
+
+    /**
+     * Checks whether the system identifier denotes a local file, i.e. it is a path without
+     * a scheme, a {@code file} URI or a {@code jar} URI of a local file.
+     *
+     * @param systemId the system identifier to check
+     * @return true if the system identifier denotes a local file
+     */
+    private static boolean isLocalFile(String systemId) {
+        final String lowerCaseSystemId = systemId.toLowerCase(Locale.ROOT);
+        return systemId.indexOf(':') == -1
+            || lowerCaseSystemId.startsWith("file:")
+            || lowerCaseSystemId.startsWith("jar:file:");
     }
 
     /**
@@ -156,12 +193,20 @@ public class XmlLoader extends DefaultHandler {
         public static void setFeaturesBySystemProperty(SAXParserFactory factory)
                 throws SAXException, ParserConfigurationException {
 
-            final boolean enableExternalDtdLoad = Boolean.parseBoolean(
-                System.getProperty(ENABLE_EXTERNAL_DTD_LOAD, "false"));
+            final boolean enableExternalDtdLoad = isExternalDtdLoadEnabled();
 
             factory.setFeature(LOAD_EXTERNAL_DTD, enableExternalDtdLoad);
             factory.setFeature(EXTERNAL_GENERAL_ENTITIES, enableExternalDtdLoad);
             factory.setFeature(EXTERNAL_PARAMETER_ENTITIES, enableExternalDtdLoad);
+        }
+
+        /**
+         * Checks whether external DTD load is enabled by the system property.
+         *
+         * @return true if external DTD load is enabled
+         */
+        private static boolean isExternalDtdLoadEnabled() {
+            return Boolean.parseBoolean(System.getProperty(ENABLE_EXTERNAL_DTD_LOAD, "false"));
         }
 
     }
