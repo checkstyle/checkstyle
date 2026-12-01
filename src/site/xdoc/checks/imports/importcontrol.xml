@@ -592,7 +592,7 @@ import java.util.List;    // violation 'Disallowed import - java.util.List'
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 // violation above 'Disallowed import - java.util.stream.Stream'
-import sun.misc.Signal;             // violation 'Disallowed import - sun.misc.Signal'
+import javax.xml.xpath.XPath; // violation 'Disallowed import - javax.xml.xpath.XPath'
 
 public class UseCase3 {}
 </code></pre></div><hr class="example-separator"/>
@@ -653,7 +653,7 @@ import java.util.List;    // violation 'Disallowed import - java.util.List'
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 // violation above 'Disallowed import - java.util.stream.Stream'
-import sun.misc.Signal;             // violation 'Disallowed import - sun.misc.Signal'
+import javax.xml.xpath.XPath; // violation 'Disallowed import - javax.xml.xpath.XPath'
 
 public class UseCase4 {}
 </code></pre></div><hr class="example-separator"/>
@@ -816,7 +816,7 @@ import java.util.List;     // violation 'Disallowed import - java.util.List'
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 // violation above 'Disallowed import - java.util.stream.Stream'
-import sun.misc.Signal;    // violation 'Disallowed import - sun.misc.Signal'
+import javax.xml.xpath.XPath; // violation 'Disallowed import - javax.xml.xpath.XPath'
 
 public class UseCase7 {}
 </code></pre></div><hr class="example-separator"/>
@@ -834,7 +834,7 @@ public class UseCase7 {}
 </code></pre></div>
         <p id="import-control11-raw">
           In the following example, all imports are allowed except the classes
-          <code>java.util.Date</code>, <code>java.util.List</code> and package <code>sun</code>.
+          <code>java.util.Date</code>, <code>java.util.List</code> and package <code>javax.xml</code>.
         </p>
         <div class="wrapper"><pre class="prettyprint"><code class="language-xml">
 &lt;?xml version="1.0"?&gt;
@@ -847,7 +847,7 @@ public class UseCase7 {}
   &lt;subpackage name="someImports"&gt;
     &lt;disallow class="java.util.Date"/&gt;
     &lt;disallow class="java.util.List"/&gt;
-    &lt;disallow pkg="sun"/&gt;
+    &lt;disallow pkg="javax.xml"/&gt;
   &lt;/subpackage&gt;
 &lt;/import-control&gt;
 </code></pre></div>
@@ -866,7 +866,7 @@ import java.util.List;    // violation 'Disallowed import - java.util.List'
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import sun.misc.Signal;   // violation 'Disallowed import - sun.misc.Signal'
+import javax.xml.xpath.XPath; // violation 'Disallowed import - javax.xml.xpath.XPath'
 
 public class UseCase8 {}
 </code></pre></div><hr class="example-separator"/>
