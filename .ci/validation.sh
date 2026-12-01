@@ -725,6 +725,33 @@ module-path-run)
   echo "Module path:"
   cat target/module-path.txt
   mkdir -p .ci-temp
+  mkdir -p .ci-temp/module-consumer-source .ci-temp/module-consumer-classes
+  cat > .ci-temp/module-consumer-source/module-info.java <<'EOF'
+module consumer {
+    requires com.puppycrawl.tools.checkstyle;
+}
+EOF
+  cat > .ci-temp/module-consumer-source/Consumer.java <<'EOF'
+package consumer;
+
+import org.jspecify.annotations.Nullable;
+
+import com.puppycrawl.tools.checkstyle.api.DetailAST;
+
+public final class Consumer {
+    private Consumer() {
+    }
+
+    public static @Nullable DetailAST findFirstToken(DetailAST ast) {
+        return ast.findFirstToken(0);
+    }
+}
+EOF
+  echo "Compilation of named module consumer:"
+  javac --module-path "$MODULE_PATH" -d .ci-temp/module-consumer-classes \
+    .ci-temp/module-consumer-source/module-info.java \
+    .ci-temp/module-consumer-source/Consumer.java
+  rm -rf .ci-temp/module-consumer-source .ci-temp/module-consumer-classes
   cat > .ci-temp/Input.java <<'EOF'
 public class Input {
     private int x = 12345;
