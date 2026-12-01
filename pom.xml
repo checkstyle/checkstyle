@@ -1076,7 +1076,10 @@
             <configuration>
               <executable>${java.home}/bin/java</executable>
               <workingDirectory>${project.basedir}</workingDirectory>
-              <classpathScope>compile</classpathScope>
+              <!-- runtime scope so that slf4j-simple, the only runtime-scoped
+                   project dependency, is on the classpath and SLF4J finds a
+                   provider instead of warning that none was found -->
+              <classpathScope>runtime</classpathScope>
               <includeProjectDependencies>true</includeProjectDependencies>
               <includePluginDependencies>true</includePluginDependencies>
               <addOutputToClasspath>true</addOutputToClasspath>
