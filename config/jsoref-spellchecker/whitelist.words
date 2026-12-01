@@ -49,6 +49,7 @@ appveyor
 APRV
 Aqj
 archunit
+archunitverifymethod
 arity
 Arquillian
 arraybracketnowhitespace
@@ -60,7 +61,6 @@ ASF
 Aspectj
 Asrc
 assertj
-ASTNo
 asttreestringprinter
 atclause
 atclauseorder
@@ -391,7 +391,6 @@ eot
 equalsavoidnull
 equalshashcode
 equalsverifier
-erial
 ERRORLEVEL
 errorprone
 esac
@@ -557,7 +556,6 @@ hashtable
 hazelcast
 hbase
 hcoles
-Headerjava
 Hejl
 HEXCHARS
 hexliteralcase
@@ -794,7 +792,6 @@ libcore
 liberapay
 lifecycle
 linebreak
-linecolumn
 lineending
 linelength
 linewrapping
@@ -909,7 +906,6 @@ Mycheckstyle
 mycompany
 mycustom
 mycustomtag
-myname
 Mysql
 mytag
 NAMEFILE
@@ -1523,7 +1519,6 @@ Vuillamy
 Wadl
 Wakelock
 walkthrough
-Warni
 Weakento
 Webflow
 webjar

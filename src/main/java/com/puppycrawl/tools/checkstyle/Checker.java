@@ -262,12 +262,7 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
      * @param files a list of files to process.
      * @throws CheckstyleException if error condition within Checkstyle occurs.
      * @throws Error wraps any java.lang.Error happened during execution
-     * @noinspection NestedTryStatement, ProhibitedExceptionThrown
-     * @noinspectionreason NestedTryStatement - false positive: the inner try-with-resources
-     *      has no catch or finally to merge. Remove this suppression when the inspection is fixed.
-     *      See <a href="https://youtrack.jetbrains.com/issue/IDEA-393895">IDEA-393895</a>.
-     *      It completes file notifications before the outer handlers remove failed files from
-     *      the cache and wrap failures.
+     * @noinspection ProhibitedExceptionThrown
      * @noinspectionreason ProhibitedExceptionThrown - preserve Error propagation while adding
      *      the name of the file that was being processed.
      */

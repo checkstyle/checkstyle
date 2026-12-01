@@ -70,11 +70,11 @@ public class InputAbbreviationAsWordInNameIgnoreFinalKeepStaticFinal {
     abstract static class NonAAAAbstractClassName2 {
         // violation below 'Abbreviation in name 'serialNUMBER''
         public int serialNUMBER = 6;
-        public final int s1erialNUMBER = 6;
-        // violation below 'Abbreviation in name 's2erialNUMBER''
-        private static int s2erialNUMBER = 6;
-        // violation below 'Abbreviation in name 's3erialNUMBER''
-        private static final int s3erialNUMBER = 6;
+        public final int serial1NUMBER = 6;
+        // violation below 'Abbreviation in name 'serial2NUMBER''
+        private static int serial2NUMBER = 6;
+        // violation below 'Abbreviation in name 'serial3NUMBER''
+        private static final int serial3NUMBER = 6;
     }
 
     interface Interface1 {
