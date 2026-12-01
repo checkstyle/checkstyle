@@ -470,4 +470,19 @@ public class InterfaceMemberImpliedModifierCheckTest
             expected);
     }
 
+    @Test
+    public void testMembersOfLocalInterface() throws Exception {
+        final String[] expected = {
+            "19:9: " + getCheckMessage(MSG_KEY, "final"),
+            "19:9: " + getCheckMessage(MSG_KEY, "public"),
+            "19:9: " + getCheckMessage(MSG_KEY, "static"),
+            "28:13: " + getCheckMessage(MSG_KEY, "final"),
+            "28:13: " + getCheckMessage(MSG_KEY, "public"),
+            "28:13: " + getCheckMessage(MSG_KEY, "static"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputInterfaceMemberImpliedModifierLocalInterface.java"),
+            expected);
+    }
+
 }
