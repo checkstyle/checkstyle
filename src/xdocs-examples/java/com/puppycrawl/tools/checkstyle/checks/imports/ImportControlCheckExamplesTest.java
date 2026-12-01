@@ -137,7 +137,7 @@ public class ImportControlCheckExamplesTest extends AbstractExamplesModuleTestSu
             "21:1: " + getCheckMessage(
                     ImportControlCheck.MSG_DISALLOWED, "java.util.stream.Stream"),
             "23:1: " + getCheckMessage(
-                    ImportControlCheck.MSG_DISALLOWED, "sun.misc.Signal"),
+                    ImportControlCheck.MSG_DISALLOWED, "javax.xml.xpath.XPath"),
 
         };
 
@@ -162,7 +162,7 @@ public class ImportControlCheckExamplesTest extends AbstractExamplesModuleTestSu
             "21:1: " + getCheckMessage(
                     ImportControlCheck.MSG_DISALLOWED, "java.util.stream.Stream"),
             "23:1: " + getCheckMessage(
-                    ImportControlCheck.MSG_DISALLOWED, "sun.misc.Signal"),
+                    ImportControlCheck.MSG_DISALLOWED, "javax.xml.xpath.XPath"),
         };
 
         final String examplePath = new File("src/" + getResourceLocation()
@@ -223,7 +223,7 @@ public class ImportControlCheckExamplesTest extends AbstractExamplesModuleTestSu
             "22:1: " + getCheckMessage(
                     ImportControlCheck.MSG_DISALLOWED, "java.util.stream.Stream"),
             "24:1: " + getCheckMessage(
-                    ImportControlCheck.MSG_DISALLOWED, "sun.misc.Signal"),
+                    ImportControlCheck.MSG_DISALLOWED, "javax.xml.xpath.XPath"),
         };
 
         final String examplePath = new File("src/" + getResourceLocation()
@@ -241,7 +241,7 @@ public class ImportControlCheckExamplesTest extends AbstractExamplesModuleTestSu
             "18:1: " + getCheckMessage(
                 ImportControlCheck.MSG_DISALLOWED, "java.util.List"),
             "23:1: " + getCheckMessage(
-                ImportControlCheck.MSG_DISALLOWED, "sun.misc.Signal"),
+                ImportControlCheck.MSG_DISALLOWED, "javax.xml.xpath.XPath"),
         };
 
         final String examplePath = new File("src/" + getResourceLocation()

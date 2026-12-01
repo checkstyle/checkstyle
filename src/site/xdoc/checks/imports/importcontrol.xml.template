@@ -474,7 +474,7 @@
         </macro>
         <p id="import-control11-raw">
           In the following example, all imports are allowed except the classes
-          <code>java.util.Date</code>, <code>java.util.List</code> and package <code>sun</code>.
+          <code>java.util.Date</code>, <code>java.util.List</code> and package <code>javax.xml</code>.
         </p>
         <macro name="example">
           <param name="path"
