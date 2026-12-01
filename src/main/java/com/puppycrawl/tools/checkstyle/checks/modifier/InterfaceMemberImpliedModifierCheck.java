@@ -24,6 +24,7 @@ import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.ScopeUtil;
+import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
  * <div>
@@ -271,7 +272,7 @@ public class InterfaceMemberImpliedModifierCheck extends AbstractCheck {
 
     @Override
     public void visitToken(DetailAST ast) {
-        if (ScopeUtil.isInInterfaceBlock(ast) && !ScopeUtil.isInCodeBlock(ast)) {
+        if (ScopeUtil.isInInterfaceBlock(ast) && !isInCodeBlockDirectly(ast)) {
             switch (ast.getType()) {
                 case TokenTypes.METHOD_DEF -> processMethod(ast);
 
@@ -284,6 +285,37 @@ public class InterfaceMemberImpliedModifierCheck extends AbstractCheck {
                 default -> throw new IllegalStateException(ast.toString());
             }
         }
+    }
+
+    /**
+     * Returns whether the node is directly contained within a code block
+     * (method body, constructor, initializer, or lambda body),
+     * i.e. a code block ancestor is found before any type declaration ancestor.
+     * Local variables and local types declared directly in such code blocks
+     * are considered "directly in a code block" and should be skipped by this check.
+     * Members of local types (for example, fields of a local interface declared
+     * inside a method) are shielded by the type declaration and are not skipped.
+     *
+     * @param node the node to check
+     * @return {@code true} if the node is directly inside a code block
+     */
+    private static boolean isInCodeBlockDirectly(DetailAST node) {
+        boolean result = false;
+        for (DetailAST token = node.getParent(); token != null; token = token.getParent()) {
+            if (TokenUtil.isTypeDeclaration(token.getType())) {
+                // A type declaration shields the node from the code block.
+                result = false;
+                break;
+            }
+            if (TokenUtil.isOfType(token,
+                    TokenTypes.METHOD_DEF, TokenTypes.CTOR_DEF,
+                    TokenTypes.INSTANCE_INIT, TokenTypes.STATIC_INIT,
+                    TokenTypes.LAMBDA, TokenTypes.COMPACT_CTOR_DEF)) {
+                result = true;
+                break;
+            }
+        }
+        return result;
     }
 
     /**
