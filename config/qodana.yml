@@ -1,0 +1,104 @@
+version: 1.0
+
+image: jetbrains/qodana-jvm-community:2026.3
+projectJDK: "21"
+
+failureConditions:
+  severityThresholds:
+    any: 0
+
+profile:
+  path: intellij-idea-inspections.xml
+
+# Grammar inspection (GrazieInspection) is provided by this plugin,
+# it is not bundled in the Qodana image
+plugins:
+  - id: tanvd.grazi
+
+exclude:
+  - name: All
+    paths:
+      - target/
+      - bin/
+      - .ci-temp/
+
+      - src/test/resources/
+      - src/it/resources/
+      - src/site/resources/js/google-analytics.js
+      - src/site/resources/styleguides/
+
+      - config/intellij-idea-inspections.properties
+      - config/site-2.0.0.xsd
+      - config/projects-to-test/openjdk-projects-to-test-on.config
+      - config/projects-for-no-exception-javadoc.config
+      - config/idea.properties
+
+      - .settings/
+      - .classpath
+      - .project
+      - .idea/
+
+      - .circleci/config.yml
+      - .ci/*.config
+      - .ci/pitest-survival-check-xml.groovy
+      - .ci/checker-framework.groovy
+      - .ci/codenarc.groovy
+      - .ci/error-prone-check.groovy
+
+      - .mvn/
+
+      - src/main/java/com/puppycrawl/tools/checkstyle/site/
+      - src/xdocs-examples/resources/
+      - src/test/java/com/puppycrawl/tools/checkstyle/checks/javadoc/ParseTreeBuilder.java
+      - src/test/java/com/puppycrawl/tools/checkstyle/grammar/javadoc/ParseTreeBuilder.java
+
+      - docs/GRAMMAR_UPDATES.md
+
+  # IndentationContext is a value-object bundling everything handlers need
+  # for one file; its ctor legitimately has more parameters than the default limit.
+  - name: ParametersPerConstructor
+    paths:
+      - src/main/java/com/puppycrawl/tools/checkstyle/checks/indentation/IndentationContext.java
+
+  # until https://github.com/checkstyle/checkstyle/issues/21219
+  - name: Annotator
+    paths:
+      - src/main/java/com/puppycrawl/tools/checkstyle/api/JavadocCommentsTokenTypes.java
+
+  # "requires" on automatic modules is unavoidable until those dependencies ship
+  # module descriptors; for Saxon see https://saxonica.plan.io/issues/7193
+  - name: JavaRequiresAutoModule
+    paths:
+      - src/main/java/module-info.java
+  # "requires org.slf4j" looks unused to static analysis, but org.reflections is an
+  # automatic module that cannot declare its own SLF4J runtime dependency, so this
+  # module must require it or resolution fails at run time (SARIF metadata loading)
+  - name: Java9RedundantRequiresStatement
+    paths:
+      - src/main/java/module-info.java
+
+  # Grammar inspection reports false positives on content that is not prose:
+  # emoji shortcodes, commented-out YAML keys, domain names, generated tool output,
+  # Groovy string delimiters, quoted violation messages and parser test inputs.
+  # Module metadata is generated from Javadoc of modules (prose is fixed there) and
+  # includes code samples and a property description hardcoded in
+  # checkstyle-files-generator. Violation messages are user-visible output.
+  - name: GrazieInspection
+    paths:
+      # until https://github.com/checkstyle/checkstyle/issues/11592 is fully resolved
+      - src/site/
+      - src/main/resources/com/puppycrawl/tools/checkstyle/meta/
+      - src/main/resources/com/puppycrawl/tools/checkstyle/checks/annotation/messages.properties
+      - src/main/resources/com/puppycrawl/tools/checkstyle/checks/coding/messages.properties
+      - src/main/resources/com/puppycrawl/tools/checkstyle/checks/design/messages.properties
+      - src/main/resources/com/puppycrawl/tools/checkstyle/checks/javadoc/messages.properties
+      - src/main/resources/com/puppycrawl/tools/checkstyle/checks/javadoc/messages_tr.properties
+      - .github/FUNDING.yml
+      - .github/GSOC.md
+      - .github/workflows/release-copy-github-io-to-sourceforge.yml
+      - .github/workflows/release.yml
+      - config/checker-framework-suppressions/
+      - config/error-prone-suppressions/
+      - config/codenarc-rules.groovy.txt
+      - docs/specifying-violations.md
+      - src/test/resources-noncompilable/

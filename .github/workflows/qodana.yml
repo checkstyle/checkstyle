@@ -1,0 +1,38 @@
+name: IDEA inspections
+on:
+  pull_request:
+    types: [ opened, synchronize, reopened, closed ]
+    branches: [ master ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qodana:
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: none
+      checks: write
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Run Qodana Scan
+        uses: JetBrains/qodana-action@ebc36052f1e11cb3d0c02c2de950d70d538d9e30  # v2026.3.2
+        with:
+          use-caches: false
+          use-annotations: false
+          pr-mode: false
+
+          args: --config config/qodana.yml --print-problems
+
+      - name: Brief Report
+        if: always()
+        run: |
+          .ci/print-brief-qodana-report.sh "${{ runner.temp }}/qodana/results/qodana.sarif.json"
