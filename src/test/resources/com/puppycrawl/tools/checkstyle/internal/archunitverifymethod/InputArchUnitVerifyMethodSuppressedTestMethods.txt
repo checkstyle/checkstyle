@@ -655,8 +655,6 @@ com.puppycrawl.tools.checkstyle.checks.annotation.MissingOverrideOnRecordAccesso
 com.puppycrawl.tools.checkstyle.checks.annotation.OpenjdkAnnotationLocationCheckTest.testGetAcceptableTokens()
 com.puppycrawl.tools.checkstyle.checks.annotation.OpenjdkAnnotationLocationCheckTest.testGetRequiredTokens()
 com.puppycrawl.tools.checkstyle.checks.annotation.PackageAnnotationCheckTest.testGetAcceptableTokens()
-com.puppycrawl.tools.checkstyle.checks.blocks.AvoidNestedBlocksCheckTest.testGetAcceptableTokens()
-com.puppycrawl.tools.checkstyle.checks.blocks.AvoidNestedBlocksCheckTest.testGetRequiredTokens()
 com.puppycrawl.tools.checkstyle.checks.blocks.EmptyBlockCheckTest.testBlockOptionValueOf()
 com.puppycrawl.tools.checkstyle.checks.blocks.EmptyCatchBlockCheckTest.testGetAcceptableTokens()
 com.puppycrawl.tools.checkstyle.checks.blocks.EmptyCatchBlockCheckTest.testGetRequiredTokens()
