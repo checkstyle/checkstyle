@@ -21,6 +21,7 @@ package com.puppycrawl.tools.checkstyle.checks.indentation;
 
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * Handler for synchronized statements.
@@ -61,7 +62,7 @@ public class SynchronizedHandler extends BlockParentHandler {
      * Check indentation of expression we synchronized on.
      */
     private void checkSynchronizedExpr() {
-        final DetailAST syncAst = getMainAst().findFirstToken(TokenTypes.LPAREN)
+        final DetailAST syncAst = NullUtil.notNull(getMainAst().findFirstToken(TokenTypes.LPAREN))
                 .getNextSibling();
         final IndentLevel expected =
                 new IndentLevel(getIndent(), getBasicOffset());
