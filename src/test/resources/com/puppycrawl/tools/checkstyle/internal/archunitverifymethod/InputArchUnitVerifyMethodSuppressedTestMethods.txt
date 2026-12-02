@@ -652,8 +652,6 @@ com.puppycrawl.tools.checkstyle.checks.annotation.MissingDeprecatedCheckTest.tes
 com.puppycrawl.tools.checkstyle.checks.annotation.MissingDeprecatedCheckTest.testGetRequiredJavadocTokens()
 com.puppycrawl.tools.checkstyle.checks.annotation.MissingOverrideCheckTest.testGetAcceptableTokens()
 com.puppycrawl.tools.checkstyle.checks.annotation.MissingOverrideOnRecordAccessorCheckTest.testGetAcceptableTokens()
-com.puppycrawl.tools.checkstyle.checks.annotation.OpenjdkAnnotationLocationCheckTest.testGetAcceptableTokens()
-com.puppycrawl.tools.checkstyle.checks.annotation.OpenjdkAnnotationLocationCheckTest.testGetRequiredTokens()
 com.puppycrawl.tools.checkstyle.checks.annotation.PackageAnnotationCheckTest.testGetAcceptableTokens()
 com.puppycrawl.tools.checkstyle.checks.blocks.AvoidNestedBlocksCheckTest.testGetAcceptableTokens()
 com.puppycrawl.tools.checkstyle.checks.blocks.AvoidNestedBlocksCheckTest.testGetRequiredTokens()
