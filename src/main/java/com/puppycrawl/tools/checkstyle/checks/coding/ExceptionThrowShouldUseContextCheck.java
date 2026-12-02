@@ -104,11 +104,16 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
         final DetailAST expr = throwAst.getFirstChild();
         final DetailAST thrownExpr = expr.getFirstChild();
         if (thrownExpr.getType() == TokenTypes.LITERAL_NEW) {
-            final Set<String> contextVars = collectContextVariables(catchAst,
-                    catchParamName);
-            if (!contextVars.isEmpty()) {
+            final Set<String> allContextVars = new HashSet<>();
+            final Set<String> realContextVars = new HashSet<>();
+            collectContextVariables(catchAst, catchParamName,
+                    allContextVars, realContextVars);
+            // Constant (static final) fields carry no diagnostic context about the
+            // specific error occurrence, so they are excluded from the check but still
+            // count toward whether any context is available at all.
+            if (!allContextVars.isEmpty()) {
                 final DetailAST elist = thrownExpr.findFirstToken(TokenTypes.ELIST);
-                result = !containsAnyVariable(elist, contextVars, catchParamName);
+                result = !containsAnyVariable(elist, realContextVars, catchParamName);
             }
         }
         return result;
@@ -169,23 +174,25 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
      * @param catchParamName catch parameter name
      * @return set of available context variable names
      */
-    private static Set<String> collectContextVariables(DetailAST catchAst,
-                                                       String catchParamName) {
-        final Set<String> contextVars = new HashSet<>();
+    private static void collectContextVariables(DetailAST catchAst,
+                                                String catchParamName,
+                                                Set<String> allContextVars,
+                                                Set<String> realContextVars) {
         final List<DetailAST> methodScopes = findEnclosingMethodScopes(catchAst);
         for (DetailAST methodScope : methodScopes) {
-            collectParameters(methodScope, contextVars);
-            collectLocalVariablesOutsideCatch(methodScope, catchAst, contextVars);
+            collectParameters(methodScope, allContextVars, realContextVars);
+            collectLocalVariablesOutsideCatch(methodScope, catchAst, allContextVars,
+                    realContextVars);
         }
         final DetailAST enclosingClass = findEnclosingClassLike(catchAst);
         final boolean isStaticMethod = isStaticScope(methodScopes);
-        collectFields(enclosingClass, contextVars, isStaticMethod);
+        collectFields(enclosingClass, allContextVars, realContextVars, isStaticMethod);
         if (!isStaticMethod && isInnerClass(enclosingClass)) {
             final DetailAST outerClass = findEnclosingClassLike(enclosingClass);
-            collectFields(outerClass, contextVars, false);
+            collectFields(outerClass, allContextVars, realContextVars, false);
         }
-        collectCatchVariablesWithContext(catchAst, contextVars, catchParamName);
-        return contextVars;
+        collectCatchVariablesWithContext(catchAst, allContextVars, realContextVars,
+                catchParamName);
     }
 
     /**
@@ -241,12 +248,14 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
      * @param methodAst method-like AST node
      * @param contextVars set to add parameter names to
      */
-    private static void collectParameters(DetailAST methodAst, Set<String> contextVars) {
+    private static void collectParameters(DetailAST methodAst,
+                                          Set<String> allContextVars,
+                                          Set<String> realContextVars) {
         if (methodAst.getType() == TokenTypes.COMPACT_CTOR_DEF) {
-            collectCompactCtorParameters(methodAst, contextVars);
+            collectCompactCtorParameters(methodAst, allContextVars, realContextVars);
         }
         else {
-            collectStandardParameters(methodAst, contextVars);
+            collectStandardParameters(methodAst, allContextVars, realContextVars);
         }
     }
 
@@ -257,27 +266,31 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
      * @param contextVars set to add parameter names to
      */
     private static void collectCompactCtorParameters(DetailAST compactCtorDef,
-                                                     Set<String> contextVars) {
+                                                     Set<String> allContextVars,
+                                                     Set<String> realContextVars) {
         final DetailAST recordDef = compactCtorDef.getParent().getParent();
         final DetailAST recordComponents =
                 recordDef.findFirstToken(TokenTypes.RECORD_COMPONENTS);
-        addRecordComponents(recordComponents, contextVars);
+        addRecordComponents(recordComponents, allContextVars, realContextVars);
     }
 
     /**
      * Adds record component names to context variables.
      *
      * @param recordComponents record components AST node
-     * @param contextVars set to add component names to
+     * @param allContextVars set of all context variable names
+     * @param realContextVars set of real context variable names (excluding constants)
      */
     private static void addRecordComponents(DetailAST recordComponents,
-                                            Set<String> contextVars) {
+                                            Set<String> allContextVars,
+                                            Set<String> realContextVars) {
         for (DetailAST comp = recordComponents.getFirstChild();
              comp != null;
              comp = comp.getNextSibling()) {
             if (comp.getType() == TokenTypes.RECORD_COMPONENT_DEF) {
                 final DetailAST ident = comp.findFirstToken(TokenTypes.IDENT);
-                contextVars.add(ident.getText());
+                allContextVars.add(ident.getText());
+                realContextVars.add(ident.getText());
             }
         }
     }
@@ -289,7 +302,8 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
      * @param contextVars set to add parameter names to
      */
     private static void collectStandardParameters(DetailAST methodAst,
-                                                  Set<String> contextVars) {
+                                                  Set<String> allContextVars,
+                                                  Set<String> realContextVars) {
         final DetailAST parameters = methodAst.findFirstToken(TokenTypes.PARAMETERS);
         if (parameters != null) {
             for (DetailAST param = parameters.getFirstChild();
@@ -298,13 +312,15 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
                 final DetailAST ident = param.findFirstToken(TokenTypes.IDENT);
                 // commas and receiver parameter have no identifier
                 if (ident != null) {
-                    contextVars.add(ident.getText());
+                    allContextVars.add(ident.getText());
+                    realContextVars.add(ident.getText());
                 }
             }
         }
         else {
             final DetailAST singleParam = methodAst.findFirstToken(TokenTypes.IDENT);
-            contextVars.add(singleParam.getText());
+            allContextVars.add(singleParam.getText());
+            realContextVars.add(singleParam.getText());
         }
     }
 
@@ -317,18 +333,20 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
      * @param contextVars set to add variable names to
      */
     private static void collectLocalVariablesOutsideCatch(DetailAST node, DetailAST catchAst,
-                                                          Set<String> contextVars) {
+                                                          Set<String> allContextVars,
+                                                          Set<String> realContextVars) {
         for (DetailAST child = node.getFirstChild(); child != null;
                 child = child.getNextSibling()) {
             if (child.equals(catchAst)) {
                 continue;
             }
-            processLocalVariableDef(child, contextVars);
+            processLocalVariableDef(child, allContextVars, realContextVars);
             final int type = child.getType();
             if (type != TokenTypes.CLASS_DEF
                     && type != TokenTypes.RECORD_DEF
                     && type != TokenTypes.INTERFACE_DEF) {
-                collectLocalVariablesOutsideCatch(child, catchAst, contextVars);
+                collectLocalVariablesOutsideCatch(child, catchAst, allContextVars,
+                        realContextVars);
             }
         }
     }
@@ -342,17 +360,22 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
      * @param catchParamName catch parameter name
      */
     private static void collectCatchVariablesWithContext(DetailAST catchAst,
-                                                         Set<String> contextVars,
+                                                         Set<String> allContextVars,
+                                                         Set<String> realContextVars,
                                                          String catchParamName) {
         final DetailAST slist = catchAst.findFirstToken(TokenTypes.SLIST);
         for (DetailAST child = slist.getFirstChild(); child != null;
              child = child.getNextSibling()) {
             if (child.getType() == TokenTypes.VARIABLE_DEF) {
                 final DetailAST assign = child.findFirstToken(TokenTypes.ASSIGN);
-                if (assign != null && containsAnyVariable(assign, contextVars,
+                // Only promote catch-declared variables to context when they reference
+                // real (non-constant) context variables. Constant (static final) fields
+                // carry no diagnostic context about the specific error occurrence.
+                if (assign != null && containsAnyVariable(assign, realContextVars,
                         catchParamName)) {
                     final DetailAST ident = child.findFirstToken(TokenTypes.IDENT);
-                    contextVars.add(ident.getText());
+                    allContextVars.add(ident.getText());
+                    realContextVars.add(ident.getText());
                 }
             }
         }
@@ -364,17 +387,21 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
      * @param child AST node to inspect
      * @param contextVars set to add variable names to
      */
-    private static void processLocalVariableDef(DetailAST child, Set<String> contextVars) {
+    private static void processLocalVariableDef(DetailAST child,
+                                                Set<String> allContextVars,
+                                                Set<String> realContextVars) {
         final int type = child.getType();
         switch (type) {
             case TokenTypes.VARIABLE_DEF, TokenTypes.PATTERN_VARIABLE_DEF -> {
                 final DetailAST ident = child.findFirstToken(TokenTypes.IDENT);
-                contextVars.add(ident.getText());
+                allContextVars.add(ident.getText());
+                realContextVars.add(ident.getText());
             }
             case TokenTypes.RESOURCE -> {
                 final DetailAST resourceIdent = child.findFirstToken(TokenTypes.IDENT);
                 if (resourceIdent != null) {
-                    contextVars.add(resourceIdent.getText());
+                    allContextVars.add(resourceIdent.getText());
+                    realContextVars.add(resourceIdent.getText());
                 }
             }
             default -> {
@@ -431,7 +458,9 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
      * @param contextVars set to add field names to
      * @param isStaticMethod true if enclosing method is static
      */
-    private static void collectFields(DetailAST classDef, Set<String> contextVars,
+    private static void collectFields(DetailAST classDef,
+                                      Set<String> allContextVars,
+                                      Set<String> realContextVars,
                                       boolean isStaticMethod) {
         final DetailAST container;
         if (classDef.getType() == TokenTypes.COMPACT_COMPILATION_UNIT) {
@@ -447,9 +476,17 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
                 final DetailAST modifiers = child.findFirstToken(TokenTypes.MODIFIERS);
                 final boolean isStaticField =
                         modifiers.findFirstToken(TokenTypes.LITERAL_STATIC) != null;
+                final boolean isFinalField =
+                        modifiers.findFirstToken(TokenTypes.FINAL) != null;
                 if (!isStaticMethod || isStaticField) {
                     final DetailAST ident = child.findFirstToken(TokenTypes.IDENT);
-                    contextVars.add(ident.getText());
+                    allContextVars.add(ident.getText());
+                    // Constant (static final) fields carry no diagnostic context about
+                    // the specific error occurrence, so they are excluded from the
+                    // real context variables used to validate throw statements.
+                    if (!(isStaticField && isFinalField)) {
+                        realContextVars.add(ident.getText());
+                    }
                 }
             }
         }
