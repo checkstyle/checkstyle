@@ -470,4 +470,35 @@ public class InterfaceMemberImpliedModifierCheckTest
             expected);
     }
 
+    @Test
+    public void testMembersOfLocalInterface() throws Exception {
+        final String[] expected = {
+            "19:9: " + getCheckMessage(MSG_KEY, "final"),
+            "19:9: " + getCheckMessage(MSG_KEY, "public"),
+            "19:9: " + getCheckMessage(MSG_KEY, "static"),
+            "27:17: " + getCheckMessage(MSG_KEY, "abstract"),
+            "27:17: " + getCheckMessage(MSG_KEY, "public"),
+            "36:17: " + getCheckMessage(MSG_KEY, "final"),
+            "36:17: " + getCheckMessage(MSG_KEY, "public"),
+            "36:17: " + getCheckMessage(MSG_KEY, "static"),
+            "46:17: " + getCheckMessage(MSG_KEY, "public"),
+            "46:17: " + getCheckMessage(MSG_KEY, "static"),
+            "56:13: " + getCheckMessage(MSG_KEY, "final"),
+            "56:13: " + getCheckMessage(MSG_KEY, "public"),
+            "56:13: " + getCheckMessage(MSG_KEY, "static"),
+            "62:13: " + getCheckMessage(MSG_KEY, "abstract"),
+            "62:13: " + getCheckMessage(MSG_KEY, "public"),
+            "68:13: " + getCheckMessage(MSG_KEY, "public"),
+            "83:13: " + getCheckMessage(MSG_KEY, "public"),
+            "83:13: " + getCheckMessage(MSG_KEY, "static"),
+            "88:13: " + getCheckMessage(MSG_KEY, "public"),
+            "88:13: " + getCheckMessage(MSG_KEY, "static"),
+            "93:13: " + getCheckMessage(MSG_KEY, "public"),
+            "93:13: " + getCheckMessage(MSG_KEY, "static"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputInterfaceMemberImpliedModifierLocalInterface.java"),
+            expected);
+    }
+
 }
