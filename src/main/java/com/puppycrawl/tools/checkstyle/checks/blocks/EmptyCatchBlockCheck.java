@@ -139,7 +139,8 @@ public class EmptyCatchBlockCheck extends AbstractCheck {
         if (isEmptyCatchBlock(catchAst)) {
             final String commentContent = getCommentFirstLine(catchAst);
             if (isVerifiable(catchAst, commentContent)) {
-                log(catchAst.findFirstToken(TokenTypes.SLIST), MSG_KEY_CATCH_BLOCK_EMPTY);
+                log(NullUtil.notNull(catchAst.findFirstToken(TokenTypes.SLIST)),
+                        MSG_KEY_CATCH_BLOCK_EMPTY);
             }
         }
     }
@@ -196,7 +197,8 @@ public class EmptyCatchBlockCheck extends AbstractCheck {
      */
     private static boolean isEmptyCatchBlock(DetailAST catchAst) {
         boolean result = true;
-        final DetailAST slistToken = catchAst.findFirstToken(TokenTypes.SLIST);
+        final DetailAST slistToken =
+                NullUtil.notNull(catchAst.findFirstToken(TokenTypes.SLIST));
         DetailAST catchBlockStmt = slistToken.getFirstChild();
         while (catchBlockStmt.getType() != TokenTypes.RCURLY) {
             if (catchBlockStmt.getType() != TokenTypes.SINGLE_LINE_COMMENT
