@@ -36,6 +36,9 @@
   <allow pkg="picocli" local-only="true"/>
   <allow class="com.puppycrawl.tools.checkstyle.JavadocDetailNodeParser.+"
           local-only="true" regex="true"/>
+  <allow pkg="picocli" local-only="true"/>
+  <allow class="com.puppycrawl.tools.checkstyle.site.SearchIndexGenerator"
+         local-only="true" regex="true"/>
   <allow class="java.lang.annotation.ElementType" local-only="true"/>
   <allow class="java.lang.annotation.Inherited" local-only="true"/>
   <allow class="java.lang.annotation.Retention" local-only="true"/>
