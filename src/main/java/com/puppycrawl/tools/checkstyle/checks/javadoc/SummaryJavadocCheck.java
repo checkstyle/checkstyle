@@ -20,6 +20,7 @@
 package com.puppycrawl.tools.checkstyle.checks.javadoc;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
@@ -46,6 +47,14 @@ import com.puppycrawl.tools.checkstyle.utils.JavadocUtil;
  * <p>
  * Note: For defining a summary, both the first sentence and the @summary tag approaches
  * are supported.
+ * </p>
+ *
+ * <p>
+ * The first sentence is the summary text up to the first period that is followed by
+ * whitespace. A period that is directly followed by a tag only counts when nothing visible
+ * follows it in the summary. A period inside an inline tag such as {@code {@code}} or
+ * {@code {@link}}, or inside an HTML comment, does not count. The summary ends at the first
+ * block tag, or at the first {@code <p>}, {@code <pre>} or heading tag after some text.
  * </p>
  *
  * @since 6.0
@@ -84,6 +93,13 @@ public class SummaryJavadocCheck extends AbstractJavadocCheck {
      */
     private static final Pattern HTML_ELEMENTS =
             Pattern.compile("<[^>]*>");
+
+    /**
+     * Names of the HTML tags that end the summary when they come after some summary text, like
+     * in the javadoc tool.
+     */
+    private static final Pattern SENTENCE_BREAK_TAGS =
+            Pattern.compile("p|pre|h[1-6]", Pattern.CASE_INSENSITIVE);
 
     /** Default period literal. */
     private static final String DEFAULT_PERIOD = ".";
@@ -179,21 +195,16 @@ public class SummaryJavadocCheck extends AbstractJavadocCheck {
      * @param ast the javadoc text node
      */
     private void validateUntaggedSummary(DetailNode ast) {
-        final String summaryDoc = getSummarySentence(ast);
-        if (summaryDoc.isEmpty()) {
+        final List<DetailNode> summaryNodes = getSummaryNodes(ast);
+        if (isSummaryMissing(summaryNodes)) {
             log(ast, MSG_SUMMARY_JAVADOC_MISSING);
         }
         else if (!period.isEmpty()) {
-            if (summaryDoc.contains(period)) {
-                final Optional<String> firstSentence = getFirstSentence(ast, period);
+            final Optional<String> firstSentence = getFirstSentence(summaryNodes, period);
 
-                if (firstSentence.isPresent()) {
-                    if (containsForbiddenFragment(firstSentence.get())) {
-                        log(ast, MSG_SUMMARY_JAVADOC);
-                    }
-                }
-                else {
-                    log(ast, MSG_SUMMARY_FIRST_SENTENCE);
+            if (firstSentence.isPresent()) {
+                if (containsForbiddenFragment(firstSentence.get())) {
+                    log(ast, MSG_SUMMARY_JAVADOC);
                 }
             }
             else {
@@ -444,78 +455,123 @@ public class SummaryJavadocCheck extends AbstractJavadocCheck {
     }
 
     /**
-     * Finds and returns summary sentence.
+     * Gets the nodes of the summary in document order. HTML elements are opened, so the text
+     * inside them belongs to the summary. The summary ends at the first {@code <p>},
+     * {@code <pre>} or heading tag that comes after some summary text. Inline tags, HTML
+     * comments and block tags are not opened, so the text inside them never ends the sentence.
      *
      * @param ast Javadoc root node.
-     * @return violation string.
+     * @return the nodes of the summary.
      */
-    private static String getSummarySentence(DetailNode ast) {
-        final StringBuilder result = new StringBuilder(256);
+    private static List<DetailNode> getSummaryNodes(DetailNode ast) {
+        final List<DetailNode> summaryNodes = new ArrayList<>();
+        boolean hasText = false;
         DetailNode node = ast.getFirstChild();
-        while (node != null) {
-            if (node.getType() == JavadocCommentsTokenTypes.TEXT) {
-                result.append(node.getText());
+        while (node != null && !(hasText && isSentenceBreakTag(node))) {
+            if (node.getType() == JavadocCommentsTokenTypes.HTML_ELEMENT
+                    || node.getType() == JavadocCommentsTokenTypes.HTML_CONTENT) {
+                node = node.getFirstChild();
             }
             else {
-                final String summary = result.toString();
-                if (CommonUtil.isBlank(summary)
-                        && node.getType() == JavadocCommentsTokenTypes.HTML_ELEMENT) {
-                    final DetailNode htmlContentToken = JavadocUtil.findFirstToken(
-                            node, JavadocCommentsTokenTypes.HTML_CONTENT);
-                    result.append(getStringInsideHtmlTag(summary, htmlContentToken));
-                }
+                summaryNodes.add(node);
+                hasText = hasText || isVisibleText(node);
+                node = getNextNode(node, ast);
             }
-            node = node.getNextSibling();
         }
-        return result.toString().trim();
+        return summaryNodes;
     }
 
     /**
-     * Get concatenated string within text of html tags.
+     * Checks whether the node is a start or end tag that the javadoc tool treats as the end
+     * of the first sentence.
      *
-     * @param result Javadoc string
-     * @param detailNode htmlContent node
-     * @return Javadoc tag content appended in result
+     * @param node the node to check.
+     * @return {@code true} if the node is a {@code p}, {@code pre} or heading tag.
      */
-    private static String getStringInsideHtmlTag(String result, DetailNode detailNode) {
-        final StringBuilder contents = new StringBuilder(result);
-        if (detailNode != null) {
-            DetailNode tempNode = detailNode.getFirstChild();
-            while (tempNode != null) {
-                if (tempNode.getType() == JavadocCommentsTokenTypes.TEXT) {
-                    contents.append(tempNode.getText());
-                }
-                else {
-                    final DetailNode htmlContentToken = JavadocUtil.findFirstToken(
-                            tempNode, JavadocCommentsTokenTypes.HTML_CONTENT);
-                    contents.append(getStringInsideHtmlTag("", htmlContentToken));
-                }
-                tempNode = tempNode.getNextSibling();
-            }
+    private static boolean isSentenceBreakTag(DetailNode node) {
+        boolean result = false;
+        if (node.getType() == JavadocCommentsTokenTypes.HTML_TAG_START
+                || node.getType() == JavadocCommentsTokenTypes.HTML_TAG_END) {
+            final String tagName = JavadocUtil.findFirstToken(node,
+                    JavadocCommentsTokenTypes.TAG_NAME).getText();
+            result = SENTENCE_BREAK_TAGS.matcher(tagName).matches();
         }
-        return contents.toString();
+        return result;
     }
 
     /**
-     * Finds the first sentence.
+     * Gets the node that follows the given node in document order, without opening it.
      *
-     * @param ast The Javadoc root node.
+     * @param node the current node.
+     * @param root the Javadoc root node.
+     * @return the next node, or {@code null} at the end of the Javadoc.
+     */
+    private static DetailNode getNextNode(DetailNode node, DetailNode root) {
+        DetailNode current = node;
+        while (current != root && current.getNextSibling() == null) {
+            current = current.getParent();
+        }
+        return current.getNextSibling();
+    }
+
+    /**
+     * Checks whether the summary nodes contain no non-blank text.
+     *
+     * @param summaryNodes the nodes of the summary.
+     * @return {@code true} if there is no summary text.
+     */
+    private static boolean isSummaryMissing(Collection<DetailNode> summaryNodes) {
+        return summaryNodes.stream().noneMatch(SummaryJavadocCheck::isVisibleText);
+    }
+
+    /**
+     * Checks whether the node is non-blank text.
+     *
+     * @param node the node to check.
+     * @return {@code true} if the node is text that is not blank.
+     */
+    private static boolean isVisibleText(DetailNode node) {
+        return node.getType() == JavadocCommentsTokenTypes.TEXT
+                && !CommonUtil.isBlank(node.getText());
+    }
+
+    /**
+     * Checks whether the node is shown as content in the generated documentation.
+     *
+     * @param node the node to check.
+     * @return {@code true} if the node is non-blank text or an inline tag.
+     */
+    private static boolean isVisibleContent(DetailNode node) {
+        return isVisibleText(node)
+                || node.getType() == JavadocCommentsTokenTypes.JAVADOC_INLINE_TAG;
+    }
+
+    /**
+     * Finds the first sentence. Like the javadoc tool, only a period in the summary text can
+     * end it. A period inside an inline tag, an HTML tag or an HTML comment does not count.
+     *
+     * @param summaryNodes The nodes of the summary.
      * @param period The configured period symbol.
      * @return An Optional containing the first sentence up to and excluding the period, or an empty
      *     Optional if no ending was found.
      */
-    private static Optional<String> getFirstSentence(DetailNode ast, String period) {
+    private static Optional<String> getFirstSentence(List<DetailNode> summaryNodes,
+                                                     String period) {
         final List<String> sentenceParts = new ArrayList<>();
         Optional<String> result = Optional.empty();
-        for (String text : (Iterable<String>) streamTextParts(ast)::iterator) {
-            final Optional<String> sentenceEnding = findSentenceEnding(text, period);
+        for (int index = 0; index < summaryNodes.size(); index++) {
+            final DetailNode node = summaryNodes.get(index);
+            Optional<String> sentenceEnding = Optional.empty();
+            if (node.getType() == JavadocCommentsTokenTypes.TEXT) {
+                sentenceEnding = findSentenceEnding(summaryNodes, index, period);
+            }
 
             if (sentenceEnding.isPresent()) {
                 sentenceParts.add(sentenceEnding.get());
                 result = Optional.of(String.join("", sentenceParts));
                 break;
             }
-            sentenceParts.add(text);
+            streamTextParts(node).forEach(sentenceParts::add);
         }
         return result;
     }
@@ -544,15 +600,17 @@ public class SummaryJavadocCheck extends AbstractJavadocCheck {
     }
 
     /**
-     * Finds the end of a sentence. The end of sentence detection here could be replaced in the
-     * future by Java's built-in BreakIterator class.
+     * Finds the end of a sentence in a text node of the summary.
      *
-     * @param text The string to search.
+     * @param summaryNodes The nodes of the summary.
+     * @param index The index of the text node to search.
      * @param period The period character to find.
-     * @return An Optional containing the string up to and excluding the period,
+     * @return An Optional containing the text up to and excluding the period,
      *     or empty Optional if no ending was found.
      */
-    private static Optional<String> findSentenceEnding(String text, String period) {
+    private static Optional<String> findSentenceEnding(List<DetailNode> summaryNodes, int index,
+                                                       String period) {
+        final String text = summaryNodes.get(index).getText();
         int periodIndex = text.indexOf(period);
         Optional<String> result = Optional.empty();
         while (periodIndex >= 0) {
@@ -561,13 +619,40 @@ public class SummaryJavadocCheck extends AbstractJavadocCheck {
             // Handle western period separately as it is only the end of a sentence if followed
             // by whitespace. Other period characters often include whitespace in the character.
             if (!DEFAULT_PERIOD.equals(period)
-                || afterPeriodIndex >= text.length()
-                || Character.isWhitespace(text.charAt(afterPeriodIndex))) {
+                || isSentenceBreak(summaryNodes, index, afterPeriodIndex)) {
                 final String resultStr = text.substring(0, periodIndex);
                 result = Optional.of(resultStr);
                 break;
             }
             periodIndex = text.indexOf(period, afterPeriodIndex);
+        }
+        return result;
+    }
+
+    /**
+     * Checks whether a period that ends at the given position in a text node of the summary
+     * ends the sentence. This is the case when whitespace or a line break follows it, or when
+     * nothing visible follows it until the end of the summary. The javadoc tool does not end
+     * a sentence at a period that is directly followed by a tag.
+     *
+     * @param summaryNodes The nodes of the summary.
+     * @param index The index of the text node.
+     * @param position The position in the text.
+     * @return {@code true} if the period ends the sentence.
+     */
+    private static boolean isSentenceBreak(List<DetailNode> summaryNodes, int index,
+                                           int position) {
+        final String text = summaryNodes.get(index).getText();
+        final boolean result;
+        if (position < text.length()) {
+            result = Character.isWhitespace(text.charAt(position));
+        }
+        else {
+            final int nextIndex = index + 1;
+            result = nextIndex == summaryNodes.size()
+                    || summaryNodes.get(nextIndex).getType() == JavadocCommentsTokenTypes.NEWLINE
+                    || summaryNodes.subList(nextIndex, summaryNodes.size()).stream()
+                        .noneMatch(SummaryJavadocCheck::isVisibleContent);
         }
         return result;
     }

@@ -17,6 +17,14 @@
  &lt;p&gt;
  Note: For defining a summary, both the first sentence and the @summary tag approaches
  are supported.
+ &lt;/p&gt;
+
+ &lt;p&gt;
+ The first sentence is the summary text up to the first period that is followed by
+ whitespace. A period that is directly followed by a tag only counts when nothing visible
+ follows it in the summary. A period inside an inline tag such as &lt;code&gt;{@code}&lt;/code&gt; or
+ &lt;code&gt;{@link}&lt;/code&gt;, or inside an HTML comment, does not count. The summary ends at the first
+ block tag, or at the first &lt;code&gt;&amp;lt;p&amp;gt;&lt;/code&gt;, &lt;code&gt;&amp;lt;pre&amp;gt;&lt;/code&gt; or heading tag after some text.
  &lt;/p&gt;</description>
          <properties>
             <property default-value="^$"

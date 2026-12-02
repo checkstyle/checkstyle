@@ -48,6 +48,14 @@
           are supported.
         </p>
 
+        <p>
+          The first sentence is the summary text up to the first period that is followed by
+          whitespace. A period that is directly followed by a tag only counts when nothing visible
+          follows it in the summary. A period inside an inline tag such as <code>{@code}</code> or
+          <code>{@link}</code>, or inside an HTML comment, does not count. The summary ends at the first
+          block tag, or at the first <code>&lt;p&gt;</code>, <code>&lt;pre&gt;</code> or heading tag after some text.
+        </p>
+
       </subsection>
 
       <subsection name="Properties" id="SummaryJavadoc_Properties">
