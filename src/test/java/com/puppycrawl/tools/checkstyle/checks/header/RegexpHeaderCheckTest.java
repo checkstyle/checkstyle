@@ -126,6 +126,10 @@ public class RegexpHeaderCheckTest extends AbstractModuleTestSupport {
                 getPath("InputRegexpHeaderDefaultConfig.java"), expected);
     }
 
+    /**
+     * Verifies that an empty header file name fails the configuration. A verify method is not used,
+     * as the checker cannot be created for any file.
+     */
     @Test
     public void testEmptyFilename() {
         final DefaultConfiguration checkConfig = createModuleConfig(RegexpHeaderCheck.class);
@@ -191,6 +195,10 @@ public class RegexpHeaderCheckTest extends AbstractModuleTestSupport {
         verify(checkConfig, getPath("InputRegexpHeaderIgnore.java"), expected);
     }
 
+    /**
+     * Verifies that a header pattern spanning lines fails the configuration. A verify method is not
+     * used, as the checker cannot be created for any file.
+     */
     @Test
     public void testFailureForMultilineRegexp() {
         final DefaultConfiguration checkConfig =

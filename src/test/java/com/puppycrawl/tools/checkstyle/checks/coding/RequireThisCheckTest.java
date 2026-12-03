@@ -349,6 +349,10 @@ public class RequireThisCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Verifies that visiting an unrelated token logs nothing. A verify method is not used, as the
+     * token is passed to the check directly.
+     */
     @Test
     public void testDefaultSwitch() {
         final RequireThisCheck check = new RequireThisCheck();
