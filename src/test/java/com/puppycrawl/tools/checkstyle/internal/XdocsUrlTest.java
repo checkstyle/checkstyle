@@ -98,6 +98,12 @@ public class XdocsUrlTest {
         return checksNamesMap;
     }
 
+    /**
+     * Verifies the module links in the site navigation. A verify method is not used, as this
+     * validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testXdocsUrl() throws Exception {
         final SAXParserFactory parserFactory = SAXParserFactory.newInstance();

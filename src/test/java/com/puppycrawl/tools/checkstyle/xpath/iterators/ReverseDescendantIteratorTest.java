@@ -28,6 +28,10 @@ import net.sf.saxon.om.NodeInfo;
 
 public class ReverseDescendantIteratorTest {
 
+    /**
+     * Verifies the order of the descendants in reverse iteration. A verify method is not used, as
+     * the iterator is used directly and no check runs over a file.
+     */
     @Test
     public void testCorrectOrder() {
         final NodeInfo startNode = findNode("CLASS_DEF");

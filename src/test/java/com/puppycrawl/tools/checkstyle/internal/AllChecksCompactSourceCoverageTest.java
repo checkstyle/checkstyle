@@ -78,6 +78,12 @@ public class AllChecksCompactSourceCoverageTest {
         "violateExecutionOnNonTightHtml"
     );
 
+    /**
+     * Verifies that every check has inputs with compact source files. A verify method is not used,
+     * as this validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllChecksHaveCompactSourceCoverage() throws Exception {
         final List<String> failures = new ArrayList<>();

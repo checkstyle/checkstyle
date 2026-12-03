@@ -319,6 +319,13 @@ public class AllChecksTest extends AbstractModuleTestSupport {
         }
     }
 
+    /**
+     * Verifies that the default tokens of every check are acceptable tokens. A verify method is not
+     * used, as this validates project files or modules rather than the violations of one input
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testDefaultTokensAreSubsetOfAcceptableTokens() throws Exception {
         for (Class<?> check : CheckUtil.getCheckstyleChecks()) {
@@ -335,6 +342,13 @@ public class AllChecksTest extends AbstractModuleTestSupport {
         }
     }
 
+    /**
+     * Verifies that the required tokens of every check are acceptable tokens. A verify method is
+     * not used, as this validates project files or modules rather than the violations of one input
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testRequiredTokensAreSubsetOfAcceptableTokens() throws Exception {
         for (Class<?> check : CheckUtil.getCheckstyleChecks()) {
@@ -351,6 +365,13 @@ public class AllChecksTest extends AbstractModuleTestSupport {
         }
     }
 
+    /**
+     * Verifies that the required tokens of every check are default tokens. A verify method is not
+     * used, as this validates project files or modules rather than the violations of one input
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testRequiredTokensAreSubsetOfDefaultTokens() throws Exception {
         for (Class<?> check : CheckUtil.getCheckstyleChecks()) {
@@ -367,6 +388,13 @@ public class AllChecksTest extends AbstractModuleTestSupport {
         }
     }
 
+    /**
+     * Verifies that every module declares its thread safety annotation. A verify method is not
+     * used, as this validates project files or modules rather than the violations of one input
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllModulesHaveMultiThreadAnnotation() throws Exception {
         for (Class<?> module : CheckUtil.getCheckstyleModules()) {
@@ -386,6 +414,13 @@ public class AllChecksTest extends AbstractModuleTestSupport {
         }
     }
 
+    /**
+     * Verifies that every module is referenced in the configuration file. A verify method is not
+     * used, as this validates project files or modules rather than the violations of one input
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllModulesAreReferencedInConfigFile() throws Exception {
         final Set<String> modulesReferencedInConfig = CheckUtil.getConfigCheckStyleModules();
@@ -402,6 +437,13 @@ public class AllChecksTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies that the project configuration names every token of its checks. A verify method is
+     * not used, as this validates project files or modules rather than the violations of one input
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllCheckTokensAreReferencedInCheckstyleConfigFile() throws Exception {
         final Configuration configuration = ConfigurationUtil
@@ -411,6 +453,13 @@ public class AllChecksTest extends AbstractModuleTestSupport {
                 CHECKSTYLE_TOKENS_IN_CONFIG_TO_IGNORE, false);
     }
 
+    /**
+     * Verifies that the Google configuration names every token of its checks. A verify method is
+     * not used, as this validates project files or modules rather than the violations of one input
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllCheckTokensAreReferencedInGoogleConfigFile() throws Exception {
         final Configuration configuration = ConfigurationUtil
@@ -515,6 +564,12 @@ public class AllChecksTest extends AbstractModuleTestSupport {
         }
     }
 
+    /**
+     * Verifies that every module has an xdoc page. A verify method is not used, as this validates
+     * project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllCheckstyleModulesHaveXdocDocumentation() throws Exception {
         final Set<String> checkstyleModulesNames = CheckUtil.getSimpleNames(CheckUtil
@@ -536,6 +591,12 @@ public class AllChecksTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies that the project configuration uses every module. A verify method is not used, as
+     * this validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllCheckstyleModulesInCheckstyleConfig() throws Exception {
         final Set<String> configChecks = CheckUtil.getConfigCheckStyleModules();
@@ -548,6 +609,12 @@ public class AllChecksTest extends AbstractModuleTestSupport {
         }
     }
 
+    /**
+     * Verifies that every check defines at least one message. A verify method is not used, as this
+     * validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllCheckstyleChecksHaveMessage() throws Exception {
         for (Class<?> module : CheckUtil.getCheckstyleChecks()) {
@@ -610,6 +677,12 @@ public class AllChecksTest extends AbstractModuleTestSupport {
         }
     }
 
+    /**
+     * Verifies that every setter of a module has a since tag. A verify method is not used, as this
+     * validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllChecksOrFiltersSettersHaveSinceTag() throws Exception {
 

@@ -71,6 +71,13 @@ public class XdocsCategoryIndexTest extends AbstractModuleTestSupport {
         return "com.puppycrawl.tools.checkstyle.internal";
     }
 
+    /**
+     * Verifies that every check is listed with a matching description in its category. A verify
+     * method is not used, as this validates project files or modules rather than the violations of
+     * one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllChecksListedInCategoryIndexAndDescriptionMatches() throws Exception {
         final List<Path> checkXdocFiles = getCheckXdocFiles();

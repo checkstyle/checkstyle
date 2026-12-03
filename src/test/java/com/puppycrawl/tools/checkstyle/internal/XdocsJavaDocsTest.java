@@ -80,6 +80,12 @@ public class XdocsJavaDocsTest extends AbstractModuleTestSupport {
         checker = createChecker(checkConfig);
     }
 
+    /**
+     * Verifies that the module javadocs match their xdoc sections. A verify method is not used, as
+     * this validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllCheckSectionJavaDocs() throws Exception {
         final ModuleFactory moduleFactory = TestUtil.getPackageObjectFactory();

@@ -301,6 +301,13 @@ public class XdocsExamplesAstConsistencyTest {
             .isEmpty();
     }
 
+    /**
+     * Verifies that every module has an example with the default configuration. A verify method is
+     * not used, as this validates project files or modules rather than the violations of one input
+     * file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testEveryModuleHasDefaultConfigExample() throws IOException {
         final List<String> violations = Collections.synchronizedList(new ArrayList<>());

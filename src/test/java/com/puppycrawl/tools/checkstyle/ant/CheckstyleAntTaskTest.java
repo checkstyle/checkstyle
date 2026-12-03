@@ -94,6 +94,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
         return antTask;
     }
 
+    /**
+     * Verifies a run without violations. A verify method is not used, as the Ant task is run
+     * directly and the result is a build outcome, log or report rather than the violations of an
+     * input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testDefaultFlawless() throws IOException {
         TestRootModuleChecker.reset();
@@ -106,6 +113,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that a single file in a path is checked. A verify method is not used, as the Ant
+     * task is run directly and the result is a build outcome, log or report rather than the
+     * violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testPathsOneFile() throws IOException {
         // given
@@ -134,6 +148,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isEqualTo(getPath(FLAWLESS_INPUT));
     }
 
+    /**
+     * Verifies the logged file names for a path. A verify method is not used, as the Ant task is
+     * run directly and the result is a build outcome, log or report rather than the violations of
+     * an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testPathsFileWithLogVerification() throws IOException {
         // given
@@ -181,6 +202,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isEqualTo(getPath(FLAWLESS_INPUT));
     }
 
+    /**
+     * Verifies that the base directory is passed to the checker. A verify method is not used, as
+     * the Ant task is run directly and the result is a build outcome, log or report rather than the
+     * violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testBaseDirPresence() throws IOException {
         TestRootModuleChecker.reset();
@@ -209,6 +237,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that files in a nested directory of a path are checked. A verify method is not used,
+     * as the Ant task is run directly and the result is a build outcome, log or report rather than
+     * the violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testPathsDirectoryWithNestedFile() throws IOException {
         // given
@@ -243,6 +278,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .hasSize(8);
     }
 
+    /**
+     * Verifies that a custom root module is used. A verify method is not used, as the Ant task is
+     * run directly and the result is a build outcome, log or report rather than the violations of
+     * an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testCustomRootModule() throws IOException {
         TestRootModuleChecker.reset();
@@ -256,6 +298,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that files are taken from a file set. A verify method is not used, as the Ant task
+     * is run directly and the result is a build outcome, log or report rather than the violations
+     * of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testFileSet() throws IOException {
         TestRootModuleChecker.reset();
@@ -277,6 +326,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isEqualTo(getPath(FLAWLESS_INPUT));
     }
 
+    /**
+     * Verifies the build error when no configuration is given. A verify method is not used, as the
+     * Ant task is run directly and the result is a build outcome, log or report rather than the
+     * violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testNoConfigFile() throws IOException {
         final CheckstyleAntTask antTask = new CheckstyleAntTask();
@@ -296,6 +352,11 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isEqualTo(fileLocation);
     }
 
+    /**
+     * Verifies the build error when neither a file nor a path is given. A verify method is not
+     * used, as the Ant task is run directly and the result is a build outcome, log or report rather
+     * than the violations of an input file.
+     */
     @Test
     public void testNoFileOrPathSpecified() {
         final CheckstyleAntTask antTask = new CheckstyleAntTask();
@@ -316,6 +377,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isEqualTo(fileLocation);
     }
 
+    /**
+     * Verifies the build error for a configuration file that does not exist. A verify method is not
+     * used, as the Ant task is run directly and the result is a build outcome, log or report rather
+     * than the violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testNonExistentConfig() throws IOException {
         final CheckstyleAntTask antTask = new CheckstyleAntTask();
@@ -333,6 +401,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isEqualTo(expectedExceptionFormat);
     }
 
+    /**
+     * Verifies the run with an empty configuration file. A verify method is not used, as the Ant
+     * task is run directly and the result is a build outcome, log or report rather than the
+     * violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testEmptyConfigFile() throws IOException {
         final CheckstyleAntTask antTask = new CheckstyleAntTask();
@@ -350,6 +425,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isEqualTo(expectedMessage);
     }
 
+    /**
+     * Verifies the build error when no file is given. A verify method is not used, as the Ant task
+     * is run directly and the result is a build outcome, log or report rather than the violations
+     * of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testNoFile() throws IOException {
         final CheckstyleAntTask antTask = getCheckstyleAntTask();
@@ -361,6 +443,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isEqualTo("Must specify at least one of 'file' or nested 'fileset' or 'path'.");
     }
 
+    /**
+     * Verifies that short module names are resolved with package prefixes. A verify method is not
+     * used, as the Ant task is run directly and the result is a build outcome, log or report rather
+     * than the violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testPackagePrefixResolution() throws IOException {
         final CheckstyleAntTask antTask = new CheckstyleAntTask();
@@ -381,6 +470,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .contains("com.puppycrawl.tools.checkstyle");
     }
 
+    /**
+     * Verifies the build error when the maximum number of warnings is exceeded. A verify method is
+     * not used, as the Ant task is run directly and the result is a build outcome, log or report
+     * rather than the violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testMaxWarningExceeded() throws IOException {
         final CheckstyleAntTask antTask = getCheckstyleAntTask();
@@ -400,6 +496,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isEqualTo(fileLocation);
     }
 
+    /**
+     * Verifies the build error when the maximum number of errors is exceeded. A verify method is
+     * not used, as the Ant task is run directly and the result is a build outcome, log or report
+     * rather than the violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testMaxErrorsExceeded() throws IOException {
         final CheckstyleAntTask antTask = getCheckstyleAntTask();
@@ -414,6 +517,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .contains("max allowed: 1");
     }
 
+    /**
+     * Verifies that the run passes within the maximum number of errors. A verify method is not
+     * used, as the Ant task is run directly and the result is a build outcome, log or report rather
+     * than the violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testMaxErrors() throws IOException {
         TestRootModuleChecker.reset();
@@ -428,6 +538,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the failure property is set when violations are found. A verify method is not
+     * used, as the Ant task is run directly and the result is a build outcome, log or report rather
+     * than the violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testFailureProperty() throws IOException {
         final CheckstyleAntTask antTask = new CheckstyleAntTask();
@@ -453,6 +570,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isEqualTo("Got 2 errors (max allowed: 0) and 0 warnings.");
     }
 
+    /**
+     * Verifies that a nested property overrides the configured value. A verify method is not used,
+     * as the Ant task is run directly and the result is a build outcome, log or report rather than
+     * the violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testOverrideProperty() throws IOException {
         TestRootModuleChecker.reset();
@@ -477,6 +601,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
 
     }
 
+    /**
+     * Verifies that ignored modules run when requested. A verify method is not used, as the Ant
+     * task is run directly and the result is a build outcome, log or report rather than the
+     * violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testExecuteIgnoredModulesKeepsIgnoredChild() throws IOException {
         TestRootModuleChecker.reset();
@@ -493,6 +624,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isEqualTo(1);
     }
 
+    /**
+     * Verifies that ignored modules are left out by default. A verify method is not used, as the
+     * Ant task is run directly and the result is a build outcome, log or report rather than the
+     * violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testOmitIgnoredModulesRemovesIgnoredChild() throws IOException {
         TestRootModuleChecker.reset();
@@ -508,6 +646,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isEqualTo(0);
     }
 
+    /**
+     * Verifies the verbose message logged while scanning a path. A verify method is not used, as
+     * the Ant task is run directly and the result is a build outcome, log or report rather than the
+     * violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testScanPathLogsVerboseMessage() throws IOException {
         final CheckstyleAntTaskLogStub antTask = new CheckstyleAntTaskLogStub();
@@ -533,6 +678,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the configuration can be given as a URL. A verify method is not used, as the
+     * Ant task is run directly and the result is a build outcome, log or report rather than the
+     * violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testConfigurationByUrl() throws IOException {
         final CheckstyleAntTask antTask = new CheckstyleAntTask();
@@ -559,6 +711,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .hasSize(sizeOfOutputWithNoViolations);
     }
 
+    /**
+     * Verifies that the configuration can be given as a file path. A verify method is not used, as
+     * the Ant task is run directly and the result is a build outcome, log or report rather than the
+     * violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testConfigurationByResource() throws IOException {
         final CheckstyleAntTask antTask = new CheckstyleAntTask();
@@ -584,6 +743,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .hasSize(sizeOfOutputWithNoViolations);
     }
 
+    /**
+     * Verifies the build error when the configuration is set twice. A verify method is not used, as
+     * the Ant task is run directly and the result is a build outcome, log or report rather than the
+     * violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testSimultaneousConfiguration() throws IOException {
         final File file = new File(getPath(CONFIG_FILE));
@@ -600,6 +766,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies that properties are read from a properties file. A verify method is not used, as the
+     * Ant task is run directly and the result is a build outcome, log or report rather than the
+     * violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testSetPropertiesFile() throws IOException {
         TestRootModuleChecker.reset();
@@ -615,6 +788,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isEqualTo("ignore");
     }
 
+    /**
+     * Verifies the build error for a properties file that does not exist. A verify method is not
+     * used, as the Ant task is run directly and the result is a build outcome, log or report rather
+     * than the violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testSetPropertiesNonExistentFile() throws IOException {
         final CheckstyleAntTask antTask = getCheckstyleAntTask();
@@ -635,6 +815,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies the XML report written by the task. A verify method is not used, as the Ant task is
+     * run directly and the result is a build outcome, log or report rather than the violations of
+     * an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testXmlOutput() throws IOException {
         final CheckstyleAntTask antTask = getCheckstyleAntTask();
@@ -662,6 +849,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies the SARIF report written by the task. A verify method is not used, as the Ant task
+     * is run directly and the result is a build outcome, log or report rather than the violations
+     * of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testSarifOutput() throws IOException {
         final CheckstyleAntTask antTask = getCheckstyleAntTask();
@@ -700,6 +894,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies the build error when the plain output file cannot be created. A verify method is not
+     * used, as the Ant task is run directly and the result is a build outcome, log or report rather
+     * than the violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testCreateListenerException() throws IOException {
         final CheckstyleAntTask antTask = getCheckstyleAntTask();
@@ -717,6 +918,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                         + "{" + List.of(formatter) + "}.");
     }
 
+    /**
+     * Verifies the build error when the XML output file cannot be created. A verify method is not
+     * used, as the Ant task is run directly and the result is a build outcome, log or report rather
+     * than the violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testCreateListenerExceptionWithXmlLogger() throws IOException {
         final CheckstyleAntTask antTask = getCheckstyleAntTask();
@@ -736,6 +944,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .startsWith("Unable to create listeners: formatters");
     }
 
+    /**
+     * Verifies the build error when the SARIF output file cannot be created. A verify method is not
+     * used, as the Ant task is run directly and the result is a build outcome, log or report rather
+     * than the violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testCreateListenerExceptionWithSarifLogger() throws IOException {
         final CheckstyleAntTask antTask = getCheckstyleAntTask();
@@ -755,6 +970,11 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .startsWith("Unable to create listeners: formatters");
     }
 
+    /**
+     * Verifies that an unknown formatter type is rejected. A verify method is not used, as the Ant
+     * task is run directly and the result is a build outcome, log or report rather than the
+     * violations of an input file.
+     */
     @Test
     public void testSetInvalidType() {
         final CheckstyleAntTask.FormatterType formatterType = new CheckstyleAntTask.FormatterType();
@@ -766,6 +986,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isEqualTo("foo is not a legal value for this attribute");
     }
 
+    /**
+     * Verifies that a property value can be read from a file. A verify method is not used, as the
+     * Ant task is run directly and the result is a build outcome, log or report rather than the
+     * violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testSetFileValueByFile() throws IOException {
         final String filename = getPath("InputCheckstyleAntTaskCheckstyleAntTest.properties");
@@ -776,6 +1003,12 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isEqualTo(property.getValue());
     }
 
+    /**
+     * Verifies the listener created by the default formatter. A verify method is not used, as the
+     * formatter is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testDefaultLoggerListener() throws IOException {
         final CheckstyleAntTask.Formatter formatter = new CheckstyleAntTask.Formatter();
@@ -785,6 +1018,12 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isInstanceOf(DefaultLogger.class);
     }
 
+    /**
+     * Verifies the listener created by the default formatter with an output file. A verify method
+     * is not used, as the formatter is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testDefaultLoggerListenerWithToFile() throws IOException {
         final CheckstyleAntTask.Formatter formatter = new CheckstyleAntTask.Formatter();
@@ -795,6 +1034,12 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isInstanceOf(DefaultLogger.class);
     }
 
+    /**
+     * Verifies the listener created by the XML formatter. A verify method is not used, as the
+     * formatter is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testXmlLoggerListener() throws IOException {
         final CheckstyleAntTask.FormatterType formatterType = new CheckstyleAntTask.FormatterType();
@@ -807,6 +1052,12 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isInstanceOf(XMLLogger.class);
     }
 
+    /**
+     * Verifies the listener created by the XML formatter with an output file. A verify method is
+     * not used, as the formatter is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testXmlLoggerListenerWithToFile() throws IOException {
         final CheckstyleAntTask.FormatterType formatterType = new CheckstyleAntTask.FormatterType();
@@ -820,6 +1071,12 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isInstanceOf(XMLLogger.class);
     }
 
+    /**
+     * Verifies the listener created by the default formatter without an output file. A verify
+     * method is not used, as the formatter is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testDefaultLoggerWithNullToFile() throws IOException {
         final CheckstyleAntTask.Formatter formatter = new CheckstyleAntTask.Formatter();
@@ -829,6 +1086,12 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
             .isInstanceOf(DefaultLogger.class);
     }
 
+    /**
+     * Verifies the listener created by the XML formatter without an output file. A verify method is
+     * not used, as the formatter is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testXmlLoggerWithNullToFile() throws IOException {
         final CheckstyleAntTask.FormatterType formatterType = new CheckstyleAntTask.FormatterType();
@@ -841,6 +1104,12 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
             .isInstanceOf(XMLLogger.class);
     }
 
+    /**
+     * Verifies the listener created by the SARIF formatter. A verify method is not used, as the
+     * formatter is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testSarifLoggerListener() throws IOException {
         final CheckstyleAntTask.FormatterType formatterType = new CheckstyleAntTask.FormatterType();
@@ -853,6 +1122,12 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isInstanceOf(SarifLogger.class);
     }
 
+    /**
+     * Verifies the listener created by the SARIF formatter with an output file. A verify method is
+     * not used, as the formatter is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testSarifLoggerListenerWithToFile() throws IOException {
         final CheckstyleAntTask.FormatterType formatterType = new CheckstyleAntTask.FormatterType();
@@ -866,6 +1141,12 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isInstanceOf(SarifLogger.class);
     }
 
+    /**
+     * Verifies the listener created by the SARIF formatter without an output file. A verify method
+     * is not used, as the formatter is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testSarifLoggerWithNullToFile() throws IOException {
         final CheckstyleAntTask.FormatterType formatterType = new CheckstyleAntTask.FormatterType();
@@ -878,6 +1159,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isInstanceOf(SarifLogger.class);
     }
 
+    /**
+     * Verifies that the checker is destroyed after the run. A verify method is not used, as the Ant
+     * task is run directly and the result is a build outcome, log or report rather than the
+     * violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testDestroyed() throws IOException {
         TestRootModuleChecker.reset();
@@ -892,6 +1180,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the run passes within the maximum number of warnings. A verify method is not
+     * used, as the Ant task is run directly and the result is a build outcome, log or report rather
+     * than the violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testMaxWarnings() throws IOException {
         TestRootModuleChecker.reset();
@@ -906,6 +1201,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the messages logged during a run. A verify method is not used, as the Ant task is
+     * run directly and the result is a build outcome, log or report rather than the violations of
+     * an input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public final void testExecuteLogOutput() throws Exception {
         final URL url = new File(getPath(CONFIG_FILE)).toURI().toURL();
@@ -951,6 +1253,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies the build error when the checker fails. A verify method is not used, as the Ant task
+     * is run directly and the result is a build outcome, log or report rather than the violations
+     * of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testCheckerException() throws IOException {
         final CheckstyleAntTask antTask = new CheckstyleAntTaskStub();
@@ -966,6 +1275,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                         .startsWith("Unable to process files:");
     }
 
+    /**
+     * Verifies that the run time is logged. A verify method is not used, as the Ant task is run
+     * directly and the result is a build outcome, log or report rather than the violations of an
+     * input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testLoggedTime() throws IOException {
         final CheckstyleAntTaskLogStub antTask = new CheckstyleAntTaskLogStub();
@@ -1011,6 +1327,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
         return Long.parseLong(matcher.group(1));
     }
 
+    /**
+     * Verifies that warnings do not fail the run by default. A verify method is not used, as the
+     * Ant task is run directly and the result is a build outcome, log or report rather than the
+     * violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testMaxWarningDefault() throws IOException {
         final CheckstyleAntTask antTask = getCheckstyleAntTask();
@@ -1022,6 +1345,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
         assertDoesNotThrow(antTask::execute, "BuildException is not expected");
     }
 
+    /**
+     * Verifies that every formatter writes its own output. A verify method is not used, as the Ant
+     * task is run directly and the result is a build outcome, log or report rather than the
+     * violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testMultipleFormattersProduceOutputs() throws IOException {
         final CheckstyleAntTask antTask = getCheckstyleAntTask();
@@ -1050,6 +1380,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isGreaterThan(0L);
     }
 
+    /**
+     * Verifies that the build error names the checked files. A verify method is not used, as the
+     * Ant task is run directly and the result is a build outcome, log or report rather than the
+     * violations of an input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testExceptionMessageContainsFileList() throws Exception {
         final CheckstyleAntTask antTask = new CheckstyleAntTaskStub();
@@ -1067,6 +1404,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .contains(file.getName());
     }
 
+    /**
+     * Verifies that Ant project properties are passed to the configuration. A verify method is not
+     * used, as the Ant task is run directly and the result is a build outcome, log or report rather
+     * than the violations of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testAntProjectPropertyValueIsCopiedCorrectly() throws IOException {
         TestRootModuleChecker.reset();
@@ -1086,6 +1430,13 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
                 .isEqualTo("ignore");
     }
 
+    /**
+     * Verifies the logged file names for a file set. A verify method is not used, as the Ant task
+     * is run directly and the result is a build outcome, log or report rather than the violations
+     * of an input file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public final void testFileSetWithLogIndexVerification() throws IOException {
         // given

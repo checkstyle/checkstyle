@@ -80,6 +80,10 @@ public class XmlMetaReaderTest extends AbstractPathTestSupport {
                 .containsAtLeastElementsIn(expected);
     }
 
+    /**
+     * Verifies that reading a package twice does not duplicate modules. A verify method is not
+     * used, as the metadata reader is called directly and no check runs over a file.
+     */
     @Test
     public void testDuplicatePackage() {
         final List<ModuleDetails> actual = XmlMetaReader
@@ -93,6 +97,10 @@ public class XmlMetaReaderTest extends AbstractPathTestSupport {
                 .containsExactlyElementsIn(fullNames(ALL_MODULES));
     }
 
+    /**
+     * Verifies that a missing third party package adds no modules. A verify method is not used, as
+     * the metadata reader is called directly and no check runs over a file.
+     */
     @Test
     public void testBadPackage() {
         final List<ModuleDetails> actual =
@@ -106,6 +114,12 @@ public class XmlMetaReaderTest extends AbstractPathTestSupport {
                 .containsExactlyElementsIn(fullNames(ALL_MODULES));
     }
 
+    /**
+     * Verifies the metadata read for a check with properties. A verify method is not used, as the
+     * metadata reader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testReadXmlMetaCheckWithProperties() throws Exception {
         final String path = getPath("InputXmlMetaReaderCheckWithProps.xml");
@@ -133,6 +147,12 @@ public class XmlMetaReaderTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies the metadata read for a check without properties. A verify method is not used, as
+     * the metadata reader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testReadXmlMetaCheckNoProperties() throws Exception {
         final String path = getPath("InputXmlMetaReaderCheckNoProps.xml");
@@ -151,6 +171,12 @@ public class XmlMetaReaderTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies the metadata read for a filter. A verify method is not used, as the metadata reader
+     * is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testReadXmlMetaFilter() throws Exception {
         final String path = getPath("InputXmlMetaReaderFilter.xml");
@@ -170,6 +196,12 @@ public class XmlMetaReaderTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies the metadata read for a file filter. A verify method is not used, as the metadata
+     * reader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testReadXmlMetaFileFilter() throws Exception {
         final String path = getPath("InputXmlMetaReaderFileFilter.xml");
@@ -193,6 +225,12 @@ public class XmlMetaReaderTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies that no metadata is read without a module type. A verify method is not used, as the
+     * metadata reader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testReadXmlMetaModuleTypeNull() throws Exception {
         try (InputStream is = IOUtils.toInputStream("", StandardCharsets.UTF_8)) {

@@ -44,6 +44,12 @@ import org.junit.jupiter.api.Test;
  */
 public class AllTestsTest {
 
+    /**
+     * Verifies that every input file is named after an existing test. A verify method is not used,
+     * as this validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllInputsHaveTest() throws Exception {
         final Map<String, List<String>> allTests = new HashMap<>();
@@ -64,6 +70,13 @@ public class AllTestsTest {
         });
     }
 
+    /**
+     * Verifies that every test class is named after a production class. A verify method is not
+     * used, as this validates project files or modules rather than the violations of one input
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllTestsHaveProductionCode() throws Exception {
         final Map<String, List<String>> allTests = new HashMap<>();

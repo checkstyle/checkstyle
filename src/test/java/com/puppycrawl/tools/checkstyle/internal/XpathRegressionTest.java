@@ -144,6 +144,12 @@ public class XpathRegressionTest extends AbstractModuleTestSupport {
         return "it";
     }
 
+    /**
+     * Verifies the names of the XPath regression test classes. A verify method is not used, as this
+     * validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void validateIntegrationTestClassNames() throws Exception {
         final Set<String> compatibleChecks = new HashSet<>();
@@ -199,6 +205,12 @@ public class XpathRegressionTest extends AbstractModuleTestSupport {
                         .isEmpty();
     }
 
+    /**
+     * Verifies that every XPath regression input has a matching test. A verify method is not used,
+     * as this validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void validateInputFiles() throws Exception {
         try (DirectoryStream<Path> dirs = Files.newDirectoryStream(inputDir, IS_DIRECTORY);
