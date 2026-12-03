@@ -21,6 +21,7 @@ package com.puppycrawl.tools.checkstyle.checks.naming;
 
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.ScopeUtil;
 
 /**
@@ -110,7 +111,7 @@ public class ConstantNameCheck extends AbstractAccessControlNameCheck {
         boolean returnValue = false;
 
         final DetailAST modifiersAST =
-            ast.findFirstToken(TokenTypes.MODIFIERS);
+            NullUtil.notNull(ast.findFirstToken(TokenTypes.MODIFIERS));
         final boolean isStaticFinal =
             modifiersAST.findFirstToken(TokenTypes.LITERAL_STATIC) != null
                 && modifiersAST.findFirstToken(TokenTypes.FINAL) != null
@@ -120,7 +121,8 @@ public class ConstantNameCheck extends AbstractAccessControlNameCheck {
                         && !ScopeUtil.isInCodeBlock(ast)) {
             // Handle the serialVersionUID and serialPersistentFields constants
             // which are used for Serialization. Cannot enforce rules on it. :-)
-            final DetailAST nameAST = ast.findFirstToken(TokenTypes.IDENT);
+            final DetailAST nameAST =
+                NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT));
             if (!"serialVersionUID".equals(nameAST.getText())
                 && !"serialPersistentFields".equals(nameAST.getText())) {
                 returnValue = true;
