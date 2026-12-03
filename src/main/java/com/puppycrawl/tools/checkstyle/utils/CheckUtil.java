@@ -80,18 +80,21 @@ public final class CheckUtil {
         boolean equalsMethod = false;
 
         if (ast.getType() == TokenTypes.METHOD_DEF) {
-            final DetailAST modifiers = ast.findFirstToken(TokenTypes.MODIFIERS);
+            final DetailAST modifiers =
+                    NullUtil.notNull(ast.findFirstToken(TokenTypes.MODIFIERS));
             final boolean staticOrAbstract =
                     modifiers.findFirstToken(TokenTypes.LITERAL_STATIC) != null
                     || modifiers.findFirstToken(TokenTypes.ABSTRACT) != null;
 
             if (!staticOrAbstract) {
-                final DetailAST nameNode = ast.findFirstToken(TokenTypes.IDENT);
+                final DetailAST nameNode =
+                        NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT));
                 final String name = nameNode.getText();
 
                 if ("equals".equals(name)) {
                     // one parameter?
-                    final DetailAST paramsNode = ast.findFirstToken(TokenTypes.PARAMETERS);
+                    final DetailAST paramsNode =
+                            NullUtil.notNull(ast.findFirstToken(TokenTypes.PARAMETERS));
                     equalsMethod = paramsNode.getChildCount() == 1;
                 }
             }
@@ -219,15 +222,15 @@ public final class CheckUtil {
         final List<String> typeParameterNames = new ArrayList<>();
         if (typeParameters != null) {
             final DetailAST typeParam =
-                typeParameters.findFirstToken(TokenTypes.TYPE_PARAMETER);
-            typeParameterNames.add(
-                    typeParam.findFirstToken(TokenTypes.IDENT).getText());
+                    NullUtil.notNull(typeParameters.findFirstToken(TokenTypes.TYPE_PARAMETER));
+            typeParameterNames.add(NullUtil.notNull(
+                    typeParam.findFirstToken(TokenTypes.IDENT)).getText());
 
             DetailAST sibling = typeParam.getNextSibling();
             while (sibling != null) {
                 if (sibling.getType() == TokenTypes.TYPE_PARAMETER) {
-                    typeParameterNames.add(
-                            sibling.findFirstToken(TokenTypes.IDENT).getText());
+                    typeParameterNames.add(NullUtil.notNull(
+                            sibling.findFirstToken(TokenTypes.IDENT)).getText());
                 }
                 sibling = sibling.getNextSibling();
             }
@@ -249,7 +252,7 @@ public final class CheckUtil {
         final List<DetailAST> typeParams = new ArrayList<>();
         if (typeParameters != null) {
             final DetailAST typeParam =
-                typeParameters.findFirstToken(TokenTypes.TYPE_PARAMETER);
+                    NullUtil.notNull(typeParameters.findFirstToken(TokenTypes.TYPE_PARAMETER));
             typeParams.add(typeParam);
 
             DetailAST sibling = typeParam.getNextSibling();
@@ -273,7 +276,8 @@ public final class CheckUtil {
     public static boolean isNonVoidMethod(DetailAST methodDefAst) {
         boolean returnValue = false;
         if (methodDefAst.getType() == TokenTypes.METHOD_DEF) {
-            final DetailAST typeAST = methodDefAst.findFirstToken(TokenTypes.TYPE);
+            final DetailAST typeAST =
+                    NullUtil.notNull(methodDefAst.findFirstToken(TokenTypes.TYPE));
             if (typeAST.findFirstToken(TokenTypes.LITERAL_VOID) == null) {
                 returnValue = true;
             }
@@ -679,7 +683,8 @@ public final class CheckUtil {
      */
     private static boolean checkIf(final DetailAST ast, boolean useBreak,
                                    boolean useContinue, Set<String> labels) {
-        final DetailAST thenStmt = getNextNonCommentAst(ast.findFirstToken(TokenTypes.RPAREN));
+        final DetailAST thenStmt = getNextNonCommentAst(
+                NullUtil.notNull(ast.findFirstToken(TokenTypes.RPAREN)));
 
         final DetailAST elseStmt = ast.findFirstToken(TokenTypes.LITERAL_ELSE);
 
@@ -725,11 +730,13 @@ public final class CheckUtil {
     private static boolean checkLoop(final DetailAST ast, Set<String> labels) {
         final DetailAST loopBody;
         if (ast.getType() == TokenTypes.LITERAL_DO) {
-            final DetailAST lparen = ast.findFirstToken(TokenTypes.DO_WHILE);
+            final DetailAST lparen =
+                    NullUtil.notNull(ast.findFirstToken(TokenTypes.DO_WHILE));
             loopBody = lparen.getPreviousSibling();
         }
         else {
-            final DetailAST rparen = ast.findFirstToken(TokenTypes.RPAREN);
+            final DetailAST rparen =
+                    NullUtil.notNull(ast.findFirstToken(TokenTypes.RPAREN));
             loopBody = rparen.getNextSibling();
         }
 
@@ -751,7 +758,7 @@ public final class CheckUtil {
                                     boolean useContinue, Set<String> labels) {
         final DetailAST finalStmt = ast.getLastChild();
         boolean isTerminated = finalStmt.getType() == TokenTypes.LITERAL_FINALLY
-                && isTerminated(finalStmt.findFirstToken(TokenTypes.SLIST),
+                && isTerminated(NullUtil.notNull(finalStmt.findFirstToken(TokenTypes.SLIST)),
                 useBreak, useContinue, labels);
 
         if (!isTerminated) {
@@ -769,7 +776,7 @@ public final class CheckUtil {
                     && isTerminated
                     && catchStmt.getType() == TokenTypes.LITERAL_CATCH) {
                 final DetailAST catchBody =
-                        catchStmt.findFirstToken(TokenTypes.SLIST);
+                        NullUtil.notNull(catchStmt.findFirstToken(TokenTypes.SLIST));
                 isTerminated = isTerminated(catchBody, useBreak, useContinue, labels);
                 catchStmt = catchStmt.getNextSibling();
             }
