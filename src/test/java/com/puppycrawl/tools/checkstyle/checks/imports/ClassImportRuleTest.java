@@ -32,6 +32,10 @@ public class ClassImportRuleTest {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the access results of a plain class import rule. A verify method is not used, as the
+     * rule is created directly and no check runs over a file.
+     */
     @Test
     public void testClassImportRule() {
         final ClassImportRule rule = new ClassImportRule(true, false, "pkg.a", false);
@@ -46,6 +50,10 @@ public class ClassImportRuleTest {
         assertAccess(rule, "pkg", AccessResult.UNKNOWN);
     }
 
+    /**
+     * Verifies the access results of a class import rule with a plain regular expression. A verify
+     * method is not used, as the rule is created directly and no check runs over a file.
+     */
     @Test
     public void testClassImportRuleRegexpSimple() {
         final ClassImportRule rule = new ClassImportRule(true, false, "pkg.a", true);
@@ -60,6 +68,10 @@ public class ClassImportRuleTest {
         assertAccess(rule, "pkg", AccessResult.UNKNOWN);
     }
 
+    /**
+     * Verifies the access results of a class import rule with a regular expression. A verify method
+     * is not used, as the rule is created directly and no check runs over a file.
+     */
     @Test
     public void testClassImportRuleRegexp() {
         final ClassImportRule rule = new ClassImportRule(true, false, "pk[gG]\\.a", true);

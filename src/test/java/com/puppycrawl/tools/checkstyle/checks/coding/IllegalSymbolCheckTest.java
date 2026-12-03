@@ -462,6 +462,10 @@ public class IllegalSymbolCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Verifies that a symbol code prefix without digits is rejected. A verify method is not used,
+     * as the setter fails before any file could be processed.
+     */
     @Test
     public void testInvalidShortPrefix() {
         final IllegalSymbolCheck check = new IllegalSymbolCheck();
@@ -481,6 +485,10 @@ public class IllegalSymbolCheckTest extends AbstractModuleTestSupport {
                 .contains("Invalid");
     }
 
+    /**
+     * Verifies that symbol code ranges with a missing bound are rejected. A verify method is not
+     * used, as the setter fails before any file could be processed.
+     */
     @Test
     public void testInvalidRangeFormats() {
         final IllegalSymbolCheck check = new IllegalSymbolCheck();
@@ -511,6 +519,10 @@ public class IllegalSymbolCheckTest extends AbstractModuleTestSupport {
             expected);
     }
 
+    /**
+     * Verifies that a symbol code range whose start is after its end is rejected. A verify method
+     * is not used, as the setter fails before any file could be processed.
+     */
     @Test
     public void testInvalidRangeOrder() {
         final IllegalSymbolCheck check = new IllegalSymbolCheck();

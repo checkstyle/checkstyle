@@ -160,6 +160,10 @@ public class NewlineAtEndOfFileCheckTest extends AbstractModuleTestSupport {
             expected);
     }
 
+    /**
+     * Verifies that an unknown line separator fails the configuration. A verify method is not used,
+     * as the checker cannot be created for any file.
+     */
     @Test
     public void testSetLineSeparatorFailure() {
         final DefaultConfiguration checkConfig =
@@ -204,6 +208,12 @@ public class NewlineAtEndOfFileCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Verifies the violation for a file that cannot be read. A verify method is not used, as the
+     * file does not exist and therefore cannot be an input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testWrongFile() throws Exception {
         final DefaultConfiguration checkConfig = createModuleConfig(NewlineAtEndOfFileCheck.class);
@@ -223,6 +233,12 @@ public class NewlineAtEndOfFileCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(getCheckMessage(MSG_KEY_UNABLE_OPEN, ""));
     }
 
+    /**
+     * Verifies the error when fewer bytes than the separator length can be read. A verify method is
+     * not used, as the short read comes from a stubbed file and cannot happen with an input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testWrongSeparatorLength() throws Exception {
         try (RandomAccessFile file =

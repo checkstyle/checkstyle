@@ -47,6 +47,10 @@ public class FileImportControlTest {
             new PkgImportRule(true, false, "org.apache.commons", false, false));
     }
 
+    /**
+     * Verifies how a file import control finds the finest matching control. A verify method is not
+     * used, as the import control tree is built directly and no check runs over a file.
+     */
     @Test
     public void testLocateFinest() {
         assertWithMessage("Unexpected response")

@@ -48,6 +48,10 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/checks/coding/unusedprivatefield";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final UnusedPrivateFieldCheck checkObj =
@@ -73,6 +77,11 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final UnusedPrivateFieldCheck typeParameterNameCheckObj =
@@ -459,6 +468,11 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
                 getPath("InputUnusedPrivateFieldLocalVarType.java"), expected);
     }
 
+    /**
+     * Verifies that the check clears its enclosing type names in {@code beginTree}. A verify method
+     * is not used, as an input file cannot show state left over from a previous tree, so the field
+     * is checked through reflection.
+     */
     @Test
     public void testClearStateVariables() {
         final UnusedPrivateFieldCheck check = new UnusedPrivateFieldCheck();
@@ -473,6 +487,11 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies that the check clears its private fields stack in {@code beginTree}. A verify method
+     * is not used, as an input file cannot show state left over from a previous tree, so the field
+     * is checked through reflection.
+     */
     @Test
     public void testClearStatePrivateFieldsStack() {
         final UnusedPrivateFieldCheck check = new UnusedPrivateFieldCheck();
@@ -489,6 +508,11 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies that the check clears its used global fields in {@code beginTree}. A verify method
+     * is not used, as an input file cannot show state left over from a previous tree, so the field
+     * is checked through reflection.
+     */
     @Test
     public void testClearStateGlobalFields() {
         final UnusedPrivateFieldCheck check = new UnusedPrivateFieldCheck();
@@ -503,6 +527,11 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies that the check clears its scope stack in {@code beginTree}. A verify method is not
+     * used, as an input file cannot show state left over from a previous tree, so the field is
+     * checked through reflection.
+     */
     @Test
     public void testClearStateScopeStack() {
         final UnusedPrivateFieldCheck check = new UnusedPrivateFieldCheck();
@@ -520,6 +549,11 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies that the check clears its scope stack snapshots in {@code beginTree}. A verify
+     * method is not used, as an input file cannot show state left over from a previous tree, so the
+     * field is checked through reflection.
+     */
     @Test
     public void testClearStateScopeStackSnapshots() {
         final UnusedPrivateFieldCheck check = new UnusedPrivateFieldCheck();
@@ -537,6 +571,11 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies that the check clears its pending fields in {@code beginTree}. A verify method is
+     * not used, as an input file cannot show state left over from a previous tree, so the field is
+     * checked through reflection.
+     */
     @Test
     public void testClearStatePendingFields() {
         final UnusedPrivateFieldCheck check = new UnusedPrivateFieldCheck();
@@ -554,6 +593,10 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies that the ignored annotation names start empty. A verify method is not used, as the
+     * field is read through reflection right after construction.
+     */
     @Test
     public void testIgnoreAnnotationShortNamesInitializedInConstructor() {
         final UnusedPrivateFieldCheck check = new UnusedPrivateFieldCheck();
@@ -569,6 +612,11 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies that the check clears its field usages in {@code beginTree}. A verify method is not
+     * used, as an input file cannot show state left over from a previous tree, so the field is
+     * checked through reflection.
+     */
     @Test
     public void testClearStateFieldUsages() {
         final UnusedPrivateFieldCheck check = new UnusedPrivateFieldCheck();
@@ -582,6 +630,11 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
                 .that(cleared).isEmpty();
     }
 
+    /**
+     * Verifies that the check clears its typed usages in {@code beginTree}. A verify method is not
+     * used, as an input file cannot show state left over from a previous tree, so the field is
+     * checked through reflection.
+     */
     @Test
     public void testClearStateFieldTypedUsages() {
         final UnusedPrivateFieldCheck check = new UnusedPrivateFieldCheck();
@@ -595,6 +648,11 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
                 .that(cleared).isEmpty();
     }
 
+    /**
+     * Verifies that the check clears its private fields by type in {@code beginTree}. A verify
+     * method is not used, as an input file cannot show state left over from a previous tree, so the
+     * field is checked through reflection.
+     */
     @Test
     public void testClearStatePrivateFieldsByType() {
         final UnusedPrivateFieldCheck check = new UnusedPrivateFieldCheck();

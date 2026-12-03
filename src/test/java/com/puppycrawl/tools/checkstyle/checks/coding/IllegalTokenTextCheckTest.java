@@ -142,6 +142,10 @@ public class IllegalTokenTextCheckTest extends AbstractModuleTestSupport {
                 getPath("InputIllegalTokenTextCheckCommentToken.java"), expected);
     }
 
+    /**
+     * Verifies that the format keeps the ignore case flag whatever the setter order. A verify
+     * method is not used, as the compiled pattern is read through reflection.
+     */
     @Test
     public void testOrderOfProperties() {
         // pure class must be used as configuration doesn't guarantee order of
@@ -158,6 +162,11 @@ public class IllegalTokenTextCheckTest extends AbstractModuleTestSupport {
             .isEqualTo("test");
     }
 
+    /**
+     * Verifies that the acceptable tokens are exactly the tokens with variable text. A verify
+     * method is not used, as this compares the token lists of the check and of {@code TokenTypes}
+     * directly.
+     */
     @Test
     public void testAcceptableTokensMakeSense() {
         final int expectedTokenTypesTotalNumber = 203;

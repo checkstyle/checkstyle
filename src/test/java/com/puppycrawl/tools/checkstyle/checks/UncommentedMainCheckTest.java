@@ -65,6 +65,10 @@ public class UncommentedMainCheckTest extends AbstractModuleTestSupport {
                 getPath("InputUncommentedMain6.java"), expected);
     }
 
+    /**
+     * Verifies the token arrays of the check directly. A verify method is not used, as an input
+     * file can only show the tokens that produce violations, not the full lists the check declares.
+     */
     @Test
     public void testTokens() {
         final UncommentedMainCheck check = new UncommentedMainCheck();
@@ -152,6 +156,10 @@ public class UncommentedMainCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Verifies that the check rejects a token it does not subscribe to. A verify method is not
+     * used, as a parsed file never passes such a token to the check.
+     */
     @Test
     public void testIllegalStateException() {
         final UncommentedMainCheck check = new UncommentedMainCheck();
