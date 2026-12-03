@@ -1104,6 +1104,7 @@ prefercodeorsnippetjavadocinlinetag
 preferliteraljavadocinlinetag
 prefs
 PRESIZE
+preslavmihaylov
 prettyprint
 printf
 println
@@ -1403,6 +1404,7 @@ tmp
 tngtech
 toc
 todo
+todocheck
 todocomment
 tokenization
 tokenizer
