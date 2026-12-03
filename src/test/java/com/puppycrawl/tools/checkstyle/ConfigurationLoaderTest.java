@@ -25,6 +25,7 @@ import static org.mockito.Mockito.mockConstruction;
 import static org.mockito.Mockito.when;
 
 import java.io.File;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -477,6 +478,44 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
         atts.setProperty("tabWidth", "4");
 
         verifyConfigNode(config, "Checker", 0, atts);
+    }
+
+    /**
+     * A configuration whose DTD is referenced by a network system id fails to load when
+     * external DTD load is disabled.
+     *
+     * <p>A verify method is not used, as this test checks configuration loading, which fails
+     * before any Checkstyle input file could be verified.</p>
+     */
+    @Test
+    public void testNetworkDtdIsNotLoadedByDefault() {
+        final CheckstyleException exc = getExpectedThrowable(CheckstyleException.class, () -> {
+            loadConfiguration("InputConfigurationLoaderNetworkDoctype.xml");
+        }, "DTD must not be retrieved over the network by default");
+        assertWithMessage("Invalid exception message")
+            .that(exc.getCause().getMessage())
+            .isEqualTo("Loading of external DTD 'http://127.0.0.1:1/configuration_1_3.dtd'"
+                + " is not allowed, only local files are permitted unless system property"
+                + " 'checkstyle.enableExternalDtdLoad' is set to true");
+    }
+
+    /**
+     * A configuration whose DTD is referenced by a network system id makes the parser
+     * connect to that host when external DTD load is enabled.
+     *
+     * <p>A verify method is not used, as this test checks configuration loading, which fails
+     * before any Checkstyle input file could be verified.</p>
+     */
+    @Test
+    @SetSystemProperty(key = XmlLoader.LoadExternalDtdFeatureProvider.ENABLE_EXTERNAL_DTD_LOAD,
+        value = "true")
+    public void testNetworkDtdIsRequestedWhenExternalDtdLoadEnabled() {
+        final CheckstyleException exc = getExpectedThrowable(CheckstyleException.class, () -> {
+            loadConfiguration("InputConfigurationLoaderNetworkDoctype.xml");
+        }, "DTD must be requested from the network when enabled");
+        assertWithMessage("Parser must try to connect to the DTD host")
+            .that(exc.getCause())
+            .isInstanceOf(IOException.class);
     }
 
     @Test
