@@ -27,6 +27,7 @@ public record InputInvalidJavadocPositionRecord(String containerPath, String... 
   /** Some javadoc. **/
   record Example(int num, String data) {
 
+    // violation 3 lines below 'Block comment end must be on new line.'
     /**
      * Some javadoc.
      **/
@@ -42,6 +43,7 @@ public record InputInvalidJavadocPositionRecord(String containerPath, String... 
     /**
      * Some javadoc.
      **/
+    // violation above 'Block comment end must be on new line.'
     @Override
     /** Some javadoc. **/
     public int hashCode() {
