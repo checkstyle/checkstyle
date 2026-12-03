@@ -37,6 +37,10 @@ public class BeforeExecutionExclusionFileFilterTest extends AbstractModuleTestSu
         return "com/puppycrawl/tools/checkstyle/filefilters/beforeexecutionexclusionfilefilter";
     }
 
+    /**
+     * Verifies that a file name not matching the pattern is accepted. A verify method is not used,
+     * as the filter is called directly with a file name.
+     */
     @Test
     public void testAccept() {
         final String fileName = "BAD";
@@ -48,6 +52,10 @@ public class BeforeExecutionExclusionFileFilterTest extends AbstractModuleTestSu
                 .isTrue();
     }
 
+    /**
+     * Verifies that every file is accepted without a pattern. A verify method is not used, as the
+     * filter is called directly with a file name.
+     */
     @Test
     public void testAcceptOnNullFile() {
         final String fileName = null;
@@ -59,6 +67,10 @@ public class BeforeExecutionExclusionFileFilterTest extends AbstractModuleTestSu
                 .isTrue();
     }
 
+    /**
+     * Verifies that a file name matching the pattern is rejected. A verify method is not used, as
+     * the filter is called directly with a file name.
+     */
     @Test
     public void testReject() {
         final String fileName = "Test";

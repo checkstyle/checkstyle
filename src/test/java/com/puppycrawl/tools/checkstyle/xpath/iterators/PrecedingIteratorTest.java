@@ -28,6 +28,10 @@ import net.sf.saxon.om.NodeInfo;
 
 public class PrecedingIteratorTest {
 
+    /**
+     * Verifies the order of the preceding nodes. A verify method is not used, as the iterator is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testPrecedingNodes() {
         final NodeInfo startNode = findNode("SLIST");
@@ -69,6 +73,10 @@ public class PrecedingIteratorTest {
         }
     }
 
+    /**
+     * Verifies that the root returns no preceding node. A verify method is not used, as the
+     * iterator is used directly and no check runs over a file.
+     */
     @Test
     public void testNoParent() {
         final NodeInfo startNode = findNode("ROOT");
@@ -80,6 +88,10 @@ public class PrecedingIteratorTest {
         }
     }
 
+    /**
+     * Verifies that preceding descendants come in reverse document order. A verify method is not
+     * used, as the iterator is used directly and no check runs over a file.
+     */
     @Test
     public void testReverseOrderOfDescendants() {
         final NodeInfo startNode = findNode("RCURLY");
@@ -121,6 +133,10 @@ public class PrecedingIteratorTest {
         }
     }
 
+    /**
+     * Verifies the preceding nodes of a node without preceding siblings. A verify method is not
+     * used, as the iterator is used directly and no check runs over a file.
+     */
     @Test
     public void testNoSibling() {
         final NodeInfo startNode = findNode("ANNOTATIONS");

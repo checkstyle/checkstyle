@@ -88,6 +88,12 @@ public class XdocsExampleFileTest {
         "checks/imports/importcontrol/"
     );
 
+    /**
+     * Verifies that every check property is used in an xdoc example. A verify method is not used,
+     * as this validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllCheckPropertiesAreUsedInXdocsExamples() throws Exception {
         final Map<String, Set<String>> usedPropertiesByCheck =
@@ -120,6 +126,12 @@ public class XdocsExampleFileTest {
         }
     }
 
+    /**
+     * Verifies that every example file has a test method. A verify method is not used, as this
+     * validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllExampleFilesHaveCorrespondingTestMethods() throws Exception {
         final Path examplesResources = Path.of("src/xdocs-examples/resources");
@@ -148,6 +160,13 @@ public class XdocsExampleFileTest {
         }
     }
 
+    /**
+     * Verifies that every example file is referenced from an xdoc page. A verify method is not
+     * used, as this validates project files or modules rather than the violations of one input
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllExampleFilesAreReferencedInXdocs() throws Exception {
         final Set<String> referencedPaths = collectReferencedExamplePaths();
@@ -189,6 +208,12 @@ public class XdocsExampleFileTest {
         }
     }
 
+    /**
+     * Verifies that the examples of each module differ in behavior. A verify method is not used, as
+     * this validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllModuleExamplesAreBehaviorallyUnique() throws Exception {
         final Path examplesTestRoot = Path.of(

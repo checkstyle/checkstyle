@@ -28,6 +28,10 @@ import org.junit.jupiter.api.Test;
  */
 public class TestInputViolationTest {
 
+    /**
+     * Verifies the regular expression built for a violation without a message. A verify method is
+     * not used, as this tests the test framework itself and no check runs over a file.
+     */
     @Test
     public void testToRegexNullMessage() {
         final TestInputViolation violation = new TestInputViolation(10, null);
@@ -36,6 +40,10 @@ public class TestInputViolationTest {
                 .isEqualTo("10:(?:\\d+:)?\\s.*");
     }
 
+    /**
+     * Verifies the regular expression built for a plain violation message. A verify method is not
+     * used, as this tests the test framework itself and no check runs over a file.
+     */
     @Test
     public void testToRegexNoSpecialCharacters() {
         final TestInputViolation violation = new TestInputViolation(5, "simple message");
@@ -44,6 +52,10 @@ public class TestInputViolationTest {
                 .isEqualTo("5:(?:\\d+:)?\\s.*simple message.*");
     }
 
+    /**
+     * Verifies that special characters outside quoted blocks are escaped. A verify method is not
+     * used, as this tests the test framework itself and no check runs over a file.
+     */
     @Test
     public void testToRegexWithSpecialCharactersOutsideQuotes() {
         final TestInputViolation violation = new TestInputViolation(12,
@@ -53,6 +65,10 @@ public class TestInputViolationTest {
                 .isEqualTo("12:(?:\\d+:)?\\s.*message \\(with\\) \\{special} \\[brackets\\].*");
     }
 
+    /**
+     * Verifies that special characters inside a quoted block are kept as they are. A verify method
+     * is not used, as this tests the test framework itself and no check runs over a file.
+     */
     @Test
     public void testToRegexWithQuotedSpecialCharacters() {
         final TestInputViolation violation = new TestInputViolation(1, "\\Q^[a-z][a-zA-Z0-9]*$\\E");
@@ -61,6 +77,10 @@ public class TestInputViolationTest {
                 .isEqualTo("1:(?:\\d+:)?\\s.*\\Q^[a-z][a-zA-Z0-9]*$\\E.*");
     }
 
+    /**
+     * Verifies the regular expression built for a message with several quoted blocks. A verify
+     * method is not used, as this tests the test framework itself and no check runs over a file.
+     */
     @Test
     public void testToRegexWithMultipleQuotedBlocks() {
         final TestInputViolation violation = new TestInputViolation(2,
@@ -72,6 +92,10 @@ public class TestInputViolationTest {
                         + "\\(parenthesis\\).*");
     }
 
+    /**
+     * Verifies the regular expression built for unmatched quote markers. A verify method is not
+     * used, as this tests the test framework itself and no check runs over a file.
+     */
     @Test
     public void testToRegexWithUnmatchedQuotes() {
         final TestInputViolation violation1 = new TestInputViolation(3, "unmatched \\Q^[a-z][A-Z]");
