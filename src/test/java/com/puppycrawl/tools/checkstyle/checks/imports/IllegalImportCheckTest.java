@@ -34,6 +34,10 @@ public class IllegalImportCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/checks/imports/illegalimport";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final IllegalImportCheck checkObj = new IllegalImportCheck();
@@ -77,6 +81,11 @@ public class IllegalImportCheckTest extends AbstractModuleTestSupport {
                 getNonCompilablePath("InputIllegalImportDefault.java"), expected);
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final IllegalImportCheck testCheckObject =
