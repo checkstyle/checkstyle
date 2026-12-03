@@ -79,6 +79,10 @@ public class ClassFanOutComplexityCheckTest extends AbstractModuleTestSupport {
                 getPath("InputClassFanOutComplexityExcludedPackagesCommonPackage.java"), expected);
     }
 
+    /**
+     * Verifies that an excluded package ending with a dot fails the configuration. A verify method
+     * is not used, as the checker cannot be created for any file.
+     */
     @Test
     public void testExcludedPackagesCommonPackagesWithEndingDot() {
         final DefaultConfiguration checkConfig =
@@ -129,6 +133,11 @@ public class ClassFanOutComplexityCheckTest extends AbstractModuleTestSupport {
                 getPath("InputClassFanOutComplexity2.java"), expected);
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final ClassFanOutComplexityCheck classFanOutComplexityCheckObj =

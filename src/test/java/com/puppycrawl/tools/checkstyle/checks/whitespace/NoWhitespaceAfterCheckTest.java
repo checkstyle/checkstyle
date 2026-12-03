@@ -275,6 +275,10 @@ public class NoWhitespaceAfterCheckTest extends AbstractModuleTestSupport {
                 getPath("InputNoWhitespaceAfterTestArrayDeclarator.java"), expected);
     }
 
+    /**
+     * Verifies that the check fails on a token in an unexpected position. A verify method is not
+     * used, as a parsed file never produces this tree.
+     */
     @Test
     public void testVisitTokenSwitchReflection() {
         // unexpected parent for ARRAY_DECLARATOR token

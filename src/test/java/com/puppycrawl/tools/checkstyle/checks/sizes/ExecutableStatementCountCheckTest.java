@@ -43,6 +43,11 @@ public class ExecutableStatementCountCheckTest
         return "com/puppycrawl/tools/checkstyle/checks/sizes/executablestatementcount";
     }
 
+    /**
+     * Verifies that the check resets its state in {@code beginTree}. A verify method is not used,
+     * as an input file cannot show state left over from a previous tree, so the fields are checked
+     * through reflection.
+     */
     @SuppressWarnings("unchecked")
     @Test
     public void testStatefulFieldsClearedOnBeginTree() {
@@ -126,6 +131,10 @@ public class ExecutableStatementCountCheckTest
                 getPath("InputExecutableStatementCountInstanceInit.java"), expected);
     }
 
+    /**
+     * Verifies that the check rejects a token it does not subscribe to. A verify method is not
+     * used, as a parsed file never passes such a token to the check.
+     */
     @Test
     public void testVisitTokenWithWrongTokenType() {
         final ExecutableStatementCountCheck checkObj =
@@ -141,6 +150,10 @@ public class ExecutableStatementCountCheckTest
             .isEqualTo("ENUM[0x-1]");
     }
 
+    /**
+     * Verifies that the check rejects a token it does not subscribe to. A verify method is not
+     * used, as a parsed file never passes such a token to the check.
+     */
     @Test
     public void testLeaveTokenWithWrongTokenType() {
         final ExecutableStatementCountCheck checkObj =

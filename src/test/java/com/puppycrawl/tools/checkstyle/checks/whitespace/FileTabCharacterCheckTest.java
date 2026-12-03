@@ -153,6 +153,13 @@ public class FileTabCharacterCheckTest extends AbstractModuleTestSupport {
                 getPath("InputFileTabCharacterExtensionsCompoundMismatch.txt"), expected);
     }
 
+    /**
+     * Verifies that a failed extensions setter does not hide a later null extension. A verify
+     * method is not used, as the failure happens inside {@code process}, which a verify method
+     * reports only as a crash.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFileExtensionsAfterFailedSetter() throws Exception {
         final FileTabCharacterCheck check = new FileTabCharacterCheck();
