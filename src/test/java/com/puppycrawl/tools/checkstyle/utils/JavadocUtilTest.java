@@ -286,6 +286,12 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the class is a utility class with only a private constructor. A verify method
+     * is not used, as the constructor is checked through reflection and no file is processed.
+     *
+     * @throws ReflectiveOperationException if an error occurs
+     */
     @Test
     public void testIsProperUtilsClass() throws ReflectiveOperationException {
         assertWithMessage("Constructor is not private")

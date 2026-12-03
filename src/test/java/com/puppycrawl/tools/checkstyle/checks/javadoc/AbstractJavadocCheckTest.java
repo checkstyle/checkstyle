@@ -287,6 +287,10 @@ public class AbstractJavadocCheckTest extends AbstractModuleTestSupport {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the token arrays of the check directly. A verify method is not used, as an input
+     * file can only show the tokens that produce violations, not the full lists the check declares.
+     */
     @Test
     public void testTokens() {
         final int[] defaultJavadocTokens = {JavadocCommentsTokenTypes.JAVADOC_CONTENT};
@@ -322,6 +326,11 @@ public class AbstractJavadocCheckTest extends AbstractModuleTestSupport {
             .isNotEqualTo(defaultJavadocTokens);
     }
 
+    /**
+     * Verifies that a configured javadoc token taken from the default tokens is accepted by
+     * {@code init}. A verify method is not used, as {@code init} is called directly on an anonymous
+     * check.
+     */
     @Test
     public void testTokensFail() {
         final int[] defaultJavadocTokens = {JavadocCommentsTokenTypes.JAVADOC_CONTENT,
@@ -369,6 +378,10 @@ public class AbstractJavadocCheckTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParser(getPath("InputAbstractJavadocTokensPass.java"), expected);
     }
 
+    /**
+     * Verifies that a required javadoc token missing from the default tokens fails the run. A
+     * verify method is not used, as the check fails on setup instead of reporting violations.
+     */
     @Test
     public void testRequiredTokenIsNotInDefaultTokens() {
         final DefaultConfiguration checkConfig =

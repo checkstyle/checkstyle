@@ -29,6 +29,12 @@ import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 
 public class InlineTagUtilTest {
 
+    /**
+     * Verifies that the class is a utility class with only a private constructor. A verify method
+     * is not used, as the constructor is checked through reflection and no file is processed.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testHasPrivateConstructor() throws Exception {
         assertWithMessage("Constructor is not private")
@@ -36,6 +42,10 @@ public class InlineTagUtilTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies that inline tags are extracted with their positions. A verify method is not used, as
+     * the utility method is called directly on comment text and no check runs over a file.
+     */
     @Test
     public void testExtractInlineTags() {
         final String[] text = {
@@ -56,6 +66,10 @@ public class InlineTagUtilTest {
         assertTag(tags.get(3), "link", "Class link text", 4, 4);
     }
 
+    /**
+     * Verifies that a link tag spanning lines is extracted as one tag. A verify method is not used,
+     * as the utility method is called directly on comment text and no check runs over a file.
+     */
     @Test
     public void testMultiLineLinkTag() {
         final String[] text = {
@@ -72,6 +86,10 @@ public class InlineTagUtilTest {
         assertTag(tags.getFirst(), "link", "foo bar baz", 2, 4);
     }
 
+    /**
+     * Verifies that whitespace inside an inline tag is collapsed. A verify method is not used, as
+     * the utility method is called directly on comment text and no check runs over a file.
+     */
     @Test
     public void testCollapseWhitespace() {
         final String[] text = {
@@ -87,6 +105,10 @@ public class InlineTagUtilTest {
         assertTag(tags.getFirst(), "code", "foo bar baz", 2, 4);
     }
 
+    /**
+     * Verifies that an inline tag is extracted from a single line. A verify method is not used, as
+     * the utility method is called directly on comment text and no check runs over a file.
+     */
     @Test
     public void extractInlineTags() {
         final String[] source = {
@@ -103,6 +125,10 @@ public class InlineTagUtilTest {
         assertTag(tag, "link", "foo", 1, 3);
     }
 
+    /**
+     * Verifies that a line containing a line feed is rejected. A verify method is not used, as the
+     * utility method is called directly on comment text and no check runs over a file.
+     */
     @Test
     public void testBadInputExtractInlineTagsLineFeed() {
         final IllegalArgumentException exc =
@@ -115,6 +141,10 @@ public class InlineTagUtilTest {
                 .contains("newline");
     }
 
+    /**
+     * Verifies that a line containing a carriage return is rejected. A verify method is not used,
+     * as the utility method is called directly on comment text and no check runs over a file.
+     */
     @Test
     public void testBadInputExtractInlineTagsCarriageReturn() {
         final IllegalArgumentException exc =
