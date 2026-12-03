@@ -19,7 +19,7 @@
 
 package com.puppycrawl.tools.checkstyle.checks.indentation;
 
-import org.jspecify.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;

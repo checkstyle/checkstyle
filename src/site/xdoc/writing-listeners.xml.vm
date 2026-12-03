@@ -140,13 +140,13 @@ public class VerboseListener
     mCloseOut = true;
   }
 
-  public void auditStarted(AuditEvent aEvent)
+  public void auditStarted(AuditEvent aEvt)
   {
     mTotalErrors = 0;
     mWriter.println("Audit started.");
   }
 
-  public void auditFinished(AuditEvent aEvent)
+  public void auditFinished(AuditEvent aEvt)
   {
     mWriter.println("Audit finished. Total errors: " + mTotalErrors);
     mWriter.flush();
@@ -155,45 +155,45 @@ public class VerboseListener
     }
   }
 
-  public void fileStarted(AuditEvent aEvent)
+  public void fileStarted(AuditEvent aEvt)
   {
     mErrors = 0;
     mWriter.println(
-        "Started checking file '" + aEvent.getFileName() + "'.");
+        "Started checking file '" + aEvt.getFileName() + "'.");
   }
 
-  public void fileFinished(AuditEvent aEvent)
+  public void fileFinished(AuditEvent aEvt)
   {
-    mWriter.println("Finished checking file '" + aEvent.getFileName()
+    mWriter.println("Finished checking file '" + aEvt.getFileName()
         + "'. Errors: " + mErrors);
   }
 
-  public void addError(AuditEvent aEvent)
+  public void addError(AuditEvent aEvt)
   {
-    printEvent(aEvent);
-    if (SeverityLevel.ERROR.equals(aEvent.getSeverityLevel())) {
+    printEvent(aEvt);
+    if (SeverityLevel.ERROR.equals(aEvt.getSeverityLevel())) {
       mErrors++;
       mTotalErrors++;
     }
   }
 
-  public void addException(AuditEvent aEvent, Throwable aThrowable)
+  public void addException(AuditEvent aEvt, Throwable aThrowable)
   {
-    printEvent(aEvent);
+    printEvent(aEvt);
     aThrowable.printStackTrace(System.out);
     mErrors++;
     mTotalErrors++;
   }
 
-  private void printEvent(AuditEvent aEvent)
+  private void printEvent(AuditEvent aEvt)
   {
     mWriter.println("Logging error -"
-        + " file: '" + aEvent.getFileName() + "'"
-        + " line: " + aEvent.getLine()
-        + " column: " + aEvent.getColumn()
-        + " severity: " + aEvent.getSeverityLevel()
-        + " message: " + aEvent.getMessage()
-        + " source: " + aEvent.getSourceName());
+        + " file: '" + aEvt.getFileName() + "'"
+        + " line: " + aEvt.getLine()
+        + " column: " + aEvt.getColumn()
+        + " severity: " + aEvt.getSeverityLevel()
+        + " message: " + aEvt.getMessage()
+        + " source: " + aEvt.getSourceName());
   }
 }
       </code></pre></div>

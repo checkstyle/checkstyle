@@ -19,7 +19,7 @@
 
 package com.puppycrawl.tools.checkstyle.checks.blocks;
 
-import org.jspecify.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
@@ -363,7 +363,8 @@ public class GoogleRightCurlyCheck extends AbstractCheck {
      * @param node ast token
      * @return the next sibling token, or {@code null} if none exists
      */
-    private static @Nullable DetailAST getNextToken(DetailAST node) {
+    @Nullable
+    private static DetailAST getNextToken(DetailAST node) {
         DetailAST current = node;
         DetailAST nextToken = null;
         while (current != null && nextToken == null) {

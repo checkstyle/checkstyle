@@ -60,10 +60,10 @@ public class MainFrameModel {
         /**
          * Provides description.
          *
-         * @param description description
+         * @param descr description
          */
-        ParseMode(String description) {
-            this.description = description;
+        ParseMode(String descr) {
+            description = descr;
         }
 
         @Override

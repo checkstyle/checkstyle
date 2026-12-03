@@ -8,6 +8,6 @@
   <subpackage name="someImports">
     <disallow class="java.util.Date"/>
     <disallow class="java.util.List"/>
-    <disallow pkg="javax.xml"/>
+    <disallow pkg="sun"/>
   </subpackage>
 </import-control>

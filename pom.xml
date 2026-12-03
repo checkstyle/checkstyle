@@ -12,7 +12,7 @@
 
   <groupId>com.puppycrawl.tools</groupId>
   <artifactId>checkstyle</artifactId>
-  <version>14.6.0-SNAPSHOT</version>
+  <version>14.5.0-SNAPSHOT</version>
   <packaging>jar</packaging>
 
   <name>checkstyle</name>
@@ -198,7 +198,7 @@
   </issueManagement>
 
   <properties>
-    <project.build.outputTimestamp>2026-12-02T16:38:09Z</project.build.outputTimestamp>
+    <project.build.outputTimestamp>2026-11-06T05:26:46Z</project.build.outputTimestamp>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <surefire.options />
     <projectVersion>${project.version}</projectVersion>
@@ -206,7 +206,7 @@
     <site.plugin.version>3.22.0</site.plugin.version>
     <spotbugs.plugin.version>4.10.5.0</spotbugs.plugin.version>
     <pmd.plugin.version>3.28.0</pmd.plugin.version>
-    <pmd.version>7.30.0</pmd.version>
+    <pmd.version>7.29.0</pmd.version>
     <jacoco.plugin.version>0.8.16</jacoco.plugin.version>
     <mockito.version>5.2.0</mockito.version>
     <slf4j.version>2.0.20</slf4j.version>
@@ -235,8 +235,7 @@
     <forbiddenapis.version>3.11</forbiddenapis.version>
     <json-schema-validator.version>1.2.0</json-schema-validator.version>
     <checkerframework.version>4.4.0</checkerframework.version>
-    <jspecify.version>1.0.1</jspecify.version>
-    <error-prone.version>2.53.0</error-prone.version>
+    <error-prone.version>2.52.0</error-prone.version>
     <error-prone-support.version>0.30.0</error-prone-support.version>
     <error-prone.configuration-args>
       -Xep:AmbiguousJsonCreator:ERROR
@@ -388,11 +387,6 @@
       </exclusions>
     </dependency>
     <dependency>
-      <groupId>org.jspecify</groupId>
-      <artifactId>jspecify</artifactId>
-      <version>${jspecify.version}</version>
-    </dependency>
-    <dependency>
       <groupId>org.apache.ant</groupId>
       <artifactId>ant</artifactId>
       <version>1.10.18</version>
@@ -402,21 +396,9 @@
       <groupId>org.reflections</groupId>
       <artifactId>reflections</artifactId>
       <version>0.10.2</version>
-      <exclusions>
-        <exclusion>
-          <groupId>com.google.code.findbugs</groupId>
-          <artifactId>jsr305</artifactId>
-        </exclusion>
-      </exclusions>
     </dependency>
 
     <!-- test scope stuff -->
-    <dependency>
-      <groupId>com.google.code.findbugs</groupId>
-      <artifactId>jsr305</artifactId>
-      <version>3.0.2</version>
-      <scope>test</scope>
-    </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter-api</artifactId>
@@ -561,7 +543,7 @@
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
           <artifactId>exec-maven-plugin</artifactId>
-          <version>3.8.0</version>
+          <version>3.7.0</version>
         </plugin>
         <plugin>
           <groupId>org.codehaus.mojo</groupId>
@@ -641,7 +623,7 @@
         <plugin>
           <groupId>com.diffplug.spotless</groupId>
           <artifactId>spotless-maven-plugin</artifactId>
-          <version>3.12.0</version>
+          <version>3.11.0</version>
           <configuration>
             <java>
               <includes>
@@ -1773,7 +1755,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>build-helper-maven-plugin</artifactId>
-        <version>3.9.0</version>
+        <version>3.8.0</version>
         <executions>
           <execution>
             <id>add-source</id>
@@ -2036,7 +2018,7 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>xml-maven-plugin</artifactId>
-        <version>1.4.1</version>
+        <version>1.4.0</version>
         <executions>
           <execution>
             <goals>
@@ -2083,7 +2065,6 @@
               <dir>config</dir>
               <excludes>
                 <exclude>archunit-store/**</exclude>
-                <exclude>check-unused-test-inputs-ignore.txt</exclude>
                 <exclude>checker-framework-suppressions/**</exclude>
                 <exclude>codenarc-rules.groovy.txt</exclude>
                 <exclude>google-java-format/**</exclude>
@@ -2441,13 +2422,13 @@
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>jdepend-maven-plugin</artifactId>
-        <version>2.3.0</version>
+        <version>2.2.1</version>
       </plugin>
 
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
         <artifactId>taglist-maven-plugin</artifactId>
-        <version>3.3.1</version>
+        <version>3.3.0</version>
         <configuration>
           <excludes>**/*/checks/TodoCommentCheck.java</excludes>
           <tagListOptions>

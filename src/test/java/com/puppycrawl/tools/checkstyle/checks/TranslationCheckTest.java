@@ -65,23 +65,35 @@ public class TranslationCheckTest extends AbstractXmlTestSupport {
 
     @Test
     public void testTranslation() throws Exception {
+        final Configuration checkConfig = createModuleConfig(TranslationCheck.class);
         final String[] expected = {
             "1: " + getCheckMessage(MSG_KEY, "only.english"),
         };
-        verifyWithInlineConfigParser(
-            getPath("messages_keys_de.properties"),
-            getPath("messages_keys.properties"),
+        final File[] propertyFiles = {
+            new File(getPath("messages_test_de.properties")),
+            new File(getPath("messages_test.properties")),
+        };
+        verify(
+            createChecker(checkConfig),
+            propertyFiles,
+            getPath("messages_test_de.properties"),
             expected);
     }
 
     @Test
     public void testKeyWithLineBreaks() throws Exception {
+        final Configuration checkConfig = createModuleConfig(TranslationCheck.class);
         final String[] expected = {
             "1: " + getCheckMessage(MSG_KEY, "key\\nice\\nice"),
         };
-        verifyWithInlineConfigParser(
+        final File[] propertyFiles = {
+            new File(getPath("messages_linebreak_de.properties")),
+            new File(getPath("messages_linebreak.properties")),
+        };
+        verify(
+            createChecker(checkConfig),
+            propertyFiles,
             getPath("messages_linebreak_de.properties"),
-            getPath("messages_linebreak.properties"),
             expected);
     }
 

@@ -58,8 +58,9 @@ import com.puppycrawl.tools.checkstyle.utils.AnnotationUtil;
  * }
  *
  * @since 3.1
- * @noinspection NonFinalUtilityClass, UtilityClassWithoutPrivateConstructor,
+ * @noinspection EmptyClass, NonFinalUtilityClass, UtilityClassWithoutPrivateConstructor,
  *      NewExceptionWithoutArguments
+ * @noinspectionreason EmptyClass - until IDEA-394242
  * @noinspectionreason NonFinalUtilityClass - until IDEA-394413
  * @noinspectionreason UtilityClassWithoutPrivateConstructor - until IDEA-394416
  * @noinspectionreason NewExceptionWithoutArguments - until IDEA-394415

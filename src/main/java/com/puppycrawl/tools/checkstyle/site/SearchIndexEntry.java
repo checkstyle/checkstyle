@@ -19,7 +19,7 @@
 
 package com.puppycrawl.tools.checkstyle.site;
 
-import org.jspecify.annotations.Nullable;
+import javax.annotation.Nullable;
 
 /**
  * Represents a single entry in the client-side search index.
