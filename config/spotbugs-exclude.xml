@@ -1182,12 +1182,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.modifier.ModifierOrderCheck"/>
-        <Or>
-          <Method name="isAnnotationOnType"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.modifier.RedundantModifierCheck"/>
         <Or>
           <Method name="checkEnumConstructorModifiers"/>
