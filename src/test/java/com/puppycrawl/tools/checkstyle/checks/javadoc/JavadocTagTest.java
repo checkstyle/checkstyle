@@ -29,6 +29,10 @@ import com.puppycrawl.tools.checkstyle.checks.javadoc.utils.TagInfo;
 
 public class JavadocTagTest {
 
+    /**
+     * Verifies the {@code toString} output of the class directly. A verify method is not used, as
+     * no check runs over a file in this test.
+     */
     @Test
     public void testToString() {
         final JavadocTag javadocTag = new JavadocTag(0, 1, "author", "firstArg");
@@ -40,6 +44,10 @@ public class JavadocTagTest {
             .isEqualTo("JavadocTag[tag='author' lineNo=0, columnNo=1, firstArg='firstArg']");
     }
 
+    /**
+     * Verifies which tags can reference imports. A verify method is not used, as the tags are
+     * created directly and no check runs over a file.
+     */
     @Test
     public void testJavadocTagReferenceImports() {
         assertThat(new JavadocTag(0, 0, "see", null).canReferenceImports()).isTrue();
@@ -50,12 +58,20 @@ public class JavadocTagTest {
         assertThat(new JavadocTag(0, 0, "exception", null).canReferenceImports()).isTrue();
     }
 
+    /**
+     * Verifies that the {@code @author} tag cannot reference imports. A verify method is not used,
+     * as the tag is created directly and no check runs over a file.
+     */
     @Test
     public void testJavadocTagReferenceImportsInvalid() {
         assertThat(new JavadocTag(0, 0, "author", null).canReferenceImports())
                 .isFalse();
     }
 
+    /**
+     * Verifies which tags are reported as inline tags. A verify method is not used, as the tags are
+     * created directly and no check runs over a file.
+     */
     @Test
     public void testJavadocTagIsInlineTag() {
         assertThat(new JavadocTag(0, 0, "link", null).isInlineTag()).isTrue();
@@ -64,6 +80,10 @@ public class JavadocTagTest {
 
     }
 
+    /**
+     * Verifies the legacy getters and the accessors of {@code InvalidJavadocTag}. A verify method
+     * is not used, as the tag is created directly and no check runs over a file.
+     */
     @Test
     public void testInvalidJavadocTagLegacyGetters() {
         final InvalidJavadocTag tag = new InvalidJavadocTag(1, 2, "test");
@@ -87,6 +107,10 @@ public class JavadocTagTest {
             .isEqualTo("test");
     }
 
+    /**
+     * Verifies the legacy getters and the accessors of {@code TagInfo}. A verify method is not
+     * used, as the tag info is created directly and no check runs over a file.
+     */
     @Test
     public void testTagInfoLegacyGetters() {
         final LineColumn position = new LineColumn(1, 2);

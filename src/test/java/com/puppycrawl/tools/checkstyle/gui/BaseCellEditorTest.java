@@ -28,6 +28,10 @@ import org.junit.jupiter.api.Test;
 
 public class BaseCellEditorTest {
 
+    /**
+     * Verifies that the base cell editor holds no value. A verify method is not used, as this GUI
+     * class is tested directly and no check runs over a file.
+     */
     @Test
     public void testToString() {
 
