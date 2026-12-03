@@ -278,16 +278,22 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
 
     @Test
     public void testXpathSuppression() throws Exception {
-        for (int test = 1; test <= 6; test++) {
-            final String pattern = "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$";
-            final String[] expected = {
-                "19:29: " + getCheckMessage(ConstantNameCheck.class, MSG_INVALID_PATTERN,
-                        "different_name_than_suppression", pattern),
-            };
-            final String[] suppressed = CommonUtil.EMPTY_STRING_ARRAY;
-            final String path = "InputSuppressionFilter" + test + ".java";
-            verifyFilterWithInlineConfigParser(getPath(path),
-                    expected, suppressed);
+        final String[] inputFiles = {
+            "InputSuppressionFilter1.java",
+            "InputSuppressionFilter2.java",
+            "InputSuppressionFilter3.java",
+            "InputSuppressionFilter4.java",
+            "InputSuppressionFilter5.java",
+            "InputSuppressionFilter6.java",
+        };
+        final String pattern = "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$";
+        final String[] expected = {
+            "19:29: " + getCheckMessage(ConstantNameCheck.class, MSG_INVALID_PATTERN,
+                    "different_name_than_suppression", pattern),
+        };
+        final String[] suppressed = CommonUtil.EMPTY_STRING_ARRAY;
+        for (String inputFile : inputFiles) {
+            verifyFilterWithInlineConfigParser(getPath(inputFile), expected, suppressed);
         }
     }
 
