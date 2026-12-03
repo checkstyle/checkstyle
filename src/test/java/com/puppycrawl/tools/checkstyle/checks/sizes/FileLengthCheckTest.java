@@ -67,6 +67,10 @@ public class FileLengthCheckTest extends AbstractModuleTestSupport {
                 getPath("InputFileLength3.java"), expected);
     }
 
+    /**
+     * Verifies that a non-numeric max value fails the configuration. A verify method is not used,
+     * as the checker cannot be created for any file.
+     */
     @Test
     public void testArgs() {
         final DefaultConfiguration checkConfig =
@@ -93,6 +97,10 @@ public class FileLengthCheckTest extends AbstractModuleTestSupport {
                 getPath("InputFileLength4.java"), expected);
     }
 
+    /**
+     * Verifies how the file extensions setter normalizes and validates its values. A verify method
+     * is not used, as no file is processed in this test.
+     */
     @Test
     public void testExtensions() {
         final FileLengthCheck check = new FileLengthCheck();

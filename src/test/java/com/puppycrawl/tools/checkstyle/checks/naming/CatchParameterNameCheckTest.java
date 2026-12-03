@@ -35,6 +35,10 @@ public class CatchParameterNameCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/checks/naming/catchparametername";
     }
 
+    /**
+     * Verifies the token arrays of the check directly. A verify method is not used, as an input
+     * file can only show the tokens that produce violations, not the full lists the check declares.
+     */
     @Test
     public void testTokens() {
         final CatchParameterNameCheck catchParameterNameCheck = new CatchParameterNameCheck();

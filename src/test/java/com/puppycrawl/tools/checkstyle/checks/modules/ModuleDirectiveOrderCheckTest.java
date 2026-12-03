@@ -40,6 +40,10 @@ public class ModuleDirectiveOrderCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/checks/modules/moduledirectiveorder";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final ModuleDirectiveOrderCheck check = new ModuleDirectiveOrderCheck();
@@ -49,6 +53,11 @@ public class ModuleDirectiveOrderCheckTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final ModuleDirectiveOrderCheck check = new ModuleDirectiveOrderCheck();
@@ -207,6 +216,10 @@ public class ModuleDirectiveOrderCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Verifies that an unknown directive in the order is rejected by the setter. A verify method is
+     * not used, as the setter fails before any file could be processed.
+     */
     @Test
     public void testSetOrderInvalidValue() {
         final ModuleDirectiveOrderCheck check = new ModuleDirectiveOrderCheck();

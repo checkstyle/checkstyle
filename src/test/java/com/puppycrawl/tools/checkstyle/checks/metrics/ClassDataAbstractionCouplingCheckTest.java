@@ -40,6 +40,10 @@ public class ClassDataAbstractionCouplingCheckTest extends AbstractModuleTestSup
         return "com/puppycrawl/tools/checkstyle/checks/metrics/classdataabstractioncoupling";
     }
 
+    /**
+     * Verifies the token arrays of the check directly. A verify method is not used, as an input
+     * file can only show the tokens that produce violations, not the full lists the check declares.
+     */
     @Test
     public void testTokens() {
         final ClassDataAbstractionCouplingCheck check = new ClassDataAbstractionCouplingCheck();
@@ -96,6 +100,10 @@ public class ClassDataAbstractionCouplingCheckTest extends AbstractModuleTestSup
                 expected);
     }
 
+    /**
+     * Verifies that an excluded package ending with a dot fails the configuration. A verify method
+     * is not used, as the checker cannot be created for any file.
+     */
     @Test
     public void testExcludedPackageWithEndingDot() {
         final DefaultConfiguration checkConfig =
@@ -136,6 +144,10 @@ public class ClassDataAbstractionCouplingCheckTest extends AbstractModuleTestSup
                 getPath("InputClassDataAbstractionCoupling2.java"), expected);
     }
 
+    /**
+     * Verifies that the check rejects a token it does not subscribe to. A verify method is not
+     * used, as a parsed file never passes such a token to the check.
+     */
     @Test
     public void testWrongToken() {
         final ClassDataAbstractionCouplingCheck classDataAbstractionCouplingCheckObj =
