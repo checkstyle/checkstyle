@@ -72,6 +72,9 @@
   <suppress checks="RedundantModifier" files="/RequireThisCheck\.java$"/>
   <!-- Apart from complex logic, there is a nested class which contains many methods.  -->
   <suppress checks="MethodCount" files="/UnusedLocalVariableCheck.java"/>
+  <!-- Ternary branch handling needs many small methods for readability. -->
+  <suppress checks="MethodCount"
+            files="/src/main/java/com/puppycrawl/tools/checkstyle/checks/coding/FinalLocalVariableCheck.java"/>
   <!-- parse method needs catching Exceptions to print context of execution -->
   <suppress checks="IllegalCatch" files="/src/test/.*/InlineConfigParser\.java"/>
   <!-- exception maybe thrown while executing the static block -->
