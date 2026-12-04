@@ -6,7 +6,7 @@
 
 <suppressions>
   <suppress checks="PackageDeclarationCheck"
-    files="indentation/flexible-constructor-bodies/InputIndentationFlexibleConstructorBodies(Custom|Strict)?\\.java"/>
+    files="indentation/flexible-constructor-bodies/InputIndentationFlexibleConstructorBodies(Custom|Strict)?\.java"/>
 
   <!-- intentional problem for testing -->
   <suppress checks="PackageDeclaration"
