@@ -6,7 +6,7 @@
 
 <suppressions>
   <suppress checks="PackageDeclarationCheck"
-    files="avoidnoargumentsuperconstructorcall/flexible-constructor-bodies/InputAvoidNoArgumentSuperConstructorCallFlexibleConstructorBodies\\.java"/>
+    files="avoidnoargumentsuperconstructorcall/flexible-constructor-bodies/InputAvoidNoArgumentSuperConstructorCallFlexibleConstructorBodies\.java"/>
 
   <!-- intentional problem for testing -->
   <suppress checks="PackageDeclaration"
