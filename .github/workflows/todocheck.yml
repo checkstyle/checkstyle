@@ -1,0 +1,57 @@
+#####################################################################################
+# GitHub Action to check that TODO comments are linked to open issues.
+#
+# Workflow starts when:
+# 1) push on master branch
+# 2) pull request is opened or synchronized or reopened
+#
+#####################################################################################
+name: "Check TODO comments"
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    types: [ opened, synchronize, reopened, closed ]
+    branches: '*'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  VERSION: 0.6.1
+
+jobs:
+  todo-comments:
+    if: github.event.action != 'closed' && github.repository == 'checkstyle/checkstyle'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download checkstyle
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: robinraju/release-downloader@28fc21f50d76778e7023361aa1f863e717d3d56f  # v1
+        with:
+          repository: 'preslavmihaylov/todocheck'
+          tag: "v${{env.VERSION}}"
+          fileName: "todocheck-v${{env.VERSION}}-linux-x86_64"
+          out-file-path: '.ci-temp'
+
+      - uses: robinraju/release-downloader@28fc21f50d76778e7023361aa1f863e717d3d56f  # v1
+        with:
+          repository: 'preslavmihaylov/todocheck'
+          tag: "v${{env.VERSION}}"
+          fileName: "todocheck-v${{env.VERSION}}-linux-x86_64.sha256"
+          out-file-path: '.ci-temp'
+
+      - name: Run the check
+        env:
+          TODOCHECK_AUTH_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
+        run: |
+          cd .ci-temp
+          sha256sum --check "todocheck-v${{env.VERSION}}-linux-x86_64.sha256"
+          cd ..
+          chmod +x ".ci-temp/todocheck-v${{env.VERSION}}-linux-x86_64"
+          ./.ci/check-todo-comments.sh ".ci-temp/todocheck-v${{env.VERSION}}-linux-x86_64"

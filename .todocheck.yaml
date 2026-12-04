@@ -1,0 +1,22 @@
+# Configuration for checking that TODO comments are linked to open issues,
+# executed by the script in .ci in the "Check TODO comments" workflow.
+# Only TODO comments annotated with an open issue are allowed:
+#   // TODO 12345: description of the task
+origin: github.com/checkstyle/checkstyle
+issue_tracker: GITHUB
+auth:
+  type: none
+ignored:
+  # Test and documentation inputs contain TODO comments on purpose,
+  # they are test data for TodoCommentCheck and other checks.
+  - src/it/resources/
+  - src/it/resources-noncompilable/
+  - src/test/resources/
+  - src/test/resources-noncompilable/
+  - src/test/resources-with-javadoc-error/
+  - src/xdocs-examples/resources/
+  - src/xdocs-examples/resources-noncompilable/
+  # The check's own documentation has to mention TODO comments,
+  # same suppression as in config/suppressions.xml.
+  - src/main/java/com/puppycrawl/tools/checkstyle/checks/TodoCommentCheck.java
+  - target/
