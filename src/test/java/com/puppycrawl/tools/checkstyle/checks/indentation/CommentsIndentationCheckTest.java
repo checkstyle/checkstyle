@@ -274,6 +274,10 @@ public class CommentsIndentationCheckTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParser(getPath(testInputFile), expected);
     }
 
+    /**
+     * Verifies that the check rejects a token it does not subscribe to. A verify method is not
+     * used, as a parsed file never passes such a token to the check.
+     */
     @Test
     public void testVisitToken() {
         final CommentsIndentationCheck check = new CommentsIndentationCheck();

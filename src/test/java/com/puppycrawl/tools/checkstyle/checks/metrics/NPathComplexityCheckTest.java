@@ -159,6 +159,11 @@ public class NPathComplexityCheckTest extends AbstractModuleTestSupport {
                 getPath("InputNPathComplexityOverflow.java"), expected);
     }
 
+    /**
+     * Verifies that the check resets its state in {@code beginTree}. A verify method is not used,
+     * as an input file cannot show state left over from a previous tree, so the fields are checked
+     * through reflection.
+     */
     @SuppressWarnings("unchecked")
     @Test
     public void testStatefulFieldsClearedOnBeginTree1() {
@@ -185,6 +190,11 @@ public class NPathComplexityCheckTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the check resets its state in {@code beginTree}. A verify method is not used,
+     * as an input file cannot show state left over from a previous tree, so the fields are checked
+     * through reflection.
+     */
     @SuppressWarnings("unchecked")
     @Test
     public void testStatefulFieldsClearedOnBeginTree2() {
@@ -202,6 +212,13 @@ public class NPathComplexityCheckTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the check resets its state in {@code beginTree}. A verify method is not used,
+     * as an input file cannot show state left over from a previous tree, so the fields are checked
+     * through reflection.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testStatefulFieldsClearedOnBeginTree3() throws Exception {
         final NPathComplexityCheck check = new NPathComplexityCheck();
@@ -341,6 +358,11 @@ public class NPathComplexityCheckTest extends AbstractModuleTestSupport {
 
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final NPathComplexityCheck npathComplexityCheckObj = new NPathComplexityCheck();
@@ -374,6 +396,10 @@ public class NPathComplexityCheckTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final NPathComplexityCheck npathComplexityCheckObj = new NPathComplexityCheck();
@@ -407,6 +433,10 @@ public class NPathComplexityCheckTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies that visiting and leaving an unrelated token logs nothing. A verify method is not
+     * used, as the token is passed to the check directly.
+     */
     @Test
     public void testDefaultHooks() {
         final NPathComplexityCheck npathComplexityCheckObj = new NPathComplexityCheck();
@@ -454,6 +484,10 @@ public class NPathComplexityCheckTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the expression range handling on a hand-built tree. A verify method is not used, as
+     * the token order in this tree cannot come from a parsed file.
+     */
     @Test
     public void testVisitTokenBeforeExpressionRange() {
         // Create first ast
