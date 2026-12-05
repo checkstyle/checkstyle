@@ -53,10 +53,10 @@ public class InputTextBlockGoogleStyleFormattingAnnotations {
     )
     class Inner2 {}
 
+    // violation 4 lines below 'Opening quotes (""") of text-block must be on the new line'
+    // violation 3 lines below 'Each line of text in the text block must be indented'
     @Inner.Command(
             name = "Inner3",
-            // violation 2 lines below 'Opening quotes (""") of text-block must be on the new line'
-            // violation below 'Each line of text in the text block must be indented'
             description = """
                 Create a private key and print the associated address on the blockchain
                           """)
