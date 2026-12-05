@@ -572,13 +572,6 @@
          Temporary suppressions for JSpecify-triggered findFirstToken nullness findings. -->
     <Or>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.annotation.AnnotationOnSameLineCheck"/>
-        <Or>
-          <Method name="getAnnotationName"/>
-          <Method name="visitToken"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.annotation.AnnotationUseStyleCheck"/>
         <Or>
           <Method name="logCommaViolation"/>

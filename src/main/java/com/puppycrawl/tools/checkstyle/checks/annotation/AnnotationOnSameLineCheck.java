@@ -24,6 +24,7 @@ import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
@@ -93,7 +94,8 @@ public class AnnotationOnSameLineCheck extends AbstractCheck {
     public void visitToken(DetailAST ast) {
         DetailAST nodeWithAnnotations = ast;
         if (ast.getType() == TokenTypes.TYPECAST) {
-            nodeWithAnnotations = ast.findFirstToken(TokenTypes.TYPE);
+            nodeWithAnnotations =
+                    NullUtil.notNull(ast.findFirstToken(TokenTypes.TYPE));
         }
         DetailAST modifiersNode = nodeWithAnnotations.findFirstToken(TokenTypes.MODIFIERS);
         if (modifiersNode == null) {
@@ -122,7 +124,9 @@ public class AnnotationOnSameLineCheck extends AbstractCheck {
     private static String getAnnotationName(DetailAST annotation) {
         DetailAST identNode = annotation.findFirstToken(TokenTypes.IDENT);
         if (identNode == null) {
-            identNode = annotation.findFirstToken(TokenTypes.DOT).getLastChild();
+            final DetailAST dotNode =
+                    NullUtil.notNull(annotation.findFirstToken(TokenTypes.DOT));
+            identNode = NullUtil.notNull(dotNode.getLastChild());
         }
         return identNode.getText();
     }
