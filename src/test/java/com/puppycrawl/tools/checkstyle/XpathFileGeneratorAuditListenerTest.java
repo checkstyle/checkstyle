@@ -169,7 +169,7 @@ public class XpathFileGeneratorAuditListenerTest {
                     "https://checkstyle.org/dtds/suppressions_1_2_xpath.dtd">
                 <suppressions>
                   <suppress-xpath
-                       files="InputXpathFileGeneratorAuditListener.java"
+                       files="\\QInputXpathFileGeneratorAuditListener.java\\E"
                        checks="LeftCurlyCheck"
                        query="/COMPILATION_UNIT/CLASS_DEF[./IDENT\
                 [@text='InputXpathFileGeneratorAuditListener']]/OBJBLOCK/LCURLY"/>
@@ -195,13 +195,13 @@ public class XpathFileGeneratorAuditListenerTest {
                     "https://checkstyle.org/dtds/suppressions_1_2_xpath.dtd">
                 <suppressions>
                   <suppress-xpath
-                       files="InputXpathFileGeneratorAuditListener.java"
+                       files="\\QInputXpathFileGeneratorAuditListener.java\\E"
                        id="MyModule"
                        query="/COMPILATION_UNIT/CLASS_DEF[./IDENT\
                 [@text='InputXpathFileGeneratorAuditListener']]/OBJBLOCK/METHOD_DEF[./IDENT\
                 [@text='sort']]"/>
                   <suppress-xpath
-                       files="InputXpathFileGeneratorAuditListener.java"
+                       files="\\QInputXpathFileGeneratorAuditListener.java\\E"
                        checks="NestedForDepthCheck"
                        query="/COMPILATION_UNIT/CLASS_DEF[./IDENT\
                 [@text='InputXpathFileGeneratorAuditListener']]/OBJBLOCK/METHOD_DEF[./IDENT\
@@ -231,7 +231,7 @@ public class XpathFileGeneratorAuditListenerTest {
                     "https://checkstyle.org/dtds/suppressions_1_2_xpath.dtd">
                 <suppressions>
                   <suppress-xpath
-                       files="InputXpathFileGeneratorAuditListener.java"
+                       files="\\QInputXpathFileGeneratorAuditListener.java\\E"
                        id="JavadocModuleId"
                        query="/COMPILATION_UNIT/CLASS_DEF[./IDENT\
                 [@text='InputXpathFileGeneratorAuditListener']]/OBJBLOCK/VARIABLE_DEF[./IDENT\
@@ -255,7 +255,35 @@ public class XpathFileGeneratorAuditListenerTest {
                     "https://checkstyle.org/dtds/suppressions_1_2_xpath.dtd">
                 <suppressions>
                   <suppress-xpath
-                       files="Input&amp;XpathFileGenerator.java"
+                       files="\\QInput&amp;XpathFileGenerator.java\\E"
+                       checks="LeftCurlyCheck"
+                       query="/COMPILATION_UNIT/CLASS_DEF[./IDENT\
+                [@text='InputXpathFileGeneratorAuditListener']]/OBJBLOCK/LCURLY"/>
+                </suppressions>
+                """.replace("\n", EOL);
+
+        verifyOutput(expected, event);
+    }
+
+    /**
+     * Verifies the generated {@code files} value for a name that holds a regex
+     * metacharacter. The name only travels on the audit event and is never read from
+     * disk, so there is no input file for a verify method to validate.
+     */
+    @Test
+    public void testFileNameWithRegexSpecialCharacter() {
+        final AuditEvent event = createAuditEvent("Input+XpathFileGenerator.java",
+                FIRST_MESSAGE);
+
+        final String expected =
+                """
+                <?xml version="1.0" encoding="UTF-8"?>
+                <!DOCTYPE suppressions PUBLIC
+                    "-//Checkstyle//DTD SuppressionXpathFilter Configuration 1.2//EN"
+                    "https://checkstyle.org/dtds/suppressions_1_2_xpath.dtd">
+                <suppressions>
+                  <suppress-xpath
+                       files="\\QInput+XpathFileGenerator.java\\E"
                        checks="LeftCurlyCheck"
                        query="/COMPILATION_UNIT/CLASS_DEF[./IDENT\
                 [@text='InputXpathFileGeneratorAuditListener']]/OBJBLOCK/LCURLY"/>
