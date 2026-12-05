@@ -1039,7 +1039,7 @@ class Test {
     "https://checkstyle.org/dtds/suppressions_1_2_xpath.dtd"&gt;
 &lt;suppressions&gt;
   &lt;suppress-xpath
-       files="Test.java"
+       files="\QTest.java\E"
        checks="FallThroughCheck"
        query="/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='Test']]/OBJBLOCK/METHOD_DEF
        ./IDENT[@text='foo']]/SLIST/LITERAL_WHILE/SLIST/LITERAL_SWITCH/CASE_GROUP[
@@ -1136,13 +1136,13 @@ class Test {
 
 &lt;suppressions&gt;
   &lt;suppress
-      files="Test.java"
+      files="\QTest.java\E"
       checks="MethodParamPadCheck"/&gt;
   &lt;suppress
-      files="Test.java"
+      files="\QTest.java\E"
       id="MethodNaming"/&gt;
   &lt;suppress
-      files="Test.java"
+      files="\QTest.java\E"
       checks="MagicNumberCheck"/&gt;
 &lt;/suppressions&gt;
   </code></pre>

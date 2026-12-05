@@ -24,6 +24,7 @@ import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.util.regex.Pattern;
 
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
 import com.puppycrawl.tools.checkstyle.api.AuditListener;
@@ -105,7 +106,8 @@ public final class XpathFileGeneratorAuditListener
 
             writer.println("  <suppress-xpath");
             writer.print("       files=\"");
-            writer.print(XMLLogger.encode(String.valueOf(path.getFileName())));
+            writer.print(XMLLogger.encode(
+                    Pattern.quote(String.valueOf(path.getFileName()))));
             writer.println(QUOTE_CHAR);
 
             if (event.getModuleId() == null) {
