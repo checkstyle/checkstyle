@@ -116,6 +116,10 @@ public class InterfaceMemberImpliedModifierCheckTest
                 expected);
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final InterfaceMemberImpliedModifierCheck check = new InterfaceMemberImpliedModifierCheck();
@@ -426,6 +430,10 @@ public class InterfaceMemberImpliedModifierCheckTest
             expected);
     }
 
+    /**
+     * Verifies that the check fails on a token in an unexpected position. A verify method is not
+     * used, as a parsed file never produces this tree.
+     */
     @Test
     public void testIllegalState() {
         final DetailAstImpl init = new DetailAstImpl();

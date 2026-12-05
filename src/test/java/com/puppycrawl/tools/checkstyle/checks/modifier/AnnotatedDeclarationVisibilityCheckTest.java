@@ -38,6 +38,10 @@ public class AnnotatedDeclarationVisibilityCheckTest
         return "com/puppycrawl/tools/checkstyle/checks/modifier/annotateddeclarationvisibility";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final AnnotatedDeclarationVisibilityCheck annotatedMethodVisibilityModifierCheck =
@@ -52,6 +56,10 @@ public class AnnotatedDeclarationVisibilityCheckTest
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies that the visibility setter keeps its own copy of the array. A verify method is not
+     * used, as the stored array is read through reflection.
+     */
     @Test
     public void testCloneInVisibilityProperty() {
         final AccessModifierOption[] input = {
