@@ -37,6 +37,10 @@ import net.sf.saxon.pattern.nodetest.NodePredicate;
 
 public class ReverseListIteratorTest {
 
+    /**
+     * Verifies that the list is iterated from its end. A verify method is not used, as the iterator
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testCorrectOrder() {
         final List<AbstractNode> nodes = Arrays.asList(new TestNode(), new TestNode(),
@@ -54,6 +58,10 @@ public class ReverseListIteratorTest {
         }
     }
 
+    /**
+     * Verifies that a null list returns no node. A verify method is not used, as the iterator is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testNullList() {
         try (ReverseListIterator iterator = new ReverseListIterator(null)) {

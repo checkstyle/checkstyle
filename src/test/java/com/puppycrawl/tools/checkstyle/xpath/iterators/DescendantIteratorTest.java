@@ -28,6 +28,10 @@ import net.sf.saxon.om.NodeInfo;
 
 public class DescendantIteratorTest {
 
+    /**
+     * Verifies the node order when the iteration includes the start node. A verify method is not
+     * used, as the iterator is used directly and no check runs over a file.
+     */
     @Test
     public void testIncludeSelf() {
         final NodeInfo startNode = findNode("CLASS_DEF");
@@ -64,6 +68,10 @@ public class DescendantIteratorTest {
         }
     }
 
+    /**
+     * Verifies the node order when the iteration starts with the children. A verify method is not
+     * used, as the iterator is used directly and no check runs over a file.
+     */
     @Test
     public void testWithoutSelf() {
         final NodeInfo startNode = findNode("CLASS_DEF");
@@ -94,6 +102,10 @@ public class DescendantIteratorTest {
         }
     }
 
+    /**
+     * Verifies that the iterator returns no node without a start option. A verify method is not
+     * used, as the iterator is used directly and no check runs over a file.
+     */
     @Test
     public void testWithNull() {
         final NodeInfo startNode = findNode("CLASS_DEF");

@@ -87,6 +87,12 @@ public class SearchIndexGeneratorTest {
         return String.format(Locale.ROOT, template, sectionName);
     }
 
+    /**
+     * Verifies that the category names of the search index match the site navigation. A verify
+     * method is not used, as this compares site files and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void checksCategoryDisplayNamesMatchSidebarNavigation() throws Exception {
         final Map<String, String> navCategoryNames = readNavCategoryNames();

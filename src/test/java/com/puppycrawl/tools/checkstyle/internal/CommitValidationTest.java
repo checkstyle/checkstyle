@@ -96,6 +96,12 @@ public class CommitValidationTest {
     private static final CommitsResolutionMode COMMITS_RESOLUTION_MODE =
             CommitsResolutionMode.BY_LAST_COMMIT_AUTHOR;
 
+    /**
+     * Verifies that there are commits to validate. A verify method is not used, as this validates
+     * commit messages and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testHasCommits() throws Exception {
         final List<RevCommit> lastCommits = getCommitsToCheck();
@@ -105,6 +111,10 @@ public class CommitValidationTest {
                 .isNotEmpty();
     }
 
+    /**
+     * Verifies the commit message rules on sample messages. A verify method is not used, as this
+     * validates commit messages and no check runs over a file.
+     */
     @Test
     public void testCommitMessage() {
         assertWithMessage("should not accept commit message with periods on end")
@@ -145,6 +155,10 @@ public class CommitValidationTest {
             .isEqualTo(4);
     }
 
+    /**
+     * Verifies that release commit messages are accepted. A verify method is not used, as this
+     * validates commit messages and no check runs over a file.
+     */
     @Test
     public void testReleaseCommitMessage() {
         assertWithMessage("should accept release commit message for preparing release")
@@ -158,6 +172,10 @@ public class CommitValidationTest {
                 .isEqualTo(0);
     }
 
+    /**
+     * Verifies that revert commit messages are accepted. A verify method is not used, as this
+     * validates commit messages and no check runs over a file.
+     */
     @Test
     public void testRevertCommitMessage() {
         assertWithMessage("should accept proper revert commit message")
@@ -177,6 +195,10 @@ public class CommitValidationTest {
                 .isEqualTo(1);
     }
 
+    /**
+     * Verifies that the supplemental prefix is accepted. A verify method is not used, as this
+     * validates commit messages and no check runs over a file.
+     */
     @Test
     public void testSupplementalPrefix() {
         assertWithMessage("should accept commit message with supplemental prefix")
@@ -206,6 +228,12 @@ public class CommitValidationTest {
                 .isEqualTo(validateCommitMessage("supplemental: Test\n\n"));
     }
 
+    /**
+     * Verifies the structure of the latest commit messages. A verify method is not used, as this
+     * validates commit messages and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCommitMessageHasProperStructure() throws Exception {
         final List<RevCommit> lastCommits = getCommitsToCheck();

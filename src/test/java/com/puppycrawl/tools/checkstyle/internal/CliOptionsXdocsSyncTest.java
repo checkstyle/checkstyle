@@ -44,6 +44,12 @@ import picocli.CommandLine.Model.OptionSpec;
 
 public class CliOptionsXdocsSyncTest {
 
+    /**
+     * Verifies that the command line page documents every option. A verify method is not used, as
+     * this validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void validateCliDocSections() throws Exception {
         final NodeList sections = getSectionsFromXdoc("src/site/xdoc/cmdline.xml.vm");
@@ -79,6 +85,13 @@ public class CliOptionsXdocsSyncTest {
                 .isEmpty();
     }
 
+    /**
+     * Verifies that the usage text on the command line page is up to date. A verify method is not
+     * used, as this validates project files or modules rather than the violations of one input
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void validateCliUsageSection() throws Exception {
         final NodeList sections = getSectionsFromXdoc("src/site/xdoc/cmdline.xml.vm");

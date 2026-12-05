@@ -28,6 +28,10 @@ import net.sf.saxon.om.NodeInfo;
 
 public class FollowingIteratorTest {
 
+    /**
+     * Verifies the order of the following nodes. A verify method is not used, as the iterator is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testFollowingSibling() {
         final NodeInfo startNode = findNode("ANNOTATIONS");
@@ -63,6 +67,10 @@ public class FollowingIteratorTest {
         }
     }
 
+    /**
+     * Verifies that a node without following nodes returns none. A verify method is not used, as
+     * the iterator is used directly and no check runs over a file.
+     */
     @Test
     public void testNoSibling() {
         final NodeInfo startNode = findNode("CLASS_DEF");

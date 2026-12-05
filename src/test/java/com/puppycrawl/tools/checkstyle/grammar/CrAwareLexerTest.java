@@ -27,6 +27,10 @@ import org.junit.jupiter.api.Test;
 
 public class CrAwareLexerTest {
 
+    /**
+     * Verifies that a carriage return resets the column in the lexer. A verify method is not used,
+     * as the lexer is driven directly and no check runs over a file.
+     */
     @Test
     public void testConsumeCarriageReturnZeroCharPositionInLine() {
         final String text = "\r";
@@ -40,6 +44,10 @@ public class CrAwareLexerTest {
                 .isEqualTo(0);
     }
 
+    /**
+     * Verifies that a carriage return starts a new line in the lexer. A verify method is not used,
+     * as the lexer is driven directly and no check runs over a file.
+     */
     @Test
     public void testConsumeCarriageReturnNewline() {
         final String text = "\r";
@@ -53,6 +61,10 @@ public class CrAwareLexerTest {
                 .isEqualTo(2);
     }
 
+    /**
+     * Verifies that a Windows line break resets the column in the lexer. A verify method is not
+     * used, as the lexer is driven directly and no check runs over a file.
+     */
     @Test
     public void testConsumeWindowsNewlineZeroCharPositionInLine() {
         final String text = "\r\n";
@@ -67,6 +79,10 @@ public class CrAwareLexerTest {
                 .isEqualTo(0);
     }
 
+    /**
+     * Verifies that a Windows line break starts one new line in the lexer. A verify method is not
+     * used, as the lexer is driven directly and no check runs over a file.
+     */
     @Test
     public void testConsumeWindowsNewline() {
         final String text = "\r\n";
