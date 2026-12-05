@@ -43,6 +43,12 @@ public class XdocsMobileWrapperTest {
         "img"
     );
 
+    /**
+     * Verifies that wide xdoc tables are wrapped for mobile screens. A verify method is not used,
+     * as this validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllCheckSectionMobileWrapper() throws Exception {
         for (Path path : XdocUtil.getXdocsFilePaths()) {

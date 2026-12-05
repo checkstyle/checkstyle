@@ -69,6 +69,10 @@ public class CommentsTest extends AbstractTreeTestSupport {
                     + "startColNo=1, endColNo=3]");
     }
 
+    /**
+     * Verifies the start, end and text of a comment. A verify method is not used, as the comment is
+     * created directly and no check runs over a file.
+     */
     @Test
     public void testGetCommentMeasures() {
         final String[] commentText = {"/**",
@@ -94,6 +98,10 @@ public class CommentsTest extends AbstractTreeTestSupport {
             .isEqualTo(66);
     }
 
+    /**
+     * Verifies which ranges intersect a comment. A verify method is not used, as the comment is
+     * created directly and no check runs over a file.
+     */
     @Test
     public void testIntersects() {
         final String[] commentText = {"// compute a single number for start and end",

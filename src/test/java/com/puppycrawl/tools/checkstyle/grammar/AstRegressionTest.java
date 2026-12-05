@@ -159,6 +159,12 @@ public class AstRegressionTest extends AbstractTreeTestSupport {
                 getPath("InputCharLiteralSurrogatePair.java"));
     }
 
+    /**
+     * Verifies the tree printed for a text holding only a tab. A verify method is not used, as the
+     * tree is printed directly from text and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCustomAstTree() throws Exception {
         final File expectedFile = new File(getPath("ExpectedRegressionEmptyAst.txt"));

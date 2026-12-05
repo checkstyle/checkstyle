@@ -292,6 +292,12 @@ public class XdocsPagesTest {
     private static final String NAMES_MUST_BE_IN_ALPHABETICAL_ORDER_SITE_PATH =
             " names must be in alphabetical order at " + SITE_PATH;
 
+    /**
+     * Verifies that every check is listed on the checks page. A verify method is not used, as this
+     * validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllChecksPresentOnAvailableChecksPage() throws Exception {
         final String availableChecks = Files.readString(AVAILABLE_CHECKS_PATH);
@@ -313,6 +319,12 @@ public class XdocsPagesTest {
         return availableChecks.matches(linkPattern);
     }
 
+    /**
+     * Verifies that every configuration page is linked from the site. A verify method is not used,
+     * as this validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllConfigsHaveLinkInSite() throws Exception {
         final String siteContent = Files.readString(SITE_PATH);
@@ -355,6 +367,12 @@ public class XdocsPagesTest {
         }
     }
 
+    /**
+     * Verifies that the modules page matches the module summaries. A verify method is not used, as
+     * this validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllModulesPageInSyncWithModuleSummaries() throws Exception {
         validateModulesSyncWithTheirSummaries(AVAILABLE_CHECKS_PATH,
@@ -420,6 +438,12 @@ public class XdocsPagesTest {
         }
     }
 
+    /**
+     * Verifies that the category tables match the checks page. A verify method is not used, as this
+     * validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCategoryIndexPageTableInSyncWithAllChecksPageTable() throws Exception {
         final Map<String, String> summaries = readSummaries(AVAILABLE_CHECKS_PATH);
@@ -451,6 +475,12 @@ public class XdocsPagesTest {
         }
     }
 
+    /**
+     * Verifies the tables of the filter index pages. A verify method is not used, as this validates
+     * project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllFiltersIndexPageTable() throws Exception {
         validateFilterTypeIndexPage(AVAILABLE_FILTERS_PATH);
@@ -507,6 +537,12 @@ public class XdocsPagesTest {
         return document.getElementsByTagName(tagName);
     }
 
+    /**
+     * Verifies the alphabetical order of the site navigation. A verify method is not used, as this
+     * validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAlphabetOrderInNames() throws Exception {
         final NodeList nodes = getTagSourcesNode(SITE_PATH, "item");
@@ -566,6 +602,12 @@ public class XdocsPagesTest {
         }
     }
 
+    /**
+     * Verifies that the site navigation uses the actual module names. A verify method is not used,
+     * as this validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testSiteXmlModuleNamesAreInSyncWithActualNames() throws Exception {
         final NodeList nodes = getTagSourcesNode(SITE_PATH, "item");
@@ -614,6 +656,12 @@ public class XdocsPagesTest {
         return CheckUtil.getSimpleNames(packageModules);
     }
 
+    /**
+     * Verifies the alphabetical order of the index pages. A verify method is not used, as this
+     * validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAlphabetOrderAtIndexPages() throws Exception {
         final Path allChecks = Path.of("src/site/xdoc/checks.xml");
@@ -713,6 +761,12 @@ public class XdocsPagesTest {
         return result;
     }
 
+    /**
+     * Verifies the subsections of every xdoc page. A verify method is not used, as this validates
+     * project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllSubSections() throws Exception {
         for (Path path : XdocUtil.getXdocsFilePaths()) {
@@ -765,6 +819,12 @@ public class XdocsPagesTest {
         }
     }
 
+    /**
+     * Verifies that every XML example in the xdocs is valid. A verify method is not used, as this
+     * validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllXmlExamples() throws Exception {
         for (Path path : XdocUtil.getXdocsFilePaths()) {
@@ -879,6 +939,12 @@ public class XdocsPagesTest {
         return true;
     }
 
+    /**
+     * Verifies the sections of every module xdoc page. A verify method is not used, as this
+     * validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllCheckSections() throws Exception {
         final ModuleFactory moduleFactory = TestUtil.getPackageObjectFactory();
@@ -929,6 +995,12 @@ public class XdocsPagesTest {
             || Pattern.matches("config_[a-z]+.xml", fileName);
     }
 
+    /**
+     * Verifies the sections of the configuration xdoc page. A verify method is not used, as this
+     * validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllCheckSectionsEx() throws Exception {
         final ModuleFactory moduleFactory = TestUtil.getPackageObjectFactory();
@@ -2100,6 +2172,12 @@ public class XdocsPagesTest {
                 || "sun_style.xml".equals(fileName) || "doc_comments_style.xml".equals(fileName);
     }
 
+    /**
+     * Verifies the rule tables of the style pages. A verify method is not used, as this validates
+     * project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllStyleRules() throws Exception {
         for (Path path : XdocUtil.getXdocsStyleFilePaths(XdocUtil.getXdocsFilePaths())) {
@@ -2509,6 +2587,12 @@ public class XdocsPagesTest {
         return matcher.group().replaceAll("\\.", "");
     }
 
+    /**
+     * Verifies the rule table of the doc comments style page. A verify method is not used, as this
+     * validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testDocCommentsStyleRules() throws Exception {
         final Path path = Path.of("src/site/xdoc/doc-comments-style.xml");
@@ -2639,6 +2723,12 @@ public class XdocsPagesTest {
         }
     }
 
+    /**
+     * Verifies the rule table of the OpenJDK style page. A verify method is not used, as this
+     * validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testOpenJdkStyleRules() throws Exception {
         final Path path = Path.of("src/site/xdoc/openjdk-style.xml");
@@ -2833,6 +2923,13 @@ public class XdocsPagesTest {
         styleChecks.remove("SuppressWithPlainTextCommentFilter");
     }
 
+    /**
+     * Verifies that every example macro follows a paragraph with an id. A verify method is not
+     * used, as this validates project files or modules rather than the violations of one input
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllExampleMacrosHaveParagraphWithIdBeforeThem() throws Exception {
         for (Path path : XdocUtil.getXdocsTemplatesFilePaths()) {
@@ -2917,6 +3014,12 @@ public class XdocsPagesTest {
         return precedingNode;
     }
 
+    /**
+     * Verifies that examples and use cases are in separate sections. A verify method is not used,
+     * as this validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void validateExampleSectionSeparation() throws Exception {
         final List<Path> templates = collectAllXmlTemplatesUnderSrcSite();
@@ -3051,6 +3154,12 @@ public class XdocsPagesTest {
         return result;
     }
 
+    /**
+     * Verifies that every old release notes page has a redirect. A verify method is not used, as
+     * this validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllOldReleaseNotesHaveRedirectInCheckstyleJs() throws Exception {
         final String checkstyleJsContent = Files.readString(CHECKSTYLE_JS_PATH);
@@ -3073,6 +3182,12 @@ public class XdocsPagesTest {
         }
     }
 
+    /**
+     * Verifies that every module template starts with the since macro. A verify method is not used,
+     * as this validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllXdocsModulesTemplatesHaveSinceMacroAtTheBeginning() throws Exception {
         for (Path path : XdocUtil.getXdocsTemplatesFilePaths()) {
@@ -3098,6 +3213,12 @@ public class XdocsPagesTest {
         }
     }
 
+    /**
+     * Verifies that pages with use case ids have a use cases section. A verify method is not used,
+     * as this validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testUseCasesSectionExistsWhenUseCaseIdsPresent() throws Exception {
         final List<Path> templates = collectAllXmlTemplatesUnderSrcSite();
@@ -3132,6 +3253,12 @@ public class XdocsPagesTest {
             .isEmpty();
     }
 
+    /**
+     * Verifies that every example paragraph has a description. A verify method is not used, as this
+     * validates project files or modules rather than the violations of one input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllExampleAndUseCaseParagraphsHaveDescriptiveText() throws Exception {
         final List<Path> templates = collectAllXmlTemplatesUnderSrcSite();
@@ -3155,6 +3282,13 @@ public class XdocsPagesTest {
                 .isEmpty();
     }
 
+    /**
+     * Verifies that every example appears in the generated table of contents. A verify method is
+     * not used, as this validates project files or modules rather than the violations of one input
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAllExamplesPresentInGeneratedToc() throws Exception {
         final List<Path> templates = collectAllXmlTemplatesUnderSrcSite();
