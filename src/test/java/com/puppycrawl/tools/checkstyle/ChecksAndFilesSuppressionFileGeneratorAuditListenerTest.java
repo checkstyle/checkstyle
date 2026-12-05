@@ -183,10 +183,10 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
                 """
                 <suppressions>
                   <suppress
-                      files="InputChecksAndFilesSuppressionFileGeneratorAuditListener.java"
+                      files="\\QInputChecksAndFilesSuppressionFileGeneratorAuditListener.java\\E"
                       checks="LeftCurlyCheck"/>
                   <suppress
-                      files="InputChecksAndFilesSuppressionFileGeneratorAuditListener.java"
+                      files="\\QInputChecksAndFilesSuppressionFileGeneratorAuditListener.java\\E"
                       id="JavadocModuleId"/>
                 </suppressions>
                 """.replace("\n", EOL);
@@ -207,10 +207,10 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
                 """
                 <suppressions>
                   <suppress
-                      files="InputChecksAndFilesSuppressionFileGeneratorAuditListener.java"
+                      files="\\QInputChecksAndFilesSuppressionFileGeneratorAuditListener.java\\E"
                       checks="JavadocVariableCheck"/>
                   <suppress
-                      files="InputChecksAndFilesSuppressionFileGeneratorAuditListener.java"
+                      files="\\QInputChecksAndFilesSuppressionFileGeneratorAuditListener.java\\E"
                       id="MyModule"/>
                 </suppressions>
                 """.replace("\n", EOL);
@@ -227,7 +227,29 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
                 """
                 <suppressions>
                   <suppress
-                      files="Input&amp;SuppressionFileGenerator.java"
+                      files="\\QInput&amp;SuppressionFileGenerator.java\\E"
+                      checks="LeftCurlyCheck"/>
+                </suppressions>
+                """.replace("\n", EOL);
+
+        verifyOutput(SUPPRESSION_XML_HEADER + suppressionXml, event);
+    }
+
+    /**
+     * Verifies the generated {@code files} value for a name that holds a regex
+     * metacharacter. The name only travels on the audit event and is never read from
+     * disk, so there is no input file for a verify method to validate.
+     */
+    @Test
+    public void testFileNameWithRegexSpecialCharacter() {
+        final AuditEvent event = createAuditEvent(
+                "Input+SuppressionFileGenerator.java", FIRST_MESSAGE);
+
+        final String suppressionXml =
+                """
+                <suppressions>
+                  <suppress
+                      files="\\QInput+SuppressionFileGenerator.java\\E"
                       checks="LeftCurlyCheck"/>
                 </suppressions>
                 """.replace("\n", EOL);
