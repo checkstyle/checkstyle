@@ -28,6 +28,7 @@ import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.FullIdent;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.CheckUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * <div>
@@ -161,8 +162,8 @@ public class CovariantEqualsCheck extends AbstractCheck {
             // report equals method definitions
             if (!hasEqualsObject) {
                 for (DetailAST equalsAST : equalsMethods) {
-                    final DetailAST nameNode = equalsAST
-                            .findFirstToken(TokenTypes.IDENT);
+                    final DetailAST nameNode =
+                            NullUtil.notNull(equalsAST.findFirstToken(TokenTypes.IDENT));
                     log(nameNode, MSG_KEY);
                 }
             }
@@ -172,17 +173,16 @@ public class CovariantEqualsCheck extends AbstractCheck {
     /**
      * Tests whether a method's first parameter is an Object.
      *
-     * @param methodDefAst the method definition AST to test.
-     *     Precondition: ast is a TokenTypes.METHOD_DEF node.
-     * @return true if ast has first parameter of type Object.
+     * @param methodDefAst an equals method definition with exactly one parameter.
+     * @return true if the first parameter is of type Object.
      */
     private static boolean isFirstParameterObject(DetailAST methodDefAst) {
-        final DetailAST paramsNode = methodDefAst.findFirstToken(TokenTypes.PARAMETERS);
-
-        // parameter type "Object"?
+        // The parser creates a PARAMETERS node even for methods without parameters.
+        final DetailAST paramsNode =
+                NullUtil.notNull(methodDefAst.findFirstToken(TokenTypes.PARAMETERS));
         final DetailAST paramNode =
-            paramsNode.findFirstToken(TokenTypes.PARAMETER_DEF);
-        final DetailAST typeNode = paramNode.findFirstToken(TokenTypes.TYPE);
+                NullUtil.notNull(paramsNode.findFirstToken(TokenTypes.PARAMETER_DEF));
+        final DetailAST typeNode = NullUtil.notNull(paramNode.findFirstToken(TokenTypes.TYPE));
         final FullIdent fullIdent = FullIdent.createFullIdentBelow(typeNode);
         final String name = fullIdent.getText();
         return "Object".equals(name) || "java.lang.Object".equals(name);
