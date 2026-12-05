@@ -81,6 +81,15 @@ public class SuperCloneCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testLambdaAndCompactCtor() throws Exception {
+        final String[] expected = {
+            "29:26: " + getCheckMessage(MSG_KEY, "clone", "super.clone"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputSuperCloneLambdaAndCompactCtor.java"), expected);
+    }
+
+    @Test
     public void testTokensNotNull() {
         final SuperCloneCheck check = new SuperCloneCheck();
         assertWithMessage("Acceptable tokens should not be null")
