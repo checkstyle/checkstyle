@@ -19,8 +19,6 @@
 
 package com.puppycrawl.tools.checkstyle.checks.modifier;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -29,6 +27,7 @@ import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.FullIdent;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.AnnotationUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
@@ -209,6 +208,10 @@ public class RedundantModifierCheck extends AbstractCheck {
     private static final Set<String> OBJECT_METHODS_WITHOUT_PARAMETERS = Set.of(
         "hashCode", "toString", "clone", "finalize"
     );
+
+    /** Simple and qualified names of the {@code SafeVarargs} annotation. */
+    private static final Set<String> SAFE_VARARGS_NAMES =
+        Set.of("SafeVarargs", "java.lang.SafeVarargs");
 
     /**
      * Set the JDK version that you are using.
@@ -442,8 +445,8 @@ public class RedundantModifierCheck extends AbstractCheck {
                 checkFinal = classModifiers.findFirstToken(TokenTypes.FINAL) != null;
                 parent = null;
             }
-            else if (parent.getType() == TokenTypes.LITERAL_NEW
-                    || parent.getType() == TokenTypes.ENUM_CONSTANT_DEF) {
+            else if (TokenUtil.isOfType(parent, TokenTypes.LITERAL_NEW,
+                    TokenTypes.ENUM_CONSTANT_DEF, TokenTypes.RECORD_DEF)) {
                 checkFinal = true;
                 parent = null;
             }
@@ -455,7 +458,7 @@ public class RedundantModifierCheck extends AbstractCheck {
                 parent = parent.getParent();
             }
         }
-        if (checkFinal && !isAnnotatedWithSafeVarargs(ast)) {
+        if (checkFinal && !AnnotationUtil.containsAnnotation(ast, SAFE_VARARGS_NAMES)) {
             checkForRedundantModifier(ast, TokenTypes.FINAL);
         }
 
@@ -630,39 +633,6 @@ public class RedundantModifierCheck extends AbstractCheck {
         return parentTypeDef != null
                 && (parentTypeDef.getType() == TokenTypes.INTERFACE_DEF
                     || parentTypeDef.getType() == TokenTypes.ANNOTATION_DEF);
-    }
-
-    /**
-     * Checks if method definition is annotated with.
-     * <a href="https://docs.oracle.com/javase/8/docs/api/java/lang/SafeVarargs.html">
-     * SafeVarargs</a> annotation
-     *
-     * @param methodDef method definition node
-     * @return true or false
-     */
-    private static boolean isAnnotatedWithSafeVarargs(DetailAST methodDef) {
-        boolean result = false;
-        final List<DetailAST> methodAnnotationsList = getMethodAnnotationsList(methodDef);
-        for (DetailAST annotationNode : methodAnnotationsList) {
-            if ("SafeVarargs".equals(annotationNode.getLastChild().getText())) {
-                result = true;
-                break;
-            }
-        }
-        return result;
-    }
-
-    /**
-     * Gets the list of annotations on method definition.
-     *
-     * @param methodDef method definition node
-     * @return List of annotations
-     */
-    private static List<DetailAST> getMethodAnnotationsList(DetailAST methodDef) {
-        final List<DetailAST> annotationsList = new ArrayList<>();
-        final DetailAST modifiers = methodDef.findFirstToken(TokenTypes.MODIFIERS);
-        TokenUtil.forEachChild(modifiers, TokenTypes.ANNOTATION, annotationsList::add);
-        return annotationsList;
     }
 
 }
