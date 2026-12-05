@@ -32,6 +32,10 @@ public class PkgImportRuleTest {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the access results of a plain package import rule. A verify method is not used, as
+     * the rule is created directly and no check runs over a file.
+     */
     @Test
     public void testPkgImportRule() {
         final PkgImportRule rule = new PkgImportRule(true, false, "pkg", false, false);
@@ -46,6 +50,10 @@ public class PkgImportRuleTest {
         assertAccess(rule, "pkg", AccessResult.UNKNOWN);
     }
 
+    /**
+     * Verifies the access results of an exact match package import rule. A verify method is not
+     * used, as the rule is created directly and no check runs over a file.
+     */
     @Test
     public void testPkgImportRuleExactMatch() {
         final PkgImportRule rule = new PkgImportRule(true, false, "pkg", true, false);
@@ -59,6 +67,10 @@ public class PkgImportRuleTest {
         assertAccess(rule, "pkg", AccessResult.UNKNOWN);
     }
 
+    /**
+     * Verifies the access results of a package import rule with a plain regular expression. A
+     * verify method is not used, as the rule is created directly and no check runs over a file.
+     */
     @Test
     public void testPkgImportRuleRegexpSimple() {
         final PkgImportRule rule = new PkgImportRule(true, false, "pkg", false, true);
@@ -73,6 +85,10 @@ public class PkgImportRuleTest {
         assertAccess(rule, "pkg", AccessResult.UNKNOWN);
     }
 
+    /**
+     * Verifies the access results of an exact match rule with a plain regular expression. A verify
+     * method is not used, as the rule is created directly and no check runs over a file.
+     */
     @Test
     public void testPkgImportRuleExactMatchRegexpSimple() {
         final PkgImportRule rule = new PkgImportRule(true, false, "pkg", true, true);
@@ -86,6 +102,10 @@ public class PkgImportRuleTest {
         assertAccess(rule, "pkg", AccessResult.UNKNOWN);
     }
 
+    /**
+     * Verifies the access results of a package import rule with a regular expression. A verify
+     * method is not used, as the rule is created directly and no check runs over a file.
+     */
     @Test
     public void testPkgImportRuleRegexp() {
         final PkgImportRule rule = new PkgImportRule(true, false, "(pkg|hallo)", false, true);
@@ -104,6 +124,10 @@ public class PkgImportRuleTest {
         assertAccess(rule, "hallo", AccessResult.UNKNOWN);
     }
 
+    /**
+     * Verifies that a pattern is matched literally when regular expressions are off. A verify
+     * method is not used, as the rule is created directly and no check runs over a file.
+     */
     @Test
     public void testPkgImportRuleNoRegexp() {
         final PkgImportRule rule = new PkgImportRule(true, false, "(pkg|hallo)", false, false);
@@ -121,6 +145,10 @@ public class PkgImportRuleTest {
         assertAccess(rule, "(pkg|hallo).a", AccessResult.ALLOWED);
     }
 
+    /**
+     * Verifies the access results of an exact match rule with a regular expression. A verify method
+     * is not used, as the rule is created directly and no check runs over a file.
+     */
     @Test
     public void testPkgImportRuleExactMatchRegexp() {
         final PkgImportRule rule = new PkgImportRule(true, false, "(pkg|hallo)", true, true);
