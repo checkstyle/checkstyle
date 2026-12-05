@@ -68,6 +68,11 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
         map.clear();
     }
 
+    /**
+     * Verifies the required and acceptable tokens of the holder directly. A verify method is not
+     * used, as an input file can only show the tokens that produce violations, not the full lists
+     * the holder declares.
+     */
     @Test
     public void testGet() {
         final SuppressWarningsHolder checkObj = new SuppressWarningsHolder();
@@ -113,6 +118,10 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParser(getPath("InputSuppressWarningsHolder6.java"), expected);
     }
 
+    /**
+     * Verifies how the default alias is derived from a check name. A verify method is not used, as
+     * the static method is called directly and no file is processed.
+     */
     @Test
     public void testGetDefaultAlias() {
         assertWithMessage("Default alias differs from expected")
@@ -123,6 +132,10 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
             .isEqualTo("testname");
     }
 
+    /**
+     * Verifies that an empty alias list stores no alias. A verify method is not used, as the static
+     * alias map is read directly and no file is processed.
+     */
     @Test
     public void testSetAliasListEmpty() {
         final SuppressWarningsHolder holder = new SuppressWarningsHolder();
@@ -132,6 +145,10 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies that a valid alias list item is stored. A verify method is not used, as the static
+     * alias map is read directly and no file is processed.
+     */
     @Test
     public void testSetAliasListCorrect() {
         final SuppressWarningsHolder holder = new SuppressWarningsHolder();
@@ -141,6 +158,10 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
             .isEqualTo("value");
     }
 
+    /**
+     * Verifies that an alias list item without a name is rejected. A verify method is not used, as
+     * the setter fails before any file could be processed.
+     */
     @Test
     public void testSetAliasListWrong() {
         final SuppressWarningsHolder holder = new SuppressWarningsHolder();
@@ -160,6 +181,12 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
         verifyWithInlineXmlConfig(getPath("InputSuppressWarningsHolderAlias3.java"), expected);
     }
 
+    /**
+     * Verifies that an event from another check is not suppressed. A verify method is not used, as
+     * the suppression state and the audit event are created directly instead of from a parsed file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testIsSuppressed() throws Exception {
         populateHolder("MockEntry", 100, 100, 350, 350);
@@ -170,6 +197,13 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies that an event is suppressed through an alias of the check name. A verify method is
+     * not used, as the suppression state and the audit event are created directly instead of from a
+     * parsed file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testIsSuppressedByName() throws Exception {
         populateHolder("check", 100, 100, 350, 350);
@@ -182,6 +216,12 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that an event is suppressed by its module id. A verify method is not used, as the
+     * suppression state and the audit event are created directly instead of from a parsed file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testIsSuppressedByModuleId() throws Exception {
         populateHolder("check", 100, 100, 350, 350);
@@ -192,6 +232,13 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that an event after the end of the suppressed range is not suppressed. A verify
+     * method is not used, as the suppression state and the audit event are created directly instead
+     * of from a parsed file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testIsSuppressedAfterEventEnd() throws Exception {
         populateHolder("check", 100, 100, 350, 350);
@@ -202,6 +249,13 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies that an event on a line after the suppressed range is not suppressed. A verify
+     * method is not used, as the suppression state and the audit event are created directly instead
+     * of from a parsed file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testIsSuppressedAfterEventEnd2() throws Exception {
         populateHolder("check", 100, 100, 350, 350);
@@ -212,6 +266,13 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies that an event at the start of the suppressed range is suppressed. A verify method is
+     * not used, as the suppression state and the audit event are created directly instead of from a
+     * parsed file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testIsSuppressedAfterEventStart() throws Exception {
         populateHolder("check", 100, 100, 350, 350);
@@ -222,6 +283,13 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that an event at column zero of the first suppressed line is suppressed. A verify
+     * method is not used, as the suppression state and the audit event are created directly instead
+     * of from a parsed file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testIsSuppressedAfterEventStart2() throws Exception {
         populateHolder("check", 100, 100, 350, 350);
@@ -232,6 +300,13 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the {@code all} argument suppresses events only inside its range. A verify
+     * method is not used, as the suppression state and the audit events are created directly
+     * instead of from a parsed file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testIsSuppressedWithAllArgument() throws Exception {
         populateHolder("all", 100, 100, 350, 350);
@@ -276,6 +351,11 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParser(getPath("InputSuppressWarningsHolder3.java"), expected);
     }
 
+    /**
+     * Verifies that collecting all annotation values rejects an unexpected tree. A verify method is
+     * not used, as the private method is called through reflection with a tree that a parsed file
+     * never produces.
+     */
     @Test
     public void testGetAllAnnotationValuesWrongArg() {
         final SuppressWarningsHolder holder = new SuppressWarningsHolder();
@@ -307,6 +387,11 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
             .isEqualTo("Unexpected AST: Method Def[0x0]");
     }
 
+    /**
+     * Verifies that reading the annotation values rejects an unexpected tree. A verify method is
+     * not used, as the private method is called through reflection with a tree that a parsed file
+     * never produces.
+     */
     @Test
     public void testGetAnnotationValuesWrongArg() {
         final SuppressWarningsHolder holder = new SuppressWarningsHolder();
@@ -332,6 +417,11 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
                     + "Method Def[0x0]");
     }
 
+    /**
+     * Verifies that finding the annotation target rejects an unexpected parent. A verify method is
+     * not used, as the private method is called through reflection with a tree that a parsed file
+     * never produces.
+     */
     @Test
     public void testGetAnnotationTargetWrongArg() {
         final SuppressWarningsHolder holder = new SuppressWarningsHolder();
@@ -361,6 +451,10 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
             .isEqualTo("Unexpected container AST: Parent ast[0x0]");
     }
 
+    /**
+     * Verifies that the holder rejects an annotation tree without an identifier. A verify method is
+     * not used, as a parsed file never produces this tree.
+     */
     @Test
     public void testAstWithoutChildren() {
         final SuppressWarningsHolder holder = new SuppressWarningsHolder();
