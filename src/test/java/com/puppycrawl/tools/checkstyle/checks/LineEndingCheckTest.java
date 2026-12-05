@@ -294,6 +294,12 @@ public class LineEndingCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Verifies the violation for a file that cannot be read. A verify method is not used, as the
+     * file does not exist and therefore cannot be an input file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testWrongFileWithPath() throws Exception {
         final DefaultConfiguration checkConfig =

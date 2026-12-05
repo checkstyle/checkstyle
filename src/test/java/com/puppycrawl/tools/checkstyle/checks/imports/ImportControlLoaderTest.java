@@ -48,6 +48,12 @@ public class ImportControlLoaderTest {
                 + "checkstyle/checks/imports/importcontrolloader/" + filename;
     }
 
+    /**
+     * Verifies that a complete import control file is loaded. A verify method is not used, as the
+     * loader is called directly and no check runs over a file.
+     *
+     * @throws CheckstyleException if an error occurs
+     */
     @Test
     public void testLoad() throws CheckstyleException {
         final AbstractImportControl root =
@@ -58,6 +64,12 @@ public class ImportControlLoaderTest {
             .isNotNull();
     }
 
+    /**
+     * Verifies the error for a URI with an unknown scheme. A verify method is not used, as the
+     * loader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testWrongFormatUri() throws Exception {
         final URI uri = new URI("aaa://" + getPath("InputImportControlLoaderComplete.xml"));
@@ -80,6 +92,12 @@ public class ImportControlLoaderTest {
         }
     }
 
+    /**
+     * Verifies that an unknown element in the import control file is ignored. A verify method is
+     * not used, as the loader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testExtraElementInConfig() throws Exception {
         final AbstractImportControl root =
@@ -90,6 +108,10 @@ public class ImportControlLoaderTest {
             .isNotNull();
     }
 
+    /**
+     * Verifies the error when a required attribute is missing. A verify method is not used, as the
+     * private helper is called through reflection with stub attributes.
+     */
     @Test
     // UT uses Reflection to avoid removing null-validation from static method
     public void testSafeGetThrowsException() {
@@ -116,6 +138,10 @@ public class ImportControlLoaderTest {
         }
     }
 
+    /**
+     * Verifies the error when the loader gets an empty input source. A verify method is not used,
+     * as the private loading method is called through reflection.
+     */
     @Test
     // UT uses Reflection to cover IOException from 'loader.parseInputSource(source);'
     // because this is possible situation (though highly unlikely), which depends on hardware
@@ -141,6 +167,12 @@ public class ImportControlLoaderTest {
         }
     }
 
+    /**
+     * Verifies the error when the import control stream fails while being read. A verify method is
+     * not used, as the read error comes from mocked streams.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testInputStreamFailsOnRead() throws Exception {
         try (InputStream inputStream = mock()) {

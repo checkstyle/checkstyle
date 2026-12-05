@@ -179,6 +179,10 @@ public class OrderedPropertiesCheckTest extends AbstractModuleTestSupport {
                 .hasSize(1);
     }
 
+    /**
+     * Verifies the default file extension of the check. A verify method is not used, as no file is
+     * processed in this test.
+     */
     @Test
     public void testFileExtension() {
 

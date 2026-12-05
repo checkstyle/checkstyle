@@ -176,6 +176,10 @@ public class MatchXpathCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Verifies that an invalid query is rejected by the setter. A verify method is not used, as the
+     * setter fails before any file could be processed.
+     */
     @Test
     public void testInvalidQuery() {
         final MatchXpathCheck matchXpathCheck = new MatchXpathCheck();
@@ -184,6 +188,10 @@ public class MatchXpathCheckTest extends AbstractModuleTestSupport {
                 () -> matchXpathCheck.setQuery("!@#%^"));
     }
 
+    /**
+     * Verifies that a query failing during evaluation stops the check. A verify method is not used,
+     * as the check runs on a hand-built tree to reach the evaluation error.
+     */
     @Test
     public void testEvaluationException() {
         final MatchXpathCheck matchXpathCheck = new MatchXpathCheck();
@@ -199,6 +207,10 @@ public class MatchXpathCheckTest extends AbstractModuleTestSupport {
                 () -> matchXpathCheck.beginTree(detailAST));
     }
 
+    /**
+     * Verifies the default tokens of the check directly. A verify method is not used, as an input
+     * file can only show the default tokens that produce violations, not the full default list.
+     */
     @Test
     public void testGetDefaultTokens() {
         final MatchXpathCheck matchXpathCheck = new MatchXpathCheck();
@@ -207,6 +219,11 @@ public class MatchXpathCheckTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final MatchXpathCheck matchXpathCheck = new MatchXpathCheck();
@@ -215,6 +232,10 @@ public class MatchXpathCheckTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final MatchXpathCheck matchXpathCheck = new MatchXpathCheck();
