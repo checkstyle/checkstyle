@@ -29,6 +29,12 @@ import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 
 public class BlockTagUtilTest {
 
+    /**
+     * Verifies that the class is a utility class with only a private constructor. A verify method
+     * is not used, as the constructor is checked through reflection and no file is processed.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testHasPrivateConstructor() throws Exception {
         assertWithMessage("Constructor is not private")
@@ -36,6 +42,10 @@ public class BlockTagUtilTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies that block tags are extracted with their positions. A verify method is not used, as
+     * the utility method is called directly on comment text and no check runs over a file.
+     */
     @Test
     public void testExtractBlockTags() {
         final String[] text = {
@@ -68,6 +78,10 @@ public class BlockTagUtilTest {
         assertTagEquals(tag5, "mytag", "", 5, 3);
     }
 
+    /**
+     * Verifies that a block tag on the first comment line is extracted. A verify method is not
+     * used, as the utility method is called directly on comment text and no check runs over a file.
+     */
     @Test
     public void testExtractBlockTagFirstLine() {
         final String[] text = {
@@ -84,6 +98,10 @@ public class BlockTagUtilTest {
         assertTagEquals(tag1, "foo", "", 1, 4);
     }
 
+    /**
+     * Verifies that the value of a version tag is extracted. A verify method is not used, as the
+     * utility method is called directly on comment text and no check runs over a file.
+     */
     @Test
     public void testVersionStringFormat() {
         final String[] text = {
@@ -103,6 +121,10 @@ public class BlockTagUtilTest {
             .isEqualTo("1.0");
     }
 
+    /**
+     * Verifies that a version tag closed on its own line is extracted. A verify method is not used,
+     * as the utility method is called directly on comment text and no check runs over a file.
+     */
     @Test
     public void testOddVersionString() {
         final String[] text = {
