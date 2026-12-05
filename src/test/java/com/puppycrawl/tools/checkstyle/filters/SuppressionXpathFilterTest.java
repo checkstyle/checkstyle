@@ -136,6 +136,10 @@ public class SuppressionXpathFilterTest extends AbstractModuleTestSupport {
                                            removeSuppressed(ALL_MESSAGES, suppressed));
     }
 
+    /**
+     * Verifies {@code equals} and {@code hashCode} of the class with EqualsVerifier. A verify
+     * method is not used, as no check runs over a file in this test.
+     */
     @Test
     public void testEqualsAndHashCode() {
         final EqualsVerifierReport ev = EqualsVerifier.forClass(SuppressionXpathFilter.class)

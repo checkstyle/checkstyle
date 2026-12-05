@@ -60,6 +60,10 @@ public class CommentsTest extends AbstractTreeTestSupport {
                 JavaParser.Options.WITH_COMMENTS);
     }
 
+    /**
+     * Verifies the {@code toString} output of the class directly. A verify method is not used, as
+     * no check runs over a file in this test.
+     */
     @Test
     public void testToString() {
         final Comment comment = new Comment(new String[] {"value"}, 1, 2, 3);

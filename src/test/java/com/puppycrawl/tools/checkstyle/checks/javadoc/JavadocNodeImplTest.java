@@ -27,6 +27,10 @@ import com.puppycrawl.tools.checkstyle.api.JavadocCommentsTokenTypes;
 
 public class JavadocNodeImplTest {
 
+    /**
+     * Verifies the {@code toString} output of the class directly. A verify method is not used, as
+     * no check runs over a file in this test.
+     */
     @Test
     public void testToString() {
         final JavadocNodeImpl javadocNode = new JavadocNodeImpl();
@@ -42,6 +46,10 @@ public class JavadocNodeImplTest {
             .isEqualTo("=[1x2]");
     }
 
+    /**
+     * Verifies the column number accessors of the node. A verify method is not used, as the node is
+     * created directly and no check runs over a file.
+     */
     @Test
     public void testGetColumnNumber() {
         final JavadocNodeImpl javadocNode = new JavadocNodeImpl();
@@ -54,6 +62,10 @@ public class JavadocNodeImplTest {
             .isEqualTo(1);
     }
 
+    /**
+     * Verifies that a sibling set on a child gets the same parent. A verify method is not used, as
+     * the nodes are created directly and no check runs over a file.
+     */
     @Test
     public void testSetNextSibling() {
         final JavadocNodeImpl root = new JavadocNodeImpl();
