@@ -657,13 +657,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.coding.CovariantEqualsCheck"/>
-        <Or>
-          <Method name="isFirstParameterObject"/>
-          <Method name="visitToken"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.DeclarationOrderCheck"/>
         <Or>
           <Method name="isForwardReference"/>
