@@ -22,12 +22,15 @@ package com.puppycrawl.tools.checkstyle.checks.coding;
 import java.util.HashSet;
 import java.util.Set;
 
+import org.jspecify.annotations.Nullable;
+
 import com.puppycrawl.tools.checkstyle.FileStatefulCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.FullIdent;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.CheckUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * <div>
@@ -147,8 +150,9 @@ public class CovariantEqualsCheck extends AbstractCheck {
             DetailAST child = objBlock.getFirstChild();
             boolean hasEqualsObject = false;
             while (child != null) {
-                if (CheckUtil.isEqualsMethod(child)) {
-                    if (isFirstParameterObject(child)) {
+                final DetailAST parameter = findEqualsParameter(child);
+                if (parameter != null) {
+                    if (isObjectParameter(parameter)) {
                         hasEqualsObject = true;
                     }
                     else {
@@ -161,8 +165,8 @@ public class CovariantEqualsCheck extends AbstractCheck {
             // report equals method definitions
             if (!hasEqualsObject) {
                 for (DetailAST equalsAST : equalsMethods) {
-                    final DetailAST nameNode = equalsAST
-                            .findFirstToken(TokenTypes.IDENT);
+                    final DetailAST nameNode =
+                            NullUtil.notNull(equalsAST.findFirstToken(TokenTypes.IDENT));
                     log(nameNode, MSG_KEY);
                 }
             }
@@ -170,19 +174,29 @@ public class CovariantEqualsCheck extends AbstractCheck {
     }
 
     /**
-     * Tests whether a method's first parameter is an Object.
+     * Finds the parameter definition of an equals method with a single parameter.
      *
-     * @param methodDefAst the method definition AST to test.
-     *     Precondition: ast is a TokenTypes.METHOD_DEF node.
-     * @return true if ast has first parameter of type Object.
+     * @param methodAst the node to examine
+     * @return the parameter definition, or {@code null} if the node does not match
      */
-    private static boolean isFirstParameterObject(DetailAST methodDefAst) {
-        final DetailAST paramsNode = methodDefAst.findFirstToken(TokenTypes.PARAMETERS);
+    private static @Nullable DetailAST findEqualsParameter(DetailAST methodAst) {
+        DetailAST parameter = null;
+        if (CheckUtil.isEqualsMethod(methodAst)) {
+            final DetailAST parameters =
+                    NullUtil.notNull(methodAst.findFirstToken(TokenTypes.PARAMETERS));
+            parameter = parameters.findFirstToken(TokenTypes.PARAMETER_DEF);
+        }
+        return parameter;
+    }
 
-        // parameter type "Object"?
-        final DetailAST paramNode =
-            paramsNode.findFirstToken(TokenTypes.PARAMETER_DEF);
-        final DetailAST typeNode = paramNode.findFirstToken(TokenTypes.TYPE);
+    /**
+     * Tests whether a parameter is of type Object.
+     *
+     * @param parameter the parameter definition AST
+     * @return true if the parameter is of type Object
+     */
+    private static boolean isObjectParameter(DetailAST parameter) {
+        final DetailAST typeNode = NullUtil.notNull(parameter.findFirstToken(TokenTypes.TYPE));
         final FullIdent fullIdent = FullIdent.createFullIdentBelow(typeNode);
         final String name = fullIdent.getText();
         return "Object".equals(name) || "java.lang.Object".equals(name);
