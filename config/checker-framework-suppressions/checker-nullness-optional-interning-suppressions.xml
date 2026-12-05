@@ -950,17 +950,6 @@
 
   <checkerFrameworkError unstable="false">
     <fileName>src/main/java/com/puppycrawl/tools/checkstyle/XmlLoader.java</fileName>
-    <specifier>argument</specifier>
-    <message>incompatible argument for parameter handler of XmlLoader.createXmlReader.</message>
-    <lineContent>parser = createXmlReader(this);</lineContent>
-    <details>
-      found   : @UnderInitialization(org.xml.sax.helpers.DefaultHandler.class) @NonNull XmlLoader
-      required: @Initialized @NonNull DefaultHandler
-    </details>
-  </checkerFrameworkError>
-
-  <checkerFrameworkError unstable="false">
-    <fileName>src/main/java/com/puppycrawl/tools/checkstyle/XmlLoader.java</fileName>
     <specifier>dereference.of.nullable</specifier>
     <message>dereference of possibly-null reference loader</message>
     <lineContent>final InputStream dtdIs = loader.getResourceAsStream(dtdResourceName);</lineContent>
