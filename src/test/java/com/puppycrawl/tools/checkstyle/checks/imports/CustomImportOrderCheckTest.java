@@ -53,6 +53,10 @@ public class CustomImportOrderCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/checks/imports/customimportorder";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final CustomImportOrderCheck checkObj = new CustomImportOrderCheck();
@@ -382,6 +386,11 @@ public class CustomImportOrderCheckTest extends AbstractModuleTestSupport {
                 getPath("InputCustomImportOrderImportsContainingJava.java"), expected);
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final CustomImportOrderCheck testCheckObject =
@@ -398,6 +407,12 @@ public class CustomImportOrderCheckTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies that the full import name of a missing node is empty. A verify method is not used,
+     * as the private method is called through reflection with a null node.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     // UT uses Reflection to avoid removing null-validation from static method,
     // which is a candidate for utility method in the future

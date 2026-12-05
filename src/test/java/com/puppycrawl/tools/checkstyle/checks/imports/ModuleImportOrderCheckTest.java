@@ -41,6 +41,10 @@ public class ModuleImportOrderCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/checks/imports/moduleimportorder";
     }
 
+    /**
+     * Verifies the token arrays of the check directly. A verify method is not used, as an input
+     * file can only show the tokens that produce violations, not the full lists the check declares.
+     */
     @Test
     public void testGetTokens() {
         final ModuleImportOrderCheck checkObj = new ModuleImportOrderCheck();

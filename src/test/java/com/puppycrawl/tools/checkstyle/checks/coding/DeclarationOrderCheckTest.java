@@ -165,6 +165,10 @@ public class DeclarationOrderCheckTest extends AbstractModuleTestSupport {
             .isNotNull();
     }
 
+    /**
+     * Verifies that members under an unexpected parent log nothing. A verify method is not used, as
+     * a parsed file never produces this tree.
+     */
     @Test
     public void testParents() {
         final DetailAstImpl parent = new DetailAstImpl();

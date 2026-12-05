@@ -77,6 +77,10 @@ public class PkgImportControlTest {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies that a dot in a package name matches only a dot. A verify method is not used, as the
+     * import control tree is built directly and no check runs over a file.
+     */
     @Test
     public void testDotMetaCharacter() {
         assertWithMessage("Unexpected response")
@@ -84,6 +88,10 @@ public class PkgImportControlTest {
             .isNull();
     }
 
+    /**
+     * Verifies how the finest matching control is found. A verify method is not used, as the import
+     * control tree is built directly and no check runs over a file.
+     */
     @Test
     public void testLocateFinest() {
         assertWithMessage("Unexpected response")
@@ -97,6 +105,10 @@ public class PkgImportControlTest {
             .isNull();
     }
 
+    /**
+     * Verifies that package names match only at package boundaries. A verify method is not used, as
+     * the import control tree is built directly and no check runs over a file.
+     */
     @Test
     public void testEnsureTrailingDot() {
         assertWithMessage("Unexpected response")
@@ -107,6 +119,10 @@ public class PkgImportControlTest {
             .isNull();
     }
 
+    /**
+     * Verifies the access results of the import control tree. A verify method is not used, as the
+     * import control tree is built directly and no check runs over a file.
+     */
     @Test
     public void testCheckAccess() {
         assertAccess(icCommon, "com.example.project.common", "MyClass",
@@ -123,6 +139,10 @@ public class PkgImportControlTest {
                 "org.hibernate.something", AccessResult.DISALLOWED);
     }
 
+    /**
+     * Verifies that no control is found for an unknown package. A verify method is not used, as the
+     * import control tree is built directly and no check runs over a file.
+     */
     @Test
     public void testUnknownPkg() {
         assertWithMessage("Unexpected response")
@@ -130,6 +150,10 @@ public class PkgImportControlTest {
             .isNull();
     }
 
+    /**
+     * Verifies how the finest control is found with a regular expression child. A verify method is
+     * not used, as the import control tree is built directly and no check runs over a file.
+     */
     @Test
     public void testRegExpChildLocateFinest() {
         assertWithMessage("Unexpected response")
@@ -143,6 +167,10 @@ public class PkgImportControlTest {
             .isNull();
     }
 
+    /**
+     * Verifies the access results of a tree with a regular expression child. A verify method is not
+     * used, as the import control tree is built directly and no check runs over a file.
+     */
     @Test
     public void testRegExpChildCheckAccess() {
         assertAccess(icCommonRegexpChild, "com.example.project.common", "MyClass",
@@ -169,6 +197,11 @@ public class PkgImportControlTest {
                 "org.hibernate.something", AccessResult.DISALLOWED);
     }
 
+    /**
+     * Verifies that no control is found for an unknown package with a regular expression child. A
+     * verify method is not used, as the import control tree is built directly and no check runs
+     * over a file.
+     */
     @Test
     public void testRegExpChildUnknownPkg() {
         assertWithMessage("Unexpected response")
@@ -176,6 +209,10 @@ public class PkgImportControlTest {
             .isNull();
     }
 
+    /**
+     * Verifies that a regular expression in the root package is applied. A verify method is not
+     * used, as the import control tree is built directly and no check runs over a file.
+     */
     @Test
     public void testRegExpParentInRootIsConsidered() {
         assertWithMessage("Package should not be null")
@@ -195,6 +232,10 @@ public class PkgImportControlTest {
             .isEqualTo(icRootRegexpParent);
     }
 
+    /**
+     * Verifies that a regular expression in a subpackage is applied. A verify method is not used,
+     * as the import control tree is built directly and no check runs over a file.
+     */
     @Test
     public void testRegExpParentInSubpackageIsConsidered() {
         assertWithMessage("Invalid package")
@@ -207,6 +248,10 @@ public class PkgImportControlTest {
             .isEqualTo(icBootRegexpParen);
     }
 
+    /**
+     * Verifies that a parent pattern matches only at package boundaries. A verify method is not
+     * used, as the import control tree is built directly and no check runs over a file.
+     */
     @Test
     public void testRegExpParentEnsureTrailingDot() {
         assertWithMessage("Invalid package")
@@ -217,6 +262,10 @@ public class PkgImportControlTest {
             .isNull();
     }
 
+    /**
+     * Verifies a parent pattern with ungrouped alternatives. A verify method is not used, as the
+     * import control tree is built directly and no check runs over a file.
+     */
     @Test
     public void testRegExpParentAlternationInParentIsHandledCorrectly() {
         // the regular expression has to be adjusted to (com\.foo|com\.bar)
@@ -239,6 +288,10 @@ public class PkgImportControlTest {
             .isEqualTo(common);
     }
 
+    /**
+     * Verifies a parent pattern with grouped alternatives. A verify method is not used, as the
+     * import control tree is built directly and no check runs over a file.
+     */
     @Test
     public void testRegExpParentAlternationInParentIfUserCaresForIt() {
         // the regular expression has to be adjusted to (com\.foo|com\.bar)
@@ -261,6 +314,10 @@ public class PkgImportControlTest {
             .isEqualTo(common);
     }
 
+    /**
+     * Verifies a subpackage pattern with alternatives. A verify method is not used, as the import
+     * control tree is built directly and no check runs over a file.
+     */
     @Test
     public void testRegExpParentAlternationInSubpackageIsHandledCorrectly() {
         final PkgImportControl root = new PkgImportControl("org.somewhere", false,
@@ -280,6 +337,11 @@ public class PkgImportControlTest {
             .isEqualTo(subpackages);
     }
 
+    /**
+     * Verifies that no control is found for an unknown package with a regular expression parent. A
+     * verify method is not used, as the import control tree is built directly and no check runs
+     * over a file.
+     */
     @Test
     public void testRegExpParentUnknownPkg() {
         assertWithMessage("Package should not be null")
