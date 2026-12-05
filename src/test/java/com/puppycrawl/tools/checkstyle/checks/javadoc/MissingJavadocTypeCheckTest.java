@@ -39,6 +39,10 @@ public class MissingJavadocTypeCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/checks/javadoc/missingjavadoctype";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final MissingJavadocTypeCheck missingJavadocTypeCheck = new MissingJavadocTypeCheck();
@@ -49,6 +53,11 @@ public class MissingJavadocTypeCheckTest extends AbstractModuleTestSupport {
                         .isEmpty();
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final MissingJavadocTypeCheck missingJavadocTypeCheck = new MissingJavadocTypeCheck();
@@ -485,6 +494,11 @@ public class MissingJavadocTypeCheckTest extends AbstractModuleTestSupport {
             expected);
     }
 
+    /**
+     * Verifies that the check clears its javadoc comments in {@code beginTree}. A verify method is
+     * not used, as an input file cannot show state left over from a previous tree, so the field is
+     * checked through reflection.
+     */
     @Test
     public void testClearJavadocComments() {
         final MissingJavadocTypeCheck check = new MissingJavadocTypeCheck();
