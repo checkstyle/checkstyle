@@ -184,6 +184,12 @@ public class RegexpOnFilenameCheckTest extends AbstractModuleTestSupport {
                 CommonUtil.EMPTY_STRING_ARRAY);
     }
 
+    /**
+     * Verifies the error for a file whose canonical path cannot be created. A verify method is not
+     * used, as an input file cannot have such a path.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testException() throws Exception {
         // escape character needed for testing IOException from File.getCanonicalPath on all OSes

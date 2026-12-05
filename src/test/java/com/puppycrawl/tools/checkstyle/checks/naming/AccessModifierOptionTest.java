@@ -25,6 +25,10 @@ import org.junit.jupiter.api.Test;
 
 public class AccessModifierOptionTest {
 
+    /**
+     * Verifies the constant names of the {@code AccessModifierOption} enum. A verify method is not
+     * used, as no check runs over a file in this test.
+     */
     @Test
     public void testDefaultCase() {
         assertWithMessage("Case mismatch.")
@@ -41,6 +45,10 @@ public class AccessModifierOptionTest {
                 .isEqualTo("PRIVATE");
     }
 
+    /**
+     * Verifies the {@code toString} values of the {@code AccessModifierOption} enum. A verify
+     * method is not used, as no check runs over a file in this test.
+     */
     @Test
     public void testCase() {
         assertWithMessage("Case mismatch.")
