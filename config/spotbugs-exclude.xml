@@ -506,6 +506,13 @@
     <Method name="getClassFrameWhereViolationIsFound" />
     <Bug pattern="CC_CYCLOMATIC_COMPLEXITY" />
   </Match>
+  <Match>
+    <Class
+    name=
+    "com.puppycrawl.tools.checkstyle.checks.coding.ExceptionThrowShouldUseContextCheck" />
+    <Method name="isNullOrEmptyCondition" />
+    <Bug pattern="CC_CYCLOMATIC_COMPLEXITY" />
+  </Match>
 
   <!-- Suppress PSC_PRESIZE_COLLECTIONS -->
   <!-- until https://github.com/spotbugs/spotbugs-maven-plugin/issues/806 -->

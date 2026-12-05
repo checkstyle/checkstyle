@@ -31,15 +31,28 @@
 </div>
       <subsection name="Description" id="ExceptionThrowShouldUseContext_Description">
         <div>
-          Checks that exception throw statements in catch blocks use context variables.
+          Checks that exception throw statements use context variables.
         </div>
 
         <p>
-          Rationale: When catching an exception and throwing a new exception, it is
-          recommended to include contextual information in the new exception constructor
-          (such as method parameters, local variables declared outside the catch block, or fields).
-          Failing to include context makes troubleshooting and debugging production issues
-          significantly harder.
+          Rationale: When throwing a new exception, it is recommended to include contextual
+          information in the new exception constructor (such as method parameters, local
+          variables, or fields). Failing to include context makes troubleshooting and debugging
+          production issues significantly harder.
+        </p>
+
+        <p>
+          In catch blocks, every throw of a new exception is checked. Outside catch blocks,
+          only throws in conditional branches (<code>if</code>, <code>switch</code>, <code>for</code>,
+          <code>while</code>, <code>do</code>) are checked: the branch exists because of a specific
+          value, so the message should say which value caused it. Only a message that is
+          fixed text is checked: a string literal, a concatenation of string literals, or
+          a compile-time constant string. A message that is computed by a method call, or
+          held in a variable, is not checked. A message that names a variable of the
+          branch condition already carries that context and is not reported. A throw in
+          a branch that only tests that a value is null or empty is not reported either:
+          there is no value to report, so the message cannot carry per-invocation
+          context. A throw with no message argument is still reported.
         </p>
       </subsection>
 
@@ -70,6 +83,20 @@ class Example1 {
     catch (Exception ex2) {
       // ok, uses 'someParameter' in the exception constructor
       throw new IllegalStateException("unable to process " + someParameter, ex2);
+    }
+  }
+
+  void method2(String someParameter) {
+    if (someParameter.length() &gt; 5) {
+      // violation below 'Exception throw should always use context variables.'
+      throw new IllegalStateException("too long");
+    }
+  }
+
+  void method3(String someParameter) {
+    if (someParameter == null) {
+      // ok, uses 'someParameter' in the exception constructor
+      throw new IllegalStateException("missing: " + someParameter);
     }
   }
 
