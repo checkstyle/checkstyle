@@ -41,6 +41,10 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/utils/annotationutil";
     }
 
+    /**
+     * Verifies that the utility class cannot be instantiated. A verify method is not used, as the
+     * constructor is called through reflection and no file is processed.
+     */
     @Test
     public void testIsProperUtilsClass() {
         final ReflectiveOperationException exc =
