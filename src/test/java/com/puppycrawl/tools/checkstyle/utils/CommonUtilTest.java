@@ -106,6 +106,37 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEqualTo(3);
     }
 
+    /**
+     * Test CommonUtil.lengthExpandedTabs with code points.
+     */
+    @Test
+    public void testLengthExpandedTabsWithCodePoints() {
+        final int[] tab = {'\t'};
+        assertWithMessage("Invalid expanded tabs length")
+            .that(CommonUtil.lengthExpandedTabs(tab, tab.length, 8))
+            .isEqualTo(8);
+
+        final int[] spacesAndTab = {' ', ' ', '\t'};
+        assertWithMessage("Invalid expanded tabs length")
+            .that(CommonUtil.lengthExpandedTabs(spacesAndTab, spacesAndTab.length, 8))
+            .isEqualTo(8);
+
+        final int[] tabs = {'\t', '\t'};
+        assertWithMessage("Invalid expanded tabs length")
+            .that(CommonUtil.lengthExpandedTabs(tabs, tabs.length, 8))
+            .isEqualTo(16);
+
+        final int[] spacesAroundTab = {' ', '\t', ' '};
+        assertWithMessage("Invalid expanded tabs length")
+            .that(CommonUtil.lengthExpandedTabs(spacesAroundTab, spacesAroundTab.length, 8))
+            .isEqualTo(9);
+
+        final int[] unicodeAndTab = {0x1F600, '\t'};
+        assertWithMessage("Invalid expanded tabs length")
+            .that(CommonUtil.lengthExpandedTabs(unicodeAndTab, unicodeAndTab.length, 8))
+            .isEqualTo(8);
+    }
+
     @Test
     public void testCreatePattern() {
         assertWithMessage("invalid pattern")
