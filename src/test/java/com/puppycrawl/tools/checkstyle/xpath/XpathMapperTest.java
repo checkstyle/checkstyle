@@ -42,6 +42,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/xpath/xpathmapper";
     }
 
+    /**
+     * Verifies the node ordering case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testNodeOrdering() throws Exception {
         final String xpath = "//METHOD_DEF/SLIST/*";
@@ -64,6 +71,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
         }
     }
 
+    /**
+     * Verifies the full path case of the XPath mapping. A verify method is not used, as the query
+     * is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullPath() throws Exception {
         final String xpath = "/COMPILATION_UNIT/CLASS_DEF/OBJBLOCK"
@@ -85,6 +99,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the parent case of the XPath mapping. A verify method is not used, as the query is
+     * evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testParent() throws Exception {
         final String xpath = "(//VARIABLE_DEF)[1]/..";
@@ -102,6 +123,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the curly brackets case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCurlyBrackets() throws Exception {
         final String xpath = "(//RCURLY)[2]";
@@ -120,6 +148,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the or case of the XPath mapping. A verify method is not used, as the query is
+     * evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testOr() throws Exception {
         final String xpath = "//CLASS_DEF | //METHOD_DEF";
@@ -139,6 +174,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the complex query one case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testComplexQueryOne() throws Exception {
         final String xpath = "//CLASS_DEF | //CLASS_DEF/OBJBLOCK";
@@ -155,6 +197,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the complex query two case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testComplexQueryTwo() throws Exception {
         final String xpath = "//PACKAGE_DEF | //PACKAGE_DEF/ANNOTATIONS";
@@ -171,6 +220,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the complex query three case of the XPath mapping. A verify method is not used, as
+     * the query is evaluated directly on a parsed file and the selected nodes are compared instead
+     * of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testComplexQueryThree() throws Exception {
         final String xpath = "//CLASS_DEF | //CLASS_DEF//METHOD_DEF |"
@@ -194,6 +250,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the attribute or case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAttributeOr() throws Exception {
         final String xpath = "//METHOD_DEF[./IDENT[@text='getSomeMethod'] "
@@ -213,6 +276,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the attribute and case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAttributeAnd() throws Exception {
         final String xpath = "//METHOD_DEF[./IDENT[@text='callSomeMethod'] and "
@@ -231,6 +301,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query all elements with attribute case of the XPath mapping. A verify method is
+     * not used, as the query is evaluated directly on a parsed file and the selected nodes are
+     * compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryAllElementsWithAttribute() throws Exception {
         final String xpath = "//*[./IDENT[@text]]";
@@ -241,6 +318,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .hasSize(18);
     }
 
+    /**
+     * Verifies the query element by index case of the XPath mapping. A verify method is not used,
+     * as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryElementByIndex() throws Exception {
         final String xpath = "(//VARIABLE_DEF)[1]";
@@ -262,6 +346,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query all variable definitions with attribute case of the XPath mapping. A
+     * verify method is not used, as the query is evaluated directly on a parsed file and the
+     * selected nodes are compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryAllVariableDefinitionsWithAttribute() throws Exception {
         final String xpath = "//VARIABLE_DEF[./IDENT[@*]]";
@@ -272,6 +363,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .hasSize(4);
     }
 
+    /**
+     * Verifies the query all variable def wrong attribute case of the XPath mapping. A verify
+     * method is not used, as the query is evaluated directly on a parsed file and the selected
+     * nodes are compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryAllVariableDefWrongAttribute() throws Exception {
         final String xpath = "//VARIABLE_DEF[@unknown]";
@@ -282,6 +380,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .hasSize(0);
     }
 
+    /**
+     * Verifies the query all method definitions in context case of the XPath mapping. A verify
+     * method is not used, as the query is evaluated directly on a parsed file and the selected
+     * nodes are compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryAllMethodDefinitionsInContext() throws Exception {
         final String objectXpath = "//CLASS_DEF[./IDENT[@text='InputXpathMapperAst']]//OBJBLOCK";
@@ -315,6 +420,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(TokenTypes.METHOD_DEF);
     }
 
+    /**
+     * Verifies the query all class definitions case of the XPath mapping. A verify method is not
+     * used, as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryAllClassDefinitions() throws Exception {
         final String xpath = "/COMPILATION_UNIT/CLASS_DEF";
@@ -340,6 +452,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query by method name case of the XPath mapping. A verify method is not used, as
+     * the query is evaluated directly on a parsed file and the selected nodes are compared instead
+     * of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryByMethodName() throws Exception {
         final String xpath = "//METHOD_DEF[./IDENT[@text='getSomeMethod']]";
@@ -357,6 +476,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query method definitions by class name case of the XPath mapping. A verify
+     * method is not used, as the query is evaluated directly on a parsed file and the selected
+     * nodes are compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryMethodDefinitionsByClassName() throws Exception {
         final String xpath = "//CLASS_DEF[./IDENT[@text='InputXpathMapperAst']]"
@@ -381,6 +507,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(TokenTypes.METHOD_DEF);
     }
 
+    /**
+     * Verifies the query by class name and method name case of the XPath mapping. A verify method
+     * is not used, as the query is evaluated directly on a parsed file and the selected nodes are
+     * compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryByClassNameAndMethodName() throws Exception {
         final String xpath = "//CLASS_DEF[./IDENT[@text='InputXpathMapperAst']]//OBJBLOCK"
@@ -399,6 +532,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query class definition by class name case of the XPath mapping. A verify method
+     * is not used, as the query is evaluated directly on a parsed file and the selected nodes are
+     * compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryClassDefinitionByClassName() throws Exception {
         final String xpath = "//CLASS_DEF[./IDENT[@text='InputXpathMapperAst']]";
@@ -418,6 +558,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query wrong class name case of the XPath mapping. A verify method is not used,
+     * as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryWrongClassName() throws Exception {
         final String xpath = "/CLASS_DEF[@text='WrongName']";
@@ -428,6 +575,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies the query wrong xpath case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryWrongXpath() throws Exception {
         final String xpath = "/WRONG_XPATH";
@@ -438,6 +592,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies the query ancestor case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryAncestor() throws Exception {
         final String xpath = "//VARIABLE_DEF[./IDENT[@text='another']]/ancestor::METHOD_DEF";
@@ -454,6 +615,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query ancestor or self case of the XPath mapping. A verify method is not used,
+     * as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryAncestorOrSelf() throws Exception {
         final String xpath = "//VARIABLE_DEF[./IDENT[@text='another']]"
@@ -475,6 +643,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query descendant case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryDescendant() throws Exception {
         final String xpath = "//METHOD_DEF/descendant::EXPR";
@@ -485,6 +660,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .hasSize(6);
     }
 
+    /**
+     * Verifies the query descendant or self case of the XPath mapping. A verify method is not used,
+     * as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryDescendantOrSelf() throws Exception {
         final String xpath = "//METHOD_DEF/descendant-or-self::METHOD_DEF";
@@ -508,6 +690,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(TokenTypes.METHOD_DEF);
     }
 
+    /**
+     * Verifies the query no child case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryNoChild() throws Exception {
         final String xpath = "//RCURLY/METHOD_DEF";
@@ -518,6 +707,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies the query no descendant case of the XPath mapping. A verify method is not used, as
+     * the query is evaluated directly on a parsed file and the selected nodes are compared instead
+     * of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryNoDescendant() throws Exception {
         final String xpath = "//RCURLY/descendant::METHOD_DEF";
@@ -528,6 +724,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies the query root not implemented axis case of the XPath mapping. A verify method is
+     * not used, as the query is evaluated directly on a parsed file and the selected nodes are
+     * compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryRootNotImplementedAxis() throws Exception {
         final String xpath = "//namespace::*";
@@ -541,6 +744,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the query element not implemented axis case of the XPath mapping. A verify method is
+     * not used, as the query is evaluated directly on a parsed file and the selected nodes are
+     * compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryElementNotImplementedAxis() throws Exception {
         final String xpath = "/COMPILATION_UNIT/CLASS_DEF//namespace::*";
@@ -554,6 +764,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the query self case of the XPath mapping. A verify method is not used, as the query
+     * is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQuerySelf() throws Exception {
         final String objectXpath = "//CLASS_DEF[./IDENT[@text='InputXpathMapperAst']]//OBJBLOCK";
@@ -575,6 +792,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query non existent attribute case of the XPath mapping. A verify method is not
+     * used, as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryNonExistentAttribute() throws Exception {
         final String xpath = "//CLASS_DEF[./IDENT[@text='InputXpathMapperAst']]";
@@ -586,6 +810,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isNull();
     }
 
+    /**
+     * Verifies the query root self case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryRootSelf() throws Exception {
         final String xpath = "self::node()";
@@ -596,6 +827,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .hasSize(1);
     }
 
+    /**
+     * Verifies the query annotation case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryAnnotation() throws Exception {
         final String xpath = "//ANNOTATION[./IDENT[@text='Deprecated']]";
@@ -612,6 +850,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query non existent annotation case of the XPath mapping. A verify method is not
+     * used, as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryNonExistentAnnotation() throws Exception {
         final String xpath = "//ANNOTATION[@text='SpringBootApplication']";
@@ -622,6 +867,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .hasSize(0);
     }
 
+    /**
+     * Verifies the query enum def case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryEnumDef() throws Exception {
         final String xpath = "/COMPILATION_UNIT/ENUM_DEF";
@@ -636,6 +888,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query enum elements number case of the XPath mapping. A verify method is not
+     * used, as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryEnumElementsNumber() throws Exception {
         final String xpath = "/COMPILATION_UNIT/ENUM_DEF/OBJBLOCK/ENUM_CONSTANT_DEF";
@@ -646,6 +905,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .hasSize(3);
     }
 
+    /**
+     * Verifies the query enum element by name case of the XPath mapping. A verify method is not
+     * used, as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryEnumElementByName() throws Exception {
         final String xpath = "//*[./IDENT[@text='TWO']]";
@@ -665,6 +931,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query interface def case of the XPath mapping. A verify method is not used, as
+     * the query is evaluated directly on a parsed file and the selected nodes are compared instead
+     * of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryInterfaceDef() throws Exception {
         final String xpath = "//INTERFACE_DEF";
@@ -680,6 +953,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query interface method def number case of the XPath mapping. A verify method is
+     * not used, as the query is evaluated directly on a parsed file and the selected nodes are
+     * compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryInterfaceMethodDefNumber() throws Exception {
         final String xpath = "//INTERFACE_DEF/OBJBLOCK/METHOD_DEF";
@@ -690,6 +970,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .hasSize(4);
     }
 
+    /**
+     * Verifies the query interface parameter def case of the XPath mapping. A verify method is not
+     * used, as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryInterfaceParameterDef() throws Exception {
         final String xpath = "//PARAMETER_DEF[./IDENT[@text='someVariable']]/../..";
@@ -708,6 +995,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the ident case of the XPath mapping. A verify method is not used, as the query is
+     * evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testIdent() throws Exception {
         final String xpath = "//CLASS_DEF/IDENT[@text='InputXpathMapperAst']";
@@ -725,6 +1019,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the ident by text case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testIdentByText() throws Exception {
         final String xpath = "//IDENT[@text='puppycrawl']";
@@ -746,6 +1047,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the num variable by its value case of the XPath mapping. A verify method is not
+     * used, as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testNumVariableByItsValue() throws Exception {
         final String xpath = "//VARIABLE_DEF[.//NUM_INT[@text=123]]";
@@ -764,6 +1072,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the string variable by its value case of the XPath mapping. A verify method is not
+     * used, as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testStringVariableByItsValue() throws Exception {
         final String xpath = "//VARIABLE_DEF[./ASSIGN/EXPR"
@@ -785,6 +1100,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the same nodes by name and by text case of the XPath mapping. A verify method is not
+     * used, as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testSameNodesByNameAndByText() throws Exception {
         final String xpath1 = "//VARIABLE_DEF[./IDENT[@text='another']]/ASSIGN/EXPR/STRING_LITERAL";
@@ -797,6 +1119,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(actual1);
     }
 
+    /**
+     * Verifies the method def by annotation value case of the XPath mapping. A verify method is not
+     * used, as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testMethodDefByAnnotationValue() throws Exception {
         final String xpath = "//METHOD_DEF[.//ANNOTATION[./IDENT[@text='SuppressWarnings']"
@@ -815,6 +1144,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the first import case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFirstImport() throws Exception {
         final String xpath = "/COMPILATION_UNIT/IMPORT[1]";
@@ -829,6 +1165,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the second import case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testSecondImport() throws Exception {
         final String xpath = "/COMPILATION_UNIT/IMPORT[2]";
@@ -844,6 +1187,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the third import case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testThirdImport() throws Exception {
         final String xpath = "/COMPILATION_UNIT/IMPORT[3]";
@@ -860,6 +1210,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the last import case of the XPath mapping. A verify method is not used, as the query
+     * is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testLastImport() throws Exception {
         final String xpath = "/COMPILATION_UNIT/IMPORT[9]";
@@ -882,6 +1239,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the first case group case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFirstCaseGroup() throws Exception {
         final String xpath = "//CLASS_DEF[./IDENT[@text='InputXpathMapperPositions']]"
@@ -903,6 +1267,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the second case group case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testSecondCaseGroup() throws Exception {
         final String xpath = "//CLASS_DEF[./IDENT[@text='InputXpathMapperPositions']]"
@@ -925,6 +1296,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the third case group case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testThirdCaseGroup() throws Exception {
         final String xpath = "//CLASS_DEF[./IDENT[@text='InputXpathMapperPositions']]"
@@ -948,6 +1326,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the fourth case group case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFourthCaseGroup() throws Exception {
         final String xpath = "//CLASS_DEF[./IDENT[@text='InputXpathMapperPositions']]"
@@ -972,6 +1357,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query element following sibling case of the XPath mapping. A verify method is
+     * not used, as the query is evaluated directly on a parsed file and the selected nodes are
+     * compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryElementFollowingSibling() throws Exception {
         final String xpath = "//METHOD_DEF/following-sibling::*";
@@ -996,6 +1388,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(TokenTypes.RCURLY);
     }
 
+    /**
+     * Verifies the query element no following sibling case of the XPath mapping. A verify method is
+     * not used, as the query is evaluated directly on a parsed file and the selected nodes are
+     * compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryElementNoFollowingSibling() throws Exception {
         final String xpath = "//CLASS_DEF/following-sibling::*";
@@ -1006,6 +1405,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies the query element following sibling rcurly case of the XPath mapping. A verify
+     * method is not used, as the query is evaluated directly on a parsed file and the selected
+     * nodes are compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryElementFollowingSiblingRcurly() throws Exception {
         final String xpath = "//METHOD_DEF/following-sibling::RCURLY";
@@ -1023,6 +1429,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query element following case of the XPath mapping. A verify method is not used,
+     * as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryElementFollowing() throws Exception {
         final String xpath = "//IDENT[@text='variable']/following::*";
@@ -1033,6 +1446,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(60);
     }
 
+    /**
+     * Verifies the query element following two case of the XPath mapping. A verify method is not
+     * used, as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryElementFollowingTwo() throws Exception {
         final String xpath = "//LITERAL_RETURN[.//STRING_LITERAL[@text='HelloWorld']]/following::*";
@@ -1055,6 +1475,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query element following method def case of the XPath mapping. A verify method is
+     * not used, as the query is evaluated directly on a parsed file and the selected nodes are
+     * compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryElementFollowingMethodDef() throws Exception {
         final String xpath = "//PACKAGE_DEF/following::METHOD_DEF";
@@ -1078,6 +1505,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(TokenTypes.METHOD_DEF);
     }
 
+    /**
+     * Verifies the query element no following case of the XPath mapping. A verify method is not
+     * used, as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryElementNoFollowing() throws Exception {
         final String xpath = "//CLASS_DEF/following::*";
@@ -1088,6 +1522,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies the query element preceding sibling case of the XPath mapping. A verify method is
+     * not used, as the query is evaluated directly on a parsed file and the selected nodes are
+     * compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryElementPrecedingSibling() throws Exception {
         final String xpath = "//VARIABLE_DEF[./IDENT[@text='array']]/preceding-sibling::*";
@@ -1110,6 +1551,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query element preceding sibling variable def case of the XPath mapping. A verify
+     * method is not used, as the query is evaluated directly on a parsed file and the selected
+     * nodes are compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryElementPrecedingSiblingVariableDef() throws Exception {
         final String xpath = "//VARIABLE_DEF[./IDENT[@text='array']]/preceding-sibling::"
@@ -1131,6 +1579,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query element preceding sibling array case of the XPath mapping. A verify method
+     * is not used, as the query is evaluated directly on a parsed file and the selected nodes are
+     * compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryElementPrecedingSiblingArray() throws Exception {
         final String xpath = "//VARIABLE_DEF[./IDENT[@text='array']]/preceding-sibling::*[1]";
@@ -1150,6 +1605,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query element preceding one case of the XPath mapping. A verify method is not
+     * used, as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryElementPrecedingOne() throws Exception {
         final String xpath = "//LITERAL_CLASS/preceding::*";
@@ -1161,6 +1623,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .hasLength(18);
     }
 
+    /**
+     * Verifies the query element preceding two case of the XPath mapping. A verify method is not
+     * used, as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryElementPrecedingTwo() throws Exception {
         final String xpath = "//PACKAGE_DEF/DOT/preceding::*";
@@ -1180,6 +1649,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query element preceding literal public case of the XPath mapping. A verify
+     * method is not used, as the query is evaluated directly on a parsed file and the selected
+     * nodes are compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQueryElementPrecedingLiteralPublic() throws Exception {
         final String xpath = "//LITERAL_CLASS/preceding::LITERAL_PUBLIC";
@@ -1196,6 +1672,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the text block by its value case of the XPath mapping. A verify method is not used,
+     * as the query is evaluated directly on a parsed file and the selected nodes are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testTextBlockByItsValue() throws Exception {
         final String xpath = "//TEXT_BLOCK_LITERAL_BEGIN[./TEXT_BLOCK_CONTENT"
@@ -1216,6 +1699,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the query single line comment by comment content case of the XPath mapping. A verify
+     * method is not used, as the query is evaluated directly on a parsed file and the selected
+     * nodes are compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testQuerySingleLineCommentByCommentContent() throws Exception {
         final String xpath = "//SINGLE_LINE_COMMENT[./COMMENT_CONTENT[@text=' some comment\\n']]";
@@ -1232,6 +1722,13 @@ public class XpathMapperTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the many nested nodes case of the XPath mapping. A verify method is not used, as the
+     * query is evaluated directly on a parsed file and the selected nodes are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testManyNestedNodes() throws Exception {
         final String xpath = "//STRING_LITERAL";

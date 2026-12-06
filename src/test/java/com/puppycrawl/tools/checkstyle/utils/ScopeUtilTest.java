@@ -46,6 +46,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the in class block case of {@code ScopeUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testInClassBlock() {
         assertWithMessage("Should return false when passed is not class")
@@ -80,6 +84,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the in enum block case of {@code ScopeUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testInEnumBlock() {
         assertWithMessage("Should return false when passed is not enum")
@@ -114,6 +122,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is in code block case of {@code ScopeUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsInCodeBlock() {
         assertWithMessage("invalid result")
@@ -150,6 +162,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 getPath("InputScopeUtilJavadocVariableCompactCtor.java"), expected);
     }
 
+    /**
+     * Verifies the in record block case of {@code ScopeUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testInRecordBlock() {
         assertWithMessage("Should return false when passed is not record")
@@ -184,6 +200,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is outer most type interface case of {@code ScopeUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsOuterMostTypeInterface() {
         assertWithMessage("Should return false when passed is not outer most type")
@@ -192,6 +212,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is outer most type annotation case of {@code ScopeUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsOuterMostTypeAnnotation() {
         assertWithMessage("Should return false when passed is not outer most type")
@@ -200,6 +224,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is outer most type enum case of {@code ScopeUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsOuterMostTypeEnum() {
         assertWithMessage("Should return false when passed is not outer most type")
@@ -207,6 +235,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is outer most type class case of {@code ScopeUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsOuterMostTypeClass() {
         assertWithMessage("Should return false when passed is not outer most type")
@@ -215,6 +247,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is outer most type package def case of {@code ScopeUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsOuterMostTypePackageDef() {
         assertWithMessage("Should return false when passed is not outer most type")
@@ -222,6 +258,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the is local variable def catch case of {@code ScopeUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsLocalVariableDefCatch() {
         assertWithMessage("Should return true when passed is variable def")
@@ -230,6 +270,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the is local variable def unexpected case of {@code ScopeUtil}. A verify method is
+     * not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsLocalVariableDefUnexpected() {
         assertWithMessage("Should return false when passed is not variable def")
@@ -241,6 +285,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is local variable def resource case of {@code ScopeUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsLocalVariableDefResource() {
         final DetailAstImpl node = getNode(TokenTypes.RESOURCE);
@@ -263,6 +311,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is local variable def variable case of {@code ScopeUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsLocalVariableDefVariable() {
         assertWithMessage("invalid result")
@@ -283,6 +335,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is class field def case of {@code ScopeUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsClassFieldDef() {
         assertWithMessage("Should return true when passed is class field def")
@@ -298,6 +354,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the surrounding scope case of {@code ScopeUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testSurroundingScope() {
         final Optional<Scope> publicScope = ScopeUtil.getSurroundingScope(getNodeWithParentScope(
@@ -322,6 +382,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
             .isEqualTo(Optional.of(Scope.PACKAGE));
     }
 
+    /**
+     * Verifies the is in scope case of {@code ScopeUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsInScope() {
         assertWithMessage("Should return true when node is in valid scope")
@@ -334,6 +398,11 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the surrounding scope of node child of literal new is anoninner case of
+     * {@code ScopeUtil}. A verify method is not used, as the utility method is called directly and
+     * no check runs over a file.
+     */
     @Test
     public void testSurroundingScopeOfNodeChildOfLiteralNewIsAnoninner() {
         final Optional<Scope> scope =
@@ -343,6 +412,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
             .isEqualTo(Optional.of(Scope.ANONINNER));
     }
 
+    /**
+     * Verifies the get scope of enum constant is public case of {@code ScopeUtil}. A verify method
+     * is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetScopeOfEnumConstantIsPublic() {
         final Scope scope = ScopeUtil.getScope(
@@ -353,6 +426,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isEqualTo(Scope.PUBLIC);
     }
 
+    /**
+     * Verifies the is in interface block case of {@code ScopeUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsInInterfaceBlock() {
         final DetailAST ast = getNode(TokenTypes.INTERFACE_DEF, TokenTypes.OBJBLOCK,
@@ -366,6 +443,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is in annotation block case of {@code ScopeUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsInAnnotationBlock() {
         final DetailAST ast = getNode(TokenTypes.ANNOTATION_DEF, TokenTypes.OBJBLOCK,
@@ -379,6 +460,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is in interface or annotation block case of {@code ScopeUtil}. A verify method
+     * is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testisInInterfaceOrAnnotationBlock() {
         assertWithMessage("Should return true when node is in interface or annotation block")

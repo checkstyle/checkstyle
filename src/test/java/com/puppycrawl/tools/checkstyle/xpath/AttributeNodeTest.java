@@ -37,6 +37,10 @@ public class AttributeNodeTest {
         attributeNode = new AttributeNode("name", "value");
     }
 
+    /**
+     * Verifies the namespace uri value of the attribute node. A verify method is not used, as the
+     * node is used directly and no check runs over a file.
+     */
     @Test
     public void testGetNamespaceUri() {
         assertWithMessage("Attribute node should have default namespace URI")
@@ -44,6 +48,10 @@ public class AttributeNodeTest {
             .isEqualTo(NamespaceUri.NULL);
     }
 
+    /**
+     * Verifies the uri value of the attribute node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testGetUri() {
         assertWithMessage("Attribute node should have blank URI")
@@ -51,6 +59,10 @@ public class AttributeNodeTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the compare order behavior of the attribute node. A verify method is not used, as
+     * the node is used directly and no check runs over a file.
+     */
     @Test
     public void testCompareOrder() {
         final UnsupportedOperationException exc =
@@ -62,6 +74,10 @@ public class AttributeNodeTest {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the depth value of the attribute node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testGetDepth() {
         final UnsupportedOperationException exception =
@@ -72,6 +88,10 @@ public class AttributeNodeTest {
                 .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies whether the attribute node has child nodes. A verify method is not used, as the node
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testHasChildNodes() {
         assertWithMessage("Attribute node shouldn't have children")
@@ -79,6 +99,10 @@ public class AttributeNodeTest {
             .isFalse();
     }
 
+    /**
+     * Verifies the attribute value value of the attribute node. A verify method is not used, as the
+     * node is used directly and no check runs over a file.
+     */
     @Test
     public void testGetAttributeValue() {
         final UnsupportedOperationException exc =
@@ -90,6 +114,10 @@ public class AttributeNodeTest {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the children value of the attribute node. A verify method is not used, as the node
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testGetChildren() {
         final UnsupportedOperationException exception =
@@ -100,6 +128,10 @@ public class AttributeNodeTest {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the parent value of the attribute node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testGetParent() {
         final UnsupportedOperationException exc =
@@ -109,6 +141,10 @@ public class AttributeNodeTest {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the root value of the attribute node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testGetRoot() {
         final UnsupportedOperationException exc =
@@ -118,6 +154,10 @@ public class AttributeNodeTest {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the string value value of the attribute node. A verify method is not used, as the
+     * node is used directly and no check runs over a file.
+     */
     @Test
     public void testGetStringValue() {
         assertWithMessage("Invalid string value")
@@ -125,6 +165,10 @@ public class AttributeNodeTest {
             .isEqualTo("value");
     }
 
+    /**
+     * Verifies the iteration over the child axis of the attribute node. A verify method is not
+     * used, as the node is used directly and no check runs over a file.
+     */
     @Test
     public void testIterateChildAxis() {
         final UnsupportedOperationException exc =
@@ -135,6 +179,10 @@ public class AttributeNodeTest {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the iteration over the following sibling axis of the attribute node. A verify method
+     * is not used, as the node is used directly and no check runs over a file.
+     */
     @Test
     public void testIterateFollowingSiblingAxis() {
         final UnsupportedOperationException exc =
@@ -145,6 +193,10 @@ public class AttributeNodeTest {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the iteration over the preceding sibling axis of the attribute node. A verify method
+     * is not used, as the node is used directly and no check runs over a file.
+     */
     @Test
     public void testIteratePrecedingSiblingAxis() {
         final UnsupportedOperationException exc =
@@ -179,6 +231,10 @@ public class AttributeNodeTest {
         }
     }
 
+    /**
+     * Verifies the line number value of the attribute node. A verify method is not used, as the
+     * node is used directly and no check runs over a file.
+     */
     @Test
     public void testGetLineNumber() {
         final UnsupportedOperationException exc =
@@ -189,6 +245,10 @@ public class AttributeNodeTest {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the column number value of the attribute node. A verify method is not used, as the
+     * node is used directly and no check runs over a file.
+     */
     @Test
     public void testGetColumnNumber() {
         final UnsupportedOperationException exc =
@@ -199,6 +259,10 @@ public class AttributeNodeTest {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the token type value of the attribute node. A verify method is not used, as the node
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testGetTokenType() {
         final UnsupportedOperationException exc =
@@ -209,6 +273,10 @@ public class AttributeNodeTest {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the underlying node value of the attribute node. A verify method is not used, as the
+     * node is used directly and no check runs over a file.
+     */
     @Test
     public void testGetUnderlyingNode() {
         final UnsupportedOperationException exc =
@@ -219,6 +287,10 @@ public class AttributeNodeTest {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the all namespaces value of the attribute node. A verify method is not used, as the
+     * node is used directly and no check runs over a file.
+     */
     @Test
     public void testGetAllNamespaces() {
         final UnsupportedOperationException exc =

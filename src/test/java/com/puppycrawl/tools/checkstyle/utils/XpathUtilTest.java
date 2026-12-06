@@ -53,6 +53,10 @@ public class XpathUtilTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the supports text attribute case of {@code XpathUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testSupportsTextAttribute() {
         assertWithMessage("Should return true for supported token types")
@@ -81,6 +85,10 @@ public class XpathUtilTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the get value case of {@code XpathUtil}. A verify method is not used, as the utility
+     * method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetValue() {
         assertWithMessage("Returned value differs from expected")
@@ -98,6 +106,12 @@ public class XpathUtilTest {
             .isNotEqualTo("HELLO WORLD");
     }
 
+    /**
+     * Verifies the print xpath not comment case of {@code XpathUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testPrintXpathNotComment() throws Exception {
         final String fileContent = "class Test { public void method() {int a = 5;}}";
@@ -119,6 +133,12 @@ public class XpathUtilTest {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the print xpath comment case of {@code XpathUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testPrintXpathComment() throws Exception {
         final String fileContent = "class Test { /* comment */ }";
@@ -137,6 +157,12 @@ public class XpathUtilTest {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the print xpath two case of {@code XpathUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testPrintXpathTwo() throws Exception {
         final String fileContent = "class Test { public void method() {int a = 5; int b = 5;}}";
@@ -166,6 +192,12 @@ public class XpathUtilTest {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the invalid xpath case of {@code XpathUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testInvalidXpath() throws IOException {
         final String fileContent = "class Test { public void method() {int a = 5; int b = 5;}}";
@@ -186,6 +218,10 @@ public class XpathUtilTest {
             .isEqualTo(expectedMessage);
     }
 
+    /**
+     * Verifies the create children case of {@code XpathUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testCreateChildren() {
         final DetailAstImpl rootAst = new DetailAstImpl();

@@ -60,6 +60,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
         rootAst = JavaParser.parseFile(file, JavaParser.Options.WITH_COMMENTS);
     }
 
+    /**
+     * Verifies the queries generated in the class def case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testClassDef() {
         final int lineNumber = 12;
@@ -77,6 +82,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the method def case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testMethodDef() {
         final int lineNumber = 45;
@@ -96,6 +106,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the variable def case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testVariableDef() {
         final int lineNumber = 53;
@@ -125,6 +140,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the lcurly case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testLcurly() {
         final int lineNumber = 37;
@@ -140,6 +160,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the rcurly case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testRcurly() {
         final int lineNumber = 25;
@@ -155,6 +180,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the expr case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testExpr() {
         final int lineNumber = 17;
@@ -172,6 +202,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the lparen case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testLparen() {
         final int lineNumber = 45;
@@ -187,6 +222,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the empty case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testEmpty() {
         final int lineNumber = 300;
@@ -199,6 +239,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEmpty();
     }
 
+    /**
+     * Verifies the queries generated in the package case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testPackage() {
         final int lineNumber = 2;
@@ -214,6 +259,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the import case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testImport() {
         final int lineNumber = 5;
@@ -228,6 +278,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the method params case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testMethodParams() {
         final int lineNumber = 72;
@@ -259,6 +314,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the switch case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testSwitch() {
         final int lineNumber = 37;
@@ -274,6 +334,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the switch case case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testSwitchCase() {
         final int lineNumber = 38;
@@ -293,6 +358,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the variable string literal case. A verify method is not
+     * used, as the generator is called directly on a parsed file and its queries are compared
+     * instead of violations.
+     */
     @Test
     public void testVariableStringLiteral() {
         final int lineNumber = 47;
@@ -314,6 +384,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the comma case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testComma() {
         final int lineNumber = 66;
@@ -330,6 +405,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the literal void case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testLiteralVoid() {
         final int lineNumber = 65;
@@ -347,6 +427,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the first import case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testFirstImport() {
         final int lineNumber = 4;
@@ -361,6 +446,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the last import case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testLastImport() {
         final int lineNumber = 8;
@@ -375,6 +465,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the import by text case. A verify method is not used, as
+     * the generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testImportByText() {
         final int lineNumber = 4;
@@ -389,6 +484,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the ident case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     */
     @Test
     public void testIdent() {
         final int lineNumber = 12;
@@ -403,6 +503,13 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the tab width before method def case. A verify method is
+     * not used, as the generator is called directly on a parsed file and its queries are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testTabWidthBeforeMethodDef() throws Exception {
         final File testFile = new File(getPath(
@@ -432,6 +539,13 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the tab width after void literal case. A verify method is
+     * not used, as the generator is called directly on a parsed file and its queries are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testTabWidthAfterVoidLiteral() throws Exception {
         final File testFile = new File(getPath(
@@ -458,6 +572,13 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the tab width before slist case. A verify method is not
+     * used, as the generator is called directly on a parsed file and its queries are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testTabWidthBeforeSlist() throws Exception {
         final File testFile = new File(getPath("InputXpathQueryGeneratorTabWidth.java"));
@@ -480,6 +601,13 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the tab width end of line case. A verify method is not
+     * used, as the generator is called directly on a parsed file and its queries are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testTabWidthEndOfLine() throws Exception {
         final File testFile = new File(getPath("InputXpathQueryGeneratorTabWidth.java"));
@@ -501,6 +629,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the class def with token type case. A verify method is not
+     * used, as the generator is called directly on a parsed file and its queries are compared
+     * instead of violations.
+     */
     @Test
     public void testClassDefWithTokenType() {
         final int lineNumber = 12;
@@ -515,6 +648,11 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the constructor with tree walker audit event case. A verify
+     * method is not used, as the generator is called directly on a parsed file and its queries are
+     * compared instead of violations.
+     */
     @Test
     public void testConstructorWithTreeWalkerAuditEvent() {
         final Violation violation = new Violation(12, 1, "messages.properties", null,
@@ -534,6 +672,13 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the escape characters case. A verify method is not used, as
+     * the generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testEscapeCharacters() throws Exception {
         final File testFile = new File(getPath("InputXpathQueryGeneratorEscapeCharacters.java"));
@@ -584,6 +729,13 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expectedTestTwo);
     }
 
+    /**
+     * Verifies the queries generated in the escape control character case. A verify method is not
+     * used, as the generator is called directly on a parsed file and its queries are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testEscapeControlCharacter() throws Exception {
         // a block comment can carry a raw C0 control character (here a form feed); it is
@@ -610,6 +762,13 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the text blocks case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testTextBlocks() throws Exception {
         final File testFile = new File(getPath(
@@ -637,6 +796,13 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the text blocks with new line case. A verify method is not
+     * used, as the generator is called directly on a parsed file and its queries are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testTextBlocksWithNewLine() throws Exception {
         final File testFile = new File(getPath(
@@ -664,6 +830,13 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the text blocks with new crlf case. A verify method is not
+     * used, as the generator is called directly on a parsed file and its queries are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testTextBlocksWithNewCrlf() throws Exception {
         final File testFile = new File(getPath(
@@ -692,6 +865,13 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the queries generated in the xpath case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testXpath() throws Exception {
         final File testFile =
@@ -717,6 +897,13 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
             .isEqualTo(expectedTestOne);
     }
 
+    /**
+     * Verifies the queries generated in the xpath2 case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testXpath2() throws Exception {
         final File testFile =
@@ -741,6 +928,13 @@ public class XpathQueryGeneratorTest extends AbstractModuleTestSupport {
                 .isEqualTo(expectedTest3);
     }
 
+    /**
+     * Verifies the queries generated in the xpath3 case. A verify method is not used, as the
+     * generator is called directly on a parsed file and its queries are compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testXpath3() throws Exception {
         final File testFile =

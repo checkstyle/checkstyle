@@ -34,6 +34,10 @@ public class NullUtilTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the not null with non null value case of {@code NullUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testNotNullWithNonNullValue() {
         final String value = "test";
@@ -43,6 +47,10 @@ public class NullUtilTest {
                 .isEqualTo(value);
     }
 
+    /**
+     * Verifies the not null with null value case of {@code NullUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testNotNullWithNullValue() {
         final AssertionError ex = getExpectedThrowable(AssertionError.class, () -> {

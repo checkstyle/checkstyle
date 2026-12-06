@@ -57,6 +57,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
         rootNode = new RootNode(rootAst);
     }
 
+    /**
+     * Verifies the compare order behavior of the root node. A verify method is not used, as the
+     * node is used directly and no check runs over a file.
+     */
     @Test
     public void testCompareOrder() {
         final UnsupportedOperationException exc =
@@ -68,6 +72,12 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the xpath behavior of the root node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testXpath() throws Exception {
         final String xpath = "/";
@@ -84,6 +94,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo(firstNode);
     }
 
+    /**
+     * Verifies the depth value of the root node. A verify method is not used, as the node is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testGetDepth() {
         assertWithMessage("Root node depth should be 0")
@@ -91,6 +105,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
                 .isEqualTo(0);
     }
 
+    /**
+     * Verifies the token type value of the root node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testGetTokenType() {
         assertWithMessage("Invalid token type")
@@ -98,6 +116,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo(TokenTypes.COMPILATION_UNIT);
     }
 
+    /**
+     * Verifies the line number value of the root node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testGetLineNumber() {
         assertWithMessage("Invalid line number")
@@ -105,6 +127,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo(1);
     }
 
+    /**
+     * Verifies the column number value of the root node. A verify method is not used, as the node
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testGetColumnNumber() {
         assertWithMessage("Invalid column number")
@@ -112,10 +138,9 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo(0);
     }
 
-    /*
-     * This test exists to cover pitest mutation.
-     * It is impossible to create RootNode that does not have column as 0.
-     * Test exists until https://github.com/checkstyle/checkstyle/issues/4997
+    /**
+     * Verifies the non real get column number behavior of the root node. A verify method is not
+     * used, as the node is used directly and no check runs over a file.
      */
     @Test
     public void testNonRealGetColumnNumber() {
@@ -130,6 +155,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo(888);
     }
 
+    /**
+     * Verifies the local part value of the root node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testGetLocalPart() {
         assertWithMessage("Invalid local part")
@@ -137,6 +166,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("ROOT");
     }
 
+    /**
+     * Verifies the iterate behavior of the root node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testIterate() {
         assertEmptyIterator(rootNode.iterateAncestorAxis(null));
@@ -147,6 +180,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
         assertEmptyIterator(rootNode.iterateParentAxis(null));
     }
 
+    /**
+     * Verifies the iteration over the with rejecting predicate of the root node. A verify method is
+     * not used, as the node is used directly and no check runs over a file.
+     */
     @Test
     public void testIterateWithRejectingPredicate() {
         final NodePredicate rejectAll = node -> false;
@@ -155,6 +192,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
         assertEmptyIterator(rootNode.iterateDescendantOrSelfAxis(rejectAll));
     }
 
+    /**
+     * Verifies the root with null detail ast behavior of the root node. A verify method is not
+     * used, as the node is used directly and no check runs over a file.
+     */
     @Test
     public void testRootWithNullDetailAst() {
         final RootNode emptyRootNode = new RootNode(null);
@@ -182,6 +223,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies the string value value of the root node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testGetStringValue() {
         final UnsupportedOperationException exc =
@@ -191,6 +236,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the attribute value value of the root node. A verify method is not used, as the node
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testGetAttributeValue() {
         final UnsupportedOperationException exc =
@@ -202,6 +251,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the declared namespaces value of the root node. A verify method is not used, as the
+     * node is used directly and no check runs over a file.
+     */
     @Test
     public void testGetDeclaredNamespaces() {
         final UnsupportedOperationException exc =
@@ -213,6 +266,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the id flag of the root node. A verify method is not used, as the node is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testIsId() {
         final UnsupportedOperationException exc =
@@ -222,6 +279,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the ID reference flag of the root node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testIsIdref() {
         final UnsupportedOperationException exc =
@@ -231,6 +292,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the nilled flag of the root node. A verify method is not used, as the node is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testIsNilled() {
         final UnsupportedOperationException exc =
@@ -240,6 +305,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the streamed flag of the root node. A verify method is not used, as the node is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testIsStreamed() {
         final UnsupportedOperationException exc =
@@ -249,6 +318,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the configuration value of the root node. A verify method is not used, as the node
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testGetConfiguration() {
         final UnsupportedOperationException exc =
@@ -259,6 +332,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the set system id behavior of the root node. A verify method is not used, as the
+     * node is used directly and no check runs over a file.
+     */
     @Test
     public void testSetSystemId() {
         final UnsupportedOperationException exc =
@@ -270,6 +347,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the system id value of the root node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testGetSystemId() {
         final UnsupportedOperationException exc =
@@ -279,6 +360,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the public id value of the root node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testGetPublicId() {
         final UnsupportedOperationException exc =
@@ -288,6 +373,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the base uri behavior of the root node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testBaseUri() {
         final UnsupportedOperationException exc =
@@ -297,6 +386,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the save location behavior of the root node. A verify method is not used, as the
+     * node is used directly and no check runs over a file.
+     */
     @Test
     public void testSaveLocation() {
         final UnsupportedOperationException exc =
@@ -306,6 +399,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the string value cs value of the root node. A verify method is not used, as the node
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testGetStringValueCs() {
         final UnsupportedOperationException exc =
@@ -316,6 +413,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the fingerprint behavior of the root node. A verify method is not used, as the node
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testFingerprint() {
         final UnsupportedOperationException exc =
@@ -325,6 +426,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the display name value of the root node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testGetDisplayName() {
         final UnsupportedOperationException exc =
@@ -334,6 +439,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the prefix value of the root node. A verify method is not used, as the node is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testGetPrefix() {
         assertWithMessage("Invalid prefix")
@@ -341,6 +450,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies the schema type value of the root node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testGetSchemaType() {
         assertWithMessage("Invalid schema type")
@@ -348,6 +461,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo(Untyped.getInstance());
     }
 
+    /**
+     * Verifies the iteration over the attribute axis of the root node. A verify method is not used,
+     * as the node is used directly and no check runs over a file.
+     */
     @Test
     public void testIterateAttributeAxis() {
         final UnsupportedOperationException exc =
@@ -361,6 +478,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
                 .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the atomize behavior of the root node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testAtomize() {
         final UnsupportedOperationException exc =
@@ -370,6 +491,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the generate id behavior of the root node. A verify method is not used, as the node
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testGenerateId() {
         final UnsupportedOperationException exc =
@@ -381,6 +506,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the copy behavior of the root node. A verify method is not used, as the node is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testCopy() {
         final UnsupportedOperationException exc =
@@ -392,6 +521,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the all namespaces value of the root node. A verify method is not used, as the node
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testGetAllNamespaces() {
         final UnsupportedOperationException exc =
@@ -402,6 +535,10 @@ public class RootNodeTest extends AbstractPathTestSupport {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the same node info behavior of the root node. A verify method is not used, as the
+     * node is used directly and no check runs over a file.
+     */
     @Test
     public void testSameNodeInfo() {
         assertWithMessage("Should return true, because object is being compared to itself")

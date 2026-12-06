@@ -46,6 +46,12 @@ public class TokenUtilTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the get int from accessible field case of {@code TokenUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     *
+     * @throws NoSuchFieldException if an error occurs
+     */
     @Test
     public void testGetIntFromAccessibleField() throws NoSuchFieldException {
         final Field field = Integer.class.getField("MAX_VALUE");
@@ -56,6 +62,12 @@ public class TokenUtilTest {
             .isEqualTo(Integer.MAX_VALUE);
     }
 
+    /**
+     * Verifies the get int from inaccessible field case of {@code TokenUtil}. A verify method is
+     * not used, as the utility method is called directly and no check runs over a file.
+     *
+     * @throws NoSuchFieldException if an error occurs
+     */
     @Test
     public void testGetIntFromInaccessibleField() throws NoSuchFieldException {
         final Field field = Integer.class.getDeclaredField("value");
@@ -76,6 +88,10 @@ public class TokenUtilTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the name to value map from public int fields case of {@code TokenUtil}. A verify
+     * method is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testNameToValueMapFromPublicIntFields() {
         final Map<String, Integer> actualMap =
@@ -91,6 +107,10 @@ public class TokenUtilTest {
             .isEqualTo(expectedMap);
     }
 
+    /**
+     * Verifies the invert map case of {@code TokenUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testInvertMap() {
         final Map<String, Integer> map = new TreeMap<>();
@@ -109,6 +129,12 @@ public class TokenUtilTest {
                 .containsExactlyElementsIn(map.values());
     }
 
+    /**
+     * Verifies the token value incorrect case of {@code TokenUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     *
+     * @throws IllegalAccessException if an error occurs
+     */
     @Test
     public void testTokenValueIncorrect() throws IllegalAccessException {
         int maxId = 0;
@@ -136,6 +162,12 @@ public class TokenUtilTest {
             .isEqualTo("unknown TokenTypes id '" + nextAfterMaxId + "'");
     }
 
+    /**
+     * Verifies the token value correct case of {@code TokenUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     *
+     * @throws IllegalAccessException if an error occurs
+     */
     @Test
     public void testTokenValueCorrect() throws IllegalAccessException {
         final Field[] fields = TokenTypes.class.getDeclaredFields();
@@ -154,6 +186,10 @@ public class TokenUtilTest {
         }
     }
 
+    /**
+     * Verifies the token value incorrect2 case of {@code TokenUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testTokenValueIncorrect2() {
         final int id = 0;
@@ -167,6 +203,10 @@ public class TokenUtilTest {
             .isEqualTo("unknown TokenTypes id '" + id + "'");
     }
 
+    /**
+     * Verifies the token id incorrect case of {@code TokenUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testTokenIdIncorrect() {
         final String id = "NON_EXISTENT_VALUE";
@@ -180,6 +220,10 @@ public class TokenUtilTest {
             .isEqualTo("unknown TokenTypes value '" + id + "'");
     }
 
+    /**
+     * Verifies the short description incorrect case of {@code TokenUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testShortDescriptionIncorrect() {
         final String id = "NON_EXISTENT_VALUE";
@@ -193,6 +237,10 @@ public class TokenUtilTest {
             .isEqualTo("unknown TokenTypes value '" + id + "'");
     }
 
+    /**
+     * Verifies the is comment type case of {@code TokenUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsCommentType() {
         assertWithMessage("Should return true when valid type passed")
@@ -218,6 +266,10 @@ public class TokenUtilTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the get token types total number case of {@code TokenUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetTokenTypesTotalNumber() {
         final int tokenTypesTotalNumber = TokenUtil.getTokenTypesTotalNumber();
@@ -227,6 +279,10 @@ public class TokenUtilTest {
             .isEqualTo(203);
     }
 
+    /**
+     * Verifies the get all token ids case of {@code TokenUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetAllTokenIds() {
         final int[] allTokenIds = TokenUtil.getAllTokenIds();
@@ -240,6 +296,10 @@ public class TokenUtilTest {
             .isEqualTo(23139);
     }
 
+    /**
+     * Verifies the get token name with greatest possible id case of {@code TokenUtil}. A verify
+     * method is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetTokenNameWithGreatestPossibleId() {
         final int id = TokenTypes.COMMENT_CONTENT;
@@ -250,6 +310,10 @@ public class TokenUtilTest {
             .isEqualTo("COMMENT_CONTENT");
     }
 
+    /**
+     * Verifies the correct behaviour of get token id case of {@code TokenUtil}. A verify method is
+     * not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testCorrectBehaviourOfGetTokenId() {
         final String id = "COMPILATION_UNIT";
@@ -259,6 +323,10 @@ public class TokenUtilTest {
             .isEqualTo(TokenTypes.COMPILATION_UNIT);
     }
 
+    /**
+     * Verifies the correct behaviour of short description case of {@code TokenUtil}. A verify
+     * method is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testCorrectBehaviourOfShortDescription() {
         final String id = "COMPILATION_UNIT";
@@ -269,6 +337,10 @@ public class TokenUtilTest {
             .isEqualTo("This is the root node for the source file.");
     }
 
+    /**
+     * Verifies the find first token by predicate case of {@code TokenUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testFindFirstTokenByPredicate() {
         final DetailAstImpl astForTest = new DetailAstImpl();
@@ -291,6 +363,10 @@ public class TokenUtilTest {
             .isEqualTo(secondSibling);
     }
 
+    /**
+     * Verifies the for each child case of {@code TokenUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testForEachChild() {
         final DetailAstImpl astForTest = new DetailAstImpl();
@@ -317,6 +393,10 @@ public class TokenUtilTest {
             .isEqualTo(secondSibling);
     }
 
+    /**
+     * Verifies the is type declaration case of {@code TokenUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsTypeDeclaration() {
         assertWithMessage("Should return true when valid type passed")
@@ -336,6 +416,10 @@ public class TokenUtilTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the is of type true case of {@code TokenUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsOfTypeTrue() {
         final int type = TokenTypes.LITERAL_CATCH;
@@ -354,6 +438,10 @@ public class TokenUtilTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the is of type false case of {@code TokenUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsOfTypeFalse() {
         final int type = TokenTypes.LITERAL_CATCH;
@@ -378,6 +466,10 @@ public class TokenUtilTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is boolean literal type case of {@code TokenUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsBooleanLiteralType() {
         assertWithMessage("Result is not expected")

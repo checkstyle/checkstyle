@@ -64,6 +64,10 @@ public class CheckUtilTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the parse double with incorrect token case of {@code CheckUtil}. A verify method is
+     * not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testParseDoubleWithIncorrectToken() {
         final double parsedDouble = CheckUtil.parseDouble("1_02", TokenTypes.ASSIGN);
@@ -72,6 +76,10 @@ public class CheckUtilTest extends AbstractModuleTestSupport {
             .isEqualTo(Double.NaN);
     }
 
+    /**
+     * Verifies the equals case of {@code CheckUtil}. A verify method is not used, as the utility
+     * method is called directly and no check runs over a file.
+     */
     @Test
     public void testEquals() {
         final DetailAstImpl litStatic = new DetailAstImpl();
@@ -116,6 +124,11 @@ public class CheckUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the get access modifier from modifiers token wrong token type case of
+     * {@code CheckUtil}. A verify method is not used, as the utility method is called directly and
+     * no check runs over a file.
+     */
     @Test
     public void testGetAccessModifierFromModifiersTokenWrongTokenType() {
         final DetailAstImpl modifiers = new DetailAstImpl();
@@ -133,6 +146,12 @@ public class CheckUtilTest extends AbstractModuleTestSupport {
             .isEqualTo(expectedExceptionMsg);
     }
 
+    /**
+     * Verifies the get type parameter names case of {@code CheckUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetTypeParameterNames() throws Exception {
         final DetailAST parameterizedClassNode = getNodeFromFile(TokenTypes.CLASS_DEF);
@@ -161,6 +180,12 @@ public class CheckUtilTest extends AbstractModuleTestSupport {
                 getPath("InputCheckUtilPackage.java"), expected);
     }
 
+    /**
+     * Verifies the get type parameters case of {@code CheckUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetTypeParameters() throws Exception {
         final DetailAST parameterizedClassNode = getNodeFromFile(TokenTypes.CLASS_DEF);
@@ -175,6 +200,12 @@ public class CheckUtilTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the is equals method case of {@code CheckUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testIsEqualsMethod() throws Exception {
         final DetailAST equalsMethodNode = getNodeFromFile(TokenTypes.METHOD_DEF);
@@ -188,6 +219,12 @@ public class CheckUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is non void method case of {@code CheckUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testIsNonVoidMethod() throws Exception {
         final DetailAST nonVoidMethod = getNodeFromFile(TokenTypes.METHOD_DEF);
@@ -201,6 +238,12 @@ public class CheckUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the get access modifier from modifiers token case of {@code CheckUtil}. A verify
+     * method is not used, as the utility method is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetAccessModifierFromModifiersToken() throws Exception {
         final DetailAST interfaceDef = getNodeFromFile(TokenTypes.INTERFACE_DEF);
@@ -248,6 +291,12 @@ public class CheckUtilTest extends AbstractModuleTestSupport {
                 .isEqualTo(AccessModifierOption.PUBLIC);
     }
 
+    /**
+     * Verifies the get first node case of {@code CheckUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetFirstNode() throws Exception {
         final DetailAST classDef = getNodeFromFile(TokenTypes.CLASS_DEF);
@@ -259,6 +308,10 @@ public class CheckUtilTest extends AbstractModuleTestSupport {
             .isEqualTo(firstChild);
     }
 
+    /**
+     * Verifies the get first node1 case of {@code CheckUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetFirstNode1() {
         final DetailAstImpl child = new DetailAstImpl();
@@ -277,6 +330,10 @@ public class CheckUtilTest extends AbstractModuleTestSupport {
             .isEqualTo(root);
     }
 
+    /**
+     * Verifies the get first node2 case of {@code CheckUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetFirstNode2() {
         final DetailAstImpl child = new DetailAstImpl();
@@ -295,6 +352,10 @@ public class CheckUtilTest extends AbstractModuleTestSupport {
             .isEqualTo(root);
     }
 
+    /**
+     * Verifies the parse double floating point values case of {@code CheckUtil}. A verify method is
+     * not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testParseDoubleFloatingPointValues() {
         assertWithMessage("Invalid parse result")
@@ -317,6 +378,10 @@ public class CheckUtilTest extends AbstractModuleTestSupport {
             .isEqualTo(Double.NaN);
     }
 
+    /**
+     * Verifies the parse double integer values case of {@code CheckUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testParseDoubleIntegerValues() {
         assertWithMessage("Invalid parse result")
@@ -354,6 +419,10 @@ public class CheckUtilTest extends AbstractModuleTestSupport {
             .isEqualTo(59.0);
     }
 
+    /**
+     * Verifies the parse class names case of {@code CheckUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testParseClassNames() {
         final Set<String> actual = CheckUtil.parseClassNames(
@@ -464,6 +533,10 @@ public class CheckUtilTest extends AbstractModuleTestSupport {
         return node.orElseThrow();
     }
 
+    /**
+     * Verifies the package info case of {@code CheckUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testPackageInfo() {
         assertWithMessage("Expected isPackageInfo() to return false for ('/')")

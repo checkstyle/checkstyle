@@ -36,6 +36,12 @@ import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 
 public class BlockCommentPositionTest extends AbstractModuleTestSupport {
 
+    /**
+     * Verifies that {@code BlockCommentPosition} has only a private constructor. A verify method is
+     * not used, as the utility method is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testPrivateConstr() throws Exception {
         assertWithMessage("Constructor is not private")
@@ -43,6 +49,12 @@ public class BlockCommentPositionTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the java docs recognition case of {@code BlockCommentPosition}. A verify method is
+     * not used, as the utility method is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testJavaDocsRecognition() throws Exception {
         final List<BlockCommentPositionTestMetadata> metadataList = Arrays.asList(
@@ -83,6 +95,13 @@ public class BlockCommentPositionTest extends AbstractModuleTestSupport {
         }
     }
 
+    /**
+     * Verifies the java docs recognition non compilable case of {@code BlockCommentPosition}. A
+     * verify method is not used, as the utility method is called directly and no check runs over a
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testJavaDocsRecognitionNonCompilable() throws Exception {
         final List<BlockCommentPositionTestMetadata> metadataList = Arrays.asList(

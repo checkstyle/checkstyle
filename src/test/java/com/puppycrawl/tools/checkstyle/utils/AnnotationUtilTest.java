@@ -54,6 +54,10 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("do not instantiate.");
     }
 
+    /**
+     * Verifies the contains annotation null case of {@code AnnotationUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testContainsAnnotationNull() {
         final IllegalArgumentException exc =
@@ -65,6 +69,10 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("the ast is null");
     }
 
+    /**
+     * Verifies the contains annotation null2 case of {@code AnnotationUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testContainsAnnotationNull2() {
         final IllegalArgumentException exc =
@@ -76,6 +84,10 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("the ast is null");
     }
 
+    /**
+     * Verifies the contains annotation false case of {@code AnnotationUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testContainsAnnotationFalse() {
         final DetailAstImpl ast = new DetailAstImpl();
@@ -85,6 +97,10 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the contains annotation false2 case of {@code AnnotationUtil}. A verify method is
+     * not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testContainsAnnotationFalse2() {
         final DetailAstImpl ast = new DetailAstImpl();
@@ -97,6 +113,10 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the contains annotation true case of {@code AnnotationUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testContainsAnnotationTrue() {
         final DetailAstImpl ast = new DetailAstImpl();
@@ -112,6 +132,10 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the annotation holder null case of {@code AnnotationUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testAnnotationHolderNull() {
         final IllegalArgumentException exc =
@@ -123,6 +147,10 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("the ast is null");
     }
 
+    /**
+     * Verifies the annotation null case of {@code AnnotationUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testAnnotationNull() {
         final IllegalArgumentException exc =
@@ -134,6 +162,10 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("the ast is null");
     }
 
+    /**
+     * Verifies the annotation null2 case of {@code AnnotationUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testAnnotationNull2() {
         final IllegalArgumentException exc =
@@ -145,6 +177,10 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("the annotation is null");
     }
 
+    /**
+     * Verifies the annotation empty case of {@code AnnotationUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testAnnotationEmpty() {
         final IllegalArgumentException exc =
@@ -156,6 +192,10 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("the annotation is empty or spaces");
     }
 
+    /**
+     * Verifies the contains annotation with null case of {@code AnnotationUtil}. A verify method is
+     * not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testContainsAnnotationWithNull() {
         final IllegalArgumentException exc =
@@ -167,6 +207,10 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("the ast is null");
     }
 
+    /**
+     * Verifies the contains annotation list with null ast case of {@code AnnotationUtil}. A verify
+     * method is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testContainsAnnotationListWithNullAst() {
         final IllegalArgumentException exc =
@@ -178,6 +222,10 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("the ast is null");
     }
 
+    /**
+     * Verifies the contains annotation list with null list case of {@code AnnotationUtil}. A verify
+     * method is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testContainsAnnotationListWithNullList() {
         final DetailAST ast = new DetailAstImpl();
@@ -191,6 +239,11 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("annotations cannot be null");
     }
 
+    /**
+     * Verifies the contains annotation list with empty list case of {@code AnnotationUtil}. A
+     * verify method is not used, as the utility method is called directly and no check runs over a
+     * file.
+     */
     @Test
     public void testContainsAnnotationListWithEmptyList() {
         final DetailAST ast = new DetailAstImpl();
@@ -201,6 +254,11 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
             .isFalse();
     }
 
+    /**
+     * Verifies the contains annotation list with no annotation node case of {@code AnnotationUtil}.
+     * A verify method is not used, as the utility method is called directly and no check runs over
+     * a file.
+     */
     @Test
     public void testContainsAnnotationListWithNoAnnotationNode() {
         final DetailAstImpl ast = new DetailAstImpl();
@@ -221,6 +279,10 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
             getPath("InputAnnotationUtilNoMatchingAnnotation.java"), expected);
     }
 
+    /**
+     * Verifies the contains annotation case of {@code AnnotationUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testContainsAnnotation() {
         final DetailAstImpl astForTest = new DetailAstImpl();
@@ -246,6 +308,10 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the contains annotation with string false case of {@code AnnotationUtil}. A verify
+     * method is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testContainsAnnotationWithStringFalse() {
         final DetailAstImpl astForTest = new DetailAstImpl();
@@ -271,6 +337,10 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the contains annotation with comment case of {@code AnnotationUtil}. A verify method
+     * is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testContainsAnnotationWithComment() {
         final DetailAstImpl astForTest = new DetailAstImpl();

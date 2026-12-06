@@ -55,6 +55,10 @@ public class ElementNodeTest extends AbstractPathTestSupport {
         rootNode = new RootNode(rootAst);
     }
 
+    /**
+     * Verifies the parent child ordering behavior of the element node. A verify method is not used,
+     * as the node is used directly and no check runs over a file.
+     */
     @Test
     public void testParentChildOrdering() {
         final DetailAstImpl detailAST = new DetailAstImpl();
@@ -74,6 +78,10 @@ public class ElementNodeTest extends AbstractPathTestSupport {
             .isEqualTo(1);
     }
 
+    /**
+     * Verifies the siblings ordering behavior of the element node. A verify method is not used, as
+     * the node is used directly and no check runs over a file.
+     */
     @Test
     public void testSiblingsOrdering() {
         final DetailAstImpl detailAst1 = new DetailAstImpl();
@@ -98,6 +106,12 @@ public class ElementNodeTest extends AbstractPathTestSupport {
             .isEqualTo(1);
     }
 
+    /**
+     * Verifies the compare order wrong instance behavior of the element node. A verify method is
+     * not used, as the node is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCompareOrderWrongInstance() throws Exception {
         final String xpath = "//OBJBLOCK";
@@ -108,6 +122,12 @@ public class ElementNodeTest extends AbstractPathTestSupport {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the parent value of the element node. A verify method is not used, as the node is
+     * used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetParent() throws Exception {
         final String xpath = "//OBJBLOCK";
@@ -121,6 +141,12 @@ public class ElementNodeTest extends AbstractPathTestSupport {
             .isEqualTo(TokenTypes.CLASS_DEF);
     }
 
+    /**
+     * Verifies the root of element node behavior of the element node. A verify method is not used,
+     * as the node is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testRootOfElementNode() throws Exception {
         final String xpath = "//OBJBLOCK";
@@ -137,6 +163,12 @@ public class ElementNodeTest extends AbstractPathTestSupport {
                 .isInstanceOf(RootNode.class);
     }
 
+    /**
+     * Verifies the node by value num int value of the element node. A verify method is not used, as
+     * the node is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetNodeByValueNumInt() throws Exception {
         final String xPath = "//NUM_INT[@text = 123]";
@@ -150,6 +182,12 @@ public class ElementNodeTest extends AbstractPathTestSupport {
             .isEqualTo(TokenTypes.NUM_INT);
     }
 
+    /**
+     * Verifies the node by value string literal value of the element node. A verify method is not
+     * used, as the node is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetNodeByValueStringLiteral() throws Exception {
         final String xPath = "//STRING_LITERAL[@text = 'HelloWorld']";
@@ -163,6 +201,12 @@ public class ElementNodeTest extends AbstractPathTestSupport {
             .isEqualTo(TokenTypes.STRING_LITERAL);
     }
 
+    /**
+     * Verifies the node by value with same token text value of the element node. A verify method is
+     * not used, as the node is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetNodeByValueWithSameTokenText() throws Exception {
         final String xPath = "//MODIFIERS[@text = 'MODIFIERS']";
@@ -172,6 +216,10 @@ public class ElementNodeTest extends AbstractPathTestSupport {
             .hasSize(0);
     }
 
+    /**
+     * Verifies the attribute value value of the element node. A verify method is not used, as the
+     * node is used directly and no check runs over a file.
+     */
     @Test
     public void testGetAttributeValue() {
         final DetailAstImpl detailAST = new DetailAstImpl();
@@ -185,6 +233,10 @@ public class ElementNodeTest extends AbstractPathTestSupport {
             .isEqualTo("HelloWorld");
     }
 
+    /**
+     * Verifies the attribute cached value of the element node. A verify method is not used, as the
+     * node is used directly and no check runs over a file.
+     */
     @Test
     public void testGetAttributeCached() {
         final DetailAstImpl detailAST = new DetailAstImpl();
@@ -200,6 +252,10 @@ public class ElementNodeTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies the attribute value no attribute value of the element node. A verify method is not
+     * used, as the node is used directly and no check runs over a file.
+     */
     @Test
     public void testGetAttributeValueNoAttribute() {
         final DetailAstImpl detailAST = new DetailAstImpl();
@@ -213,6 +269,10 @@ public class ElementNodeTest extends AbstractPathTestSupport {
             .isNull();
     }
 
+    /**
+     * Verifies the attribute value wrong attribute value of the element node. A verify method is
+     * not used, as the node is used directly and no check runs over a file.
+     */
     @Test
     public void testGetAttributeValueWrongAttribute() {
         final DetailAstImpl detailAST = new DetailAstImpl();
@@ -226,6 +286,10 @@ public class ElementNodeTest extends AbstractPathTestSupport {
             .isNull();
     }
 
+    /**
+     * Verifies the iteration over the axis empty children of the element node. A verify method is
+     * not used, as the node is used directly and no check runs over a file.
+     */
     @Test
     public void testIterateAxisEmptyChildren() {
         final DetailAstImpl detailAST = new DetailAstImpl();
@@ -243,6 +307,10 @@ public class ElementNodeTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies the iteration over the axis with children of the element node. A verify method is
+     * not used, as the node is used directly and no check runs over a file.
+     */
     @Test
     public void testIterateAxisWithChildren() {
         final DetailAstImpl detailAST = new DetailAstImpl();
@@ -263,6 +331,10 @@ public class ElementNodeTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies the iteration over the axis with no siblings of the element node. A verify method is
+     * not used, as the node is used directly and no check runs over a file.
+     */
     @Test
     public void testIterateAxisWithNoSiblings() {
         final DetailAstImpl detailAST = new DetailAstImpl();

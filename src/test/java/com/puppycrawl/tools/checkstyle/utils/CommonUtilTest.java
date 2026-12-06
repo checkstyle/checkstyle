@@ -106,6 +106,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEqualTo(3);
     }
 
+    /**
+     * Verifies the create pattern case of {@code CommonUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testCreatePattern() {
         assertWithMessage("invalid pattern")
@@ -117,6 +121,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEqualTo(".*Pattern.*");
     }
 
+    /**
+     * Verifies the bad regex case of {@code CommonUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testBadRegex() {
         final IllegalArgumentException ex =
@@ -129,6 +137,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                         .isEqualTo("Failed to initialise regular expression [");
     }
 
+    /**
+     * Verifies the bad regex2 case of {@code CommonUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testBadRegex2() {
         final IllegalArgumentException ex =
@@ -141,6 +153,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                         .isEqualTo("Failed to initialise regular expression [");
     }
 
+    /**
+     * Verifies the file extensions case of {@code CommonUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testFileExtensions() {
         final String[] fileExtensions = {"java"};
@@ -174,6 +190,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the has whitespace before case of {@code CommonUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testHasWhitespaceBefore() {
         assertWithMessage("Invalid result")
@@ -187,6 +207,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the base class name for canonical name case of {@code CommonUtil}. A verify method
+     * is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testBaseClassNameForCanonicalName() {
         assertWithMessage("Invalid base class name")
@@ -194,6 +218,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEqualTo("List");
     }
 
+    /**
+     * Verifies the base class name for simple name case of {@code CommonUtil}. A verify method is
+     * not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testBaseClassNameForSimpleName() {
         assertWithMessage("Invalid base class name")
@@ -201,6 +229,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEqualTo("Set");
     }
 
+    /**
+     * Verifies the relative normalized path case of {@code CommonUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testRelativeNormalizedPath() {
         final String relativePath = CommonUtil.relativizePath("/home", "/home/test");
@@ -210,6 +242,11 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEqualTo("test");
     }
 
+    /**
+     * Verifies the relative normalized path with null base directory case of {@code CommonUtil}. A
+     * verify method is not used, as the utility method is called directly and no check runs over a
+     * file.
+     */
     @Test
     public void testRelativeNormalizedPathWithNullBaseDirectory() {
         final String relativePath = CommonUtil.relativizePath(null, "/tmp");
@@ -219,6 +256,13 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEqualTo("/tmp");
     }
 
+    /**
+     * Verifies the relative normalized path with denormalized base directory case of
+     * {@code CommonUtil}. A verify method is not used, as the utility method is called directly and
+     * no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testRelativeNormalizedPathWithDenormalizedBaseDirectory() throws IOException {
         final String sampleAbsolutePath = new File("src/main/java").getCanonicalPath();
@@ -233,6 +277,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEqualTo("SampleFile.java");
     }
 
+    /**
+     * Verifies the pattern case of {@code CommonUtil}. A verify method is not used, as the utility
+     * method is called directly and no check runs over a file.
+     */
     @Test
     public void testPattern() {
         final boolean result = CommonUtil.isPatternValid("someValidPattern");
@@ -241,6 +289,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the invalid pattern case of {@code CommonUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testInvalidPattern() {
         final boolean result = CommonUtil.isPatternValid("some[invalidPattern");
@@ -249,6 +301,12 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the get existing constructor case of {@code CommonUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     *
+     * @throws NoSuchMethodException if an error occurs
+     */
     @Test
     public void testGetExistingConstructor() throws NoSuchMethodException {
         final Constructor<?> constructor = CommonUtil.getConstructor(String.class, String.class);
@@ -258,6 +316,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEqualTo(String.class.getConstructor(String.class));
     }
 
+    /**
+     * Verifies the get non existent constructor case of {@code CommonUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetNonExistentConstructor() {
         final IllegalStateException ex = getExpectedThrowable(IllegalStateException.class, () -> {
@@ -273,6 +335,12 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                         .isEqualTo(Math.class.getName());
     }
 
+    /**
+     * Verifies the invoke constructor case of {@code CommonUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     *
+     * @throws NoSuchMethodException if an error occurs
+     */
     @Test
     public void testInvokeConstructor() throws NoSuchMethodException {
         final Constructor<String> constructor = String.class.getConstructor(String.class);
@@ -284,6 +352,12 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEqualTo("string");
     }
 
+    /**
+     * Verifies the invoke constructor that fails case of {@code CommonUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     *
+     * @throws NoSuchMethodException if an error occurs
+     */
     @SuppressWarnings("rawtypes")
     @Test
     public void testInvokeConstructorThatFails() throws NoSuchMethodException {
@@ -301,6 +375,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                         .isEqualTo(constructor.getName());
     }
 
+    /**
+     * Verifies the close case of {@code CommonUtil}. A verify method is not used, as the utility
+     * method is called directly and no check runs over a file.
+     */
     @Test
     public void testClose() {
         final TestCloseable closeable = new TestCloseable();
@@ -313,6 +391,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the close with exception case of {@code CommonUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testCloseWithException() {
         final Closeable closeable = () -> {
@@ -328,6 +410,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                                 + closeable.getClass().getName());
     }
 
+    /**
+     * Verifies the fill template with strings by regexp case of {@code CommonUtil}. A verify method
+     * is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testFillTemplateWithStringsByRegexp() {
         assertWithMessage("invalid result")
@@ -356,6 +442,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEqualTo("x a y $2 z");
     }
 
+    /**
+     * Verifies the get file name without extension case of {@code CommonUtil}. A verify method is
+     * not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetFileNameWithoutExtension() {
         assertWithMessage("invalid result")
@@ -369,6 +459,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEqualTo("filename.inner");
     }
 
+    /**
+     * Verifies the get file extension case of {@code CommonUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetFileExtension() {
         assertWithMessage("Invalid extension")
@@ -382,6 +476,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEqualTo("extension");
     }
 
+    /**
+     * Verifies the get file extension in dotted directory case of {@code CommonUtil}. A verify
+     * method is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetFileExtensionInDottedDirectory() {
         assertWithMessage("Parent directory must not supply the file extension")
@@ -392,6 +490,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEqualTo("properties");
     }
 
+    /**
+     * Verifies the get file extension in relative directory case of {@code CommonUtil}. A verify
+     * method is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetFileExtensionInRelativeDirectory() {
         assertWithMessage("Current directory must not supply the file extension")
@@ -402,6 +504,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEmpty();
     }
 
+    /**
+     * Verifies the is identifier case of {@code CommonUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsIdentifier() {
         assertWithMessage("Should return true when valid identifier is passed")
@@ -409,6 +515,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the is identifier empty string case of {@code CommonUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsIdentifierEmptyString() {
         assertWithMessage("Should return false when empty string is passed")
@@ -416,6 +526,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is identifier invalid first symbol case of {@code CommonUtil}. A verify method
+     * is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsIdentifierInvalidFirstSymbol() {
         assertWithMessage("Should return false when invalid identifier is passed")
@@ -423,6 +537,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is identifier invalid symbols case of {@code CommonUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsIdentifierInvalidSymbols() {
         assertWithMessage("Should return false when invalid identifier is passed")
@@ -430,6 +548,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is name case of {@code CommonUtil}. A verify method is not used, as the utility
+     * method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsName() {
         assertWithMessage("Should return true when valid name is passed")
@@ -437,6 +559,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the is name empty string case of {@code CommonUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsNameEmptyString() {
         assertWithMessage("Should return false when empty string is passed")
@@ -444,6 +570,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is name invalid first symbol case of {@code CommonUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsNameInvalidFirstSymbol() {
         assertWithMessage("Should return false when invalid name is passed")
@@ -451,6 +581,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is name empty part case of {@code CommonUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsNameEmptyPart() {
         assertWithMessage("Should return false when name has empty part")
@@ -458,6 +592,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is name empty last part case of {@code CommonUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsNameEmptyLastPart() {
         assertWithMessage("Should return false when name has empty part")
@@ -465,6 +603,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is name invalid symbol case of {@code CommonUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsNameInvalidSymbol() {
         assertWithMessage("Should return false when invalid name is passed")
@@ -472,6 +614,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is blank case of {@code CommonUtil}. A verify method is not used, as the utility
+     * method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsBlank() {
         assertWithMessage("Should return false when string is not empty")
@@ -479,6 +625,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is blank ahead whitespace case of {@code CommonUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsBlankAheadWhitespace() {
         assertWithMessage("Should return false when string is not empty")
@@ -486,6 +636,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is blank behind whitespace case of {@code CommonUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsBlankBehindWhitespace() {
         assertWithMessage("Should return false when string is not empty")
@@ -493,6 +647,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is blank with whitespaces around case of {@code CommonUtil}. A verify method is
+     * not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsBlankWithWhitespacesAround() {
         assertWithMessage("Should return false when string is not empty")
@@ -500,6 +658,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is blank whitespace inside case of {@code CommonUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsBlankWhitespaceInside() {
         assertWithMessage("Should return false when string is not empty")
@@ -507,6 +669,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is blank null string case of {@code CommonUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsBlankNullString() {
         assertWithMessage("Should return true when string is null")
@@ -514,6 +680,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the is blank with empty string case of {@code CommonUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsBlankWithEmptyString() {
         assertWithMessage("Should return true when string is empty")
@@ -521,6 +691,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the is blank with whitespaces only case of {@code CommonUtil}. A verify method is
+     * not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsBlankWithWhitespacesOnly() {
         assertWithMessage("Should return true when string contains only spaces")
@@ -528,6 +702,13 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the get uri by filename finds absolute resource on classpath case of
+     * {@code CommonUtil}. A verify method is not used, as the utility method is called directly and
+     * no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetUriByFilenameFindsAbsoluteResourceOnClasspath() throws Exception {
         final String filename =
@@ -542,6 +723,13 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEqualTo("Checker");
     }
 
+    /**
+     * Verifies the get uri by filename finds relative resource on classpath case of
+     * {@code CommonUtil}. A verify method is not used, as the utility method is called directly and
+     * no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetUriByFilenameFindsRelativeResourceOnClasspath() throws Exception {
         final String filename =
@@ -582,6 +770,13 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .startsWith("good");
     }
 
+    /**
+     * Verifies the get uri by filename classpath prefix load config case of {@code CommonUtil}. A
+     * verify method is not used, as the utility method is called directly and no check runs over a
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetUriByFilenameClasspathPrefixLoadConfig() throws Exception {
         final String filename = CommonUtil.CLASSPATH_URL_PROTOCOL
@@ -596,6 +791,13 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEqualTo("Checker");
     }
 
+    /**
+     * Verifies the get uri by filename finds relative resource on classpath prefix case of
+     * {@code CommonUtil}. A verify method is not used, as the utility method is called directly and
+     * no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetUriByFilenameFindsRelativeResourceOnClasspathPrefix() throws Exception {
         final String filename = CommonUtil.CLASSPATH_URL_PROTOCOL
@@ -610,6 +812,10 @@ public class CommonUtilTest extends AbstractPathTestSupport {
             .isEqualTo("Checker");
     }
 
+    /**
+     * Verifies the is code point whitespace case of {@code CommonUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsCodePointWhitespace() {
         final int[] codePoints = " 123".codePoints().toArray();
@@ -619,6 +825,12 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the load suppressions uri syntax exception case of {@code CommonUtil}. A verify
+     * method is not used, as the utility method is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testLoadSuppressionsUriSyntaxException() throws Exception {
         final URL configUrl = mock();
