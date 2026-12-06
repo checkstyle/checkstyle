@@ -51,6 +51,7 @@ import com.puppycrawl.tools.checkstyle.api.FileText;
 import com.puppycrawl.tools.checkstyle.api.Filter;
 import com.puppycrawl.tools.checkstyle.api.FilterSet;
 import com.puppycrawl.tools.checkstyle.api.MessageDispatcher;
+import com.puppycrawl.tools.checkstyle.api.ReportingFilter;
 import com.puppycrawl.tools.checkstyle.api.RootModule;
 import com.puppycrawl.tools.checkstyle.api.SeverityLevel;
 import com.puppycrawl.tools.checkstyle.api.SeverityLevelCounter;
@@ -221,6 +222,7 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
             for (final FileSetCheck fsc : fileSetChecks) {
                 fsc.beginProcessing(charset);
             }
+            beginReportingFilters();
 
             final List<File> targetFiles = files.stream()
                     .filter(file -> CommonUtil.matchesFileExtension(file, fileExtensions))
@@ -232,11 +234,37 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
             fileSetChecks.forEach(FileSetCheck::finishProcessing);
 
             // It may also log!!!
+            finishReportingFilters();
+
+            // It may also log!!!
             fileSetChecks.forEach(FileSetCheck::destroy);
 
             errorCount = counter.getCount();
         }
         return errorCount;
+    }
+
+    /**
+     * Lets the filters that report violations of their own start a new run.
+     */
+    private void beginReportingFilters() {
+        for (final Filter filter : filters.getFilters()) {
+            if (filter instanceof final ReportingFilter reportingFilter) {
+                reportingFilter.beginProcessing();
+            }
+        }
+    }
+
+    /**
+     * Lets the filters that report violations of their own report them,
+     * now that all files are processed.
+     */
+    private void finishReportingFilters() {
+        for (final Filter filter : filters.getFilters()) {
+            if (filter instanceof final ReportingFilter reportingFilter) {
+                reportingFilter.finishProcessing(this);
+            }
+        }
     }
 
     /**
