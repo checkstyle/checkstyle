@@ -4,13 +4,13 @@
     "https://checkstyle.org/dtds/suppressions_1_2_xpath.dtd">
 <suppressions>
   <suppress-xpath
-         files="InputMainViolationsForGoogle.java"
+         files="\QInputMainViolationsForGoogle.java\E"
          checks="GoogleNonConstantFieldNameCheck"
          query="//CLASS_DEF[./IDENT[@text='InputMainViolationsForGoogle']]/
                   OBJBLOCK/VARIABLE_DEF/IDENT[@text='m_field']"
   />
   <suppress-xpath
-         files="InputMainViolationsForGoogle.java"
+         files="\QInputMainViolationsForGoogle.java\E"
          checks="MethodNameCheck"
          query="//CLASS_DEF[./IDENT[@text='InputMainViolationsForGoogle']]/
                   OBJBLOCK/METHOD_DEF/IDENT[@text='_method']"
