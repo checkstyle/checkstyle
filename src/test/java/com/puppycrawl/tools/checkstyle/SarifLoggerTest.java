@@ -384,6 +384,13 @@ public class SarifLoggerTest extends AbstractModuleTestSupport {
         verifyContent(getPath("ExpectedSarifLoggerQuoteInPath.sarif"), outStream);
     }
 
+    /**
+     * Verifies the add error with reserved characters in path case of {@code SarifLogger}. A verify
+     * method is not used, as the listener is called directly with audit events instead of running a
+     * check over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testAddErrorWithReservedCharactersInPath() throws IOException {
         final SarifLogger logger = new SarifLogger(outStream, OutputStreamOptions.CLOSE);

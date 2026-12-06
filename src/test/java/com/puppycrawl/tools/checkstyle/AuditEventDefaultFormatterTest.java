@@ -30,6 +30,11 @@ import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 
 public class AuditEventDefaultFormatterTest {
 
+    /**
+     * Verifies the format fully qualified module name contains check suffix case of
+     * {@code AuditEventDefaultFormatter}. A verify method is not used, as the listener is called
+     * directly with audit events instead of running a check over a file.
+     */
     @Test
     public void testFormatFullyQualifiedModuleNameContainsCheckSuffix() {
         final Violation violation = new Violation(1, 1, null, null, null,
@@ -45,6 +50,11 @@ public class AuditEventDefaultFormatterTest {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the format fully qualified module name does not contain check suffix case of
+     * {@code AuditEventDefaultFormatter}. A verify method is not used, as the listener is called
+     * directly with audit events instead of running a check over a file.
+     */
     @Test
     public void testFormatFullyQualifiedModuleNameDoesNotContainCheckSuffix() {
         final Violation violation = new Violation(1, 1, null, null, null,
@@ -60,6 +70,11 @@ public class AuditEventDefaultFormatterTest {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the format module with module id case of {@code AuditEventDefaultFormatter}. A
+     * verify method is not used, as the listener is called directly with audit events instead of
+     * running a check over a file.
+     */
     @Test
     public void testFormatModuleWithModuleId() {
         final Violation violation = new Violation(1, 1, null, null, null,
@@ -74,6 +89,13 @@ public class AuditEventDefaultFormatterTest {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the calculate buffer length case of {@code AuditEventDefaultFormatter}. A verify
+     * method is not used, as the listener is called directly with audit events instead of running a
+     * check over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCalculateBufferLength() throws Exception {
         final Violation violation = new Violation(1, 1,

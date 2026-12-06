@@ -94,6 +94,11 @@ public class XpathFileGeneratorAuditListenerTest {
         astFilter.accept(event4);
     }
 
+    /**
+     * Verifies the finish local setup case of {@code XpathFileGeneratorAuditListener}. A verify
+     * method is not used, as the listener is called directly with audit events instead of running a
+     * check over a file.
+     */
     @Test
     public void testFinishLocalSetup() {
         final OutputStream out = new ByteArrayOutputStream();
@@ -109,6 +114,11 @@ public class XpathFileGeneratorAuditListenerTest {
             .isEmpty();
     }
 
+    /**
+     * Verifies the file started case of {@code XpathFileGeneratorAuditListener}. A verify method is
+     * not used, as the listener is called directly with audit events instead of running a check
+     * over a file.
+     */
     @Test
     public void testFileStarted() {
         final OutputStream out = new ByteArrayOutputStream();
@@ -123,6 +133,11 @@ public class XpathFileGeneratorAuditListenerTest {
             .isEmpty();
     }
 
+    /**
+     * Verifies the file finished case of {@code XpathFileGeneratorAuditListener}. A verify method
+     * is not used, as the listener is called directly with audit events instead of running a check
+     * over a file.
+     */
     @Test
     public void testFileFinished() {
         final OutputStream out = new ByteArrayOutputStream();
@@ -137,6 +152,11 @@ public class XpathFileGeneratorAuditListenerTest {
             .isEmpty();
     }
 
+    /**
+     * Verifies the add exception case of {@code XpathFileGeneratorAuditListener}. A verify method
+     * is not used, as the listener is called directly with audit events instead of running a check
+     * over a file.
+     */
     @Test
     public void testAddException() {
         final OutputStream out = new ByteArrayOutputStream();
@@ -156,6 +176,11 @@ public class XpathFileGeneratorAuditListenerTest {
             .isEqualTo("Operation is not supported");
     }
 
+    /**
+     * Verifies the correct one case of {@code XpathFileGeneratorAuditListener}. A verify method is
+     * not used, as the listener is called directly with audit events instead of running a check
+     * over a file.
+     */
     @Test
     public void testCorrectOne() {
         final AuditEvent event = createAuditEvent("InputXpathFileGeneratorAuditListener.java",
@@ -179,6 +204,11 @@ public class XpathFileGeneratorAuditListenerTest {
         verifyOutput(expected, event);
     }
 
+    /**
+     * Verifies the correct two case of {@code XpathFileGeneratorAuditListener}. A verify method is
+     * not used, as the listener is called directly with audit events instead of running a check
+     * over a file.
+     */
     @Test
     public void testCorrectTwo() {
         final AuditEvent event1 = createAuditEvent("InputXpathFileGeneratorAuditListener.java",
@@ -212,6 +242,11 @@ public class XpathFileGeneratorAuditListenerTest {
         verifyOutput(expected, event1, event2);
     }
 
+    /**
+     * Verifies the only one matching case of {@code XpathFileGeneratorAuditListener}. A verify
+     * method is not used, as the listener is called directly with audit events instead of running a
+     * check over a file.
+     */
     @Test
     public void testOnlyOneMatching() {
         final AuditEvent event1 = createAuditEvent("InputXpathFileGeneratorAuditListener.java",
@@ -242,6 +277,11 @@ public class XpathFileGeneratorAuditListenerTest {
         verifyOutput(expected, event1, event2, event3);
     }
 
+    /**
+     * Verifies the file name with xml special character case of
+     * {@code XpathFileGeneratorAuditListener}. A verify method is not used, as the listener is
+     * called directly with audit events instead of running a check over a file.
+     */
     @Test
     public void testFileNameWithXmlSpecialCharacter() {
         final AuditEvent event = createAuditEvent("Input&XpathFileGenerator.java",
@@ -265,6 +305,11 @@ public class XpathFileGeneratorAuditListenerTest {
         verifyOutput(expected, event);
     }
 
+    /**
+     * Verifies the close stream case of {@code XpathFileGeneratorAuditListener}. A verify method is
+     * not used, as the listener is called directly with audit events instead of running a check
+     * over a file.
+     */
     @Test
     public void testCloseStream() {
         final XpathFileGeneratorAuditListener listener =
@@ -278,6 +323,11 @@ public class XpathFileGeneratorAuditListenerTest {
             .isEqualTo(1);
     }
 
+    /**
+     * Verifies the no close stream case of {@code XpathFileGeneratorAuditListener}. A verify method
+     * is not used, as the listener is called directly with audit events instead of running a check
+     * over a file.
+     */
     @Test
     public void testNoCloseStream() {
         final XpathFileGeneratorAuditListener listener =
@@ -291,6 +341,11 @@ public class XpathFileGeneratorAuditListenerTest {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the null output stream options case of {@code XpathFileGeneratorAuditListener}. A
+     * verify method is not used, as the listener is called directly with audit events instead of
+     * running a check over a file.
+     */
     @Test
     public void testNullOutputStreamOptions() {
         final OutputStream out = new ByteArrayOutputStream();

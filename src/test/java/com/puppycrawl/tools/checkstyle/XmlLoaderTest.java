@@ -35,6 +35,12 @@ import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 
 public class XmlLoaderTest {
 
+    /**
+     * Verifies the parser configured successfully case of {@code XmlLoader}. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testParserConfiguredSuccessfully() throws Exception {
         final DummyLoader dummyLoader = new DummyLoader(new HashMap<>(1));
@@ -52,6 +58,12 @@ public class XmlLoaderTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the resolve entity default case of {@code XmlLoader}. A verify method is not used,
+     * as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testResolveEntityDefault() throws Exception {
         final Map<String, String> map = new HashMap<>();
@@ -62,6 +74,12 @@ public class XmlLoaderTest {
             .isNull();
     }
 
+    /**
+     * Verifies the resolve entity map case of {@code XmlLoader}. A verify method is not used, as
+     * the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testResolveEntityMap() throws Exception {
         final Map<String, String> map = new HashMap<>();

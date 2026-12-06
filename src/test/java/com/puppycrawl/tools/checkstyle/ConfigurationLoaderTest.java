@@ -92,6 +92,12 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
                 internalLoader, "parsePropertyString", value, fragments, propertyRefs);
     }
 
+    /**
+     * Verifies the replace properties no replace case of {@code ConfigurationLoader}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testReplacePropertiesNoReplace() throws Exception {
         final String[] testValues = {"", "a", "$a", "{a",
@@ -107,6 +113,12 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies the replace properties syntax error case of {@code ConfigurationLoader}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testReplacePropertiesSyntaxError() throws Exception {
         final Properties props = initProperties();
@@ -124,6 +136,12 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
             .isEqualTo("Syntax error in property: ${a");
     }
 
+    /**
+     * Verifies the replace properties missing property case of {@code ConfigurationLoader}. A
+     * verify method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testReplacePropertiesMissingProperty() throws Exception {
         final Properties props = initProperties();
@@ -141,6 +159,12 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
             .isEqualTo("Property ${c} has not been set");
     }
 
+    /**
+     * Verifies the replace properties replace case of {@code ConfigurationLoader}. A verify method
+     * is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testReplacePropertiesReplace() throws Exception {
         final String[][] testValues = {
@@ -168,6 +192,12 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies the replace properties default case of {@code ConfigurationLoader}. A verify method
+     * is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testReplacePropertiesDefault() throws Exception {
         final Properties props = new Properties();
@@ -183,6 +213,12 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
             .isEqualTo(defaultValue);
     }
 
+    /**
+     * Verifies the parse property string case of {@code ConfigurationLoader}. A verify method is
+     * not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testParsePropertyString() throws Exception {
         final Properties props = initProperties();
@@ -221,6 +257,13 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
         verifyConfigNode(config, "Checker", 3, attributes);
     }
 
+    /**
+     * Verifies the resource load configuration with multi thread configuration case of
+     * {@code ConfigurationLoader}. A verify method is not used, as the class is used directly and
+     * no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testResourceLoadConfigurationWithMultiThreadConfiguration() throws Exception {
         final Properties props = new Properties();
@@ -276,6 +319,10 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
         verifyConfigNode(config, "Checker", 0, new Properties());
     }
 
+    /**
+     * Verifies the missing property name case of {@code ConfigurationLoader}. A verify method is
+     * not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testMissingPropertyName() {
         final CheckstyleException exc =
@@ -293,6 +340,13 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
             .endsWith(":8:41");
     }
 
+    /**
+     * Verifies the missing property name in method with boolean parameter case of
+     * {@code ConfigurationLoader}. A verify method is not used, as the class is used directly and
+     * no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testMissingPropertyNameInMethodWithBooleanParameter() throws Exception {
         final String fName = getPath("InputConfigurationLoaderMissingPropertyName.xml");
@@ -313,6 +367,10 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
             .endsWith(":8:41");
     }
 
+    /**
+     * Verifies the missing property value case of {@code ConfigurationLoader}. A verify method is
+     * not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testMissingPropertyValue() {
         final CheckstyleException exc =
@@ -330,6 +388,10 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
             .endsWith(":8:43");
     }
 
+    /**
+     * Verifies the missing config name case of {@code ConfigurationLoader}. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testMissingConfigName() {
         final CheckstyleException exc =
@@ -347,6 +409,10 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
             .endsWith(":7:23");
     }
 
+    /**
+     * Verifies the missing config parent case of {@code ConfigurationLoader}. A verify method is
+     * not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testMissingConfigParent() {
         final CheckstyleException exc =
@@ -417,6 +483,12 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
             atts);
     }
 
+    /**
+     * Verifies the custom messages case of {@code ConfigurationLoader}. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCustomMessages() throws Exception {
         final Properties props = new Properties();
@@ -532,6 +604,12 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
         verifyConfigNode(config, "Checker", 2, atts);
     }
 
+    /**
+     * Verifies the incorrect tag case of {@code ConfigurationLoader}. A verify method is not used,
+     * as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testIncorrectTag() throws Exception {
         final Class<?> aClassParent = ConfigurationLoader.class;
@@ -552,6 +630,10 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
             .isEqualTo("Unknown name:" + "hello" + ".");
     }
 
+    /**
+     * Verifies the non existent property name case of {@code ConfigurationLoader}. A verify method
+     * is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testNonExistentPropertyName() {
         final CheckstyleException exc =
@@ -575,6 +657,12 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
             .isEqualTo("Property ${nonexistent} has not been set");
     }
 
+    /**
+     * Verifies the config with ignore case of {@code ConfigurationLoader}. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testConfigWithIgnore() throws Exception {
         final DefaultConfiguration config =
@@ -589,6 +677,12 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the config with ignore using input source case of {@code ConfigurationLoader}. A
+     * verify method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testConfigWithIgnoreUsingInputSource() throws Exception {
         final DefaultConfiguration config =
@@ -604,6 +698,12 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the config checker with ignore case of {@code ConfigurationLoader}. A verify method
+     * is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testConfigCheckerWithIgnore() throws Exception {
         final DefaultConfiguration config =
@@ -617,6 +717,10 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the load configuration wrong url case of {@code ConfigurationLoader}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testLoadConfigurationWrongUrl() {
         final CheckstyleException exc =
@@ -631,6 +735,12 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
             .isEqualTo("Unable to find: ;InputConfigurationLoaderModuleIgnoreSeverity.xml");
     }
 
+    /**
+     * Verifies the load configuration deprecated case of {@code ConfigurationLoader}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testLoadConfigurationDeprecated() throws Exception {
         final DefaultConfiguration config =
@@ -646,6 +756,12 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the load configuration from class path case of {@code ConfigurationLoader}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testLoadConfigurationFromClassPath() throws Exception {
         final DefaultConfiguration config =
@@ -675,6 +791,12 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
         verifyConfigNode(config, "Checker", 0, expectedPropertyValues);
     }
 
+    /**
+     * Verifies the constructors case of {@code ConfigurationLoader}. A verify method is not used,
+     * as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testConstructors() throws Exception {
         final Properties props = new Properties();
@@ -701,6 +823,10 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
             .isEqualTo(1);
     }
 
+    /**
+     * Verifies the config with ignore exceptional attributes case of {@code ConfigurationLoader}. A
+     * verify method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testConfigWithIgnoreExceptionalAttributes() {
         try (MockedConstruction<DefaultConfiguration> mocked = mockConstruction(
@@ -726,6 +852,12 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies the load configuration3 case of {@code ConfigurationLoader}. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testLoadConfiguration3() throws Exception {
         final String[] configFiles = {

@@ -34,6 +34,10 @@ public class LocalizedMessageTest {
 
     private static final Locale DEFAULT_LOCALE = Locale.ENGLISH;
 
+    /**
+     * Verifies the null args case of {@code LocalizedMessage}. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @DefaultLocale("en")
     @Test
     public void testNullArgs() {
@@ -51,6 +55,10 @@ public class LocalizedMessageTest {
                 .contains("Error auditing {0}");
     }
 
+    /**
+     * Verifies the language is valid case of {@code LocalizedMessage}. A verify method is not used,
+     * as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testLanguageIsValid() {
         final String language = DEFAULT_LOCALE.getLanguage();
@@ -74,6 +82,10 @@ public class LocalizedMessageTest {
                 .contains(country);
     }
 
+    /**
+     * Verifies the message in french case of {@code LocalizedMessage}. A verify method is not used,
+     * as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testMessageInFrench() {
         final LocalizedMessage violation = createSampleViolation();
@@ -84,6 +96,11 @@ public class LocalizedMessageTest {
             .isEqualTo("Instruction vide.");
     }
 
+    /**
+     * Verifies the enforce english language by setting united states locale case of
+     * {@code LocalizedMessage}. A verify method is not used, as the class is used directly and no
+     * check runs over a file.
+     */
     @DefaultLocale("fr")
     @Test
     public void testEnforceEnglishLanguageBySettingUnitedStatesLocale() {
@@ -95,6 +112,11 @@ public class LocalizedMessageTest {
             .isEqualTo("Empty statement.");
     }
 
+    /**
+     * Verifies the enforce english language by setting root locale case of
+     * {@code LocalizedMessage}. A verify method is not used, as the class is used directly and no
+     * check runs over a file.
+     */
     @DefaultLocale("fr")
     @Test
     public void testEnforceEnglishLanguageBySettingRootLocale() {
@@ -111,6 +133,10 @@ public class LocalizedMessageTest {
                 LocalizedMessage.class, "empty.statement");
     }
 
+    /**
+     * Verifies the args field is set to null when args is null case of {@code LocalizedMessage}. A
+     * verify method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testArgsFieldIsSetToNullWhenArgsIsNull() {
         final LocalizedMessage message = new LocalizedMessage(Definitions.CHECKSTYLE_BUNDLE,

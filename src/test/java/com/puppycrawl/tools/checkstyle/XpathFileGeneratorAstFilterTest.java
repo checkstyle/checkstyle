@@ -39,6 +39,10 @@ import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 
 public class XpathFileGeneratorAstFilterTest {
 
+    /**
+     * Verifies the accept no token case of {@code XpathFileGeneratorAstFilter}. A verify method is
+     * not used, as the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testAcceptNoToken() {
         final Violation violation = new Violation(0, 0, 0, null, null, null, null,
@@ -58,6 +62,12 @@ public class XpathFileGeneratorAstFilterTest {
             .isNull();
     }
 
+    /**
+     * Verifies the case of {@code XpathFileGeneratorAstFilter}. A verify method is not used, as the
+     * parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void test() throws Exception {
         final Violation violation = new Violation(3, 47, TokenTypes.LCURLY,
@@ -81,6 +91,12 @@ public class XpathFileGeneratorAstFilterTest {
                     + "[@text='InputXpathFileGeneratorAstFilter']]/OBJBLOCK/LCURLY");
     }
 
+    /**
+     * Verifies the no xpath query case of {@code XpathFileGeneratorAstFilter}. A verify method is
+     * not used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testNoXpathQuery() throws Exception {
         final Violation violation = new Violation(10, 10, TokenTypes.LCURLY,
@@ -103,6 +119,12 @@ public class XpathFileGeneratorAstFilterTest {
             .isNull();
     }
 
+    /**
+     * Verifies the tab width case of {@code XpathFileGeneratorAstFilter}. A verify method is not
+     * used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testTabWidth() throws Exception {
         final Violation violation = new Violation(6, 7, TokenTypes.LITERAL_RETURN,

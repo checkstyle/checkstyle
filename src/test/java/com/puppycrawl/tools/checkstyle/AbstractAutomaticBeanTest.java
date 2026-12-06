@@ -39,6 +39,10 @@ import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 
 public class AbstractAutomaticBeanTest {
 
+    /**
+     * Verifies the configure no such attribute case of {@code AbstractAutomaticBean}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testConfigureNoSuchAttribute() {
         final TestBean testBean = new TestBean();
@@ -66,6 +70,10 @@ public class AbstractAutomaticBeanTest {
         }
     }
 
+    /**
+     * Verifies the configure no such attribute2 case of {@code AbstractAutomaticBean}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testConfigureNoSuchAttribute2() {
         final TestBean testBean = new TestBean();
@@ -93,6 +101,12 @@ public class AbstractAutomaticBeanTest {
         }
     }
 
+    /**
+     * Verifies the setup child from base class case of {@code AbstractAutomaticBean}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws CheckstyleException if an error occurs
+     */
     @Test
     public void testSetupChildFromBaseClass() throws CheckstyleException {
         final TestBean testBean = new TestBean();
@@ -117,6 +131,10 @@ public class AbstractAutomaticBeanTest {
         }
     }
 
+    /**
+     * Verifies the setup invalid child from base class case of {@code AbstractAutomaticBean}. A
+     * verify method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testSetupInvalidChildFromBaseClass() {
         final TestBean testBean = new TestBean();
@@ -143,6 +161,10 @@ public class AbstractAutomaticBeanTest {
         }
     }
 
+    /**
+     * Verifies the contextualize invocation target exception case of {@code AbstractAutomaticBean}.
+     * A verify method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testContextualizeInvocationTargetException() {
         final TestBean testBean = new TestBean();
@@ -166,6 +188,10 @@ public class AbstractAutomaticBeanTest {
         }
     }
 
+    /**
+     * Verifies the contextualize conversion exception case of {@code AbstractAutomaticBean}. A
+     * verify method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testContextualizeConversionException() {
         final TestBean testBean = new TestBean();
@@ -189,6 +215,10 @@ public class AbstractAutomaticBeanTest {
         }
     }
 
+    /**
+     * Verifies the test bean case of {@code AbstractAutomaticBean}. A verify method is not used, as
+     * the class is used directly and no check runs over a file.
+     */
     @Test
     public void testTestBean() {
         final TestBean testBean = new TestBean();
@@ -208,6 +238,12 @@ public class AbstractAutomaticBeanTest {
         }
     }
 
+    /**
+     * Verifies the register integral types case of {@code AbstractAutomaticBean}. A verify method
+     * is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testRegisterIntegralTypes() throws Exception {
         final ConvertUtilsBeanStub convertUtilsBean = new ConvertUtilsBeanStub();
@@ -218,6 +254,12 @@ public class AbstractAutomaticBeanTest {
                 .isEqualTo(81);
     }
 
+    /**
+     * Verifies the bean converters case of {@code AbstractAutomaticBean}. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testBeanConverters() throws Exception {
         final ConverterBean bean = new ConverterBean();
@@ -264,6 +306,12 @@ public class AbstractAutomaticBeanTest {
                 .inOrder();
     }
 
+    /**
+     * Verifies the bean converters uri2 case of {@code AbstractAutomaticBean}. A verify method is
+     * not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testBeanConvertersUri2() throws Exception {
         final ConverterBean bean = new ConverterBean();
@@ -276,6 +324,10 @@ public class AbstractAutomaticBeanTest {
                 .isNull();
     }
 
+    /**
+     * Verifies the bean converters uri3 case of {@code AbstractAutomaticBean}. A verify method is
+     * not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testBeanConvertersUri3() {
         final ConverterBean bean = new ConverterBean();
@@ -295,6 +347,12 @@ public class AbstractAutomaticBeanTest {
         }
     }
 
+    /**
+     * Verifies the bean converter pattern array case of {@code AbstractAutomaticBean}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testBeanConverterPatternArray() throws Exception {
         final ConverterBean bean = new ConverterBean();
@@ -316,6 +374,13 @@ public class AbstractAutomaticBeanTest {
                 .containsExactlyElementsIn(expectedPatternStrings);
     }
 
+    /**
+     * Verifies the bean converter pattern array single element case of
+     * {@code AbstractAutomaticBean}. A verify method is not used, as the class is used directly and
+     * no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testBeanConverterPatternArraySingleElement() throws Exception {
         final ConverterBean bean = new ConverterBean();
@@ -337,6 +402,12 @@ public class AbstractAutomaticBeanTest {
                 .containsExactlyElementsIn(expectedPatternStrings);
     }
 
+    /**
+     * Verifies the bean converter pattern array empty string case of {@code AbstractAutomaticBean}.
+     * A verify method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testBeanConverterPatternArrayEmptyString() throws Exception {
         final ConverterBean bean = new ConverterBean();

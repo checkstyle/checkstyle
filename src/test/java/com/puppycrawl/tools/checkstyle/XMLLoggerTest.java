@@ -55,6 +55,10 @@ public class XMLLoggerTest extends AbstractXmlTestSupport {
         return "com/puppycrawl/tools/checkstyle/xmllogger";
     }
 
+    /**
+     * Verifies the encode case of {@code XMLLogger}. A verify method is not used, as the listener
+     * is called directly with audit events instead of running a check over a file.
+     */
     @Test
     public void testEncode()
             throws IOException {
@@ -85,6 +89,10 @@ public class XMLLoggerTest extends AbstractXmlTestSupport {
         outStream.close();
     }
 
+    /**
+     * Verifies the is reference case of {@code XMLLogger}. A verify method is not used, as the
+     * listener is called directly with audit events instead of running a check over a file.
+     */
     @Test
     public void testIsReference()
             throws IOException {

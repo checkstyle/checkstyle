@@ -36,6 +36,12 @@ import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 
 public class XdocsPropertyTypeTest {
 
+    /**
+     * Verifies the all property types are used case of {@code XdocsPropertyType}. A verify method
+     * is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testAllPropertyTypesAreUsed() throws IOException {
         final Set<PropertyType> propertyTypes = Stream.concat(
@@ -53,6 +59,10 @@ public class XdocsPropertyTypeTest {
             .containsExactlyElementsIn(PropertyType.values());
     }
 
+    /**
+     * Verifies the all property types have description case of {@code XdocsPropertyType}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testAllPropertyTypesHaveDescription() {
         for (PropertyType value : PropertyType.values()) {

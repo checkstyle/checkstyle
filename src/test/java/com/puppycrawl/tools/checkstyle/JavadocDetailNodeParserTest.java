@@ -36,6 +36,13 @@ public class JavadocDetailNodeParserTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/javadocdetailnodeparser";
     }
 
+    /**
+     * Verifies the parse javadoc as detail node case of {@code JavadocDetailNodeParser}. A verify
+     * method is not used, as the parser or tree classes are used directly and no check runs over a
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testParseJavadocAsDetailNode() throws Exception {
         final DetailAST ast = JavaParser.parseFile(

@@ -56,6 +56,10 @@ public class PackageNamesLoaderTest extends AbstractPathTestSupport {
         return "com/puppycrawl/tools/checkstyle/packagenamesloader";
     }
 
+    /**
+     * Verifies the default case of {@code PackageNamesLoader}. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testDefault()
             throws CheckstyleException {
@@ -67,6 +71,12 @@ public class PackageNamesLoaderTest extends AbstractPathTestSupport {
             .isEmpty();
     }
 
+    /**
+     * Verifies the no packages case of {@code PackageNamesLoader}. A verify method is not used, as
+     * the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testNoPackages() throws Exception {
         final Set<String> actualPackageNames = PackageNamesLoader
@@ -77,6 +87,12 @@ public class PackageNamesLoaderTest extends AbstractPathTestSupport {
             .isEmpty();
     }
 
+    /**
+     * Verifies the packages file case of {@code PackageNamesLoader}. A verify method is not used,
+     * as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testPackagesFile() throws Exception {
         final Enumeration<URL> enumeration = Collections.enumeration(Collections.singleton(
@@ -115,6 +131,12 @@ public class PackageNamesLoaderTest extends AbstractPathTestSupport {
             .isEqualTo(checkstylePackagesSet);
     }
 
+    /**
+     * Verifies the packages with dots case of {@code PackageNamesLoader}. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testPackagesWithDots() throws Exception {
         final Enumeration<URL> enumeration = Collections.enumeration(Collections.singleton(
@@ -136,6 +158,12 @@ public class PackageNamesLoaderTest extends AbstractPathTestSupport {
             .isEqualTo(checkstylePackagesSet);
     }
 
+    /**
+     * Verifies the packages with dots ex case of {@code PackageNamesLoader}. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testPackagesWithDotsEx() throws Exception {
         final Enumeration<URL> enumeration = Collections.enumeration(Collections.singleton(
@@ -158,6 +186,12 @@ public class PackageNamesLoaderTest extends AbstractPathTestSupport {
             .isEqualTo(checkstylePackagesSet);
     }
 
+    /**
+     * Verifies the packages with sax exception case of {@code PackageNamesLoader}. A verify method
+     * is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testPackagesWithSaxException() throws Exception {
         final Enumeration<URL> enumeration = Collections.enumeration(Collections.singleton(
@@ -178,6 +212,12 @@ public class PackageNamesLoaderTest extends AbstractPathTestSupport {
                         + classLoader.getClass().getName());
     }
 
+    /**
+     * Verifies the packages with io exception case of {@code PackageNamesLoader}. A verify method
+     * is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testPackagesWithIoException() throws Exception {
         final URLStreamHandler handler = new URLStreamHandler() {
@@ -208,6 +248,10 @@ public class PackageNamesLoaderTest extends AbstractPathTestSupport {
                 .contains(url.toString());
     }
 
+    /**
+     * Verifies the packages with io exception get resources case of {@code PackageNamesLoader}. A
+     * verify method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testPackagesWithIoExceptionGetResources() {
         final ClassLoader classLoader = new TestIoExceptionClassLoader();
@@ -225,6 +269,12 @@ public class PackageNamesLoaderTest extends AbstractPathTestSupport {
                     + classLoader.getClass().getName());
     }
 
+    /**
+     * Verifies the unmodifiable collection case of {@code PackageNamesLoader}. A verify method is
+     * not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testUnmodifiableCollection() throws Exception {
         final Set<String> actualPackageNames = PackageNamesLoader
@@ -238,6 +288,12 @@ public class PackageNamesLoaderTest extends AbstractPathTestSupport {
                 .isEqualTo(UnsupportedOperationException.class);
     }
 
+    /**
+     * Verifies the mapping case of {@code PackageNamesLoader}. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testMapping() throws Exception {
         final Enumeration<URL> enumeration = Collections.enumeration(Collections.singleton(
@@ -251,6 +307,12 @@ public class PackageNamesLoaderTest extends AbstractPathTestSupport {
             .hasSize(3);
     }
 
+    /**
+     * Verifies the mapping2 case of {@code PackageNamesLoader}. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testMapping2() throws Exception {
         final Enumeration<URL> enumeration = Collections.enumeration(Collections.singleton(

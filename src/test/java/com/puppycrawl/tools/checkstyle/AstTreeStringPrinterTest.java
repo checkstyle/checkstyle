@@ -48,6 +48,12 @@ public class AstTreeStringPrinterTest extends AbstractTreeTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the parse file throwable case of {@code AstTreeStringPrinter}. A verify method is
+     * not used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testParseFileThrowable() throws Exception {
         final File input = new File(getNonCompilablePath("InputAstTreeStringPrinter.java"));
@@ -72,6 +78,12 @@ public class AstTreeStringPrinterTest extends AbstractTreeTestSupport {
                 JavaParser.Options.WITHOUT_COMMENTS);
     }
 
+    /**
+     * Verifies the print branch case of {@code AstTreeStringPrinter}. A verify method is not used,
+     * as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testPrintBranch() throws Exception {
         final DetailAST ast = JavaParser.parseFile(
@@ -90,6 +102,12 @@ public class AstTreeStringPrinterTest extends AbstractTreeTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the print ast case of {@code AstTreeStringPrinter}. A verify method is not used, as
+     * the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testPrintAst() throws Exception {
         final FileText text = new FileText(
@@ -159,6 +177,13 @@ public class AstTreeStringPrinterTest extends AbstractTreeTestSupport {
                 JavaParser.Options.WITH_COMMENTS);
     }
 
+    /**
+     * Verifies the text blocks escapes are one char case of {@code AstTreeStringPrinter}. A verify
+     * method is not used, as the parser or tree classes are used directly and no check runs over a
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testTextBlocksEscapesAreOneChar() throws Exception {
         final String inputFilename = "InputAstTreeStringPrinterTextBlocksEscapesAreOneChar.java";
