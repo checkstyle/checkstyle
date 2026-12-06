@@ -5,6 +5,7 @@ final class InputWhitespaceCharacters {
   // Contains a tab ->	<- // violation 'Line contains a tab character.'
   // Contains trailing whitespace ->
 
+  // violation 9 lines below 'Block comment end must be on new line.'
   /**
    * Some javadoc.
    *
