@@ -330,6 +330,63 @@ public class BlockParentHandler extends AbstractExpressionHandler {
         return indentLevel;
     }
 
+    /**
+     * Gets the allowed indentation for array initializer elements.
+     *
+     * @param alignWithBraceOnOwnLine whether to allow continuation indentation from an
+     *        opening brace on a line by itself
+     * @return the allowed indentation
+     */
+    /* package */ final IndentLevel getArrayChildrenExpectedIndent(
+            boolean alignWithBraceOnOwnLine) {
+        final IndentationContext context = getContext();
+        final int wrappingIndent = context.getLineWrappingIndentation();
+        IndentLevel expectedIndent = new IndentLevel(getIndent(), context.getArrayInitIndent(),
+                wrappingIndent);
+
+        final DetailAST leftCurly = getLeftCurly();
+        final int[] line = context.getLine(leftCurly.getLineNo() - 1).codePoints().toArray();
+        final int braceIndex = leftCurly.getColumnNo();
+        int firstChildIndex = braceIndex + 1;
+        while (firstChildIndex < line.length && Character.isWhitespace(line[firstChildIndex])) {
+            firstChildIndex++;
+        }
+
+        final int tabWidth = context.getIndentationTabWidth();
+        final int braceColumn = getExpandedColumn(line, braceIndex, tabWidth);
+        if (firstChildIndex < line.length) {
+            final int firstChildColumn = getExpandedColumn(line, firstChildIndex, tabWidth);
+            expectedIndent = IndentLevel.addAcceptable(expectedIndent, firstChildColumn,
+                    braceColumn + wrappingIndent);
+        }
+        else if (alignWithBraceOnOwnLine && braceColumn == getLineStart(leftCurly)) {
+            expectedIndent = IndentLevel.addAcceptable(expectedIndent,
+                    braceColumn + wrappingIndent);
+        }
+        return expectedIndent;
+    }
+
+    /**
+     * Converts a zero-based code point index to a column with tabs expanded.
+     *
+     * @param line the code points on the source line
+     * @param index the code point index
+     * @param tabWidth the distance between tab stops
+     * @return the column with tabs expanded
+     */
+    private static int getExpandedColumn(int[] line, int index, int tabWidth) {
+        int column = 0;
+        for (int offset = 0; offset < index; offset++) {
+            if (line[offset] == '\t') {
+                column += tabWidth - column % tabWidth;
+            }
+            else {
+                column++;
+            }
+        }
+        return column;
+    }
+
     @Override
     public IndentLevel getSuggestedChildIndent(AbstractExpressionHandler child) {
         return getChildrenExpectedIndent();
