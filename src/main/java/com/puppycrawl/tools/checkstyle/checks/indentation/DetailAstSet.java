@@ -132,7 +132,7 @@ public class DetailAstSet {
      * @return the column number for the start of the expression
      */
     protected final int expandedTabsColumnNo(DetailAST ast) {
-        final String line =
+        final int[] line =
             context.getLine(ast.getLineNo() - 1);
 
         return CommonUtil.lengthExpandedTabs(line, ast.getColumnNo(),

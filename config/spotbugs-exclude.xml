@@ -376,6 +376,12 @@
     <Bug pattern="OPM_OVERLY_PERMISSIVE_METHOD"/>
   </Match>
   <Match>
+    <!-- Public method of Checkstyle public API class, used by check subclasses. -->
+    <Class name="com.puppycrawl.tools.checkstyle.api.AbstractCheck"/>
+    <Method name="getLine"/>
+    <Bug pattern="OPM_OVERLY_PERMISSIVE_METHOD"/>
+  </Match>
+  <Match>
     <!-- Methods designed for subclass extension in checks. -->
     <Class name="com.puppycrawl.tools.checkstyle.checks.javadoc.AbstractJavadocCheck"/>
     <Or>
