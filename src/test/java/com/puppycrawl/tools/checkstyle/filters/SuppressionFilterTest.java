@@ -30,6 +30,10 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.SortedSet;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
@@ -37,12 +41,16 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
+import com.puppycrawl.tools.checkstyle.Checker;
 import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
 import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
+import com.puppycrawl.tools.checkstyle.api.MessageDispatcher;
 import com.puppycrawl.tools.checkstyle.api.SeverityLevel;
 import com.puppycrawl.tools.checkstyle.api.Violation;
+import com.puppycrawl.tools.checkstyle.bdd.InlineConfigParser;
 import com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck;
+import com.puppycrawl.tools.checkstyle.checks.naming.MemberNameCheck;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 
 public class SuppressionFilterTest extends AbstractModuleTestSupport {
@@ -323,6 +331,230 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
         final String[] suppressed = CommonUtil.EMPTY_STRING_ARRAY;
         verifyFilterWithInlineConfigParser(getPath("InputSuppressionFilter8.java"),
                                            expected, removeSuppressed(expected, suppressed));
+    }
+
+    /**
+     * Tests that the suppressions that matched no violation are reported.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportUnused() throws Exception {
+        final String suppressionsFile = getPath("InputSuppressionFilterUnused.xml");
+        final SuppressionFilter filter = createSuppressionFilter(suppressionsFile, false);
+        filter.setReportUnused(true);
+        final Violation violation = new Violation(21, 29, null, "msg", null,
+                SeverityLevel.ERROR, null, ConstantNameCheck.class, null);
+        final AuditEvent event = new AuditEvent(this,
+                "InputSuppressionFilterUnused.java", violation);
+
+        assertWithMessage("Audit event should be rejected by the matching suppressions")
+                .that(filter.accept(event))
+                .isFalse();
+
+        final RecordingDispatcher dispatcher = new RecordingDispatcher();
+        filter.finishProcessing(dispatcher);
+        final String fileName = new File(suppressionsFile).getAbsolutePath();
+        assertWithMessage("Unused suppressions should be reported on the suppressions file")
+                .that(dispatcher.calls)
+                .containsExactly("started " + fileName, "error " + fileName + " 9",
+                        "error " + fileName + " 10", "finished " + fileName)
+                .inOrder();
+    }
+
+    /**
+     * Tests that {@code suppress-xpath} entries, which need the AST and are used by
+     * {@code SuppressionXpathFilter}, neither filter events nor are reported as unused.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportUnusedIgnoresXpathSuppressions() throws Exception {
+        final String suppressionsFile = getPath("InputSuppressionFilterWithXpath.xml");
+        final SuppressionFilter filter = createSuppressionFilter(suppressionsFile, false);
+        filter.setReportUnused(true);
+        final Violation constantName = new Violation(21, 29, null, "msg", null,
+                SeverityLevel.ERROR, null, ConstantNameCheck.class, null);
+        final Violation memberName = new Violation(22, 9, null, "msg", null,
+                SeverityLevel.ERROR, null, MemberNameCheck.class, null);
+
+        assertWithMessage("Audit event should be rejected by the suppress element")
+                .that(filter.accept(new AuditEvent(this,
+                        "InputSuppressionFilterUnused.java", constantName)))
+                .isFalse();
+        assertWithMessage("Audit event should not be rejected by the suppress-xpath element")
+                .that(filter.accept(new AuditEvent(this,
+                        "InputSuppressionFilterUnused.java", memberName)))
+                .isTrue();
+
+        final RecordingDispatcher dispatcher = new RecordingDispatcher();
+        filter.finishProcessing(dispatcher);
+        assertWithMessage("The suppress-xpath element should not be reported as unused")
+                .that(dispatcher.calls)
+                .isEmpty();
+    }
+
+    /**
+     * Tests that unused suppressions of a file given by a relative path are reported
+     * with the absolute path of the file.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportUnusedWithRelativePath() throws Exception {
+        final String relativePath = "src/test/resources/" + getPackageLocation()
+                + "/InputSuppressionFilterAllUsed.xml";
+        final SuppressionFilter filter = createSuppressionFilter(relativePath, false);
+        filter.setReportUnused(true);
+
+        final RecordingDispatcher dispatcher = new RecordingDispatcher();
+        filter.finishProcessing(dispatcher);
+        final String fileName = new File(relativePath).getAbsolutePath();
+        assertWithMessage("Unused suppressions should be reported with the absolute path")
+                .that(dispatcher.calls)
+                .containsExactly("started " + fileName, "error " + fileName + " 7",
+                        "finished " + fileName)
+                .inOrder();
+    }
+
+    /**
+     * Tests that nothing is reported when every suppression matched a violation.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportUnusedWhenAllSuppressionsAreUsed() throws Exception {
+        final SuppressionFilter filter =
+                createSuppressionFilter(getPath("InputSuppressionFilterAllUsed.xml"), false);
+        filter.setReportUnused(true);
+        final Violation violation = new Violation(21, 29, null, "msg", null,
+                SeverityLevel.ERROR, null, ConstantNameCheck.class, null);
+        final AuditEvent event = new AuditEvent(this,
+                "InputSuppressionFilterUnused.java", violation);
+
+        assertWithMessage("Audit event should be rejected by the matching suppression")
+                .that(filter.accept(event))
+                .isFalse();
+
+        final RecordingDispatcher dispatcher = new RecordingDispatcher();
+        filter.finishProcessing(dispatcher);
+        assertWithMessage("Nothing should be reported when every suppression is used")
+                .that(dispatcher.calls)
+                .isEmpty();
+    }
+
+    /**
+     * Tests that unused suppressions are not reported by default.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testUnusedSuppressionsAreNotReportedByDefault() throws Exception {
+        final SuppressionFilter filter =
+                createSuppressionFilter(getPath("InputSuppressionFilterUnused.xml"), false);
+        final AuditEvent event = new AuditEvent(this, "Other.java", null);
+
+        assertWithMessage("Audit event should be accepted")
+                .that(filter.accept(event))
+                .isTrue();
+
+        final RecordingDispatcher dispatcher = new RecordingDispatcher();
+        filter.finishProcessing(dispatcher);
+        assertWithMessage("Unused suppressions should not be reported by default")
+                .that(dispatcher.calls)
+                .isEmpty();
+    }
+
+    /**
+     * Tests that nothing is reported without a suppressions file.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportUnusedWithoutFile() throws Exception {
+        final SuppressionFilter filter = createSuppressionFilter(null, false);
+        filter.setReportUnused(true);
+
+        final RecordingDispatcher dispatcher = new RecordingDispatcher();
+        filter.finishProcessing(dispatcher);
+        assertWithMessage("Nothing should be reported without a suppressions file")
+                .that(dispatcher.calls)
+                .isEmpty();
+    }
+
+    /**
+     * Tests that unused suppressions of a classpath resource are not reported.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportUnusedForClasspathResource() throws Exception {
+        final SuppressionFilter filter = createSuppressionFilter(
+                getPackageLocation() + "/InputSuppressionFilterUnused.xml", false);
+        filter.setReportUnused(true);
+
+        final RecordingDispatcher dispatcher = new RecordingDispatcher();
+        filter.finishProcessing(dispatcher);
+        assertWithMessage("Unused suppressions of a classpath resource should not be reported")
+                .that(dispatcher.calls)
+                .isEmpty();
+    }
+
+    /**
+     * Tests that nothing is reported when the suppressions location is not a valid path
+     * on the file system, as a URL is on Windows.
+     */
+    @Test
+    public void testReportUnusedForInvalidPath() {
+        final SuppressionFilter filter = new SuppressionFilter();
+        filter.setFile("invalid" + Character.MIN_VALUE + "path.xml");
+        filter.setReportUnused(true);
+
+        final RecordingDispatcher dispatcher = new RecordingDispatcher();
+        filter.finishProcessing(dispatcher);
+        assertWithMessage("Nothing should be reported for a location that is not a valid path")
+                .that(dispatcher.calls)
+                .isEmpty();
+    }
+
+    @Test
+    public void testReportUnusedThroughChecker() throws Exception {
+        final String inputFile = getPath("InputSuppressionFilterUnused.java");
+        final String suppressionsFile =
+                new File(getPath("InputSuppressionFilterUnused.xml")).getAbsolutePath();
+        final DefaultConfiguration config =
+                InlineConfigParser.parse(inputFile).createConfiguration();
+        final Checker checker = createChecker(config);
+        final String message = new Violation(0, "com.puppycrawl.tools.checkstyle.filters.messages",
+                SuppressionFilter.MSG_KEY_UNUSED, CommonUtil.EMPTY_OBJECT_ARRAY, null,
+                SuppressionFilter.class, null).getViolation();
+
+        verify(checker, new File[] {new File(inputFile)}, Map.of(
+                inputFile, List.of(),
+                suppressionsFile, List.of("9: " + message, "10: " + message)));
+    }
+
+    /** Records the calls of the filter to a message dispatcher. */
+    private static final class RecordingDispatcher implements MessageDispatcher {
+
+        /** The recorded calls. */
+        private final List<String> calls = new ArrayList<>();
+
+        @Override
+        public void fireFileStarted(String fileName) {
+            calls.add("started " + fileName);
+        }
+
+        @Override
+        public void fireFileFinished(String fileName) {
+            calls.add("finished " + fileName);
+        }
+
+        @Override
+        public void fireErrors(String fileName, SortedSet<Violation> errors) {
+            errors.forEach(error -> calls.add("error " + fileName + " " + error.getLineNo()));
+        }
+
     }
 
 }
