@@ -1,11 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <suppressedMutations>
-  <mutation unstable="false">
-    <sourceFile>MultiFileRegexpHeaderCheck.java</sourceFile>
-    <mutatedClass>com.puppycrawl.tools.checkstyle.checks.header.MultiFileRegexpHeaderCheck</mutatedClass>
-    <mutatedMethod>createMismatchResult</mutatedMethod>
-    <mutator>org.pitest.mutationtest.engine.gregor.mutators.ConditionalsBoundaryMutator</mutator>
-    <description>changed conditional boundary</description>
-    <lineContent>if (headerFile.headerPatterns().size() &gt; fileText.size()) {</lineContent>
-  </mutation>
+  
 </suppressedMutations>
