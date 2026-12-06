@@ -85,7 +85,7 @@ exclude:
   # checkstyle-files-generator. Violation messages are user-visible output.
   - name: GrazieInspection
     paths:
-      # until https://github.com/checkstyle/checkstyle/issues/11592 is fully resolved
+      # until the grammar issues in these paths are fully resolved
       - src/site/
       - src/main/resources/com/puppycrawl/tools/checkstyle/meta/
       - src/main/resources/com/puppycrawl/tools/checkstyle/checks/annotation/messages.properties
