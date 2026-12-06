@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suppressedMutations>
+  <mutation unstable="false">
+    <sourceFile>NoWhitespaceAfterCheck.java</sourceFile>
+    <mutatedClass>com.puppycrawl.tools.checkstyle.checks.whitespace.NoWhitespaceAfterCheck</mutatedClass>
+    <mutatedMethod>getPositionAfter</mutatedMethod>
+    <mutator>org.pitest.mutationtest.engine.gregor.mutators.experimental.ArgumentPropagationMutator</mutator>
+    <description>replaced call to java/lang/String::codePointCount with argument</description>
+    <lineContent>after = ast.getColumnNo() + ast.getText().codePointCount(0, ast.getText().length());</lineContent>
+  </mutation>
+</suppressedMutations>
