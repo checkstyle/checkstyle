@@ -440,8 +440,8 @@ public class MainTest {
             .isEqualTo("");
         assertWithMessage("Unexpected system error log")
             .that(systemErr.getCapturedData())
-            .isEqualTo("Invalid value for option '-f' (<format>): expected one of [XML, SARIF, PLAIN]"
-                    + " (case-insensitive) but was 'xmlp'" + EOL + SHORT_USAGE);
+            .isEqualTo("Invalid value for option '-f' (<format>): expected one of "
+                    + "[XML, SARIF, PLAIN] (case-insensitive) but was 'xmlp'" + EOL + SHORT_USAGE);
     }
 
     @Test
