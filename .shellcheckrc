@@ -8,7 +8,6 @@ disable=SC2155 # (warning): Declare and assign separately to avoid masking retur
 disable=SC2034 # (warning): RUN_JOB appears unused. Verify use (or export if used externally).
 disable=SC2206 # (warning): Quote to prevent word splitting/globbing.
 disable=SC2004 # (style): $/${} is unnecessary on arithmetic variables.
-disable=SC2087 # (warning): Quote 'EOF' to make here document expansions happen on the server-side.
 disable=SC2128 # (warning): Expanding an array without an index only gives the first element.
 # SC2126 permanently disabled,  'grep | wc -l' is easier to read than 'grep -c || true'
 disable=SC2126 # (style): Consider using grep -c instead of grep|wc -l.
