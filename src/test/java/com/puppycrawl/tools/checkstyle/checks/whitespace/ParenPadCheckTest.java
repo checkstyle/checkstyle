@@ -49,8 +49,7 @@ public class ParenPadCheckTest extends AbstractModuleTestSupport {
             "16:30: " + getCheckMessage(MSG_WS_PRECEDED, ")"),
         };
         verifyWithInlineConfigParser(
-                getNonCompilablePath("flexible-constructor-bodies/"
-                        + "InputParenPadFlexibleConstructorBodies.java"),
+                getNonCompilablePath("InputParenPadFlexibleConstructorBodies.java"),
                 expected);
     }
 
@@ -61,8 +60,7 @@ public class ParenPadCheckTest extends AbstractModuleTestSupport {
             "18:28: " + getCheckMessage(MSG_WS_NOT_PRECEDED, ")"),
         };
         verifyWithInlineConfigParser(
-                getNonCompilablePath("flexible-constructor-bodies/"
-                        + "InputParenPadFlexibleConstructorBodiesCustom.java"),
+                getNonCompilablePath("InputParenPadFlexibleConstructorBodiesCustom.java"),
                 expected);
     }
 

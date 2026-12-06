@@ -5,8 +5,6 @@
   "https://checkstyle.org/dtds/suppressions_1_1.dtd">
 
 <suppressions>
-  <suppress checks="PackageDeclarationCheck"
-    files="parenpad/flexible-constructor-bodies/InputParenPadFlexibleConstructorBodies(Custom)?\.java"/>
 
   <!-- intentional problem for testing -->
   <suppress checks="PackageDeclaration"
