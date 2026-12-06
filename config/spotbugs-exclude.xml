@@ -578,12 +578,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.annotation.MissingOverrideCheck"/>
-        <Or>
-          <Method name="containsInheritDocTag"/>
-        </Or>
-      </And>
-      <And>
         <Class
           name=
           "com.puppycrawl.tools.checkstyle.checks.annotation.MissingOverrideOnRecordAccessorCheck"/>
