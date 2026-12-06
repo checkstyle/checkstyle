@@ -524,6 +524,16 @@ public class NoWhitespaceAfterCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    @Test
+    public void testSupplementaryIndex() throws Exception {
+        final String[] expected = {
+            "15:22: " + getCheckMessage(MSG_KEY, "\uD83D\uDE00arr"),
+        };
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("InputNoWhitespaceAfterSupplementaryIndex.java"),
+                expected);
+    }
+
     /**
      * Creates MOCK lexical token and returns AST node for this token.
      *
