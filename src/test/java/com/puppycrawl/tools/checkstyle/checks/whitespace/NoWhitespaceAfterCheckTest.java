@@ -560,7 +560,7 @@ public class NoWhitespaceAfterCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testSupplementaryIndex() throws Exception {
         final String[] expected = {
-            "15:22: " + getCheckMessage(MSG_KEY, "\uD83D\uDE00arr"),
+            "15:22: " + getCheckMessage(MSG_KEY, "\uD83D\uDE00\u0061\u0072\u0072"),
         };
         verifyWithInlineConfigParser(
                 getNonCompilablePath("InputNoWhitespaceAfterSupplementaryIndex.java"),
