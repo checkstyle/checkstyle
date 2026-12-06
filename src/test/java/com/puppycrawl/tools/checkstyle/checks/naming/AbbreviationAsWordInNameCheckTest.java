@@ -702,4 +702,84 @@ public class AbbreviationAsWordInNameCheckTest extends AbstractModuleTestSupport
                 expected);
     }
 
+    @Test
+    public void testDigitsInAllowedAbbreviations() throws Exception {
+        final int expectedCapitalCount = 2;
+
+        final String[] expected = {
+            "27:12: " + getWarningMessage("myHTMLField", expectedCapitalCount),
+            "50:19: " + getWarningMessage("getXYZ3Dtest", expectedCapitalCount),
+            "55:19: " + getWarningMessage("getSLF4JDKLogger", expectedCapitalCount),
+            "60:19: " + getWarningMessage("getSLF4jdk", expectedCapitalCount),
+            "65:19: " + getWarningMessage("getHTMLParser", expectedCapitalCount),
+            "73:18: " + getWarningMessage("UTF8Codec", expectedCapitalCount),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputAbbreviationAsWordInNameDigits.java"), expected);
+    }
+
+    @Test
+    public void testDigitsInAllowedAbbreviationsClassNames() throws Exception {
+        final int expectedCapitalCount = 4;
+
+        final String[] expected = {
+            "34:7: " + getWarningMessage("XHTML12Runner", expectedCapitalCount),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputAbbreviationAsWordInNameDigitsClassNames.java"), expected);
+    }
+
+    @Test
+    public void testDigitsInAllowedAbbreviationsOverlapping() throws Exception {
+        final int expectedCapitalCount = 1;
+
+        final String[] expected = {
+            "33:19: " + getWarningMessage("getAB1JDKValue", expectedCapitalCount),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputAbbreviationAsWordInNameDigitsOverlapping.java"), expected);
+    }
+
+    @Test
+    public void testDigitsInAllowedAbbreviationsOverlappingReverseOrder() throws Exception {
+        final int expectedCapitalCount = 1;
+
+        final String[] expected = {
+            "29:19: " + getWarningMessage("getAB1JDKValue", expectedCapitalCount),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputAbbreviationAsWordInNameDigitsOverlappingReverseOrder.java"),
+                expected);
+    }
+
+    @Test
+    public void testDigitsInAllowedAbbreviationsTerms() throws Exception {
+        final int expectedCapitalCount = 2;
+
+        final String[] expected = {
+            "29:19: " + getWarningMessage("getPIXEL3XYZTest", expectedCapitalCount),
+            "34:19: " + getWarningMessage("getXMLValue", expectedCapitalCount),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputAbbreviationAsWordInNameDigitsTerms.java"), expected);
+    }
+
+    @Test
+    public void testDigitsInAllowedAbbreviationsInsideWords() throws Exception {
+        final int expectedCapitalCount = 2;
+
+        final String[] expected = {
+            "41:19: " + getWarningMessage("getUTF8XYZValue", expectedCapitalCount),
+            "46:19: " + getWarningMessage("getABC3D_Value", expectedCapitalCount),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputAbbreviationAsWordInNameDigitsInsideWords.java"), expected);
+    }
+
 }
