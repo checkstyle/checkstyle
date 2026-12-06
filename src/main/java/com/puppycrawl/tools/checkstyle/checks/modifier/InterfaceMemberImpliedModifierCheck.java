@@ -24,6 +24,7 @@ import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.ScopeUtil;
+import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
  * <div>
@@ -271,7 +272,7 @@ public class InterfaceMemberImpliedModifierCheck extends AbstractCheck {
 
     @Override
     public void visitToken(DetailAST ast) {
-        if (ScopeUtil.isInInterfaceBlock(ast) && !ScopeUtil.isInCodeBlock(ast)) {
+        if (ScopeUtil.isInInterfaceBlock(ast) && !isInCodeBlockDirectly(ast)) {
             switch (ast.getType()) {
                 case TokenTypes.METHOD_DEF -> processMethod(ast);
 
@@ -284,6 +285,31 @@ public class InterfaceMemberImpliedModifierCheck extends AbstractCheck {
                 default -> throw new IllegalStateException(ast.toString());
             }
         }
+    }
+
+    /**
+     * Returns whether the node is directly contained within a code block
+     * (method body, constructor, initializer, or lambda body).
+     * The caller must ensure that the node is enclosed by an interface declaration.
+     * The search stops at the first enclosing type declaration.
+     *
+     * @param node the node to check
+     * @return {@code true} if the node is directly inside a code block
+     */
+    private static boolean isInCodeBlockDirectly(DetailAST node) {
+        boolean result = false;
+        for (DetailAST token = node.getParent();
+             !TokenUtil.isTypeDeclaration(token.getType());
+             token = token.getParent()) {
+            if (TokenUtil.isOfType(token,
+                    TokenTypes.METHOD_DEF, TokenTypes.CTOR_DEF,
+                    TokenTypes.INSTANCE_INIT, TokenTypes.STATIC_INIT,
+                    TokenTypes.LAMBDA, TokenTypes.COMPACT_CTOR_DEF)) {
+                result = true;
+                break;
+            }
+        }
+        return result;
     }
 
     /**
