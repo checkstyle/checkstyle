@@ -19,6 +19,7 @@
 
 package com.puppycrawl.tools.checkstyle.checks;
 
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -78,6 +79,12 @@ public class SuppressWarningsHolder extends AbstractCheck {
      */
     private static final ThreadLocal<List<Entry>> ENTRIES =
             ThreadLocal.withInitial(ArrayList::new);
+
+    /**
+     * A thread-local holder for the path of the last file parsed.
+     */
+    private static final ThreadLocal<String> LAST_PARSED_FILE_PATH =
+            ThreadLocal.withInitial(String::new);
 
     /**
      * Compiled pattern used to match whitespace in text block content.
@@ -195,7 +202,7 @@ public class SuppressWarningsHolder extends AbstractCheck {
      * @return whether the check with the given name is suppressed at the given source location
      */
     public static boolean isSuppressed(AuditEvent event) {
-        final List<Entry> entries = ENTRIES.get();
+        final List<Entry> entries = getEntries(event.getFileName());
         final String sourceName = event.getSourceName();
         final String checkAlias = getAlias(sourceName);
         final int line = event.getLine();
@@ -217,6 +224,38 @@ public class SuppressWarningsHolder extends AbstractCheck {
             }
         }
         return suppressed;
+    }
+
+    /**
+     * Returns the suppression entries that apply to the given file. Entries are
+     * collected from the last file parsed, so they do not apply to other files,
+     * such as files that are audited after it without being parsed.
+     *
+     * @param fileName the name of the file of the audit event.
+     * @return the suppression entries of the given file.
+     */
+    private static List<Entry> getEntries(String fileName) {
+        final List<Entry> entries;
+        if (isLastParsedFile(fileName)) {
+            entries = ENTRIES.get();
+        }
+        else {
+            entries = List.of();
+        }
+        return entries;
+    }
+
+    /**
+     * Checks whether the given file name refers to the last file parsed. The file
+     * name of an audit event is either the absolute path of the file or the path
+     * relative to the base directory. It is unique during the execution, so the
+     * file name refers to the last file parsed when that path ends with it.
+     *
+     * @param fileName the name of the file of the audit event.
+     * @return true if the given file name refers to the last file parsed.
+     */
+    private static boolean isLastParsedFile(String fileName) {
+        return Path.of(LAST_PARSED_FILE_PATH.get()).endsWith(Path.of(fileName));
     }
 
     /**
@@ -269,6 +308,7 @@ public class SuppressWarningsHolder extends AbstractCheck {
     @Override
     public void beginTree(DetailAST rootAST) {
         ENTRIES.get().clear();
+        LAST_PARSED_FILE_PATH.set(getFilePath());
     }
 
     @Override
@@ -503,6 +543,7 @@ public class SuppressWarningsHolder extends AbstractCheck {
     public void destroy() {
         super.destroy();
         ENTRIES.remove();
+        LAST_PARSED_FILE_PATH.remove();
     }
 
     /**
