@@ -61,6 +61,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/utils/javadocutil";
     }
 
+    /**
+     * Verifies the tags case of {@code JavadocUtil}. A verify method is not used, as the utility
+     * method is called directly and no check runs over a file.
+     */
     @Test
     public void testTags() {
         final String[] text = {
@@ -77,6 +81,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .hasSize(5);
     }
 
+    /**
+     * Verifies the block tag case of {@code JavadocUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testBlockTag() {
         final String[] text = {
@@ -91,6 +99,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .hasSize(1);
     }
 
+    /**
+     * Verifies the tag type case of {@code JavadocUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testTagType() {
         final String[] text = {
@@ -110,6 +122,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .hasSize(2);
     }
 
+    /**
+     * Verifies the inline tag link text case of {@code JavadocUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testInlineTagLinkText() {
         final String[] text = {
@@ -123,6 +139,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("List link text");
     }
 
+    /**
+     * Verifies the inline tag method ref case of {@code JavadocUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testInlineTagMethodRef() {
         final String[] text = {
@@ -136,6 +156,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("List#add(Object)");
     }
 
+    /**
+     * Verifies the tag positions case of {@code JavadocUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testTagPositions() {
         final String[] text = {
@@ -174,6 +198,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .isEqualTo(10);
     }
 
+    /**
+     * Verifies the inline tag positions case of {@code JavadocUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testInlineTagPositions() {
         final String[] text = {"/** Also {@link Name value} */"};
@@ -195,6 +223,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .isEqualTo(10);
     }
 
+    /**
+     * Verifies the invalid tags case of {@code JavadocUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testInvalidTags() {
         final String[] text = {
@@ -219,6 +251,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
                 allTags.validTags().getFirst());
     }
 
+    /**
+     * Verifies the empty block comment case of {@code JavadocUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testEmptyBlockComment() {
         final String emptyComment = "";
@@ -227,6 +263,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the empty block comment ast case of {@code JavadocUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testEmptyBlockCommentAst() {
         final DetailAstImpl commentBegin = new DetailAstImpl();
@@ -249,6 +289,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the empty javadoc comment case of {@code JavadocUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testEmptyJavadocComment() {
         final String emptyJavadocComment = "*";
@@ -257,6 +301,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the empty javadoc comment ast case of {@code JavadocUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testEmptyJavadocCommentAst() {
         final DetailAstImpl commentBegin = new DetailAstImpl();
@@ -293,6 +341,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the get token name for id case of {@code JavadocUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetTokenNameForId() {
         assertWithMessage("Invalid token name")
@@ -300,6 +352,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("JAVADOC_CONTENT");
     }
 
+    /**
+     * Verifies the get token name for large id case of {@code JavadocUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetTokenNameForLargeId() {
         final IllegalArgumentException exc =
@@ -311,6 +367,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("Unknown javadoc token id. Given id: 30073");
     }
 
+    /**
+     * Verifies the get token name for invalid id case of {@code JavadocUtil}. A verify method is
+     * not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetTokenNameForInvalidId() {
         final IllegalArgumentException exc =
@@ -322,6 +382,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("Unknown javadoc token id. Given id: 110");
     }
 
+    /**
+     * Verifies the get token name for lower bound invalid id case of {@code JavadocUtil}. A verify
+     * method is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetTokenNameForLowerBoundInvalidId() {
         final IllegalArgumentException exc =
@@ -333,6 +397,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("Unknown javadoc token id. Given id: 10095");
     }
 
+    /**
+     * Verifies the get token id that is unknown case of {@code JavadocUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetTokenIdThatIsUnknown() {
         final IllegalArgumentException exc =
@@ -344,6 +412,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("Unknown javadoc token name. Given name ");
     }
 
+    /**
+     * Verifies the get token id case of {@code JavadocUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetTokenId() {
         final int tokenId = JavadocUtil.getTokenId("JAVADOC_CONTENT");
@@ -353,6 +425,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .isEqualTo(JavadocCommentsTokenTypes.JAVADOC_CONTENT);
     }
 
+    /**
+     * Verifies the get all nodes of type for no children case of {@code JavadocUtil}. A verify
+     * method is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetAllNodesOfTypeForNoChildren() {
         final JavadocNodeImpl parent = new JavadocNodeImpl();
@@ -365,6 +441,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .isEmpty();
     }
 
+    /**
+     * Verifies the get all nodes of type for no matches case of {@code JavadocUtil}. A verify
+     * method is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetAllNodesOfTypeForNoMatches() {
         final JavadocNodeImpl parent = new JavadocNodeImpl();
@@ -379,6 +459,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .isEmpty();
     }
 
+    /**
+     * Verifies the get all nodes of type case of {@code JavadocUtil}. A verify method is not used,
+     * as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetAllNodesOfType() {
         final JavadocNodeImpl parent = new JavadocNodeImpl();
@@ -400,6 +484,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .inOrder();
     }
 
+    /**
+     * Verifies the get javadoc comment content case of {@code JavadocUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetJavadocCommentContent() {
         final DetailAstImpl detailAST = new DetailAstImpl();
@@ -414,6 +502,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("javadoc");
     }
 
+    /**
+     * Verifies the get last token name case of {@code JavadocUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testGetLastTokenName() {
         assertWithMessage("Unexpected token name")
@@ -421,6 +513,10 @@ public class JavadocUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("CUSTOM_BLOCK_TAG");
     }
 
+    /**
+     * Verifies the escape all control chars case of {@code JavadocUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testEscapeAllControlChars() {
         assertWithMessage("invalid result")

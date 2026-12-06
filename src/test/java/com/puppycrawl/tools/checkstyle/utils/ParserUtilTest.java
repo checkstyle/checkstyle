@@ -36,6 +36,10 @@ public class ParserUtilTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the creation of fake comment block case of {@code ParserUtil}. A verify method is
+     * not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testCreationOfFakeCommentBlock() {
         final DetailAST testCommentBlock =

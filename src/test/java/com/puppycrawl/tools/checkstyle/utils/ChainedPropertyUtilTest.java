@@ -49,6 +49,12 @@ public class ChainedPropertyUtilTest extends AbstractModuleTestSupport {
             .isTrue();
     }
 
+    /**
+     * Verifies the property chaining case of {@code ChainedPropertyUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testPropertyChaining() throws Exception {
         final File propertiesFile =
@@ -79,6 +85,13 @@ public class ChainedPropertyUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("value");
     }
 
+    /**
+     * Verifies the property chaining property not found case of {@code ChainedPropertyUtil}. A
+     * verify method is not used, as the utility method is called directly and no check runs over a
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testPropertyChainingPropertyNotFound() throws Exception {
         final File propertiesFile =
@@ -97,6 +110,13 @@ public class ChainedPropertyUtilTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the property chaining recursive unresolvable case of {@code ChainedPropertyUtil}. A
+     * verify method is not used, as the utility method is called directly and no check runs over a
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testPropertyChainingRecursiveUnresolvable() throws Exception {
         final File propertiesFile =

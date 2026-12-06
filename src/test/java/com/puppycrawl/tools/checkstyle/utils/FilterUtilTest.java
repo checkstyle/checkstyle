@@ -40,6 +40,12 @@ public class FilterUtilTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the existing file case of {@code FilterUtil}. A verify method is not used, as the
+     * utility method is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testExistingFile() throws Exception {
         final String uniqueFileName = "junit_" + UUID.randomUUID() + ".java";
@@ -50,6 +56,10 @@ public class FilterUtilTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the non existent file case of {@code FilterUtil}. A verify method is not used, as
+     * the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testNonExistentFile() {
         assertWithMessage("Suppression file does not exist")

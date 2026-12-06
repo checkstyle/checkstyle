@@ -54,6 +54,10 @@ public class ModuleReflectionUtilTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the is checkstyle module case of {@code ModuleReflectionUtil}. A verify method is
+     * not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsCheckstyleModule() {
         assertWithMessage("Should return true when checkstyle module is passed")
@@ -94,6 +98,10 @@ public class ModuleReflectionUtilTest {
                 .isEmpty();
     }
 
+    /**
+     * Verifies the is valid checkstyle class case of {@code ModuleReflectionUtil}. A verify method
+     * is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsValidCheckstyleClass() {
         assertWithMessage("Should return true when valid checkstyle class is passed")
@@ -119,6 +127,10 @@ public class ModuleReflectionUtilTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is checkstyle check case of {@code ModuleReflectionUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsCheckstyleCheck() {
         assertWithMessage("Should return true when valid checkstyle check is passed")
@@ -129,6 +141,10 @@ public class ModuleReflectionUtilTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is file set module case of {@code ModuleReflectionUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsFileSetModule() {
         assertWithMessage("Should return true when valid checkstyle file set module is passed")
@@ -139,6 +155,10 @@ public class ModuleReflectionUtilTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is filter module case of {@code ModuleReflectionUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsFilterModule() {
         assertWithMessage("Should return true when valid checkstyle filter module is passed")
@@ -149,6 +169,10 @@ public class ModuleReflectionUtilTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is file filter module case of {@code ModuleReflectionUtil}. A verify method is
+     * not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsFileFilterModule() {
         assertWithMessage("Should return true when valid checkstyle file filter module is passed")
@@ -159,6 +183,10 @@ public class ModuleReflectionUtilTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is tree walker filter module case of {@code ModuleReflectionUtil}. A verify
+     * method is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsTreeWalkerFilterModule() {
         assertWithMessage(
@@ -170,6 +198,10 @@ public class ModuleReflectionUtilTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is audit listener case of {@code ModuleReflectionUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsAuditListener() {
         assertWithMessage("Should return true when valid checkstyle AuditListener module is passed")
@@ -180,6 +212,10 @@ public class ModuleReflectionUtilTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the is root module case of {@code ModuleReflectionUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testIsRootModule() {
         assertWithMessage("Should return true when valid checkstyle root module is passed")
@@ -190,6 +226,10 @@ public class ModuleReflectionUtilTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the keep eclipse happy case of {@code ModuleReflectionUtil}. A verify method is not
+     * used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testKeepEclipseHappy() {
         final InvalidNonDefaultConstructorClass test = new InvalidNonDefaultConstructorClass(0);

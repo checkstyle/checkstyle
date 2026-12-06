@@ -37,6 +37,10 @@ public class InlineConfigUtilsTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the match delimiter empty lines case of {@code InlineConfigUtils}. A verify method
+     * is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testMatchDelimiterEmptyLines() {
         final MatchedDelimiter result = InlineConfigUtils.matchDelimiter(
@@ -47,6 +51,10 @@ public class InlineConfigUtilsTest {
                 .isNull();
     }
 
+    /**
+     * Verifies the match delimiter java xml style case of {@code InlineConfigUtils}. A verify
+     * method is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testMatchDelimiterJavaXmlStyle() {
         final MatchedDelimiter result = InlineConfigUtils.matchDelimiter(
@@ -57,6 +65,10 @@ public class InlineConfigUtilsTest {
                 .isEqualTo(new MatchedDelimiter(InlineConfigUtils.JAVA_CONFIG_END, true));
     }
 
+    /**
+     * Verifies the match delimiter java key value style case of {@code InlineConfigUtils}. A verify
+     * method is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testMatchDelimiterJavaKeyValueStyle() {
         final MatchedDelimiter result = InlineConfigUtils.matchDelimiter(
@@ -67,6 +79,10 @@ public class InlineConfigUtilsTest {
                 .isEqualTo(new MatchedDelimiter(InlineConfigUtils.JAVA_CONFIG_END, false));
     }
 
+    /**
+     * Verifies the match delimiter xml target style case of {@code InlineConfigUtils}. A verify
+     * method is not used, as the utility method is called directly and no check runs over a file.
+     */
     @Test
     public void testMatchDelimiterXmlTargetStyle() {
         final MatchedDelimiter result = InlineConfigUtils.matchDelimiter(
@@ -77,6 +93,11 @@ public class InlineConfigUtilsTest {
                 .isEqualTo(new MatchedDelimiter(InlineConfigUtils.XML_TARGET_CONFIG_END, true));
     }
 
+    /**
+     * Verifies the match delimiter xml file without xml marker falls through to null case of
+     * {@code InlineConfigUtils}. A verify method is not used, as the utility method is called
+     * directly and no check runs over a file.
+     */
     @Test
     public void testMatchDelimiterXmlFileWithoutXmlMarkerFallsThroughToNull() {
         final MatchedDelimiter result = InlineConfigUtils.matchDelimiter(
@@ -87,6 +108,11 @@ public class InlineConfigUtilsTest {
                 .isNull();
     }
 
+    /**
+     * Verifies the match delimiter properties target style case of {@code InlineConfigUtils}. A
+     * verify method is not used, as the utility method is called directly and no check runs over a
+     * file.
+     */
     @Test
     public void testMatchDelimiterPropertiesTargetStyle() {
         final MatchedDelimiter result = InlineConfigUtils.matchDelimiter(
@@ -101,6 +127,11 @@ public class InlineConfigUtilsTest {
                 .isEqualTo(new MatchedDelimiter(null, true));
     }
 
+    /**
+     * Verifies the match delimiter properties file without marker falls through to null case of
+     * {@code InlineConfigUtils}. A verify method is not used, as the utility method is called
+     * directly and no check runs over a file.
+     */
     @Test
     public void testMatchDelimiterPropertiesFileWithoutMarkerFallsThroughToNull() {
         final MatchedDelimiter result = InlineConfigUtils.matchDelimiter(
@@ -111,6 +142,11 @@ public class InlineConfigUtilsTest {
                 .isNull();
     }
 
+    /**
+     * Verifies the match delimiter properties file with comment prefix case of
+     * {@code InlineConfigUtils}. A verify method is not used, as the utility method is called
+     * directly and no check runs over a file.
+     */
     @Test
     public void testMatchDelimiterPropertiesFileWithCommentPrefix() {
         final MatchedDelimiter result = InlineConfigUtils.matchDelimiter(
@@ -121,6 +157,11 @@ public class InlineConfigUtilsTest {
                 .isEqualTo(new MatchedDelimiter(null, true));
     }
 
+    /**
+     * Verifies the match delimiter sql file uses java convention case of {@code InlineConfigUtils}.
+     * A verify method is not used, as the utility method is called directly and no check runs over
+     * a file.
+     */
     @Test
     public void testMatchDelimiterSqlFileUsesJavaConvention() {
         final MatchedDelimiter result = InlineConfigUtils.matchDelimiter(
@@ -131,6 +172,11 @@ public class InlineConfigUtilsTest {
                 .isEqualTo(new MatchedDelimiter(InlineConfigUtils.JAVA_CONFIG_END, true));
     }
 
+    /**
+     * Verifies the describe expected delimiters java file case of {@code InlineConfigUtils}. A
+     * verify method is not used, as the utility method is called directly and no check runs over a
+     * file.
+     */
     @Test
     public void testDescribeExpectedDelimitersJavaFile() {
         final String result = InlineConfigUtils.describeExpectedDelimiters("Example.java");
@@ -140,6 +186,11 @@ public class InlineConfigUtilsTest {
                 .isEqualTo("\"/*xml\" or \"/*\" (Java-comment style)");
     }
 
+    /**
+     * Verifies the describe expected delimiters xml file case of {@code InlineConfigUtils}. A
+     * verify method is not used, as the utility method is called directly and no check runs over a
+     * file.
+     */
     @Test
     public void testDescribeExpectedDelimitersXmlFile() {
         final String result = InlineConfigUtils.describeExpectedDelimiters("Example.xml");
@@ -150,6 +201,11 @@ public class InlineConfigUtilsTest {
                     + " (XML-comment style)");
     }
 
+    /**
+     * Verifies the describe expected delimiters properties file case of {@code InlineConfigUtils}.
+     * A verify method is not used, as the utility method is called directly and no check runs over
+     * a file.
+     */
     @Test
     public void testDescribeExpectedDelimitersPropertiesFile() {
         final String result = InlineConfigUtils.describeExpectedDelimiters("Example.properties");
@@ -160,6 +216,11 @@ public class InlineConfigUtilsTest {
                     + " leading comment block, ending at the first blank line");
     }
 
+    /**
+     * Verifies the strip properties comment prefix with hash case of {@code InlineConfigUtils}. A
+     * verify method is not used, as the utility method is called directly and no check runs over a
+     * file.
+     */
     @Test
     public void testStripPropertiesCommentPrefixWithHash() {
         final List<String> result = InlineConfigUtils.stripPropertiesCommentPrefix(
@@ -171,6 +232,11 @@ public class InlineConfigUtilsTest {
                 .inOrder();
     }
 
+    /**
+     * Verifies the strip properties comment prefix without hash case of {@code InlineConfigUtils}.
+     * A verify method is not used, as the utility method is called directly and no check runs over
+     * a file.
+     */
     @Test
     public void testStripPropertiesCommentPrefixWithoutHash() {
         final List<String> result = InlineConfigUtils.stripPropertiesCommentPrefix(
@@ -182,6 +248,11 @@ public class InlineConfigUtilsTest {
                 .inOrder();
     }
 
+    /**
+     * Verifies the strip properties comment prefix mixed lines case of {@code InlineConfigUtils}. A
+     * verify method is not used, as the utility method is called directly and no check runs over a
+     * file.
+     */
     @Test
     public void testStripPropertiesCommentPrefixMixedLines() {
         final List<String> result = InlineConfigUtils.stripPropertiesCommentPrefix(
@@ -193,6 +264,11 @@ public class InlineConfigUtilsTest {
                 .inOrder();
     }
 
+    /**
+     * Verifies the match delimiter xml marker ignored for non xml extension case of
+     * {@code InlineConfigUtils}. A verify method is not used, as the utility method is called
+     * directly and no check runs over a file.
+     */
     @Test
     public void testMatchDelimiterXmlMarkerIgnoredForNonXmlExtension() {
         final MatchedDelimiter result = InlineConfigUtils.matchDelimiter(
@@ -203,6 +279,11 @@ public class InlineConfigUtilsTest {
                 .isNull();
     }
 
+    /**
+     * Verifies the match delimiter properties marker ignored for non properties extension case of
+     * {@code InlineConfigUtils}. A verify method is not used, as the utility method is called
+     * directly and no check runs over a file.
+     */
     @Test
     public void testMatchDelimiterPropertiesMarkerIgnoredForNonPropertiesExtension() {
         final MatchedDelimiter result = InlineConfigUtils.matchDelimiter(
@@ -214,6 +295,11 @@ public class InlineConfigUtilsTest {
                 .isNull();
     }
 
+    /**
+     * Verifies the get config end index with null end delimiter case of {@code InlineConfigUtils}.
+     * A verify method is not used, as the utility method is called directly and no check runs over
+     * a file.
+     */
     @Test
     public void testGetConfigEndIndexWithNullEndDelimiter() {
         final int result = InlineConfigUtils.getConfigEndIndex(
@@ -229,6 +315,11 @@ public class InlineConfigUtilsTest {
                 .isEqualTo(2);
     }
 
+    /**
+     * Verifies the get config end index with null end delimiter no blank line case of
+     * {@code InlineConfigUtils}. A verify method is not used, as the utility method is called
+     * directly and no check runs over a file.
+     */
     @Test
     public void testGetConfigEndIndexWithNullEndDelimiterNoBlankLine() {
         final int result = InlineConfigUtils.getConfigEndIndex(
@@ -243,6 +334,11 @@ public class InlineConfigUtilsTest {
                 .isEqualTo(3);
     }
 
+    /**
+     * Verifies the get config end index with explicit end delimiter case of
+     * {@code InlineConfigUtils}. A verify method is not used, as the utility method is called
+     * directly and no check runs over a file.
+     */
     @Test
     public void testGetConfigEndIndexWithExplicitEndDelimiter() {
         final int result = InlineConfigUtils.getConfigEndIndex(
@@ -254,6 +350,11 @@ public class InlineConfigUtilsTest {
                 .isEqualTo(2);
     }
 
+    /**
+     * Verifies the get config end index with explicit end delimiter not found case of
+     * {@code InlineConfigUtils}. A verify method is not used, as the utility method is called
+     * directly and no check runs over a file.
+     */
     @Test
     public void testGetConfigEndIndexWithExplicitEndDelimiterNotFound() {
         final int result = InlineConfigUtils.getConfigEndIndex(
