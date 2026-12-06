@@ -202,6 +202,12 @@ public class TranslationCheckTest extends AbstractXmlTestSupport {
         verifyWithInlineConfigParser(getPath("app-single.properties"), expected);
     }
 
+    /**
+     * Verifies how the check logs a missing file while loading keys. A verify method is not used,
+     * as the private method is called through reflection with a file that does not exist.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testLogIoExceptionFileNotFound() throws Exception {
         // I can't put wrong file here. Checkstyle fails before check started.
@@ -230,6 +236,13 @@ public class TranslationCheckTest extends AbstractXmlTestSupport {
             .isEqualTo(violation);
     }
 
+    /**
+     * Verifies how the check logs an IO exception. A verify method is not used, as a broken input
+     * file stops the run before the check starts, so the exception is passed to the private logging
+     * method through reflection.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testLogIoException() throws Exception {
         // I can't put wrong file here. Checkstyle fails before check started.
@@ -576,6 +589,10 @@ public class TranslationCheckTest extends AbstractXmlTestSupport {
             expected);
     }
 
+    /**
+     * Verifies that an invalid language code is rejected by the setter. A verify method is not
+     * used, as the setter fails before any file could be processed.
+     */
     @Test
     public void testWrongUserSpecifiedLanguageCodes() {
         final TranslationCheck check = new TranslationCheck();

@@ -53,6 +53,10 @@ public class ImportControlCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/checks/imports/importcontrol";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final ImportControlCheck checkObj = new ImportControlCheck();
@@ -146,6 +150,10 @@ public class ImportControlCheckTest extends AbstractModuleTestSupport {
                 .startsWith(messageStart);
     }
 
+    /**
+     * Verifies that the error for a missing import control file names its URI. A verify method is
+     * not used, as the setter fails before any file could be processed.
+     */
     @Test
     public void testSetFileContainsUriInMessage() {
         final ImportControlCheck check = new ImportControlCheck();
@@ -283,6 +291,11 @@ public class ImportControlCheckTest extends AbstractModuleTestSupport {
                 getPath("InputImportControl163.java"), expected);
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final ImportControlCheck testCheckObject =
@@ -348,6 +361,12 @@ public class ImportControlCheckTest extends AbstractModuleTestSupport {
                 .startsWith(messageStart);
     }
 
+    /**
+     * Verifies that the cache keeps its results while the import control file is unchanged. A
+     * verify method is not used, as the test runs the checker twice and inspects the cache file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCacheWhenFileExternalResourceContentDoesNotChange() throws Exception {
         final DefaultConfiguration checkConfig = createModuleConfig(ImportControlCheck.class);

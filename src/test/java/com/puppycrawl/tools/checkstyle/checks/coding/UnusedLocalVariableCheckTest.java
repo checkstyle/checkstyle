@@ -46,6 +46,10 @@ public class UnusedLocalVariableCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/checks/coding/unusedlocalvariable";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final UnusedLocalVariableCheck checkObj =
@@ -79,6 +83,11 @@ public class UnusedLocalVariableCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final UnusedLocalVariableCheck typeParameterNameCheckObj =
@@ -565,6 +574,13 @@ public class UnusedLocalVariableCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Verifies that the check resets its state in {@code beginTree}. A verify method is not used,
+     * as an input file cannot show state left over from a previous tree, so the fields are checked
+     * through reflection.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testClearStateVariables() throws Exception {
         final UnusedLocalVariableCheck check = new UnusedLocalVariableCheck();
@@ -587,6 +603,13 @@ public class UnusedLocalVariableCheckTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the check resets its state in {@code beginTree}. A verify method is not used,
+     * as an input file cannot show state left over from a previous tree, so the fields are checked
+     * through reflection.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testClearStateClasses() throws Exception {
         final UnusedLocalVariableCheck check = new UnusedLocalVariableCheck();
@@ -622,6 +645,13 @@ public class UnusedLocalVariableCheckTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the check resets its state in {@code beginTree}. A verify method is not used,
+     * as an input file cannot show state left over from a previous tree, so the fields are checked
+     * through reflection.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testClearStateAnonInnerClass() throws Exception {
         final UnusedLocalVariableCheck check = new UnusedLocalVariableCheck();
@@ -656,6 +686,13 @@ public class UnusedLocalVariableCheckTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the check resets its state in {@code beginTree}. A verify method is not used,
+     * as an input file cannot show state left over from a previous tree, so the fields are checked
+     * through reflection.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testClearStatePackageDef() throws Exception {
         final UnusedLocalVariableCheck check = new UnusedLocalVariableCheck();

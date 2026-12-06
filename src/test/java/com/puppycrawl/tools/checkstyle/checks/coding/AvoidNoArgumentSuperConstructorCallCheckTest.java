@@ -72,6 +72,10 @@ public class AvoidNoArgumentSuperConstructorCallCheckTest
                 expected);
     }
 
+    /**
+     * Verifies the token arrays of the check directly. A verify method is not used, as an input
+     * file can only show the tokens that produce violations, not the full lists the check declares.
+     */
     @Test
     public void testTokens() {
         final AvoidNoArgumentSuperConstructorCallCheck check =

@@ -151,6 +151,10 @@ public class AvoidEscapedUnicodeCharactersCheckTest extends AbstractModuleTestSu
         return "com/puppycrawl/tools/checkstyle/checks/avoidescapedunicodecharacters";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final AvoidEscapedUnicodeCharactersCheck checkObj =
@@ -511,6 +515,11 @@ public class AvoidEscapedUnicodeCharactersCheckTest extends AbstractModuleTestSu
         verifyWithInlineConfigParser(file1, file2, expected1, expected2);
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final AvoidEscapedUnicodeCharactersCheck check = new AvoidEscapedUnicodeCharactersCheck();
