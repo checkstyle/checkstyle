@@ -101,7 +101,9 @@ public class RequireThisCheck extends AbstractCheck {
         TokenTypes.TYPE_ARGUMENT,
         TokenTypes.RECORD_DEF,
         TokenTypes.RECORD_COMPONENT_DEF,
-        TokenTypes.RESOURCE
+        TokenTypes.RESOURCE,
+        TokenTypes.PATTERN_VARIABLE_DEF,
+        TokenTypes.RECORD_PATTERN_DEF
     );
     /** Set of all assign tokens. */
     private static final BitSet ASSIGN_TOKENS = TokenUtil.asBitSet(
@@ -390,7 +392,9 @@ public class RequireThisCheck extends AbstractCheck {
 
             if (fieldFrame != null
                     && ((ClassFrame) fieldFrame).hasInstanceMember(ast)
-                    && !isInheritedByAnonymousClass(ast, fieldFrame)) {
+                    && !isInheritedByAnonymousClass(ast, fieldFrame)
+                    && !RequireThisCheckPatternScopeHelper.isPatternVariableInScope(
+                            ast, getClassFrameBoundary(fieldFrame))) {
                 frame = getClassFrameWhereViolationIsFound(ast);
             }
         }
@@ -1259,6 +1263,27 @@ public class RequireThisCheck extends AbstractCheck {
      */
     private static boolean isAstSimilar(DetailAST left, DetailAST right) {
         return left.getType() == right.getType() && left.getText().equals(right.getText());
+    }
+
+    /**
+     * Returns the AST boundary node for the given class frame where variable resolution
+     * should stop.
+     *
+     * @param fieldFrame the class frame where the field is declared.
+     * @return the AST node representing the boundary of the class frame.
+     */
+    private static @Nullable DetailAST getClassFrameBoundary(AbstractFrame fieldFrame) {
+        final DetailAST boundary;
+        if (fieldFrame instanceof final AnonymousClassFrame anonFrame) {
+            boundary = anonFrame.getLiteralNew();
+        }
+        else if (fieldFrame instanceof CompactCompilationUnitFrame) {
+            boundary = fieldFrame.getFrameNameIdent();
+        }
+        else {
+            boundary = fieldFrame.getFrameNameIdent().getParent();
+        }
+        return boundary;
     }
 
     /** An AbstractFrame type. */
