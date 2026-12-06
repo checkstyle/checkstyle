@@ -30,6 +30,10 @@ import com.puppycrawl.tools.checkstyle.internal.utils.CheckUtil;
 
 public class ThreadModeSettingsTest {
 
+    /**
+     * Verifies the properties case of {@code ThreadModeSettings}. A verify method is not used, as
+     * the class is used directly and no check runs over a file.
+     */
     @Test
     public void testProperties() {
         final ThreadModeSettings config = new ThreadModeSettings(1, 2);
@@ -41,6 +45,10 @@ public class ThreadModeSettingsTest {
                 .isEqualTo(2);
     }
 
+    /**
+     * Verifies the resolve checker in multi thread mode case of {@code ThreadModeSettings}. A
+     * verify method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testResolveCheckerInMultiThreadMode() {
         final ThreadModeSettings configuration = new ThreadModeSettings(2, 2);
@@ -54,6 +62,10 @@ public class ThreadModeSettingsTest {
                 .isEqualTo("Multi thread mode for Checker module is not implemented");
     }
 
+    /**
+     * Verifies the resolve checker in single thread mode case of {@code ThreadModeSettings}. A
+     * verify method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testResolveCheckerInSingleThreadMode() {
         final ThreadModeSettings singleThreadMode = ThreadModeSettings.SINGLE_THREAD_MODE_INSTANCE;
@@ -64,6 +76,10 @@ public class ThreadModeSettingsTest {
                 .isEqualTo(ThreadModeSettings.CHECKER_MODULE_NAME);
     }
 
+    /**
+     * Verifies the resolve tree walker case of {@code ThreadModeSettings}. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testResolveTreeWalker() {
         final ThreadModeSettings configuration = new ThreadModeSettings(2, 2);
@@ -77,6 +93,10 @@ public class ThreadModeSettingsTest {
                 .isEqualTo("Multi thread mode for TreeWalker module is not implemented");
     }
 
+    /**
+     * Verifies the resolve tree walker in single thread mode case of {@code ThreadModeSettings}. A
+     * verify method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testResolveTreeWalkerInSingleThreadMode() {
         final ThreadModeSettings singleThreadMode = ThreadModeSettings.SINGLE_THREAD_MODE_INSTANCE;
@@ -87,6 +107,12 @@ public class ThreadModeSettingsTest {
                 .isEqualTo(ThreadModeSettings.TREE_WALKER_MODULE_NAME);
     }
 
+    /**
+     * Verifies the resolve any other module case of {@code ThreadModeSettings}. A verify method is
+     * not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testResolveAnyOtherModule() throws Exception {
         final Set<Class<?>> allModules = CheckUtil.getCheckstyleModules();

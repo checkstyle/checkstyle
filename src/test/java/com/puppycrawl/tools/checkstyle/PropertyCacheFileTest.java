@@ -70,6 +70,10 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
         return "com/puppycrawl/tools/checkstyle/propertycachefile";
     }
 
+    /**
+     * Verifies the ctor case of {@code PropertyCacheFile}. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testCtor() {
         final IllegalArgumentException exc =
@@ -91,6 +95,10 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
             .isEqualTo("fileName can not be null");
     }
 
+    /**
+     * Verifies the in cache case of {@code PropertyCacheFile}. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testInCache() {
         final Configuration config = new DefaultConfiguration("myName");
@@ -109,6 +117,12 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the reset if file does not exist case of {@code PropertyCacheFile}. A verify method
+     * is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testResetIfFileDoesNotExist() throws IOException {
         final Configuration config = new DefaultConfiguration("myName");
@@ -121,6 +135,12 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
             .isNotNull();
     }
 
+    /**
+     * Verifies the populate details case of {@code PropertyCacheFile}. A verify method is not used,
+     * as the class is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testPopulateDetails() throws IOException {
         final Configuration config = new DefaultConfiguration("myName");
@@ -149,6 +169,12 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
             .isNotNull();
     }
 
+    /**
+     * Verifies the config hash on reset case of {@code PropertyCacheFile}. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testConfigHashOnReset() throws IOException {
         final Configuration config = new DefaultConfiguration("myName");
@@ -170,6 +196,13 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
             .isEqualTo(hash);
     }
 
+    /**
+     * Verifies the config hash remains on reset external resources case of
+     * {@code PropertyCacheFile}. A verify method is not used, as the class is used directly and no
+     * check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testConfigHashRemainsOnResetExternalResources() throws IOException {
         final Configuration config = new DefaultConfiguration("myName");
@@ -199,6 +232,12 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the cache remains when external resource the same case of {@code PropertyCacheFile}.
+     * A verify method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testCacheRemainsWhenExternalResourceTheSame() throws IOException {
         final Configuration config = new DefaultConfiguration("myName");
@@ -231,6 +270,12 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the external resource is saved in cache case of {@code PropertyCacheFile}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testExternalResourceIsSavedInCache() throws Exception {
         final Configuration config = new DefaultConfiguration("myName");
@@ -261,6 +306,13 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the cache directory does not exist and should be created case of
+     * {@code PropertyCacheFile}. A verify method is not used, as the class is used directly and no
+     * check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testCacheDirectoryDoesNotExistAndShouldBeCreated() throws IOException {
         final Configuration config = new DefaultConfiguration("myName");
@@ -276,6 +328,12 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the path to cache contains only file name case of {@code PropertyCacheFile}. A
+     * verify method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testPathToCacheContainsOnlyFileName() throws IOException {
         final Configuration config = new DefaultConfiguration("myName");
@@ -294,6 +352,12 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
         Files.delete(filePath);
     }
 
+    /**
+     * Verifies the persist with symbolic link to directory case of {@code PropertyCacheFile}. A
+     * verify method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @DisabledOnOs(OS.WINDOWS)
     @Test
     public void testPersistWithSymbolicLinkToDirectory() throws IOException {
@@ -314,6 +378,12 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the symbolic link resolution case of {@code PropertyCacheFile}. A verify method is
+     * not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @DisabledOnOs(OS.WINDOWS)
     @Test
     public void testSymbolicLinkResolution() throws IOException {
@@ -335,6 +405,12 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the symbolic link to non directory case of {@code PropertyCacheFile}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @DisabledOnOs(OS.WINDOWS)
     @Test
     public void testSymbolicLinkToNonDirectory() throws IOException {
@@ -360,6 +436,12 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
                 .contains(expectedMessage);
     }
 
+    /**
+     * Verifies the multiple symbolic link resolution case of {@code PropertyCacheFile}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @DisabledOnOs(OS.WINDOWS)
     @Test
     public void testMultipleSymbolicLinkResolution() throws IOException {
@@ -384,6 +466,12 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the change in config case of {@code PropertyCacheFile}. A verify method is not used,
+     * as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testChangeInConfig() throws Exception {
         final DefaultConfiguration config = new DefaultConfiguration("myConfig");
@@ -434,6 +522,12 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
             .hasSize(1);
     }
 
+    /**
+     * Verifies the non existent resource case of {@code PropertyCacheFile}. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testNonExistentResource() throws IOException {
         final Configuration config = new DefaultConfiguration("myName");
@@ -466,6 +560,10 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the exception no such algorithm exception case of {@code PropertyCacheFile}. A
+     * verify method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testExceptionNoSuchAlgorithmException() {
         final Configuration config = new DefaultConfiguration("myName");

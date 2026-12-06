@@ -172,6 +172,11 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the correct one case of {@code ChecksAndFilesSuppressionFileGeneratorAuditListener}.
+     * A verify method is not used, as the listener is called directly with audit events instead of
+     * running a check over a file.
+     */
     @Test
     public void testCorrectOne() {
         final AuditEvent event1 = createAuditEvent(
@@ -194,6 +199,11 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
         verifyOutput(SUPPRESSION_XML_HEADER + suppressionXml, event1, event2);
     }
 
+    /**
+     * Verifies the correct two case of {@code ChecksAndFilesSuppressionFileGeneratorAuditListener}.
+     * A verify method is not used, as the listener is called directly with audit events instead of
+     * running a check over a file.
+     */
     @Test
     public void testCorrectTwo() {
         final AuditEvent event1 = createAuditEvent(
@@ -218,6 +228,11 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
         verifyOutput(SUPPRESSION_XML_HEADER + suppressionXml, event1, event2);
     }
 
+    /**
+     * Verifies the file name with xml special character case of
+     * {@code ChecksAndFilesSuppressionFileGeneratorAuditListener}. A verify method is not used, as
+     * the listener is called directly with audit events instead of running a check over a file.
+     */
     @Test
     public void testFileNameWithXmlSpecialCharacter() {
         final AuditEvent event = createAuditEvent(
@@ -235,6 +250,11 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
         verifyOutput(SUPPRESSION_XML_HEADER + suppressionXml, event);
     }
 
+    /**
+     * Verifies the file name null case case of
+     * {@code ChecksAndFilesSuppressionFileGeneratorAuditListener}. A verify method is not used, as
+     * the listener is called directly with audit events instead of running a check over a file.
+     */
     @Test
     public void testFileNameNullCase() {
         final AuditEvent event1 = new AuditEvent(this, "/", FIRST_MESSAGE);
@@ -267,6 +287,11 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
             .isEmpty();
     }
 
+    /**
+     * Verifies the null output stream options case of
+     * {@code ChecksAndFilesSuppressionFileGeneratorAuditListener}. A verify method is not used, as
+     * the listener is called directly with audit events instead of running a check over a file.
+     */
     @Test
     public void testNullOutputStreamOptions() {
         final OutputStream out = new ByteArrayOutputStream();

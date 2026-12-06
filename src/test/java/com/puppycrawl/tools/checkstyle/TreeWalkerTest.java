@@ -199,6 +199,11 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParserTwice(tempFile.getPath(), expected);
     }
 
+    /**
+     * Verifies that a check configured with tokens outside its acceptable list cannot be
+     * initialized. A verify method is not used, as the configuration error is raised before any
+     * file is processed.
+     */
     @Test
     public void testAcceptableTokens() {
         final DefaultConfiguration checkConfig =
@@ -223,6 +228,12 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
             .isTrue();
     }
 
+    /**
+     * Verifies the on empty file case of {@code TreeWalker}. A verify method is not used, as it is
+     * driven directly to test its own behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testOnEmptyFile() throws Exception {
         final DefaultConfiguration checkConfig = createModuleConfig(HiddenFieldCheck.class);
@@ -236,6 +247,11 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
                 .isEqualTo(0);
     }
 
+    /**
+     * Verifies the with check not having tree walker as parent case of {@code TreeWalker}. A verify
+     * method is not used, as it is driven directly to test its own behavior rather than the
+     * violations of a check.
+     */
     @Test
     public void testWithCheckNotHavingTreeWalkerAsParent() {
         final DefaultConfiguration checkConfig = createModuleConfig(JavadocPackageCheck.class);
@@ -254,6 +270,10 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
             .contains("TreeWalker is not allowed as a parent of");
     }
 
+    /**
+     * Verifies the setup child exceptions case of {@code TreeWalker}. A verify method is not used,
+     * as it is driven directly to test its own behavior rather than the violations of a check.
+     */
     @Test
     public void testSetupChildExceptions() {
         final TreeWalker treeWalker = new TreeWalker();
@@ -277,6 +297,12 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
             .isEqualTo(expectedMessage);
     }
 
+    /**
+     * Verifies the setters for parameters case of {@code TreeWalker}. A verify method is not used,
+     * as it is driven directly to test its own behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testSettersForParameters() throws Exception {
         final TreeWalker treeWalker = new TreeWalker();
@@ -295,6 +321,11 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
             .isEqualTo(config);
     }
 
+    /**
+     * Verifies the for invalid check implementation case of {@code TreeWalker}. A verify method is
+     * not used, as it is driven directly to test its own behavior rather than the violations of a
+     * check.
+     */
     @Test
     public void testForInvalidCheckImplementation() {
         final DefaultConfiguration checkConfig = createModuleConfig(BadJavaDocCheck.class);
@@ -328,6 +359,12 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
             .contains("isCommentNodesRequired");
     }
 
+    /**
+     * Verifies the process non java files case of {@code TreeWalker}. A verify method is not used,
+     * as it is driven directly to test its own behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testProcessNonJavaFiles() throws Exception {
         final TreeWalker treeWalker = new TreeWalker();
@@ -352,6 +389,13 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
             .isEqualTo("IllegalStateException occurred while parsing file input.java.");
     }
 
+    /**
+     * Verifies the process non java files without exception case of {@code TreeWalker}. A verify
+     * method is not used, as it is driven directly to test its own behavior rather than the
+     * violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testProcessNonJavaFilesWithoutException() throws Exception {
         final TreeWalker treeWalker = new TreeWalker();
@@ -374,6 +418,13 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParserTwice(path, expected);
     }
 
+    /**
+     * Verifies the process with parser throwable case of {@code TreeWalker}. A verify method is not
+     * used, as it is driven directly to test its own behavior rather than the violations of a
+     * check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testProcessWithParserThrowable() throws Exception {
         final TreeWalker treeWalker = new TreeWalker();
@@ -396,6 +447,13 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
             .contains("occurred while parsing file");
     }
 
+    /**
+     * Verifies the process with recognition exception case of {@code TreeWalker}. A verify method
+     * is not used, as it is driven directly to test its own behavior rather than the violations of
+     * a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testProcessWithRecognitionException() throws Exception {
         final TreeWalker treeWalker = new TreeWalker();
@@ -436,6 +494,13 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParserTwice(file.getPath(), expected);
     }
 
+    /**
+     * Verifies the behaviour with zero checks case of {@code TreeWalker}. A verify method is not
+     * used, as it is driven directly to test its own behavior rather than the violations of a
+     * check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testBehaviourWithZeroChecks() throws Exception {
         final TreeWalker treeWalker = new TreeWalker();
@@ -454,6 +519,13 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
             .isEmpty();
     }
 
+    /**
+     * Verifies the behaviour with ordinary and comment checks case of {@code TreeWalker}. A verify
+     * method is not used, as it is driven directly to test its own behavior rather than the
+     * violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testBehaviourWithOrdinaryAndCommentChecks() throws Exception {
         final TreeWalker treeWalker = new TreeWalker();
@@ -480,6 +552,12 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
             .contains(message);
     }
 
+    /**
+     * Verifies the setup child case of {@code TreeWalker}. A verify method is not used, as it is
+     * driven directly to test its own behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testSetupChild() throws Exception {
         final TreeWalker treeWalker = new TreeWalker();
@@ -547,6 +625,11 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Verifies the finish local setup fully initialized case of {@code TreeWalker}. A verify method
+     * is not used, as it is driven directly to test its own behavior rather than the violations of
+     * a check.
+     */
     @Test
     public void testFinishLocalSetupFullyInitialized() {
         final TreeWalker treeWalker = new TreeWalker();
@@ -564,6 +647,13 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
             .isEqualTo(String.valueOf(100));
     }
 
+    /**
+     * Verifies the check init is called in tree walker case of {@code TreeWalker}. A verify method
+     * is not used, as it is driven directly to test its own behavior rather than the violations of
+     * a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCheckInitIsCalledInTreeWalker() throws Exception {
         final DefaultConfiguration checkConfig =
@@ -576,6 +666,13 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the check destroy is called in tree walker case of {@code TreeWalker}. A verify
+     * method is not used, as it is driven directly to test its own behavior rather than the
+     * violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCheckDestroyIsCalledInTreeWalker() throws Exception {
         VerifyDestroyCheck.resetDestroyWasCalled();
@@ -589,6 +686,13 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the comment check destroy is called in tree walker case of {@code TreeWalker}. A
+     * verify method is not used, as it is driven directly to test its own behavior rather than the
+     * violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCommentCheckDestroyIsCalledInTreeWalker() throws Exception {
         VerifyDestroyCheck.resetDestroyWasCalled();
@@ -602,6 +706,13 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the cache when file external resource content does not change case of
+     * {@code TreeWalker}. A verify method is not used, as it is driven directly to test its own
+     * behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCacheWhenFileExternalResourceContentDoesNotChange() throws Exception {
         final DefaultConfiguration filterConfig = createModuleConfig(SuppressionXpathFilter.class);
@@ -636,6 +747,13 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParserTwice(filePath, expected);
     }
 
+    /**
+     * Verifies the external resource filters with no external resource case of {@code TreeWalker}.
+     * A verify method is not used, as it is driven directly to test its own behavior rather than
+     * the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testExternalResourceFiltersWithNoExternalResource() throws Exception {
         final DefaultConfiguration checkConfig = createModuleConfig(EmptyStatementCheck.class);

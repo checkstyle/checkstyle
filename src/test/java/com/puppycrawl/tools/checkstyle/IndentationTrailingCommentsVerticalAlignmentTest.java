@@ -40,6 +40,13 @@ public class IndentationTrailingCommentsVerticalAlignmentTest {
     private static final String INDENTATION_TEST_FILES_PATH =
         "com/puppycrawl/tools/checkstyle/checks/indentation/indentation";
 
+    /**
+     * Verifies the trailing comments alignment case of
+     * {@code IndentationTrailingCommentsVerticalAlignment}. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @MethodSource("indentationTestFiles")
     @ParameterizedTest
     public final void testTrailingCommentsAlignment(Path testFile) throws Exception {

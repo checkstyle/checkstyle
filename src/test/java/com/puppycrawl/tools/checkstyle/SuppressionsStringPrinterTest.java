@@ -45,6 +45,12 @@ public class SuppressionsStringPrinterTest extends AbstractTreeTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the correct case of {@code SuppressionsStringPrinter}. A verify method is not used,
+     * as the tool is run directly and its output is compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCorrect() throws Exception {
         final String expected =
@@ -67,6 +73,12 @@ public class SuppressionsStringPrinterTest extends AbstractTreeTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the custom tab width case of {@code SuppressionsStringPrinter}. A verify method is
+     * not used, as the tool is run directly and its output is compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCustomTabWidth() throws Exception {
         final String expected =
@@ -90,6 +102,13 @@ public class SuppressionsStringPrinterTest extends AbstractTreeTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the custom tab width empty result case of {@code SuppressionsStringPrinter}. A
+     * verify method is not used, as the tool is run directly and its output is compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCustomTabWidthEmptyResult() throws Exception {
         final File input = new File(getPath("InputSuppressionsStringPrinter.java"));
@@ -102,6 +121,13 @@ public class SuppressionsStringPrinterTest extends AbstractTreeTestSupport {
             .isEqualTo(EOL);
     }
 
+    /**
+     * Verifies the invalid line and column number parameter case of
+     * {@code SuppressionsStringPrinter}. A verify method is not used, as the tool is run directly
+     * and its output is compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testInvalidLineAndColumnNumberParameter() throws Exception {
         final File input = new File(getPath("InputSuppressionsStringPrinter.java"));
@@ -117,6 +143,13 @@ public class SuppressionsStringPrinterTest extends AbstractTreeTestSupport {
             .isEqualTo("abc-432 does not match valid format 'line:column'.");
     }
 
+    /**
+     * Verifies the parse file text throwable case of {@code SuppressionsStringPrinter}. A verify
+     * method is not used, as the tool is run directly and its output is compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testParseFileTextThrowable() throws Exception {
         final File input = new File(getNonCompilablePath("InputSuppressionsStringPrinter.java"));

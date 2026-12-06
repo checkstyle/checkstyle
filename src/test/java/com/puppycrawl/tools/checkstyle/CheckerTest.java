@@ -129,6 +129,12 @@ public class CheckerTest extends AbstractModuleTestSupport {
         return localizedMessage.getMessage();
     }
 
+    /**
+     * Verifies the destroy case of {@code Checker}. A verify method is not used, as it is driven
+     * directly to test its own behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testDestroy() throws Exception {
         final Checker checker = new Checker();
@@ -165,6 +171,12 @@ public class CheckerTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the add listener case of {@code Checker}. A verify method is not used, as it is
+     * driven directly to test its own behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAddListener() throws Exception {
         final Checker checker = new Checker();
@@ -210,6 +222,12 @@ public class CheckerTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the remove listener case of {@code Checker}. A verify method is not used, as it is
+     * driven directly to test its own behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testRemoveListener() throws Exception {
         final Checker checker = new Checker();
@@ -264,6 +282,13 @@ public class CheckerTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the add before execution file filter case of {@code Checker}. A verify method is not
+     * used, as it is driven directly to test its own behavior rather than the violations of a
+     * check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAddBeforeExecutionFileFilter() throws Exception {
         final Checker checker = new Checker();
@@ -278,6 +303,13 @@ public class CheckerTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the remove before execution file filter case of {@code Checker}. A verify method is
+     * not used, as it is driven directly to test its own behavior rather than the violations of a
+     * check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testRemoveBeforeExecutionFileFilter() throws Exception {
         final Checker checker = new Checker();
@@ -297,6 +329,10 @@ public class CheckerTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the add filter case of {@code Checker}. A verify method is not used, as it is driven
+     * directly to test its own behavior rather than the violations of a check.
+     */
     @Test
     public void testAddFilter() {
         final Checker checker = new Checker();
@@ -314,6 +350,10 @@ public class CheckerTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the remove filter case of {@code Checker}. A verify method is not used, as it is
+     * driven directly to test its own behavior rather than the violations of a check.
+     */
     @Test
     public void testRemoveFilter() {
         final Checker checker = new Checker();
@@ -336,6 +376,12 @@ public class CheckerTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the file extensions case of {@code Checker}. A verify method is not used, as it is
+     * driven directly to test its own behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFileExtensions() throws Exception {
         final DefaultConfiguration checkerConfig = new DefaultConfiguration("configuration");
@@ -377,6 +423,12 @@ public class CheckerTest extends AbstractModuleTestSupport {
             .isNull();
     }
 
+    /**
+     * Verifies the ignored file extensions case of {@code Checker}. A verify method is not used, as
+     * it is driven directly to test its own behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testIgnoredFileExtensions() throws Exception {
         final DefaultConfiguration checkerConfig = new DefaultConfiguration("configuration");
@@ -412,6 +464,10 @@ public class CheckerTest extends AbstractModuleTestSupport {
             .isEqualTo(numLegalFiles);
     }
 
+    /**
+     * Verifies the setters case of {@code Checker}. A verify method is not used, as it is driven
+     * directly to test its own behavior rather than the violations of a check.
+     */
     @Test
     public void testSetters() {
         // all  that is set by reflection, so just make code coverage be happy
@@ -442,6 +498,11 @@ public class CheckerTest extends AbstractModuleTestSupport {
         verifyWithInlineXmlConfig(getPath("InputCheckerTestSeverity.java"), expected);
     }
 
+    /**
+     * Verifies the no class loader no module factory case of {@code Checker}. A verify method is
+     * not used, as it is driven directly to test its own behavior rather than the violations of a
+     * check.
+     */
     @Test
     public void testNoClassLoaderNoModuleFactory() {
         final Checker checker = new Checker();
@@ -455,6 +516,12 @@ public class CheckerTest extends AbstractModuleTestSupport {
                 + " moduleClassLoader must be specified");
     }
 
+    /**
+     * Verifies the no module factory case of {@code Checker}. A verify method is not used, as it is
+     * driven directly to test its own behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testNoModuleFactory() throws Exception {
         final Checker checker = new Checker();
@@ -469,6 +536,13 @@ public class CheckerTest extends AbstractModuleTestSupport {
             .isNotNull();
     }
 
+    /**
+     * Verifies the finish local setup fully initialized case of {@code Checker}. A verify method is
+     * not used, as it is driven directly to test its own behavior rather than the violations of a
+     * check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFinishLocalSetupFullyInitialized() throws Exception {
         final Checker checker = new Checker();
@@ -501,6 +575,10 @@ public class CheckerTest extends AbstractModuleTestSupport {
             .isEqualTo(Locale.ITALY);
     }
 
+    /**
+     * Verifies the setup child exceptions case of {@code Checker}. A verify method is not used, as
+     * it is driven directly to test its own behavior rather than the violations of a check.
+     */
     @Test
     public void testSetupChildExceptions() {
         final Checker checker = new Checker();
@@ -518,6 +596,11 @@ public class CheckerTest extends AbstractModuleTestSupport {
             .isEqualTo("java.lang.String is not allowed as a child in Checker");
     }
 
+    /**
+     * Verifies the setup child invalid property case of {@code Checker}. A verify method is not
+     * used, as it is driven directly to test its own behavior rather than the violations of a
+     * check.
+     */
     @Test
     public void testSetupChildInvalidProperty() {
         final DefaultConfiguration checkConfig = createModuleConfig(HiddenFieldCheck.class);
@@ -534,6 +617,12 @@ public class CheckerTest extends AbstractModuleTestSupport {
             .isEqualTo("cannot initialize module " + checkConfig.getName());
     }
 
+    /**
+     * Verifies the setup child listener case of {@code Checker}. A verify method is not used, as it
+     * is driven directly to test its own behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testSetupChildListener() throws Exception {
         final Checker checker = new Checker();
@@ -552,6 +641,13 @@ public class CheckerTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the destroy checker with wrong cache file name length case of {@code Checker}. A
+     * verify method is not used, as it is driven directly to test its own behavior rather than the
+     * violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testDestroyCheckerWithWrongCacheFileNameLength() throws Exception {
         final Checker checker = new Checker();
@@ -616,6 +712,13 @@ public class CheckerTest extends AbstractModuleTestSupport {
             .isEqualTo(cacheAfterFirstRun);
     }
 
+    /**
+     * Verifies the with cache with no violation case of {@code Checker}. A verify method is not
+     * used, as it is driven directly to test its own behavior rather than the violations of a
+     * check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testWithCacheWithNoViolation() throws Exception {
         final Checker checker = new Checker();
@@ -657,6 +760,12 @@ public class CheckerTest extends AbstractModuleTestSupport {
             .isNotNull();
     }
 
+    /**
+     * Verifies the clear existing cache case of {@code Checker}. A verify method is not used, as it
+     * is driven directly to test its own behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testClearExistingCache() throws Exception {
         final DefaultConfiguration checkerConfig = createRootConfig(null);
@@ -707,6 +816,12 @@ public class CheckerTest extends AbstractModuleTestSupport {
             .hasSize(expectedNumberOfObjectsInCacheAfterSecondRun);
     }
 
+    /**
+     * Verifies the clear cache case of {@code Checker}. A verify method is not used, as it is
+     * driven directly to test its own behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testClearCache() throws Exception {
         final DefaultConfiguration violationCheck =
@@ -738,6 +853,10 @@ public class CheckerTest extends AbstractModuleTestSupport {
             .hasSize(1);
     }
 
+    /**
+     * Verifies the set file extension case of {@code Checker}. A verify method is not used, as it
+     * is driven directly to test its own behavior rather than the violations of a check.
+     */
     @Test
     public void setFileExtension() {
         final Checker checker = new Checker();
@@ -749,6 +868,11 @@ public class CheckerTest extends AbstractModuleTestSupport {
             .isEqualTo(new String[] {".test1", ".test2"});
     }
 
+    /**
+     * Verifies the clear cache when cache file is not set case of {@code Checker}. A verify method
+     * is not used, as it is driven directly to test its own behavior rather than the violations of
+     * a check.
+     */
     @Test
     public void testClearCacheWhenCacheFileIsNotSet() {
         // The idea of the test is to check that when cache file is not set,
@@ -1018,6 +1142,13 @@ public class CheckerTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParser(filePath, expected);
     }
 
+    /**
+     * Verifies the cache on violation suppression case of {@code Checker}. A verify method is not
+     * used, as it is driven directly to test its own behavior rather than the violations of a
+     * check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCacheOnViolationSuppression() throws Exception {
         final File cacheFile = createTempFile("junit");
@@ -1045,6 +1176,13 @@ public class CheckerTest extends AbstractModuleTestSupport {
         }
     }
 
+    /**
+     * Verifies the xml report finished on processing exception case of {@code Checker}. A verify
+     * method is not used, as it is driven directly to test its own behavior rather than the
+     * violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testXmlReportFinishedOnProcessingException() throws Exception {
         final DefaultConfiguration checkConfig = createModuleConfig(CheckWhichThrowsError.class);
@@ -1071,6 +1209,13 @@ public class CheckerTest extends AbstractModuleTestSupport {
         checker.destroy();
     }
 
+    /**
+     * Verifies the processing exception preserved when completion fails case of {@code Checker}. A
+     * verify method is not used, as it is driven directly to test its own behavior rather than the
+     * violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testProcessingExceptionPreservedWhenCompletionFails() throws Exception {
         final DefaultConfiguration checkConfig = createModuleConfig(CheckWhichThrowsError.class);
@@ -1105,6 +1250,12 @@ public class CheckerTest extends AbstractModuleTestSupport {
         checker.destroy();
     }
 
+    /**
+     * Verifies the halt on exception case of {@code Checker}. A verify method is not used, as it is
+     * driven directly to test its own behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testHaltOnException() throws Exception {
         final DefaultConfiguration checkConfig =
@@ -1119,6 +1270,12 @@ public class CheckerTest extends AbstractModuleTestSupport {
             .isEqualTo("Exception was thrown while processing " + filePath);
     }
 
+    /**
+     * Verifies the exception with cache case of {@code Checker}. A verify method is not used, as it
+     * is driven directly to test its own behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testExceptionWithCache() throws Exception {
         final File cacheFile = createTempFile("junit");
@@ -1461,6 +1618,13 @@ public class CheckerTest extends AbstractModuleTestSupport {
         verifyWithInlineXmlConfig(getPath("InputCheckerTabCharacterCustomWidth.java"), expected);
     }
 
+    /**
+     * Verifies the checker process call all needed methods of file sets case of {@code Checker}. A
+     * verify method is not used, as it is driven directly to test its own behavior rather than the
+     * violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCheckerProcessCallAllNeededMethodsOfFileSets() throws Exception {
         final DummyFileSet fileSet = new DummyFileSet();
@@ -1474,6 +1638,11 @@ public class CheckerTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the set file set check sets message dispatcher case of {@code Checker}. A verify
+     * method is not used, as it is driven directly to test its own behavior rather than the
+     * violations of a check.
+     */
     @Test
     public void testSetFileSetCheckSetsMessageDispatcher() {
         final DummyFileSet fileSet = new DummyFileSet();
@@ -1484,6 +1653,13 @@ public class CheckerTest extends AbstractModuleTestSupport {
             .isEqualTo(checker);
     }
 
+    /**
+     * Verifies the add audit listener as child case of {@code Checker}. A verify method is not
+     * used, as it is driven directly to test its own behavior rather than the violations of a
+     * check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAddAuditListenerAsChild() throws Exception {
         final Checker checker = new Checker();
@@ -1508,6 +1684,13 @@ public class CheckerTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the add before execution file filter as child case of {@code Checker}. A verify
+     * method is not used, as it is driven directly to test its own behavior rather than the
+     * violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAddBeforeExecutionFileFilterAsChild() throws Exception {
         final Checker checker = new Checker();
@@ -1531,6 +1714,13 @@ public class CheckerTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the file set check init when added as child case of {@code Checker}. A verify method
+     * is not used, as it is driven directly to test its own behavior rather than the violations of
+     * a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFileSetCheckInitWhenAddedAsChild() throws Exception {
         final Checker checker = new Checker();
@@ -1555,6 +1745,13 @@ public class CheckerTest extends AbstractModuleTestSupport {
     }
 
     // -@cs[CheckstyleTestMakeup] must use raw class to directly initialize DefaultLogger
+    /**
+     * Verifies the default logger closes it streams case of {@code Checker}. A verify method is not
+     * used, as it is driven directly to test its own behavior rather than the violations of a
+     * check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testDefaultLoggerClosesItStreams() throws Exception {
         final Checker checker = new Checker();
@@ -1586,6 +1783,13 @@ public class CheckerTest extends AbstractModuleTestSupport {
     }
 
     // -@cs[CheckstyleTestMakeup] must use raw class to directly initialize DefaultLogger
+    /**
+     * Verifies the xml logger closes it streams case of {@code Checker}. A verify method is not
+     * used, as it is driven directly to test its own behavior rather than the violations of a
+     * check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testXmlLoggerClosesItStreams() throws Exception {
         final Checker checker = new Checker();
@@ -1607,6 +1811,12 @@ public class CheckerTest extends AbstractModuleTestSupport {
         }
     }
 
+    /**
+     * Verifies the duplicated module case of {@code Checker}. A verify method is not used, as it is
+     * driven directly to test its own behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testDuplicatedModule() throws Exception {
         // we need to test a module with two instances, one with id and the other not
@@ -1672,6 +1882,12 @@ public class CheckerTest extends AbstractModuleTestSupport {
         checker.destroy();
     }
 
+    /**
+     * Verifies the cached file case of {@code Checker}. A verify method is not used, as it is
+     * driven directly to test its own behavior rather than the violations of a check.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCachedFile() throws Exception {
         final Checker checker = createChecker(createModuleConfig(TranslationCheck.class));
@@ -1783,6 +1999,13 @@ public class CheckerTest extends AbstractModuleTestSupport {
                 tempFile.getName(), expected);
     }
 
+    /**
+     * Verifies the basedir path mismatch exception message case of {@code Checker}. A verify method
+     * is not used, as it is driven directly to test its own behavior rather than the violations of
+     * a check.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testBasedirPathMismatchExceptionMessage() throws IOException {
         final CheckstyleAntTask antTask = new CheckstyleAntTask();

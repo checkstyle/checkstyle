@@ -30,6 +30,10 @@ import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
 
 public class DefaultConfigurationTest {
 
+    /**
+     * Verifies the get property names case of {@code DefaultConfiguration}. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testGetPropertyNames() {
         final DefaultConfiguration config = new DefaultConfiguration("MyConfig");
@@ -41,6 +45,12 @@ public class DefaultConfigurationTest {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the add property and get property case of {@code DefaultConfiguration}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws CheckstyleException if an error occurs
+     */
     @Test
     public void testAddPropertyAndGetProperty() throws CheckstyleException {
         final DefaultConfiguration config = new DefaultConfiguration("MyConfig");
@@ -54,9 +64,12 @@ public class DefaultConfigurationTest {
             .isEqualTo("first,second");
     }
 
-    /*
-     * This method is deprecated due to usage of deprecated DefaultConfiguration#addAttribute
-     * we keep this method until https://github.com/checkstyle/checkstyle/issues/11722
+    /**
+     * Verifies the deprecated attribute methods case of {@code DefaultConfiguration}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws CheckstyleException if an error occurs
+     * @deprecated this test covers deprecated API.
      */
     @Deprecated(since = "10.2")
     @Test
@@ -77,6 +90,10 @@ public class DefaultConfigurationTest {
             .isEqualTo("first,second");
     }
 
+    /**
+     * Verifies the get name case of {@code DefaultConfiguration}. A verify method is not used, as
+     * the class is used directly and no check runs over a file.
+     */
     @Test
     public void testGetName() {
         final DefaultConfiguration config = new DefaultConfiguration("MyConfig");
@@ -85,6 +102,10 @@ public class DefaultConfigurationTest {
             .isEqualTo("MyConfig");
     }
 
+    /**
+     * Verifies the remove child case of {@code DefaultConfiguration}. A verify method is not used,
+     * as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testRemoveChild() {
         final DefaultConfiguration config = new DefaultConfiguration("MyConfig");
@@ -102,6 +123,10 @@ public class DefaultConfigurationTest {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the add message and get messages case of {@code DefaultConfiguration}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testAddMessageAndGetMessages() {
         final DefaultConfiguration config = new DefaultConfiguration("MyConfig");
@@ -113,6 +138,10 @@ public class DefaultConfigurationTest {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the exception for non existent property case of {@code DefaultConfiguration}. A
+     * verify method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testExceptionForNonExistentProperty() {
         final String name = "MyConfig";
@@ -129,6 +158,10 @@ public class DefaultConfigurationTest {
         }
     }
 
+    /**
+     * Verifies the default multi thread configuration case of {@code DefaultConfiguration}. A
+     * verify method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testDefaultMultiThreadConfiguration() {
         final String name = "MyConfig";
@@ -140,6 +173,10 @@ public class DefaultConfigurationTest {
             .isEqualTo(singleThreadMode);
     }
 
+    /**
+     * Verifies the multi thread configuration case of {@code DefaultConfiguration}. A verify method
+     * is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testMultiThreadConfiguration() {
         final String name = "MyConfig";

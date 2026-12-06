@@ -27,6 +27,10 @@ import org.junit.jupiter.api.Test;
 
 public class PropertiesExpanderTest {
 
+    /**
+     * Verifies the ctor exception case of {@code PropertiesExpander}. A verify method is not used,
+     * as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testCtorException() {
         try {
@@ -40,6 +44,10 @@ public class PropertiesExpanderTest {
         }
     }
 
+    /**
+     * Verifies the default properties case of {@code PropertiesExpander}. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testDefaultProperties() {
         final Properties properties = new Properties(System.getProperties());

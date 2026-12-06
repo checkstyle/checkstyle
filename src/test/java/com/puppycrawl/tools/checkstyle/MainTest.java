@@ -270,6 +270,11 @@ public class MainTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the version print case of the command line interface. A verify method is not used,
+     * as the command line is run directly and its output and exit code are compared instead of
+     * violations.
+     */
     @Test
     public void testVersionPrint(@SysErr Capturable systemErr, @SysOut Capturable systemOut) {
         assertMainReturnCode(0, "-V");
@@ -281,6 +286,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the usage help print case of the command line interface. A verify method is not
+     * used, as the command line is run directly and its output and exit code are compared instead
+     * of violations.
+     */
     @Test
     public void testUsageHelpPrint(@SysErr Capturable systemErr, @SysOut Capturable systemOut) {
         assertMainReturnCode(0, "-h");
@@ -292,6 +302,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the wrong argument case of the command line interface. A verify method is not used,
+     * as the command line is run directly and its output and exit code are compared instead of
+     * violations.
+     */
     @Test
     public void testWrongArgument(@SysErr Capturable systemErr, @SysOut Capturable systemOut) {
         // need to specify a file:
@@ -307,6 +322,11 @@ public class MainTest {
             .isEqualTo(usage);
     }
 
+    /**
+     * Verifies the wrong argument missing files case of the command line interface. A verify method
+     * is not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testWrongArgumentMissingFiles(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -322,6 +342,11 @@ public class MainTest {
             .isEqualTo(usage);
     }
 
+    /**
+     * Verifies the no config specified case of the command line interface. A verify method is not
+     * used, as the command line is run directly and its output and exit code are compared instead
+     * of violations.
+     */
     @Test
     public void testNoConfigSpecified(@SysErr Capturable systemErr, @SysOut Capturable systemOut) {
         assertMainReturnCode(-1, getPath("InputMain.java"));
@@ -333,6 +358,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the non existent target file case of the command line interface. A verify method is
+     * not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testNonExistentTargetFile(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -345,6 +375,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the existing target file but without read access case of the command line interface.
+     * A verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testExistingTargetFileButWithoutReadAccess(
             @SysErr Capturable systemErr, @SysOut Capturable systemOut)
@@ -365,6 +400,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the custom severity variable for google config case of the command line interface. A
+     * verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testCustomSeverityVariableForGoogleConfig(@SysOut Capturable systemOut) {
         assertMainReturnCode(1, "-c", "/google_checks.xml",
@@ -386,6 +426,11 @@ public class MainTest {
             .endsWith(expectedOutputEnd);
     }
 
+    /**
+     * Verifies the default severity variable for google config case of the command line interface.
+     * A verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testDefaultSeverityVariableForGoogleConfig(@SysOut Capturable systemOut) {
         assertMainReturnCode(0, "-c", "/google_checks.xml",
@@ -406,6 +451,11 @@ public class MainTest {
                 .endsWith(expectedOutputEnd);
     }
 
+    /**
+     * Verifies the non existent config file case of the command line interface. A verify method is
+     * not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testNonExistentConfigFile(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -420,6 +470,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the non existent output format case of the command line interface. A verify method
+     * is not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testNonExistentOutputFormat(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -434,6 +489,11 @@ public class MainTest {
                     + " (case-insensitive) but was 'xmlp'" + EOL + SHORT_USAGE);
     }
 
+    /**
+     * Verifies the non existent class case of the command line interface. A verify method is not
+     * used, as the command line is run directly and its output and exit code are compared instead
+     * of violations.
+     */
     @Test
     public void testNonExistentClass(@SysErr Capturable systemErr) {
         assertMainReturnCode(-2, "-c", getPath("InputMainConfig-non-existent-classname.xml"),
@@ -450,6 +510,11 @@ public class MainTest {
                 .contains(nestedCause);
     }
 
+    /**
+     * Verifies the existing target file case of the command line interface. A verify method is not
+     * used, as the command line is run directly and its output and exit code are compared instead
+     * of violations.
+     */
     @Test
     public void testExistingTargetFile(@SysErr Capturable systemErr, @SysOut Capturable systemOut) {
         assertMainReturnCode(0, "-c", getPath("InputMainConfig-classname.xml"),
@@ -463,6 +528,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the existing target file xml output case of the command line interface. A verify
+     * method is not used, as the command line is run directly and its output and exit code are
+     * compared instead of violations.
+     */
     @Test
     public void testExistingTargetFileXmlOutput(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
@@ -533,6 +603,11 @@ public class MainTest {
                 .isEqualTo(OutputStreamOptions.CLOSE);
     }
 
+    /**
+     * Verifies the existing target file plain output case of the command line interface. A verify
+     * method is not used, as the command line is run directly and its output and exit code are
+     * compared instead of violations.
+     */
     @Test
     public void testExistingTargetFilePlainOutput(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -547,6 +622,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the existing target file with violations case of the command line interface. A
+     * verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testExistingTargetFileWithViolations(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
@@ -577,6 +657,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the violations by google and xpath suppressions case of the command line interface.
+     * A verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testViolationsByGoogleAndXpathSuppressions(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -591,6 +676,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the violations by google and suppressions case of the command line interface. A
+     * verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testViolationsByGoogleAndSuppressions(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -605,6 +695,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the existing target file with error case of the command line interface. A verify
+     * method is not used, as the command line is run directly and its output and exit code are
+     * compared instead of violations.
+     */
     @Test
     public void testExistingTargetFileWithError(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
@@ -668,6 +763,11 @@ public class MainTest {
             .isEqualTo(addEndOfLine(errorCounterTwoMessage.getViolation()));
     }
 
+    /**
+     * Verifies the main exit code on256 errors case of the command line interface. A verify method
+     * is not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testMainExitCodeOn256Errors(@SysErr Capturable systemErr) {
         assertMainReturnCode(255, "-c", getPath("InputMainConfig-magicnumber.xml"),
@@ -680,6 +780,11 @@ public class MainTest {
             .isEqualTo(addEndOfLine(errorCounterMessage.getViolation()));
     }
 
+    /**
+     * Verifies the main exit code on300 errors case of the command line interface. A verify method
+     * is not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testMainExitCodeOn300Errors(@SysErr Capturable systemErr) {
         assertMainReturnCode(255, "-c", getPath("InputMainConfig-magicnumber.xml"),
@@ -692,6 +797,11 @@ public class MainTest {
             .isEqualTo(addEndOfLine(errorCounterMessage.getViolation()));
     }
 
+    /**
+     * Verifies the existing target file with one error against sun check case of the command line
+     * interface. A verify method is not used, as the command line is run directly and its output
+     * and exit code are compared instead of violations.
+     */
     @Test
     public void testExistingTargetFileWithOneErrorAgainstSunCheck(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
@@ -715,6 +825,11 @@ public class MainTest {
             .isEqualTo(addEndOfLine(errorCounterTwoMessage.getViolation()));
     }
 
+    /**
+     * Verifies the existent target file plain output to non existent file case of the command line
+     * interface. A verify method is not used, as the command line is run directly and its output
+     * and exit code are compared instead of violations.
+     */
     @Test
     public void testExistentTargetFilePlainOutputToNonExistentFile(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -728,6 +843,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the existing target file plain output to file case of the command line interface. A
+     * verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testExistingTargetFilePlainOutputToFile(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
@@ -748,6 +868,13 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the create non existent output file case of the command line interface. A verify
+     * method is not used, as the command line is run directly and its output and exit code are
+     * compared instead of violations.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testCreateNonExistentOutputFile() throws IOException {
         final String outputFile = new File(temporaryFolder, "nonexistent.out").getCanonicalPath();
@@ -761,6 +888,11 @@ public class MainTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the existing target file plain output properties case of the command line interface.
+     * A verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testExistingTargetFilePlainOutputProperties(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -775,6 +907,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the property file with property chaining case of the command line interface. A
+     * verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testPropertyFileWithPropertyChaining(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -790,6 +927,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the property file with property chaining undefined property case of the command line
+     * interface. A verify method is not used, as the command line is run directly and its output
+     * and exit code are compared instead of violations.
+     */
     @Test
     public void testPropertyFileWithPropertyChainingUndefinedProperty(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -805,6 +947,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the existing target file plain output nonexistent properties case of the command
+     * line interface. A verify method is not used, as the command line is run directly and its
+     * output and exit code are compared instead of violations.
+     */
     @Test
     public void testExistingTargetFilePlainOutputNonexistentProperties(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -819,6 +966,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the existing incorrect config file case of the command line interface. A verify
+     * method is not used, as the command line is run directly and its output and exit code are
+     * compared instead of violations.
+     */
     @Test
     public void testExistingIncorrectConfigFile(@SysErr Capturable systemErr) {
         assertMainReturnCode(-2, "-c", getPath("InputMainConfig-Incorrect.xml"),
@@ -830,6 +982,11 @@ public class MainTest {
                 .startsWith(errorOutput);
     }
 
+    /**
+     * Verifies the existing incorrect children in config file case of the command line interface. A
+     * verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testExistingIncorrectChildrenInConfigFile(@SysErr Capturable systemErr) {
         assertMainReturnCode(-2, "-c", getPath("InputMainConfig-incorrectChildren.xml"),
@@ -847,6 +1004,11 @@ public class MainTest {
                 .contains(causeOutput);
     }
 
+    /**
+     * Verifies the existing incorrect children in config file2 case of the command line interface.
+     * A verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testExistingIncorrectChildrenInConfigFile2(@SysErr Capturable systemErr) {
         assertMainReturnCode(-2, "-c", getPath("InputMainConfig-incorrectChildren2.xml"),
@@ -863,6 +1025,13 @@ public class MainTest {
                 .contains(causeOutput);
     }
 
+    /**
+     * Verifies the load properties io exception case of the command line interface. A verify method
+     * is not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testLoadPropertiesIoException() throws Exception {
         final Class<?> cliOptionsClass = Class.forName(Main.class.getName());
@@ -898,6 +1067,11 @@ public class MainTest {
                 .contains(".'");
     }
 
+    /**
+     * Verifies the existing directory with violations case of the command line interface. A verify
+     * method is not used, as the command line is run directly and its output and exit code are
+     * compared instead of violations.
+     */
     @Test
     public void testExistingDirectoryWithViolations(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
@@ -1009,6 +1183,11 @@ public class MainTest {
             .isEmpty();
     }
 
+    /**
+     * Verifies the file reference during exception case of the command line interface. A verify
+     * method is not used, as the command line is run directly and its output and exit code are
+     * compared instead of violations.
+     */
     @Test
     public void testFileReferenceDuringException(@SysErr Capturable systemErr) {
         // We put xml as source to cause parse exception
@@ -1022,6 +1201,11 @@ public class MainTest {
                 .contains(exceptionMessage);
     }
 
+    /**
+     * Verifies the remove lexer default error listener case of the command line interface. A verify
+     * method is not used, as the command line is run directly and its output and exit code are
+     * compared instead of violations.
+     */
     @Test
     public void testRemoveLexerDefaultErrorListener(@SysErr Capturable systemErr) {
         assertMainReturnCode(-2, "-t", getNonCompilablePath("InputMainIncorrectClass.java"));
@@ -1031,6 +1215,11 @@ public class MainTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the remove parser default error listener case of the command line interface. A
+     * verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testRemoveParserDefaultErrorListener(@SysErr Capturable systemErr) {
         assertMainReturnCode(-2, "-t", getNonCompilablePath("InputMainIncorrectClass.java"));
@@ -1045,6 +1234,11 @@ public class MainTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the print tree on more than one file case of the command line interface. A verify
+     * method is not used, as the command line is run directly and its output and exit code are
+     * compared instead of violations.
+     */
     @Test
     public void testPrintTreeOnMoreThanOneFile(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1057,6 +1251,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the print tree option case of the command line interface. A verify method is not
+     * used, as the command line is run directly and its output and exit code are compared instead
+     * of violations.
+     */
     @Test
     public void testPrintTreeOption(@SysErr Capturable systemErr, @SysOut Capturable systemOut) {
         final String expected = addEndOfLine(
@@ -1098,6 +1297,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the print xpath option case of the command line interface. A verify method is not
+     * used, as the command line is run directly and its output and exit code are compared instead
+     * of violations.
+     */
     @Test
     public void testPrintXpathOption(@SysErr Capturable systemErr, @SysOut Capturable systemOut) {
         final String expected = addEndOfLine(
@@ -1120,6 +1324,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the cli tree and suppression consistency case of the command line interface. A
+     * verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testCliTreeAndSuppressionConsistency(@SysOut Capturable systemOut) {
         final String filePath = getPath("InputMain.java");
@@ -1158,6 +1367,11 @@ public class MainTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the print xpath comment node case of the command line interface. A verify method is
+     * not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testPrintXpathCommentNode(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1177,6 +1391,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the print xpath node parent null case of the command line interface. A verify method
+     * is not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testPrintXpathNodeParentNull(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1190,6 +1409,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the print xpath full option case of the command line interface. A verify method is
+     * not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testPrintXpathFullOption(
             @SysErr Capturable systemErr, @SysOut Capturable systemOut) {
@@ -1212,6 +1436,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the print xpath two results case of the command line interface. A verify method is
+     * not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testPrintXpathTwoResults(
             @SysErr Capturable systemErr, @SysOut Capturable systemOut) {
@@ -1236,6 +1465,13 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the print xpath invalid xpath case of the command line interface. A verify method is
+     * not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testPrintXpathInvalidXpath(@SysErr Capturable systemErr) throws Exception {
         final String invalidXpath = "\\/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='Two']]"
@@ -1250,6 +1486,11 @@ public class MainTest {
             .startsWith(exceptionFirstLine);
     }
 
+    /**
+     * Verifies the print tree comments option case of the command line interface. A verify method
+     * is not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testPrintTreeCommentsOption(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1322,6 +1563,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the print suppression option case of the command line interface. A verify method is
+     * not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testPrintSuppressionOption(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1341,6 +1587,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the print suppression and tab width option case of the command line interface. A
+     * verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testPrintSuppressionAndTabWidthOption(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1372,6 +1623,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the print suppression conflicting options tvs c case of the command line interface.
+     * A verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testPrintSuppressionConflictingOptionsTvsC(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1385,6 +1641,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the print suppression conflicting options tvs p case of the command line interface.
+     * A verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testPrintSuppressionConflictingOptionsTvsP(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1399,6 +1660,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the print suppression conflicting options tvs f case of the command line interface.
+     * A verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testPrintSuppressionConflictingOptionsTvsF(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1412,6 +1678,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the print suppression conflicting options tvs o case of the command line interface.
+     * A verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testPrintSuppressionConflictingOptionsTvsO(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
@@ -1428,6 +1699,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the print suppression on more than one file case of the command line interface. A
+     * verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testPrintSuppressionOnMoreThanOneFile(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1441,6 +1717,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the generate xpath suppression option one case of the command line interface. A
+     * verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testGenerateXpathSuppressionOptionOne(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1476,6 +1757,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the generate xpath suppression option two case of the command line interface. A
+     * verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testGenerateXpathSuppressionOptionTwo(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1518,6 +1804,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the generate xpath suppression option empty config case of the command line
+     * interface. A verify method is not used, as the command line is run directly and its output
+     * and exit code are compared instead of violations.
+     */
     @Test
     public void testGenerateXpathSuppressionOptionEmptyConfig(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1533,6 +1824,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the generate xpath suppression option custom output case of the command line
+     * interface. A verify method is not used, as the command line is run directly and its output
+     * and exit code are compared instead of violations.
+     */
     @Test
     public void testGenerateXpathSuppressionOptionCustomOutput(@SysErr Capturable systemErr)
             throws IOException {
@@ -1566,6 +1862,11 @@ public class MainTest {
         }
     }
 
+    /**
+     * Verifies the generate xpath suppression option default tab width case of the command line
+     * interface. A verify method is not used, as the command line is run directly and its output
+     * and exit code are compared instead of violations.
+     */
     @Test
     public void testGenerateXpathSuppressionOptionDefaultTabWidth(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1596,6 +1897,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the generate xpath suppression option custom tab width case of the command line
+     * interface. A verify method is not used, as the command line is run directly and its output
+     * and exit code are compared instead of violations.
+     */
     @Test
     public void testGenerateXpathSuppressionOptionCustomTabWidth(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1612,6 +1918,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the generate checks and files suppression option one case of the command line
+     * interface. A verify method is not used, as the command line is run directly and its output
+     * and exit code are compared instead of violations.
+     */
     @Test
     public void testGenerateChecksAndFilesSuppressionOptionOne(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1642,6 +1953,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the generate checks and files suppression option two case of the command line
+     * interface. A verify method is not used, as the command line is run directly and its output
+     * and exit code are compared instead of violations.
+     */
     @Test
     public void testGenerateChecksAndFilesSuppressionOptionTwo(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1678,6 +1994,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the generate checks and files suppression option empty config case of the command
+     * line interface. A verify method is not used, as the command line is run directly and its
+     * output and exit code are compared instead of violations.
+     */
     @Test
     public void testGenerateChecksAndFilesSuppressionOptionEmptyConfig(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1694,6 +2015,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the generate checks and files suppression option custom output case of the command
+     * line interface. A verify method is not used, as the command line is run directly and its
+     * output and exit code are compared instead of violations.
+     */
     @Test
     public void testGenerateChecksAndFilesSuppressionOptionCustomOutput(
             @SysErr Capturable systemErr)
@@ -1725,6 +2051,11 @@ public class MainTest {
         }
     }
 
+    /**
+     * Verifies the generate checks and files suppression option default tab width case of the
+     * command line interface. A verify method is not used, as the command line is run directly and
+     * its output and exit code are compared instead of violations.
+     */
     @Test
     public void testGenerateChecksAndFilesSuppressionOptionDefaultTabWidth(
             @SysErr Capturable systemErr, @SysOut Capturable systemOut) {
@@ -1752,6 +2083,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the generate checks and files suppression option custom tab width case of the
+     * command line interface. A verify method is not used, as the command line is run directly and
+     * its output and exit code are compared instead of violations.
+     */
     @Test
     public void testGenerateChecksAndFilesSuppressionOptionCustomTabWidth(
             @SysErr Capturable systemErr, @SysOut Capturable systemOut) {
@@ -1806,6 +2142,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the conflicting options tvs c case of the command line interface. A verify method is
+     * not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testConflictingOptionsTvsC(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1818,6 +2159,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the conflicting options tvs p case of the command line interface. A verify method is
+     * not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testConflictingOptionsTvsP(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1831,6 +2177,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the conflicting options tvs f case of the command line interface. A verify method is
+     * not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testConflictingOptionsTvsF(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -1843,6 +2194,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the conflicting options tvs s case of the command line interface. A verify method is
+     * not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testConflictingOptionsTvsS(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
@@ -1858,6 +2214,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the conflicting options tvs o case of the command line interface. A verify method is
+     * not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testConflictingOptionsTvsO(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
@@ -1873,6 +2234,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the debug option case of the command line interface. A verify method is not used, as
+     * the command line is run directly and its output and exit code are compared instead of
+     * violations.
+     */
     @Test
     public void testDebugOption(@SysErr Capturable systemErr, @SysOut Capturable systemOut) {
         assertMainReturnCode(0, "-c", "/google_checks.xml", getPath("InputMain.java"), "-d");
@@ -1885,6 +2251,11 @@ public class MainTest {
 
     }
 
+    /**
+     * Verifies the exclude option case of the command line interface. A verify method is not used,
+     * as the command line is run directly and its output and exit code are compared instead of
+     * violations.
+     */
     @Test
     public void testExcludeOption(@SysErr Capturable systemErr, @SysOut Capturable systemOut)
             throws IOException {
@@ -1898,6 +2269,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the exclude option file case of the command line interface. A verify method is not
+     * used, as the command line is run directly and its output and exit code are compared instead
+     * of violations.
+     */
     @Test
     public void testExcludeOptionFile(@SysErr Capturable systemErr, @SysOut Capturable systemOut)
             throws IOException {
@@ -1911,6 +2287,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the exclude regexp option case of the command line interface. A verify method is not
+     * used, as the command line is run directly and its output and exit code are compared instead
+     * of violations.
+     */
     @Test
     public void testExcludeRegexpOption(@SysErr Capturable systemErr, @SysOut Capturable systemOut)
             throws IOException {
@@ -1924,6 +2305,11 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the exclude regexp option file case of the command line interface. A verify method
+     * is not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testExcludeRegexpOptionFile(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
@@ -1938,6 +2324,13 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the exclude directory not match case of the command line interface. A verify method
+     * is not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testExcludeDirectoryNotMatch() throws Exception {
         final Class<?> optionsClass = Class.forName(Main.class.getName());
@@ -1951,6 +2344,11 @@ public class MainTest {
             .isNotEmpty();
     }
 
+    /**
+     * Verifies the custom root module case of the command line interface. A verify method is not
+     * used, as the command line is run directly and its output and exit code are compared instead
+     * of violations.
+     */
     @Test
     public void testCustomRootModule(@SysErr Capturable systemErr, @SysOut Capturable systemOut) {
         TestRootModuleChecker.reset();
@@ -1971,6 +2369,11 @@ public class MainTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the custom simple root module case of the command line interface. A verify method is
+     * not used, as the command line is run directly and its output and exit code are compared
+     * instead of violations.
+     */
     @Test
     public void testCustomSimpleRootModule(@SysErr Capturable systemErr) {
         TestRootModuleChecker.reset();
@@ -1996,6 +2399,11 @@ public class MainTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the exception on execute ignored module with unknown module name case of the command
+     * line interface. A verify method is not used, as the command line is run directly and its
+     * output and exit code are compared instead of violations.
+     */
     @Test
     public void testExceptionOnExecuteIgnoredModuleWithUnknownModuleName(
             @SysErr Capturable systemErr) {
@@ -2013,6 +2421,11 @@ public class MainTest {
                 .contains(nestedCause);
     }
 
+    /**
+     * Verifies the exception on execute ignored module with bad property value case of the command
+     * line interface. A verify method is not used, as the command line is run directly and its
+     * output and exit code are compared instead of violations.
+     */
     @Test
     public void testExceptionOnExecuteIgnoredModuleWithBadPropertyValue(
             @SysErr Capturable systemErr) {
@@ -2034,6 +2447,11 @@ public class MainTest {
                 .contains(causeDetail);
     }
 
+    /**
+     * Verifies the no problem on execute ignored module with bad property value case of the command
+     * line interface. A verify method is not used, as the command line is run directly and its
+     * output and exit code are compared instead of violations.
+     */
     @Test
     public void testNoProblemOnExecuteIgnoredModuleWithBadPropertyValue(
             @SysErr Capturable systemErr) {
@@ -2044,6 +2462,11 @@ public class MainTest {
                 .isEmpty();
     }
 
+    /**
+     * Verifies the missing files case of the command line interface. A verify method is not used,
+     * as the command line is run directly and its output and exit code are compared instead of
+     * violations.
+     */
     @Test
     public void testMissingFiles(@SysErr Capturable systemErr, @SysOut Capturable systemOut) {
         assertMainReturnCode(-1);
@@ -2056,6 +2479,11 @@ public class MainTest {
             .isEqualTo(usage);
     }
 
+    /**
+     * Verifies the output format to string lowercase case of the command line interface. A verify
+     * method is not used, as the command line is run directly and its output and exit code are
+     * compared instead of violations.
+     */
     @Test
     public void testOutputFormatToStringLowercase() {
         assertWithMessage("expected xml")
@@ -2066,6 +2494,13 @@ public class MainTest {
             .isEqualTo("plain");
     }
 
+    /**
+     * Verifies the xml output format create listener case of the command line interface. A verify
+     * method is not used, as the command line is run directly and its output and exit code are
+     * compared instead of violations.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testXmlOutputFormatCreateListener() throws IOException {
         final ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -2076,6 +2511,13 @@ public class MainTest {
                 .isInstanceOf(XMLLogger.class);
     }
 
+    /**
+     * Verifies the sarif output format create listener case of the command line interface. A verify
+     * method is not used, as the command line is run directly and its output and exit code are
+     * compared instead of violations.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testSarifOutputFormatCreateListener() throws IOException {
         final ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -2086,6 +2528,13 @@ public class MainTest {
                 .isInstanceOf(SarifLogger.class);
     }
 
+    /**
+     * Verifies the plain output format create listener case of the command line interface. A verify
+     * method is not used, as the command line is run directly and its output and exit code are
+     * compared instead of violations.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testPlainOutputFormatCreateListener() throws IOException {
         final ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -2096,6 +2545,11 @@ public class MainTest {
                 .isInstanceOf(DefaultLogger.class);
     }
 
+    /**
+     * Verifies the exclude option directory with plus in name case of the command line interface. A
+     * verify method is not used, as the command line is run directly and its output and exit code
+     * are compared instead of violations.
+     */
     @Test
     public void testExcludeOptionDirectoryWithPlusInName(@SysErr Capturable systemErr,
                                                          @SysOut Capturable systemOut)

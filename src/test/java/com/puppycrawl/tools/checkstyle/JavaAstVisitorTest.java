@@ -109,6 +109,10 @@ public class JavaAstVisitorTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/javaastvisitor";
     }
 
+    /**
+     * Verifies the all visit methods are overridden case of {@code JavaAstVisitor}. A verify method
+     * is not used, as the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testAllVisitMethodsAreOverridden() {
         final Method[] baseVisitMethods = JavaLanguageParserBaseVisitor
@@ -143,6 +147,13 @@ public class JavaAstVisitorTest extends AbstractModuleTestSupport {
                 .containsExactlyElementsIn(filteredBaseVisitMethodNames);
     }
 
+    /**
+     * Verifies the order of visit methods and production rules case of {@code JavaAstVisitor}. A
+     * verify method is not used, as the parser or tree classes are used directly and no check runs
+     * over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testOrderOfVisitMethodsAndProductionRules() throws Exception {
         // Order of BaseVisitor's generated 'visit' methods match the order of
@@ -258,6 +269,10 @@ public class JavaAstVisitorTest extends AbstractModuleTestSupport {
                 && objBlockChild.findFirstToken(TokenTypes.IDENT).getText().contains("visit");
     }
 
+    /**
+     * Verifies the null self in add last sibling case of {@code JavaAstVisitor}. A verify method is
+     * not used, as the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testNullSelfInAddLastSibling() {
         assertDoesNotThrow(() -> {

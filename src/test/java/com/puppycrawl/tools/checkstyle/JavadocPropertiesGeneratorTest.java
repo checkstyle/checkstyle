@@ -104,6 +104,11 @@ public class JavadocPropertiesGeneratorTest extends AbstractPathTestSupport {
             .isTrue();
     }
 
+    /**
+     * Verifies the non existent argument case of {@code JavadocPropertiesGenerator}. A verify
+     * method is not used, as the tool is run directly and its output is compared instead of
+     * violations.
+     */
     @Test
     public void testNonExistentArgument(@SysErr Capturable systemErr, @SysOut Capturable systemOut)
             throws Exception {
@@ -121,6 +126,11 @@ public class JavadocPropertiesGeneratorTest extends AbstractPathTestSupport {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the no destfile specified case of {@code JavadocPropertiesGenerator}. A verify
+     * method is not used, as the tool is run directly and its output is compared instead of
+     * violations.
+     */
     @Test
     public void testNoDestfileSpecified(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
@@ -137,6 +147,10 @@ public class JavadocPropertiesGeneratorTest extends AbstractPathTestSupport {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the no input specified case of {@code JavadocPropertiesGenerator}. A verify method
+     * is not used, as the tool is run directly and its output is compared instead of violations.
+     */
     @Test
     public void testNoInputSpecified(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
@@ -153,6 +167,10 @@ public class JavadocPropertiesGeneratorTest extends AbstractPathTestSupport {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the not class case of {@code JavadocPropertiesGenerator}. A verify method is not
+     * used, as the tool is run directly and its output is compared instead of violations.
+     */
     @Test
     public void testNotClass(@SysErr Capturable systemErr, @SysOut Capturable systemOut)
             throws Exception {
@@ -166,6 +184,11 @@ public class JavadocPropertiesGeneratorTest extends AbstractPathTestSupport {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the not existent input specified case of {@code JavadocPropertiesGenerator}. A
+     * verify method is not used, as the tool is run directly and its output is compared instead of
+     * violations.
+     */
     @Test
     public void testNotExistentInputSpecified(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
@@ -194,6 +217,11 @@ public class JavadocPropertiesGeneratorTest extends AbstractPathTestSupport {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the invalid destination specified case of {@code JavadocPropertiesGenerator}. A
+     * verify method is not used, as the tool is run directly and its output is compared instead of
+     * violations.
+     */
     @Test
     public void testInvalidDestinationSpecified(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
@@ -225,6 +253,10 @@ public class JavadocPropertiesGeneratorTest extends AbstractPathTestSupport {
             .isEqualTo("");
     }
 
+    /**
+     * Verifies the correct case of {@code JavadocPropertiesGenerator}. A verify method is not used,
+     * as the tool is run directly and its output is compared instead of violations.
+     */
     @Test
     public void testCorrect(@SysErr Capturable systemErr, @SysOut Capturable systemOut)
             throws Exception {
@@ -253,6 +285,10 @@ public class JavadocPropertiesGeneratorTest extends AbstractPathTestSupport {
             .isEqualTo(expectedContent);
     }
 
+    /**
+     * Verifies the empty javadoc case of {@code JavadocPropertiesGenerator}. A verify method is not
+     * used, as the tool is run directly and its output is compared instead of violations.
+     */
     @Test
     public void testEmptyJavadoc(@SysErr Capturable systemErr, @SysOut Capturable systemOut)
             throws Exception {
@@ -270,6 +306,10 @@ public class JavadocPropertiesGeneratorTest extends AbstractPathTestSupport {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the not constants case of {@code JavadocPropertiesGenerator}. A verify method is not
+     * used, as the tool is run directly and its output is compared instead of violations.
+     */
     @Test
     public void testNotConstants(@SysErr Capturable systemErr, @SysOut Capturable systemOut)
             throws Exception {
@@ -287,6 +327,10 @@ public class JavadocPropertiesGeneratorTest extends AbstractPathTestSupport {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the help case of {@code JavadocPropertiesGenerator}. A verify method is not used, as
+     * the tool is run directly and its output is compared instead of violations.
+     */
     @Test
     public void testHelp(@SysErr Capturable systemErr, @SysOut Capturable systemOut)
             throws Exception {
@@ -299,6 +343,12 @@ public class JavadocPropertiesGeneratorTest extends AbstractPathTestSupport {
             .isEqualTo(USAGE);
     }
 
+    /**
+     * Verifies the not implemented tag case of {@code JavadocPropertiesGenerator}. A verify method
+     * is not used, as the tool is run directly and its output is compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testNotImplementedTag() throws Exception {
         final String path = getPath("InputJavadocPropertiesGeneratorNotImplementedTag.java");
@@ -315,6 +365,13 @@ public class JavadocPropertiesGeneratorTest extends AbstractPathTestSupport {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the invalid tokens inside tag case of {@code JavadocPropertiesGenerator}. A verify
+     * method is not used, as the tool is run directly and its output is compared instead of
+     * violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testInvalidTokensInsideTag() throws Exception {
         final String path = getPath("InputJavadocPropertiesGeneratorInvalidTokensInsideTag.java");
@@ -331,6 +388,12 @@ public class JavadocPropertiesGeneratorTest extends AbstractPathTestSupport {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the parse error case of {@code JavadocPropertiesGenerator}. A verify method is not
+     * used, as the tool is run directly and its output is compared instead of violations.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testParseError() throws Exception {
         final String path = getNonCompilablePath("InputJavadocPropertiesGeneratorParseError.java");
@@ -351,6 +414,11 @@ public class JavadocPropertiesGeneratorTest extends AbstractPathTestSupport {
             .contains("9:0: mismatched input '!' expecting '}'");
     }
 
+    /**
+     * Verifies the get first javadoc sentence case of {@code JavadocPropertiesGenerator}. A verify
+     * method is not used, as the tool is run directly and its output is compared instead of
+     * violations.
+     */
     @Test
     public void testGetFirstJavadocSentence(@SysErr Capturable systemErr,
                                             @SysOut Capturable systemOut)

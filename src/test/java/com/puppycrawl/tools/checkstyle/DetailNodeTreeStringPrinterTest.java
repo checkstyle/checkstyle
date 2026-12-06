@@ -58,6 +58,12 @@ public class DetailNodeTreeStringPrinterTest extends AbstractTreeTestSupport {
                 getPath("InputDetailNodeTreeStringPrinterNoUnnecessaryTextInJavadocAst.javadoc"));
     }
 
+    /**
+     * Verifies the parse error message case of {@code DetailNodeTreeStringPrinter}. A verify method
+     * is not used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testParseErrorMessage() throws Exception {
         final String actual = TestUtil.invokeStaticMethod(DetailNodeTreeStringPrinter.class,
@@ -76,6 +82,13 @@ public class DetailNodeTreeStringPrinterTest extends AbstractTreeTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the no viable alt exception case of {@code DetailNodeTreeStringPrinter}. A verify
+     * method is not used, as the parser or tree classes are used directly and no check runs over a
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testNoViableAltException() throws Exception {
         final File file = new File(
@@ -93,6 +106,13 @@ public class DetailNodeTreeStringPrinterTest extends AbstractTreeTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the html tag close before tag open case of {@code DetailNodeTreeStringPrinter}. A
+     * verify method is not used, as the parser or tree classes are used directly and no check runs
+     * over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testHtmlTagCloseBeforeTagOpen() throws Exception {
         final File file = new File(

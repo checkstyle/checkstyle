@@ -50,6 +50,10 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the null root with comments case of {@code JavaParser}. A verify method is not used,
+     * as the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testNullRootWithComments() {
         assertWithMessage("Invalid return root")
@@ -57,6 +61,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
             .isNull();
     }
 
+    /**
+     * Verifies the append hidden block comment nodes case of {@code JavaParser}. A verify method is
+     * not used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAppendHiddenBlockCommentNodes() throws Exception {
         final DetailAST root =
@@ -99,6 +109,13 @@ public class JavaParserTest extends AbstractModuleTestSupport {
             .isEqualTo(1);
     }
 
+    /**
+     * Verifies the append hidden single line comment nodes case of {@code JavaParser}. A verify
+     * method is not used, as the parser or tree classes are used directly and no check runs over a
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAppendHiddenSingleLineCommentNodes() throws Exception {
         final DetailAST root =
@@ -139,6 +156,13 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .startsWith(" inline comment");
     }
 
+    /**
+     * Verifies the append hidden single line comment nodes2 case of {@code JavaParser}. A verify
+     * method is not used, as the parser or tree classes are used directly and no check runs over a
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAppendHiddenSingleLineCommentNodes2() throws Exception {
         final DetailAST root =
@@ -179,6 +203,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .startsWith(" indented comment");
     }
 
+    /**
+     * Verifies the dont append comment nodes case of {@code JavaParser}. A verify method is not
+     * used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testDontAppendCommentNodes() throws Exception {
         final DetailAST root =
@@ -192,6 +222,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the parse exception case of {@code JavaParser}. A verify method is not used, as the
+     * parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testParseException() throws Exception {
         final File input = new File(getNonCompilablePath("InputJavaParser.java"));
@@ -215,6 +251,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
         }
     }
 
+    /**
+     * Verifies the comments case of {@code JavaParser}. A verify method is not used, as the parser
+     * or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testComments() throws Exception {
         final DetailAST root =
@@ -230,6 +272,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
             .isEqualTo(Arrays.asList("5,4", "8,0"));
     }
 
+    /**
+     * Verifies the java14 text blocks case of {@code JavaParser}. A verify method is not used, as
+     * the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testJava14TextBlocks() throws Exception {
         final DetailAST root =
@@ -258,6 +306,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
             .isEqualTo(expectedContents);
     }
 
+    /**
+     * Verifies the no freeze on deeply nested lambdas case of {@code JavaParser}. A verify method
+     * is not used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testNoFreezeOnDeeplyNestedLambdas() throws Exception {
         final File file =
@@ -267,6 +321,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies the full java identifier support1 case of {@code JavaParser}. A verify method is not
+     * used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullJavaIdentifierSupport1() throws Exception {
         final File file =
@@ -276,6 +336,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies the full java identifier support2 case of {@code JavaParser}. A verify method is not
+     * used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullJavaIdentifierSupport2() throws Exception {
         final File file =
@@ -285,6 +351,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies the full java identifier support3 case of {@code JavaParser}. A verify method is not
+     * used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullJavaIdentifierSupport3() throws Exception {
         final File file =
@@ -294,6 +366,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies the full java identifier support4 case of {@code JavaParser}. A verify method is not
+     * used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullJavaIdentifierSupport4() throws Exception {
         final File file =
@@ -303,6 +381,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies the full java identifier support5 case of {@code JavaParser}. A verify method is not
+     * used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullJavaIdentifierSupport5() throws Exception {
         final File file =
@@ -312,6 +396,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies the full java identifier support6 case of {@code JavaParser}. A verify method is not
+     * used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullJavaIdentifierSupport6() throws Exception {
         final File file =
@@ -321,6 +411,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies the full java identifier support7 case of {@code JavaParser}. A verify method is not
+     * used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullJavaIdentifierSupport7() throws Exception {
         final File file =
@@ -330,6 +426,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies the full java identifier support8 case of {@code JavaParser}. A verify method is not
+     * used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullJavaIdentifierSupport8() throws Exception {
         final File file =
@@ -339,6 +441,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies the full java identifier support9 case of {@code JavaParser}. A verify method is not
+     * used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullJavaIdentifierSupport9() throws Exception {
         final File file =
@@ -348,6 +456,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies the full java identifier support10 case of {@code JavaParser}. A verify method is
+     * not used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullJavaIdentifierSupport10() throws Exception {
         final File file =
@@ -357,6 +471,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies the full java identifier support11 case of {@code JavaParser}. A verify method is
+     * not used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullJavaIdentifierSupport11() throws Exception {
         final File file =
@@ -366,6 +486,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies the full java identifier support12 case of {@code JavaParser}. A verify method is
+     * not used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullJavaIdentifierSupport12() throws Exception {
         final File file =
@@ -375,6 +501,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies the full java identifier support13 case of {@code JavaParser}. A verify method is
+     * not used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullJavaIdentifierSupport13() throws Exception {
         final File file =
@@ -384,6 +516,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies the full java identifier support14 case of {@code JavaParser}. A verify method is
+     * not used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullJavaIdentifierSupport14() throws Exception {
         final File file =
@@ -393,6 +531,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies the full java identifier support15 case of {@code JavaParser}. A verify method is
+     * not used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullJavaIdentifierSupport15() throws Exception {
         final File file =
@@ -402,6 +546,12 @@ public class JavaParserTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies the full java identifier support16 case of {@code JavaParser}. A verify method is
+     * not used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullJavaIdentifierSupport16() throws Exception {
         final File file =

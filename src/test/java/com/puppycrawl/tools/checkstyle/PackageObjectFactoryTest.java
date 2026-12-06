@@ -81,6 +81,10 @@ public class PackageObjectFactoryTest {
         Locale.setDefault(defaultLocale);
     }
 
+    /**
+     * Verifies the ctor null loader exception1 case of {@code PackageObjectFactory}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testCtorNullLoaderException1() {
         final IllegalArgumentException exc =
@@ -94,6 +98,10 @@ public class PackageObjectFactoryTest {
             .isEqualTo(NULL_LOADER_MESSAGE);
     }
 
+    /**
+     * Verifies the ctor null loader exception2 case of {@code PackageObjectFactory}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testCtorNullLoaderException2() {
         final IllegalArgumentException exc =
@@ -106,6 +114,10 @@ public class PackageObjectFactoryTest {
             .isEqualTo(NULL_LOADER_MESSAGE);
     }
 
+    /**
+     * Verifies the ctor null package exception1 case of {@code PackageObjectFactory}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testCtorNullPackageException1() {
         final ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
@@ -120,6 +132,10 @@ public class PackageObjectFactoryTest {
             .isEqualTo(NULL_PACKAGE_MESSAGE);
     }
 
+    /**
+     * Verifies the ctor null package exception2 case of {@code PackageObjectFactory}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testCtorNullPackageException2() {
         final ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
@@ -134,6 +150,10 @@ public class PackageObjectFactoryTest {
             .isEqualTo(NULL_PACKAGE_MESSAGE);
     }
 
+    /**
+     * Verifies the ctor null package exception3 case of {@code PackageObjectFactory}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testCtorNullPackageException3() {
         final ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
@@ -149,6 +169,10 @@ public class PackageObjectFactoryTest {
             .isEqualTo(NULL_PACKAGE_MESSAGE);
     }
 
+    /**
+     * Verifies the make object from name case of {@code PackageObjectFactory}. A verify method is
+     * not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testMakeObjectFromName()
             throws CheckstyleException {
@@ -160,6 +184,10 @@ public class PackageObjectFactoryTest {
             .isNotNull();
     }
 
+    /**
+     * Verifies the make check from name case of {@code PackageObjectFactory}. A verify method is
+     * not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testMakeCheckFromName() {
         final String name = "com.puppycrawl.tools.checkstyle.checks.naming.ConstantName";
@@ -175,6 +203,10 @@ public class PackageObjectFactoryTest {
             .isEqualTo(exceptionMessage.getMessage());
     }
 
+    /**
+     * Verifies the create module with non exist name case of {@code PackageObjectFactory}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testCreateModuleWithNonExistName() {
         final String[] names = {"NonExistClassOne", "NonExistClassTwo", };
@@ -195,6 +227,12 @@ public class PackageObjectFactoryTest {
         }
     }
 
+    /**
+     * Verifies the create object from map case of {@code PackageObjectFactory}. A verify method is
+     * not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCreateObjectFromMap() throws Exception {
         final String moduleName = "Foo";
@@ -214,6 +252,12 @@ public class PackageObjectFactoryTest {
             .isEqualTo(fullName);
     }
 
+    /**
+     * Verifies the create standard module object from map case of {@code PackageObjectFactory}. A
+     * verify method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCreateStandardModuleObjectFromMap() throws Exception {
         final String moduleName = "TreeWalker";
@@ -228,6 +272,13 @@ public class PackageObjectFactoryTest {
             .isEqualTo(fullName);
     }
 
+    /**
+     * Verifies the create standard check module object from map case of
+     * {@code PackageObjectFactory}. A verify method is not used, as the class is used directly and
+     * no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCreateStandardCheckModuleObjectFromMap() throws Exception {
         final String moduleName = "TypeName";
@@ -243,6 +294,11 @@ public class PackageObjectFactoryTest {
             .isEqualTo(fullName);
     }
 
+    /**
+     * Verifies the create object from full module names with ambiguous exception case of
+     * {@code PackageObjectFactory}. A verify method is not used, as the class is used directly and
+     * no check runs over a file.
+     */
     @Test
     public void testCreateObjectFromFullModuleNamesWithAmbiguousException() {
         final String barPackage = BASE_PACKAGE + ".internal.testmodules.packageobjectfactory.bar";
@@ -265,6 +321,11 @@ public class PackageObjectFactoryTest {
             .isEqualTo(exceptionMessage.getMessage());
     }
 
+    /**
+     * Verifies the create object from full module names with cant instantiate exception case of
+     * {@code PackageObjectFactory}. A verify method is not used, as the class is used directly and
+     * no check runs over a file.
+     */
     @Test
     public void testCreateObjectFromFullModuleNamesWithCantInstantiateException() {
         final String package1 = BASE_PACKAGE + ".wrong1";
@@ -291,6 +352,11 @@ public class PackageObjectFactoryTest {
             .isEqualTo(exceptionMessage.getMessage());
     }
 
+    /**
+     * Verifies the create object from full module names with exception by brute force case of
+     * {@code PackageObjectFactory}. A verify method is not used, as the class is used directly and
+     * no check runs over a file.
+     */
     @Test
     public void testCreateObjectFromFullModuleNamesWithExceptionByBruteForce() {
         final String package1 = BASE_PACKAGE + ".wrong1";
@@ -318,6 +384,12 @@ public class PackageObjectFactoryTest {
             .isEqualTo(exceptionMessage.getViolation());
     }
 
+    /**
+     * Verifies the create object by brute force case of {@code PackageObjectFactory}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCreateObjectByBruteForce() throws Exception {
         final String className = "Checker";
@@ -329,6 +401,12 @@ public class PackageObjectFactoryTest {
             .isNotNull();
     }
 
+    /**
+     * Verifies the create check by brute force case of {@code PackageObjectFactory}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCreateCheckByBruteForce() throws Exception {
         final String checkName = "AnnotationLocation";
@@ -343,6 +421,13 @@ public class PackageObjectFactoryTest {
             .isNotNull();
     }
 
+    /**
+     * Verifies the create check with partial package name by brute force case of
+     * {@code PackageObjectFactory}. A verify method is not used, as the class is used directly and
+     * no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCreateCheckWithPartialPackageNameByBruteForce() throws Exception {
         final String checkName = "checks.annotation.AnnotationLocation";
@@ -356,6 +441,12 @@ public class PackageObjectFactoryTest {
             .isNotNull();
     }
 
+    /**
+     * Verifies the join package names with class name case of {@code PackageObjectFactory}. A
+     * verify method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testJoinPackageNamesWithClassName() throws Exception {
         final Set<String> packages = Collections.singleton("test");
@@ -368,6 +459,12 @@ public class PackageObjectFactoryTest {
             .isEqualTo("test." + className);
     }
 
+    /**
+     * Verifies the name to full module name map case of {@code PackageObjectFactory}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testNameToFullModuleNameMap() throws Exception {
         final Set<Class<?>> classes = CheckUtil.getCheckstyleModules();
@@ -393,6 +490,10 @@ public class PackageObjectFactoryTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the constructor failure case of {@code PackageObjectFactory}. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testConstructorFailure() {
         final CheckstyleException exc =
@@ -408,6 +509,10 @@ public class PackageObjectFactoryTest {
             .isEqualTo("IllegalAccessException");
     }
 
+    /**
+     * Verifies the get short from full module names case of {@code PackageObjectFactory}. A verify
+     * method is not used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testGetShortFromFullModuleNames() {
         final String fullName =
@@ -418,6 +523,11 @@ public class PackageObjectFactoryTest {
             .isEqualTo("DefaultComesLastCheck");
     }
 
+    /**
+     * Verifies the get short from full module names third party case of
+     * {@code PackageObjectFactory}. A verify method is not used, as the class is used directly and
+     * no check runs over a file.
+     */
     @Test
     public void testGetShortFromFullModuleNamesThirdParty() {
         final String fullName =
@@ -473,6 +583,13 @@ public class PackageObjectFactoryTest {
         }
     }
 
+    /**
+     * Verifies the create object with name containing package separator case of
+     * {@code PackageObjectFactory}. A verify method is not used, as the class is used directly and
+     * no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCreateObjectWithNameContainingPackageSeparator() throws Exception {
         final ClassLoader classLoader = ClassLoader.getSystemClassLoader();
@@ -519,6 +636,11 @@ public class PackageObjectFactoryTest {
         }
     }
 
+    /**
+     * Verifies the create module with try in all registered packages case of
+     * {@code PackageObjectFactory}. A verify method is not used, as the class is used directly and
+     * no check runs over a file.
+     */
     @Test
     public void testCreateModuleWithTryInAllRegisteredPackages() {
         final ClassLoader classLoader = ClassLoader.getSystemClassLoader();
@@ -544,6 +666,10 @@ public class PackageObjectFactoryTest {
 
     }
 
+    /**
+     * Verifies the exception message case of {@code PackageObjectFactory}. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testExceptionMessage() {
         final String barPackage = BASE_PACKAGE + ".internal.testmodules.packageobjectfactory.bar";

@@ -78,6 +78,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
         TestUtil.invokeVoidMethod(instance, "setParent", parent);
     }
 
+    /**
+     * Verifies the initialize case of {@code DetailAstImpl}. A verify method is not used, as the
+     * parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testInitialize() {
         final DetailAstImpl ast = new DetailAstImpl();
@@ -106,6 +110,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
             .isEqualTo(3);
     }
 
+    /**
+     * Verifies the initialize token case of {@code DetailAstImpl}. A verify method is not used, as
+     * the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testInitializeToken() {
         final CommonToken token = new CommonToken(1);
@@ -130,6 +138,12 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
             .isEqualTo(3);
     }
 
+    /**
+     * Verifies the get child count case of {@code DetailAstImpl}. A verify method is not used, as
+     * the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetChildCount() throws Exception {
         final DetailAstImpl root = new DetailAstImpl();
@@ -177,6 +191,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
             .isEqualTo(firstLevelA);
     }
 
+    /**
+     * Verifies the has children case of {@code DetailAstImpl}. A verify method is not used, as the
+     * parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testHasChildren() {
         final DetailAstImpl root = new DetailAstImpl();
@@ -191,6 +209,12 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the get child count type case of {@code DetailAstImpl}. A verify method is not used,
+     * as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetChildCountType() throws Exception {
         final DetailAstImpl root = new DetailAstImpl();
@@ -229,6 +253,12 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the set sibling null case of {@code DetailAstImpl}. A verify method is not used, as
+     * the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testSetSiblingNull() throws Exception {
         final DetailAstImpl root = new DetailAstImpl();
@@ -249,6 +279,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
             .isEqualTo(1);
     }
 
+    /**
+     * Verifies the add previous sibling case of {@code DetailAstImpl}. A verify method is not used,
+     * as the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testAddPreviousSibling() {
         final DetailAST previousSibling = new DetailAstImpl();
@@ -302,6 +336,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
                 .isEqualTo(previousSibling);
     }
 
+    /**
+     * Verifies the add previous sibling null parent case of {@code DetailAstImpl}. A verify method
+     * is not used, as the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testAddPreviousSiblingNullParent() {
         final DetailAstImpl child = new DetailAstImpl();
@@ -317,6 +355,12 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
             .isEqualTo(newSibling);
     }
 
+    /**
+     * Verifies the insert sibling between case of {@code DetailAstImpl}. A verify method is not
+     * used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testInsertSiblingBetween() throws Exception {
         final DetailAstImpl root = new DetailAstImpl();
@@ -350,6 +394,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
             .isEqualTo(firstLevelC);
     }
 
+    /**
+     * Verifies the branch contains case of {@code DetailAstImpl}. A verify method is not used, as
+     * the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testBranchContains() {
         final DetailAstImpl root = createToken(null, TokenTypes.CLASS_DEF);
@@ -373,6 +421,12 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
         return result;
     }
 
+    /**
+     * Verifies the clear branch token types case of {@code DetailAstImpl}. A verify method is not
+     * used, as the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testClearBranchTokenTypes() throws Exception {
         final DetailAstImpl parent = new DetailAstImpl();
@@ -411,6 +465,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
         }
     }
 
+    /**
+     * Verifies the cache branch token types case of {@code DetailAstImpl}. A verify method is not
+     * used, as the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testCacheBranchTokenTypes() {
         final DetailAST root = new DetailAstImpl();
@@ -423,6 +481,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the clear child count cache case of {@code DetailAstImpl}. A verify method is not
+     * used, as the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testClearChildCountCache() {
         final DetailAstImpl parent = new DetailAstImpl();
@@ -461,6 +523,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
             .isEqualTo(Integer.MIN_VALUE);
     }
 
+    /**
+     * Verifies the cache get child count case of {@code DetailAstImpl}. A verify method is not
+     * used, as the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testCacheGetChildCount() {
         final DetailAST root = new DetailAstImpl();
@@ -471,6 +537,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
             .isEqualTo(999);
     }
 
+    /**
+     * Verifies the add next sibling case of {@code DetailAstImpl}. A verify method is not used, as
+     * the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testAddNextSibling() {
         final DetailAstImpl parent = new DetailAstImpl();
@@ -510,6 +580,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
             .isEqualTo(newSibling);
     }
 
+    /**
+     * Verifies the add next sibling2 case of {@code DetailAstImpl}. A verify method is not used, as
+     * the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testAddNextSibling2() {
         final DetailAstImpl parent = new DetailAstImpl();
@@ -532,6 +606,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
             .isEqualTo(2);
     }
 
+    /**
+     * Verifies the add next sibling3 case of {@code DetailAstImpl}. A verify method is not used, as
+     * the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testAddNextSibling3() {
         final DetailAstImpl parent = new DetailAstImpl();
@@ -547,6 +625,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
                 .isEqualTo(sibling);
     }
 
+    /**
+     * Verifies the add next sibling4 case of {@code DetailAstImpl}. A verify method is not used, as
+     * the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testAddNextSibling4() {
         final DetailAstImpl parent = new DetailAstImpl();
@@ -563,6 +645,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
                 .isEqualTo(sibling);
     }
 
+    /**
+     * Verifies the add next sibling null parent case of {@code DetailAstImpl}. A verify method is
+     * not used, as the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testAddNextSiblingNullParent() {
         final DetailAstImpl child = new DetailAstImpl();
@@ -582,6 +668,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
             .isSameInstanceAs(newSibling);
     }
 
+    /**
+     * Verifies the get line no case of {@code DetailAstImpl}. A verify method is not used, as the
+     * parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testGetLineNo() {
         final DetailAstImpl root1 = new DetailAstImpl();
@@ -616,6 +706,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
             .isEqualTo(Integer.MIN_VALUE);
     }
 
+    /**
+     * Verifies the get column no case of {@code DetailAstImpl}. A verify method is not used, as the
+     * parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testGetColumnNo() {
         final DetailAstImpl root1 = new DetailAstImpl();
@@ -650,6 +744,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
             .isEqualTo(Integer.MIN_VALUE);
     }
 
+    /**
+     * Verifies the find first token case of {@code DetailAstImpl}. A verify method is not used, as
+     * the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testFindFirstToken() {
         final DetailAstImpl root = new DetailAstImpl();
@@ -704,6 +802,12 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParser(file.getAbsolutePath(), expected);
     }
 
+    /**
+     * Verifies the tree structure case of {@code DetailAstImpl}. A verify method is not used, as
+     * the parser or tree classes are used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testTreeStructure() throws Exception {
         final List<File> files = getAllFiles(
@@ -735,6 +839,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
             .isEqualTo("text[1x1]");
     }
 
+    /**
+     * Verifies the remove children case of {@code DetailAstImpl}. A verify method is not used, as
+     * the parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testRemoveChildren() {
         final DetailAstImpl parent = new DetailAstImpl();
@@ -750,6 +858,10 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
                 .isEqualTo(0);
     }
 
+    /**
+     * Verifies the add child case of {@code DetailAstImpl}. A verify method is not used, as the
+     * parser or tree classes are used directly and no check runs over a file.
+     */
     @Test
     public void testAddChild() {
         final DetailAstImpl grandParent = new DetailAstImpl();
