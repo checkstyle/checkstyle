@@ -6,6 +6,7 @@ tokens = INDEX_OP
 
 */
 
+// non-compiled with javac: supplementary letter in identifier
 package com.puppycrawl.tools.checkstyle.checks.whitespace.nowhitespaceafter;
 
 public class InputNoWhitespaceAfterSupplementaryIndex {
