@@ -268,7 +268,7 @@ public class IndentationCheck extends AbstractCheck {
             basicOffset, braceAdjustment, caseIndent, throwsIndent,
             arrayInitIndent, lineWrappingIndentation, forceStrictCondition,
             getTabWidth(),
-            this::getLine,
+            this::getLineCodePoints,
             handlerFactory,
             lineWrappingHandler,
             this::logIndentation);
