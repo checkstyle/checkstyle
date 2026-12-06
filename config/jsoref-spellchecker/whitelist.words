@@ -832,6 +832,7 @@ mebigfatguy
 mega
 membername
 meminitial
+metacharacter
 metadata
 Metaspace
 methodcount
@@ -1127,7 +1128,9 @@ py
 qa
 qalab
 qaplug
+QInput
 qodana
+QTest
 qualitygates
 Qube
 quebra

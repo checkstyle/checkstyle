@@ -28,6 +28,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
 import com.puppycrawl.tools.checkstyle.api.AuditListener;
@@ -190,7 +191,7 @@ public final class ChecksAndFilesSuppressionFileGeneratorAuditListener
     private void suppressXmlWriter(Path fileName, String checkName, String moduleIdName) {
         writer.println("  <suppress");
         writer.print("      files=\"");
-        writer.print(XMLLogger.encode(fileName.toString()));
+        writer.print(XMLLogger.encode(Pattern.quote(fileName.toString())));
         writer.println(QUOTE_CHAR);
 
         if (moduleIdName == null) {

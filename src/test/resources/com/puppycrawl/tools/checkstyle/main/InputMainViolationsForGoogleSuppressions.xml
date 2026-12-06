@@ -4,12 +4,12 @@
   "https://checkstyle.org/dtds/suppressions_1_2.dtd">
 <suppressions>
   <suppress
-         files="InputMainViolationsForGoogle.java"
+         files="\QInputMainViolationsForGoogle.java\E"
          checks="GoogleNonConstantFieldNameCheck"
          lines="7"
   />
   <suppress
-         files="InputMainViolationsForGoogle.java"
+         files="\QInputMainViolationsForGoogle.java\E"
          checks="MethodNameCheck"
          lines="9"
   />
