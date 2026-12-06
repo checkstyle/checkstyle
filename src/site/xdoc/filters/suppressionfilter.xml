@@ -35,6 +35,7 @@
             </ul>
           </li>
           <li><a href="#SuppressionFilter_Example_of_Usage">Example of Usage</a></li>
+          <li><a href="#SuppressionFilter_Violation_Messages">Violation Messages</a></li>
           <li><a href="#SuppressionFilter_Fully_Qualified_Name">Fully Qualified Name</a></li>
           <li><a href="#SuppressionFilter_Parent_Module">Parent Module</a></li>
     </ul>
@@ -125,6 +126,17 @@
         <p>
           SuppressionFilter can suppress Checks that have Treewalker or Checker as parent module.
         </p>
+
+        <p>
+          When <code>reportUnused</code> is <code>true</code>, each <code>suppress</code> element that did not suppress
+          any violation is reported, at its line in the suppressions file, once all files are processed.
+          Use it only when the suppressions file belongs to the audited project and all its files are
+          audited in one run: a suppressions file shared by several projects, a run over part of the files,
+          or files skipped by the cache file give false reports. A violation that another filter of
+          <code>Checker</code> suppresses may not reach this filter, so a <code>suppress</code> element for it can
+          also be reported. Unused suppressions are reported only for a suppressions file on the file
+          system, not for a URL or a classpath resource.
+        </p>
       </subsection>
       <subsection name="Properties" id="SuppressionFilter_Properties">
         <div class="wrapper">
@@ -149,6 +161,13 @@
               <td><a href="../property-types.html#boolean">boolean</a></td>
               <td><code>false</code></td>
               <td>6.15</td>
+            </tr>
+            <tr>
+              <td><a id="reportUnused"/><a href="#reportUnused">reportUnused</a></td>
+              <td>Control whether to report the <code>suppress</code> elements that did not suppress any violation when all files are processed.</td>
+              <td><a href="../property-types.html#boolean">boolean</a></td>
+              <td><code>false</code></td>
+              <td>14.6.0</td>
             </tr>
           </table>
         </div>
@@ -512,6 +531,21 @@ files=&quot;com[\\/]mycompany[\\/]app[\\/].*IT.java&quot;/&gt;
           </li>
         </ul>
       </subsection>
+      <subsection name="Violation Messages" id="SuppressionFilter_Violation_Messages">
+        <ul>
+          <li>
+            <a href="https://github.com/search?q=path%3Asrc%2Fmain%2Fresources%2Fcom%2Fpuppycrawl%2Ftools%2Fcheckstyle%2Ffilters+path%3A**%2Fmessages*.properties+repo%3Acheckstyle%2Fcheckstyle+%22unused.suppression%22">
+              unused.suppression
+            </a>
+          </li>
+        </ul>
+        <p>
+          All messages can be customized if the default message doesn't suit you.
+          Please <a href="../../config.html#Custom_messages">see the documentation</a>
+          to learn how to.
+        </p>
+      </subsection>
+
       <subsection name="Fully Qualified Name" id="SuppressionFilter_Fully_Qualified_Name">
         <p> com.puppycrawl.tools.checkstyle.filters.SuppressionFilter </p>
         <p>
