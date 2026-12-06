@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle-metadata>
+  <module>
+    <check fully-qualified-name="com.example.checks.ThirdPartyCheck"
+           name="ThirdPartyCheck"
+           parent="com.puppycrawl.tools.checkstyle.TreeWalker">
+      <description>Third party check description</description>
+      <properties>
+        <property default-value="defaultValue"
+                  name="customProp"
+                  type="java.lang.String">
+          <description>Custom property description</description>
+        </property>
+      </properties>
+      <message-keys>
+        <message-key key="third.party.key"/>
+      </message-keys>
+    </check>
+  </module>
+</checkstyle-metadata>

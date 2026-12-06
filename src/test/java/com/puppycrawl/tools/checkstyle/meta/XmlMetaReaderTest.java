@@ -33,6 +33,7 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.io.IOUtils;
 import org.junit.jupiter.api.Test;
+import org.xml.sax.SAXException;
 
 import com.puppycrawl.tools.checkstyle.AbstractPathTestSupport;
 import com.puppycrawl.tools.checkstyle.internal.utils.CheckUtil;
@@ -199,6 +200,61 @@ public class XmlMetaReaderTest extends AbstractPathTestSupport {
         try (InputStream is = IOUtils.toInputStream("", StandardCharsets.UTF_8)) {
             assertThat(XmlMetaReader.read(is, null)).isNull();
         }
+    }
+
+    /**
+     * Verifies that valid third-party metadata files prefixed with {@code checkstylemeta-}
+     * are discovered and parsed alongside standard Checkstyle modules.
+     */
+    @Test
+    public void testReadAllModulesValidThirdPartyPackage() {
+        final List<ModuleDetails> actual = XmlMetaReader.readAllModulesIncludingThirdPartyIfAny(
+                "com.example.third.party.valid");
+
+        assertWithMessage("Valid third party metadata file should add one module")
+                .that(actual)
+                .hasSize(ALL_MODULES.size() + 1);
+        final ModuleDetails thirdPartyModule = actual.stream()
+                .filter(module -> {
+                    return "com.example.checks.ThirdPartyCheck"
+                            .equals(module.getFullQualifiedName());
+                })
+                .findFirst()
+                .orElseThrow();
+        checkModuleProps(thirdPartyModule, ModuleType.CHECK,
+                "Third party check description",
+                "com.example.checks.ThirdPartyCheck",
+                "com.puppycrawl.tools.checkstyle.TreeWalker");
+        assertThat(thirdPartyModule.getName()).isEqualTo("ThirdPartyCheck");
+        assertThat(thirdPartyModule.getViolationMessageKeys()).containsExactly("third.party.key");
+        assertThat(thirdPartyModule.getProperties()).hasSize(1);
+        checkProperty(thirdPartyModule.getProperties().getFirst(),
+                "customProp", "java.lang.String", "defaultValue", "Custom property description");
+    }
+
+    /**
+     * Verifies that malformed third-party metadata XML throws {@link IllegalStateException}
+     * with the offending file name and the underlying {@link SAXException} cause.
+     */
+    @Test
+    public void testReadAllModulesInvalidThirdPartyXml() {
+        final IllegalStateException exception = TestUtil.getExpectedThrowable(
+                IllegalStateException.class,
+                () -> {
+                    XmlMetaReader.readAllModulesIncludingThirdPartyIfAny(
+                            "com.example.third.party.invalid");
+                });
+
+        assertWithMessage("Exception message should include the failing metadata file name")
+                .that(exception)
+                .hasMessageThat()
+                .contains("Problem to read all modules including third party if any. "
+                        + "Problem detected at file: com/example/third/party/"
+                        + "invalid/checkstylemeta-InvalidXml.xml");
+        assertWithMessage("Exception cause should be SAXException")
+                .that(exception)
+                .hasCauseThat()
+                .isInstanceOf(SAXException.class);
     }
 
     /**
