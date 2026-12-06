@@ -145,6 +145,7 @@ camelcase
 casegroup
 catchparametername
 CComments
+cconfiguration
 CDATA
 Cdi
 Cfg
@@ -231,6 +232,7 @@ COVEREDRATIO
 cpp
 crlf
 cron
+cshare
 csoff
 cson
 css
@@ -694,6 +696,7 @@ javascript
 javase
 javax
 Jax
+JAXP
 jb
 JBoss
 JButton
