@@ -50,6 +50,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
         return "com/puppycrawl/tools/checkstyle/filters/suppressionsloader";
     }
 
+    /**
+     * Verifies that an empty suppressions file loads nothing. A verify method is not used, as the
+     * suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testNoSuppressions() throws Exception {
         final FilterSet fc =
@@ -60,6 +66,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
             .isEqualTo(fc2.getFilters());
     }
 
+    /**
+     * Verifies that suppressions are loaded from a URL. A verify method is not used, as the
+     * suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testLoadFromUrl() throws Exception {
         final String[] urlCandidates = {
@@ -84,6 +96,10 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
             .isEqualTo(expectedFilterSet.getFilters());
     }
 
+    /**
+     * Verifies the error for a malformed suppressions URL. A verify method is not used, as the
+     * suppressions loader is called directly and no check runs over a file.
+     */
     @Test
     public void testLoadFromMalformedUrl() {
         final CheckstyleException exc =
@@ -94,6 +110,10 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
             .isEqualTo("Unable to find: http");
     }
 
+    /**
+     * Verifies the error for a suppressions URL that does not exist. A verify method is not used,
+     * as the suppressions loader is called directly and no check runs over a file.
+     */
     @Test
     public void testLoadFromNonExistentUrl() {
         final CheckstyleException exc =
@@ -104,6 +124,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
             .isEqualTo("Unable to find: /non/existent/file.xml");
     }
 
+    /**
+     * Verifies that several suppressions are loaded. A verify method is not used, as the
+     * suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testMultipleSuppression() throws Exception {
         final FilterSet fc =
@@ -130,6 +156,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
             .isEqualTo(fc2.getFilters());
     }
 
+    /**
+     * Verifies the error for a suppression without files. A verify method is not used, as the
+     * suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testNoFile() throws IOException {
         final String fn = getPath("InputSuppressionsLoaderNoFile.xml");
@@ -148,6 +180,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
                 .contains("\"suppress\"");
     }
 
+    /**
+     * Verifies the error for a suppression without checks. A verify method is not used, as the
+     * suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testNoCheck() throws IOException {
         final String fn = getPath("InputSuppressionsLoaderNoCheck.xml");
@@ -166,6 +204,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
                 .contains("\"suppress\"");
     }
 
+    /**
+     * Verifies the error for a suppression with an invalid line number. A verify method is not
+     * used, as the suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testBadInt() throws IOException {
         final String fn = getPath("InputSuppressionsLoaderBadInt.xml");
@@ -219,6 +263,10 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
         return result;
     }
 
+    /**
+     * Verifies the error when the suppressions file cannot be found. A verify method is not used,
+     * as the suppressions loader is called directly and no check runs over a file.
+     */
     @Test
     public void testUnableToFindSuppressions() {
         final String sourceName = "InputSuppressionsLoaderNone.xml";
@@ -236,6 +284,10 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
                     .isEqualTo("Unable to find: " + sourceName);
     }
 
+    /**
+     * Verifies the error when the suppressions file cannot be read. A verify method is not used, as
+     * the suppressions loader is called directly and no check runs over a file.
+     */
     @Test
     public void testUnableToReadSuppressions() {
         final String sourceName = "InputSuppressionsLoaderNone.xml";
@@ -253,6 +305,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
                     .isEqualTo("Unable to read " + sourceName);
     }
 
+    /**
+     * Verifies the error for a suppression without checks and id. A verify method is not used, as
+     * the suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testNoCheckNoId() throws IOException {
         final String fn = getPath("InputSuppressionsLoaderNoCheckAndId.xml");
@@ -265,6 +323,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
                     + " - missing checks or id or message attribute");
     }
 
+    /**
+     * Verifies that a suppression with only an id is loaded. A verify method is not used, as the
+     * suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testNoCheckYesId() throws Exception {
         final String fn = getPath("InputSuppressionsLoaderId.xml");
@@ -275,6 +339,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
             .hasSize(1);
     }
 
+    /**
+     * Verifies the error for an invalid suppressions file. A verify method is not used, as the
+     * suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testInvalidFileFormat() throws IOException {
         final String fn = getPath("InputSuppressionsLoaderInvalidFile.xml");
@@ -287,6 +357,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
                     + " - invalid files or checks or message format for checks: abc");
     }
 
+    /**
+     * Verifies that suppressions are loaded from a classpath file. A verify method is not used, as
+     * the suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testLoadFromClasspath() throws Exception {
         final FilterSet fc =
@@ -297,6 +373,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
             .isEqualTo(fc2.getFilters());
     }
 
+    /**
+     * Verifies that the module id of a suppression is loaded. A verify method is not used, as the
+     * suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testSettingModuleId() throws Exception {
         final FilterSet fc =
@@ -310,6 +392,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
             .isEqualTo("someId");
     }
 
+    /**
+     * Verifies that XPath suppressions are loaded. A verify method is not used, as the suppressions
+     * loader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testXpathSuppressions() throws Exception {
         final String fn = getPath("InputSuppressionsLoaderXpathCorrect.xml");
@@ -327,6 +415,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
             .isEqualTo(expectedFilterSet);
     }
 
+    /**
+     * Verifies the error for an invalid XPath suppressions file. A verify method is not used, as
+     * the suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testXpathInvalidFileFormat() throws IOException {
         final String fn = getPath("InputSuppressionsLoaderXpathInvalidFile.xml");
@@ -339,6 +433,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
                     + " - invalid files or checks or message format for suppress-xpath: abc");
     }
 
+    /**
+     * Verifies the error for an XPath suppression without checks and id. A verify method is not
+     * used, as the suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testXpathNoCheckNoId() throws IOException {
         final String fn =
@@ -352,6 +452,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
                     + " - missing checks or id or message attribute for suppress-xpath");
     }
 
+    /**
+     * Verifies that an XPath suppression with only an id is loaded. A verify method is not used, as
+     * the suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testXpathNoCheckYesId() throws Exception {
         final String fn = getPath("InputSuppressionsLoaderXpathId.xml");
@@ -362,6 +468,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
             .hasSize(1);
     }
 
+    /**
+     * Verifies that the PuppyCrawl 1.1 XPath suppressions format is loaded. A verify method is not
+     * used, as the suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testXpathSuppressionsExperimentalPuppyCrawl11() throws Exception {
         final String fn = getPath("InputSuppressionsLoaderXpathExperimentalPuppyCrawl11.xml");
@@ -371,6 +483,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
             .hasSize(1);
     }
 
+    /**
+     * Verifies that the PuppyCrawl 1.2 XPath suppressions format is loaded. A verify method is not
+     * used, as the suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testXpathSuppressionsExperimentalPuppyCrawl12() throws Exception {
         final String fn = getPath("InputSuppressionsLoaderXpathExperimentalPuppyCrawl12.xml");
@@ -380,6 +498,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
             .hasSize(1);
     }
 
+    /**
+     * Verifies that the Checkstyle 1.1 XPath suppressions format is loaded. A verify method is not
+     * used, as the suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testXpathSuppressionsExperimentalCheckstyle11() throws Exception {
         final String fn = getPath("InputSuppressionsLoaderXpathExperimentalCheckstyle11.xml");
@@ -389,6 +513,12 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
             .hasSize(1);
     }
 
+    /**
+     * Verifies that the Checkstyle 1.2 XPath suppressions format is loaded. A verify method is not
+     * used, as the suppressions loader is called directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testXpathSuppressionsExperimentalCheckstyle12() throws Exception {
         final String fn = getPath("InputSuppressionsLoaderXpathExperimentalCheckstyle12.xml");

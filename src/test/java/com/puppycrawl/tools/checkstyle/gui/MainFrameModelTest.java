@@ -56,6 +56,10 @@ public class MainFrameModelTest extends AbstractModuleTestSupport {
         testData = new File(getPath(FILE_NAME_TEST_DATA));
     }
 
+    /**
+     * Verifies the display names of the parse modes. A verify method is not used, as this tests the
+     * GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testParseModeEnum() {
         for (final ParseMode parseMode : ParseMode.values()) {
@@ -96,6 +100,12 @@ public class MainFrameModelTest extends AbstractModuleTestSupport {
         verifyCorrectTestDataInFrameModel();
     }
 
+    /**
+     * Verifies that opening no file keeps the model unchanged. A verify method is not used, as this
+     * tests the GUI classes directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testOpenFileNullParameter2() throws Exception {
         model.openFile(null);
@@ -114,6 +124,12 @@ public class MainFrameModelTest extends AbstractModuleTestSupport {
             .isNull();
     }
 
+    /**
+     * Verifies the error for a file that does not exist. A verify method is not used, as this tests
+     * the GUI classes directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testOpenFileNonExistentFile() throws IOException {
         final File nonExistentFile = new File(getPath(FILE_NAME_NON_EXISTENT));
@@ -134,6 +150,12 @@ public class MainFrameModelTest extends AbstractModuleTestSupport {
         }
     }
 
+    /**
+     * Verifies the error for a file that cannot be parsed. A verify method is not used, as this
+     * tests the GUI classes directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testOpenFileNonCompilableFile() throws IOException {
         final File nonCompilableFile = new File(getNonCompilablePath(FILE_NAME_NON_COMPILABLE));
@@ -188,6 +210,10 @@ public class MainFrameModelTest extends AbstractModuleTestSupport {
             .isNotNull();
     }
 
+    /**
+     * Verifies that the file filter accepts a directory. A verify method is not used, as this tests
+     * the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testShouldAcceptDirectory() {
         final File directory = mock();
@@ -197,6 +223,12 @@ public class MainFrameModelTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the file filter accepts a Java file. A verify method is not used, as this tests
+     * the GUI classes directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testShouldAcceptFile() throws IOException {
         final File javaFile = new File(getPath(FILE_NAME_TEST_DATA));
@@ -205,6 +237,10 @@ public class MainFrameModelTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the file filter rejects a file that is not a Java file. A verify method is not
+     * used, as this tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testShouldNotAcceptNonJavaFile() {
         final File nonJavaFile = mock();
@@ -215,6 +251,12 @@ public class MainFrameModelTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies that the file filter rejects a file that does not exist. A verify method is not
+     * used, as this tests the GUI classes directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testShouldNotAcceptNonExistentFile() throws IOException {
         final File nonExistentFile = new File(getPath(FILE_NAME_NON_EXISTENT));
@@ -223,6 +265,12 @@ public class MainFrameModelTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the error for a file opened with an unknown parse mode. A verify method is not used,
+     * as this tests the GUI classes directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testOpenFileForUnknownParseMode() throws IOException {
         final File javaFile = new File(getPath(FILE_NAME_TEST_DATA));

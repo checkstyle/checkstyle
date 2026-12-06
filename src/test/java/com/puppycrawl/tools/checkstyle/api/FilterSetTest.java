@@ -31,6 +31,10 @@ import com.puppycrawl.tools.checkstyle.filters.SeverityMatchFilter;
 
 public class FilterSetTest {
 
+    /**
+     * Verifies the filters returned by the set. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testGetFilters() {
         final FilterSet filterSet = new FilterSet();
@@ -40,6 +44,10 @@ public class FilterSetTest {
                 .hasSize(1);
     }
 
+    /**
+     * Verifies that a filter can be removed from the set. A verify method is not used, as the class
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testRemoveFilters() {
         final FilterSet filterSet = new FilterSet();
@@ -60,6 +68,10 @@ public class FilterSetTest {
                 .isNotNull();
     }
 
+    /**
+     * Verifies that clearing the set removes all filters. A verify method is not used, as the class
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testClear() {
         final FilterSet filterSet = new FilterSet();
@@ -76,6 +88,10 @@ public class FilterSetTest {
                 .hasSize(0);
     }
 
+    /**
+     * Verifies that an event accepted by every filter is accepted. A verify method is not used, as
+     * the class is used directly and no check runs over a file.
+     */
     @Test
     public void testAccept() {
         final FilterSet filterSet = new FilterSet();
@@ -85,6 +101,10 @@ public class FilterSetTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies that an event rejected by a filter is rejected. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testNotAccept() {
         final FilterSet filterSet = new FilterSet();
@@ -94,6 +114,10 @@ public class FilterSetTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies that one rejecting filter rejects the event. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testNotAcceptEvenIfOneAccepts() {
         final FilterSet filterSet = new FilterSet();
@@ -104,11 +128,10 @@ public class FilterSetTest {
                 .isFalse();
     }
 
-    /*
-      Due to low level configuration setup of FilterSet, conventional
-      input validation cannot be done here hence, pure JUnit testing has been
-      done for the time being
-    */
+    /**
+     * Verifies that the returned filters cannot be changed. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testUnmodifiableSet() {
         final FilterSet filterSet = new FilterSet();
@@ -122,10 +145,10 @@ public class FilterSetTest {
                 .isEqualTo(UnsupportedOperationException.class);
     }
 
-    /*
-      Input based test does not call toString, but this method might
-      be useful for third party integrations
-    */
+    /**
+     * Verifies {@code toString} of an empty set. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testEmptyToString() {
         final FilterSet filterSet = new FilterSet();

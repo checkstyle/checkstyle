@@ -72,6 +72,12 @@ public class MainFrameTest extends AbstractGuiTestSupport {
                 .forEach(Window::dispose);
     }
 
+    /**
+     * Verifies that opening a file updates the frame. A verify method is not used, as this tests
+     * the GUI classes directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testOpenFile() throws IOException {
         mainFrame.openFile(new File(getPath(TEST_FILE_NAME)));
@@ -103,6 +109,10 @@ public class MainFrameTest extends AbstractGuiTestSupport {
                 .isEqualTo(file);
     }
 
+    /**
+     * Verifies that choosing a parse mode updates the model. A verify method is not used, as this
+     * tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testChangeMode() {
         final JComboBox<MainFrameModel.ParseMode> modesCombobox =
@@ -166,6 +176,10 @@ public class MainFrameTest extends AbstractGuiTestSupport {
         }
     }
 
+    /**
+     * Verifies that the expand button shows the XPath area. A verify method is not used, as this
+     * tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testExpandButton() {
         final JButton expandButton = findComponentByName(mainFrame,
@@ -182,6 +196,12 @@ public class MainFrameTest extends AbstractGuiTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies that the find node button runs the XPath query. A verify method is not used, as this
+     * tests the GUI classes directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testFindNodeButton() throws IOException {
         mainFrame.openFile(new File(getPath(TEST_FILE_NAME)));

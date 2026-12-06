@@ -46,6 +46,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/api/abstractcheck";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final AbstractCheck check = new AbstractCheck() {
@@ -70,6 +74,11 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies the acceptable tokens of a check that defines only its defaults. A verify method is
+     * not used, as a check is driven directly to test the base class instead of running it over a
+     * file.
+     */
     @Test
     public void testGetAcceptable() {
         final AbstractCheck check = new AbstractCheck() {
@@ -94,6 +103,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies that comment nodes are not required by default. A verify method is not used, as a
+     * check is driven directly to test the base class instead of running it over a file.
+     */
     @Test
     public void testCommentNodes() {
         final AbstractCheck check = new AbstractCheck() {
@@ -118,6 +131,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the token names configured for the check. A verify method is not used, as a check is
+     * driven directly to test the base class instead of running it over a file.
+     */
     @Test
     public void testTokenNames() {
         final AbstractCheck check = new AbstractCheck() {
@@ -143,6 +160,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .containsExactly("IDENT, EXPR, ELIST");
     }
 
+    /**
+     * Verifies that visiting a token reaches the check. A verify method is not used, as a check is
+     * driven directly to test the base class instead of running it over a file.
+     */
     @Test
     public void testVisitToken() {
         final VisitCounterCheck check = new VisitCounterCheck();
@@ -154,6 +175,12 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(1);
     }
 
+    /**
+     * Verifies the lines returned by the check. A verify method is not used, as a check is driven
+     * directly to test the base class instead of running it over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetLine() throws Exception {
         final AbstractCheck check = new AbstractCheck() {
@@ -181,6 +208,12 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(" * I'm a javadoc");
     }
 
+    /**
+     * Verifies the code points of the lines returned by the check. A verify method is not used, as
+     * a check is driven directly to test the base class instead of running it over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetLineCodePoints() throws Exception {
         final AbstractCheck check = new AbstractCheck() {
@@ -210,6 +243,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(expectedCodePoints);
     }
 
+    /**
+     * Verifies the tab width used by the check. A verify method is not used, as a check is driven
+     * directly to test the base class instead of running it over a file.
+     */
     @Test
     public void testGetTabWidth() {
         final AbstractCheck check = new AbstractCheck() {
@@ -236,6 +273,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(tabWidth);
     }
 
+    /**
+     * Verifies the file contents given to the check. A verify method is not used, as a check is
+     * driven directly to test the base class instead of running it over a file.
+     */
     @Test
     public void testFileContents() {
         final AbstractCheck check = new AbstractCheck() {
@@ -267,6 +308,11 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(lines);
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final int[] defaultTokens = {TokenTypes.CLASS_DEF, TokenTypes.INTERFACE_DEF};
@@ -300,6 +346,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(requiredTokens);
     }
 
+    /**
+     * Verifies that logged violations are cleared. A verify method is not used, as a check is
+     * driven directly to test the base class instead of running it over a file.
+     */
     @Test
     public void testClearViolations() {
         final AbstractCheck check = new DummyAbstractCheck();
@@ -314,6 +364,12 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies the position of a violation logged by line and column. A verify method is not used,
+     * as a check is driven directly to test the base class instead of running it over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testLineColumnLog() throws Exception {
         final ViolationCheck check = new ViolationCheck();
@@ -356,6 +412,12 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(SeverityLevel.ERROR);
     }
 
+    /**
+     * Verifies the position of a violation logged on a node. A verify method is not used, as a
+     * check is driven directly to test the base class instead of running it over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAstLog() throws Exception {
         final ViolationAstCheck check = new ViolationAstCheck();

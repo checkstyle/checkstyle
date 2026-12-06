@@ -26,6 +26,10 @@ import org.junit.jupiter.api.Test;
 
 public class AuditEventTest {
 
+    /**
+     * Verifies the values of an event created from a source only. A verify method is not used, as
+     * the class is used directly and no check runs over a file.
+     */
     @Test
     public void test() {
         final AuditEvent event = new AuditEvent(getClass());
@@ -44,6 +48,10 @@ public class AuditEventTest {
                 .isEqualTo(SeverityLevel.INFO);
     }
 
+    /**
+     * Verifies that an event without a source is rejected. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testNoSource() {
         final IllegalArgumentException ex = getExpectedThrowable(IllegalArgumentException.class,
@@ -54,6 +62,10 @@ public class AuditEventTest {
             .isEqualTo("null source");
     }
 
+    /**
+     * Verifies the values of an event created with a violation. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testFullConstructor() {
         final Violation violation = new Violation(1, 2, 3, "bundle", "key", null,

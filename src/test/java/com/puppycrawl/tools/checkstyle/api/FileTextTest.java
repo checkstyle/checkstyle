@@ -45,6 +45,10 @@ public class FileTextTest extends AbstractPathTestSupport {
         return "com/puppycrawl/tools/checkstyle/api/filetext";
     }
 
+    /**
+     * Verifies the error for an unsupported charset. A verify method is not used, as the class is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testUnsupportedCharset() {
         // just to make UT coverage 100%
@@ -64,6 +68,10 @@ public class FileTextTest extends AbstractPathTestSupport {
                 .isEqualTo("Unsupported charset: " + charsetName);
     }
 
+    /**
+     * Verifies the error for a file that does not exist. A verify method is not used, as the class
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testFileNotFound() {
         final String charsetName = StandardCharsets.ISO_8859_1.name();
@@ -82,6 +90,12 @@ public class FileTextTest extends AbstractPathTestSupport {
                 .isEqualTo("any name (No such file or directory)");
     }
 
+    /**
+     * Verifies that a supported charset is used. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testSupportedCharset() throws IOException {
         final String charsetName = StandardCharsets.ISO_8859_1.name();
@@ -92,6 +106,12 @@ public class FileTextTest extends AbstractPathTestSupport {
                 .isEqualTo(charsetName);
     }
 
+    /**
+     * Verifies the line and column lookup before copying the text. A verify method is not used, as
+     * the class is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testLineColumnBeforeCopyConstructor() throws IOException {
         final String charsetName = StandardCharsets.ISO_8859_1.name();
@@ -108,6 +128,12 @@ public class FileTextTest extends AbstractPathTestSupport {
                 .isEqualTo(lineColumn);
     }
 
+    /**
+     * Verifies the line and column lookup of a copied text. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testLineColumnAfterCopyConstructor() throws IOException {
         final Charset charset = StandardCharsets.ISO_8859_1;
@@ -133,6 +159,12 @@ public class FileTextTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies the line and column at the start of the file. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testLineColumnAtTheStartOfFile() throws IOException {
         final String charsetName = StandardCharsets.ISO_8859_1.name();
@@ -148,6 +180,12 @@ public class FileTextTest extends AbstractPathTestSupport {
                 .isEqualTo(0);
     }
 
+    /**
+     * Verifies the lines of the text. A verify method is not used, as the class is used directly
+     * and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testLines() throws IOException {
         final List<String> lines = Collections.singletonList("abc");
@@ -158,6 +196,12 @@ public class FileTextTest extends AbstractPathTestSupport {
                 .isEqualTo(new String[] {"abc"});
     }
 
+    /**
+     * Verifies the line breaks found in the text. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFindLineBreaks() throws Exception {
         final FileText fileText = new FileText(new File("fileName"), Arrays.asList("1", "2"));
@@ -193,6 +237,12 @@ public class FileTextTest extends AbstractPathTestSupport {
                 .isEqualTo(lineBreaks);
     }
 
+    /**
+     * Verifies that a copied text keeps its charset. A verify method is not used, as the class is
+     * used directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testCharsetAfterCopyConstructor() throws IOException {
         final Charset charset = StandardCharsets.ISO_8859_1;

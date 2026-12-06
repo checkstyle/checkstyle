@@ -28,6 +28,10 @@ import nl.jqno.equalsverifier.EqualsVerifierReport;
 
 public class IntMatchFilterElementTest {
 
+    /**
+     * Verifies that the element accepts only its value. A verify method is not used, as the filter
+     * element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecide() {
         final IntFilterElement filter = new IntMatchFilterElement(0);

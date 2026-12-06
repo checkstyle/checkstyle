@@ -31,6 +31,10 @@ import com.puppycrawl.tools.checkstyle.filefilters.BeforeExecutionExclusionFileF
 
 public class BeforeExecutionFileFilterSetTest {
 
+    /**
+     * Verifies that a filter can be removed from the set. A verify method is not used, as the class
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testRemoveFilters() {
         final BeforeExecutionFileFilterSet filterSet = new BeforeExecutionFileFilterSet();
@@ -42,6 +46,10 @@ public class BeforeExecutionFileFilterSetTest {
                 .isEmpty();
     }
 
+    /**
+     * Verifies that a file not matching any filter is accepted. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testAccept() {
         final String fileName = "BAD";
@@ -55,6 +63,10 @@ public class BeforeExecutionFileFilterSetTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies that a file matching a filter is rejected. A verify method is not used, as the class
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testReject() {
         final String fileName = "Test";
@@ -68,6 +80,10 @@ public class BeforeExecutionFileFilterSetTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the filters returned by the set. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testGetFilters2() {
         final BeforeExecutionFileFilterSet filterSet = new BeforeExecutionFileFilterSet();
@@ -77,6 +93,10 @@ public class BeforeExecutionFileFilterSetTest {
                 .hasSize(1);
     }
 
+    /**
+     * Verifies {@code toString} of a set with a filter. A verify method is not used, as the class
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testToString2() {
         final BeforeExecutionFileFilterSet filterSet = new BeforeExecutionFileFilterSet();
@@ -86,6 +106,10 @@ public class BeforeExecutionFileFilterSetTest {
                 .isNotNull();
     }
 
+    /**
+     * Verifies that clearing the set removes all filters. A verify method is not used, as the class
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testClear() {
         final BeforeExecutionFileFilterSet filterSet = new BeforeExecutionFileFilterSet();
@@ -102,11 +126,10 @@ public class BeforeExecutionFileFilterSetTest {
                 .isEmpty();
     }
 
-    /*
-      Due to low level configuration setup of BeforeExecutionFileFilterSet, conventional
-      input validation cannot be done here hence, pure JUnit testing has been
-      done for the time being
-    */
+    /**
+     * Verifies that the returned filters cannot be changed. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testUnmodifiableSet() {
         final BeforeExecutionFileFilterSet filterSet = new BeforeExecutionFileFilterSet();
@@ -121,10 +144,10 @@ public class BeforeExecutionFileFilterSetTest {
                 .isEqualTo(UnsupportedOperationException.class);
     }
 
-    /*
-      Input based test does not call toString, but this method might be
-      useful for third party integrations.
-    */
+    /**
+     * Verifies {@code toString} of an empty set. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testEmptyToString() {
         final BeforeExecutionFileFilterSet filterSet = new BeforeExecutionFileFilterSet();

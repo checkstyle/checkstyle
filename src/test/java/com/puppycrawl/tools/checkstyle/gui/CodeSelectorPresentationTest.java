@@ -75,6 +75,10 @@ public class CodeSelectorPresentationTest extends AbstractPathTestSupport {
         return convertedLinesToPosition;
     }
 
+    /**
+     * Verifies the selection positions for a node of the Java tree. A verify method is not used, as
+     * this tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testDetailASTSelection() {
         final CodeSelectorPresentation selector = new CodeSelectorPresentation(tree,
@@ -88,6 +92,10 @@ public class CodeSelectorPresentationTest extends AbstractPathTestSupport {
                 .isEqualTo(279);
     }
 
+    /**
+     * Verifies the selection positions for a leaf node of the Java tree. A verify method is not
+     * used, as this tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testDetailASTLeafSelection() {
         final DetailAST leaf = tree.getLastChild().getFirstChild();
@@ -121,6 +129,10 @@ public class CodeSelectorPresentationTest extends AbstractPathTestSupport {
                 .isEqualTo(94);
     }
 
+    /**
+     * Verifies the selection positions for a node of the Javadoc tree. A verify method is not used,
+     * as this tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testDetailNodeSelection() {
         final DetailNode javadoc = (DetailNode) model.getParseTreeTableModel()
@@ -136,6 +148,10 @@ public class CodeSelectorPresentationTest extends AbstractPathTestSupport {
                 .isEqualTo(91);
     }
 
+    /**
+     * Verifies the selection positions for a leaf node of the Javadoc tree. A verify method is not
+     * used, as this tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testDetailNodeLeafSelection() {
         final DetailNode javadoc = (DetailNode) model.getParseTreeTableModel()

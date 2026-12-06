@@ -328,6 +328,10 @@ public class SuppressWithPlainTextCommentFilterTest extends AbstractModuleTestSu
             .isEqualTo("unable to parse expanded comment e[l");
     }
 
+    /**
+     * Verifies that an event without a violation is accepted. A verify method is not used, as the
+     * filter is called directly with an audit event instead of from a run over a file.
+     */
     @Test
     public void testAcceptNullViolation() {
         final SuppressWithPlainTextCommentFilter filter = new SuppressWithPlainTextCommentFilter();
@@ -595,6 +599,10 @@ public class SuppressWithPlainTextCommentFilterTest extends AbstractModuleTestSu
         );
     }
 
+    /**
+     * Verifies the error for an event from a file that does not exist. A verify method is not used,
+     * as the filter is called directly with an audit event instead of from a run over a file.
+     */
     @Test
     public void testAcceptThrowsIllegalStateExceptionAsFileNotFound() {
         final Violation violation = new Violation(1, 1, 1, TokenTypes.CLASS_DEF,
@@ -736,6 +744,12 @@ public class SuppressWithPlainTextCommentFilterTest extends AbstractModuleTestSu
         );
     }
 
+    /**
+     * Verifies that an event for a directory is accepted. A verify method is not used, as the
+     * filter is called directly with an audit event instead of from a run over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testFilterWithDirectory() throws IOException {
         final SuppressWithPlainTextCommentFilter filter = new SuppressWithPlainTextCommentFilter();

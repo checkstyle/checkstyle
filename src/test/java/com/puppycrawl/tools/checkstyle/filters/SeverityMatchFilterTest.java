@@ -33,6 +33,10 @@ public class SeverityMatchFilterTest {
 
     private final SeverityMatchFilter filter = new SeverityMatchFilter();
 
+    /**
+     * Verifies which severities the filter accepts by default. A verify method is not used, as the
+     * filter is called directly with an audit event instead of from a run over a file.
+     */
     @Test
     public void testDefault() {
         final AuditEvent ev = new AuditEvent(this, "Test.java");
@@ -56,6 +60,10 @@ public class SeverityMatchFilterTest {
             .isFalse();
     }
 
+    /**
+     * Verifies which events the filter accepts for a given severity. A verify method is not used,
+     * as the filter is called directly with an audit event instead of from a run over a file.
+     */
     @Test
     public void testSeverity() {
         filter.setSeverity(SeverityLevel.INFO);
@@ -81,6 +89,11 @@ public class SeverityMatchFilterTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies that matching events are rejected when accept on match is off. A verify method is
+     * not used, as the filter is called directly with an audit event instead of from a run over a
+     * file.
+     */
     @Test
     public void testAcceptOnMatch() {
         filter.setSeverity(SeverityLevel.INFO);
@@ -107,6 +120,12 @@ public class SeverityMatchFilterTest {
             .isFalse();
     }
 
+    /**
+     * Verifies that the filter can be configured without properties. A verify method is not used,
+     * as the filter is called directly with an audit event instead of from a run over a file.
+     *
+     * @throws CheckstyleException if an error occurs
+     */
     @Test
     public void testConfigure() throws CheckstyleException {
         filter.configure(new DefaultConfiguration("test"));

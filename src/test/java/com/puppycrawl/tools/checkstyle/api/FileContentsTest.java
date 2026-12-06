@@ -35,6 +35,10 @@ import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 
 public class FileContentsTest {
 
+    /**
+     * Verifies the file name of the text. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testTextFileName() {
         final FileContents fileContents = new FileContents(
@@ -51,6 +55,10 @@ public class FileContentsTest {
                 .isEqualTo("filename");
     }
 
+    /**
+     * Verifies the blank line detection. A verify method is not used, as the class is used directly
+     * and no check runs over a file.
+     */
     @Test
     public void testIsLineBlank() {
         assertWithMessage("Invalid result")
@@ -65,6 +73,10 @@ public class FileContentsTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the comment line detection. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testLineIsComment() {
         assertWithMessage("Invalid result")
@@ -79,6 +91,10 @@ public class FileContentsTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the deprecated line accessor. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testDeprecatedAbbreviatedMethod() {
         // just to make UT coverage 100%
@@ -99,6 +115,10 @@ public class FileContentsTest {
                 .isEqualTo(cComment.toString());
     }
 
+    /**
+     * Verifies a range that does not intersect a single line comment. A verify method is not used,
+     * as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testSinglelineCommentNotIntersect() {
         // just to make UT coverage 100%
@@ -110,6 +130,10 @@ public class FileContentsTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the intersection with a single line comment. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testSinglelineCommentIntersect() {
         // just to make UT coverage 100%
@@ -121,6 +145,10 @@ public class FileContentsTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies how a single line comment after spaces is reported. A verify method is not used, as
+     * the class is used directly and no check runs over a file.
+     */
     @Test
     public void testReportCppComment() {
         final FileContents fileContents = new FileContents(
@@ -133,6 +161,10 @@ public class FileContentsTest {
                 .isEqualTo(new Comment(new String[] {" //  "}, 2, 1, 6).toString());
     }
 
+    /**
+     * Verifies the intersection with a single line comment. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testHasIntersectionWithSingleLineComment() {
         final FileContents fileContents = new FileContents(
@@ -145,6 +177,10 @@ public class FileContentsTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies how a single line comment is reported. A verify method is not used, as the class is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testReportComment() {
         final FileContents fileContents = new FileContents(
@@ -157,6 +193,10 @@ public class FileContentsTest {
                 .isEqualTo(new Comment(new String[] {"/"}, 2, 1, 2).toString());
     }
 
+    /**
+     * Verifies how a block comment on one line is reported. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testReportBlockCommentSameLine() {
         final FileContents fileContents = new FileContents(
@@ -173,6 +213,10 @@ public class FileContentsTest {
                 ).toString());
     }
 
+    /**
+     * Verifies how a block comment spanning lines is reported. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testReportBlockCommentMultiLine() {
         final FileContents fileContents = new FileContents(
@@ -187,6 +231,10 @@ public class FileContentsTest {
             );
     }
 
+    /**
+     * Verifies how a javadoc block comment is reported. A verify method is not used, as the class
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testReportBlockCommentJavadoc() {
         final FileContents fileContents = new FileContents(new FileText(new File("filename"),
@@ -209,6 +257,10 @@ public class FileContentsTest {
                 .isEqualTo(new Comment(new String[] {"/** A */"}, 0, 1, 7).toString());
     }
 
+    /**
+     * Verifies the intersection with a block comment. A verify method is not used, as the class is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testHasIntersectionWithBlockComment() {
         final FileContents fileContents = new FileContents(new FileText(new File("filename"),
@@ -221,6 +273,10 @@ public class FileContentsTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the intersection with a block comment on another line. A verify method is not used,
+     * as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testHasIntersectionWithBlockComment2() {
         final FileContents fileContents = new FileContents(
@@ -232,6 +288,10 @@ public class FileContentsTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies how a javadoc comment is reported. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testReportJavadocComment() {
         final FileContents fileContents = new FileContents(
@@ -244,6 +304,10 @@ public class FileContentsTest {
                 .isEqualTo(new Comment(new String[] {"/** *"}, 2, 1, 6).toString());
     }
 
+    /**
+     * Verifies how a javadoc comment after spaces is reported. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testReportJavadocComment2() {
         final FileContents fileContents = new FileContents(
@@ -256,9 +320,11 @@ public class FileContentsTest {
                 .isEqualTo(new Comment(new String[] {"/** *"}, 2, 1, 6).toString());
     }
 
-    /*
-     * This method is deprecated due to usage of deprecated FileContents#inPackageInfo
-     * we keep this method until https://github.com/checkstyle/checkstyle/issues/11723
+    /**
+     * Verifies that a package info file is recognized. A verify method is not used, as the class is
+     * used directly and no check runs over a file.
+     *
+     * @deprecated this test covers deprecated API.
      */
     @Deprecated(since = "10.2")
     @Test
@@ -272,9 +338,11 @@ public class FileContentsTest {
                 .isTrue();
     }
 
-    /*
-     * This method is deprecated due to usage of deprecated FileContents#inPackageInfo
-     * we keep this method until https://github.com/checkstyle/checkstyle/issues/11723
+    /**
+     * Verifies that a file only ending like package info is not one. A verify method is not used,
+     * as the class is used directly and no check runs over a file.
+     *
+     * @deprecated this test covers deprecated API.
      */
     @Deprecated(since = "10.2")
     @Test
@@ -288,6 +356,10 @@ public class FileContentsTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies that no javadoc is found before a blank line. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testGetJavadocBefore() {
         final FileContents fileContents = new FileContents(
@@ -430,6 +502,10 @@ public class FileContentsTest {
                         .toString());
     }
 
+    /**
+     * Verifies that a block comment is extracted. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testExtractBlockComment() {
         final FileContents fileContents = new FileContents(
@@ -445,6 +521,12 @@ public class FileContentsTest {
                 .isEqualTo(new String[] {"/* test   ", "  *"});
     }
 
+    /**
+     * Verifies that empty contents have no intersecting comment. A verify method is not used, as
+     * the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testHasIntersectionEarlyOut() throws Exception {
         final FileContents fileContents = new FileContents(
@@ -461,6 +543,10 @@ public class FileContentsTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the returned single line comments cannot be changed. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testUnmodifiableGetSingleLineComment() {
         final FileContents cppComments = new FileContents(new FileText(new File("filename"),
@@ -474,6 +560,10 @@ public class FileContentsTest {
                 .isEqualTo(UnsupportedOperationException.class);
     }
 
+    /**
+     * Verifies that the returned block comments cannot be changed. A verify method is not used, as
+     * the class is used directly and no check runs over a file.
+     */
     @Test
     public void testUnmodifiableGetBlockComments() {
         final FileContents clangComments = new FileContents(new FileText(new File("filename"),

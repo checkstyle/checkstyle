@@ -28,6 +28,10 @@ import nl.jqno.equalsverifier.EqualsVerifierReport;
 
 public class LineColumnTest {
 
+    /**
+     * Verifies that equal positions compare as equal. A verify method is not used, as the class is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testCompareToBothEqual() {
         final LineColumn lineColumn = new LineColumn(0, 0);
@@ -37,6 +41,10 @@ public class LineColumnTest {
                 .isEqualTo(0);
     }
 
+    /**
+     * Verifies the order when the first position is larger. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testCompareToFirstLarger() {
         final LineColumn lineColumn = new LineColumn(0, 0);
@@ -51,6 +59,10 @@ public class LineColumnTest {
                 .isEqualTo(1);
     }
 
+    /**
+     * Verifies the order when the first position is smaller. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testCompareToFirstSmaller() {
         final Comparable<LineColumn> lineColumn = new LineColumn(0, 0);
@@ -74,6 +86,10 @@ public class LineColumnTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the line and column of a position. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testGetters() {
         final LineColumn lineColumn = new LineColumn(2, 3);

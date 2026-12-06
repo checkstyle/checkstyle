@@ -33,6 +33,10 @@ public class JavadocCommentsTokenTypesTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the values of the javadoc token types. A verify method is not used, as the class is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testTokenValues() {
         final String msg = "Please ensure that token values in `JavadocTokenTypes.java` have not"

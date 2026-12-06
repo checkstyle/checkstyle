@@ -168,6 +168,10 @@ public class SuppressionXpathSingleFilterTest
             removeSuppressed(expected, suppressed));
     }
 
+    /**
+     * Verifies that an invalid XPath query is rejected. A verify method is not used, as the filter
+     * is called directly with an audit event instead of from a run over a file.
+     */
     @Test
     public void testIncorrectQuery() {
         final String xpath = "1@#";
@@ -232,6 +236,10 @@ public class SuppressionXpathSingleFilterTest
             removeSuppressed(expected, suppressed));
     }
 
+    /**
+     * Verifies that an invalid files pattern is rejected. A verify method is not used, as the
+     * filter is called directly with an audit event instead of from a run over a file.
+     */
     @Test
     public void testInvalidFileRegexp() {
         final SuppressionXpathSingleFilter filter = new SuppressionXpathSingleFilter();
@@ -245,6 +253,10 @@ public class SuppressionXpathSingleFilterTest
                 .contains("Unclosed character class");
     }
 
+    /**
+     * Verifies that an invalid checks pattern is rejected. A verify method is not used, as the
+     * filter is called directly with an audit event instead of from a run over a file.
+     */
     @Test
     public void testInvalidCheckRegexp() {
         final SuppressionXpathSingleFilter filter = new SuppressionXpathSingleFilter();
@@ -367,6 +379,12 @@ public class SuppressionXpathSingleFilterTest
             expected, removeSuppressed(expected, suppressed));
     }
 
+    /**
+     * Verifies the error when the query fails for an event. A verify method is not used, as the
+     * filter is called directly with an audit event instead of from a run over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testThrowException() throws Exception {
         final String xpath = "//CLASS_DEF[@text='InputSuppressionXpathSingleFilterComplexQuery']";

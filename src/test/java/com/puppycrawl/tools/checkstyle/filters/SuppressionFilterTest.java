@@ -55,6 +55,12 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/filters/suppressionfilter";
     }
 
+    /**
+     * Verifies that an event is accepted with an empty suppressions file. A verify method is not
+     * used, as the filter is called directly with an audit event instead of from a run over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAccept() throws Exception {
         final String fileName = getPath("InputSuppressionFilterNone.xml");
@@ -68,6 +74,12 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that a suppressed event is rejected. A verify method is not used, as the filter is
+     * called directly with an audit event instead of from a run over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testAcceptFalse() throws Exception {
         final String fileName = getPath("InputSuppressionFilterSuppress.xml");
@@ -83,6 +95,12 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies that every event is accepted without a suppressions file. A verify method is not
+     * used, as the filter is called directly with an audit event instead of from a run over a file.
+     *
+     * @throws CheckstyleException if an error occurs
+     */
     @Test
     public void testAcceptOnNullFile() throws CheckstyleException {
         final String fileName = null;
@@ -95,6 +113,10 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the error for a missing required suppressions file. A verify method is not used, as
+     * the filter is called directly with an audit event instead of from a run over a file.
+     */
     @Test
     public void testNonExistentSuppressionFileWithFalseOptional() {
         final String fileName = "non_existent_suppression_file.xml";
@@ -109,6 +131,12 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
             .isEqualTo("Unable to find: " + fileName);
     }
 
+    /**
+     * Verifies the error for an invalid optional suppressions file. A verify method is not used, as
+     * the filter is called directly with an audit event instead of from a run over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testExistingInvalidSuppressionFileWithTrueOptional() throws Exception {
         final String fileName = getPath("InputSuppressionFilterInvalidFile.xml");
@@ -124,6 +152,12 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
                     + " - invalid files or checks or message format for checks: abc");
     }
 
+    /**
+     * Verifies that an existing optional suppressions file is used. A verify method is not used, as
+     * the filter is called directly with an audit event instead of from a run over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testExistingSuppressionFileWithTrueOptional() throws Exception {
         final String fileName = getPath("InputSuppressionFilterNone.xml");
@@ -137,6 +171,12 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that a missing optional suppressions file is ignored. A verify method is not used,
+     * as the filter is called directly with an audit event instead of from a run over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testNonExistentSuppressionFileWithTrueOptional() throws Exception {
         final String fileName = "non_existent_suppression_file.xml";
@@ -150,6 +190,12 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that a missing optional suppressions URL is ignored. A verify method is not used, as
+     * the filter is called directly with an audit event instead of from a run over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testNonExistentSuppressionUrlWithTrueOptional() throws Exception {
         final String fileName =
@@ -164,6 +210,12 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the cache is kept while a local suppressions file is unchanged. A verify method
+     * is not used, as this runs the checker twice and inspects the cache file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testUseCacheLocalFileExternalResourceContentDoesNotChange() throws Exception {
         final DefaultConfiguration filterConfig = createModuleConfig(SuppressionFilter.class);
@@ -181,6 +233,12 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
         execute(checkerConfig, filePath.toString());
     }
 
+    /**
+     * Verifies that the cache is kept while a remote suppressions file is unchanged. A verify
+     * method is not used, as this runs the checker twice and inspects the cache file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testUseCacheRemoteFileExternalResourceContentDoesNotChange() throws Exception {
         final String[] urlCandidates = {

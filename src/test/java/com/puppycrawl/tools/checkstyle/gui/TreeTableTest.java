@@ -61,6 +61,10 @@ public class TreeTableTest extends AbstractGuiTestSupport {
                 new TreePath(treeTable.getTree().getModel().getRoot()));
     }
 
+    /**
+     * Verifies that a double click expands a row. A verify method is not used, as this tests the
+     * GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testExpandOnMouseDoubleClick() {
         final MouseEvent mouseDoubleClickEvent =
@@ -78,6 +82,10 @@ public class TreeTableTest extends AbstractGuiTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that a single click does not expand a row. A verify method is not used, as this
+     * tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testNothingChangedOnMouseSingleClick() {
         final MouseEvent mouseSingleClickEvent =
@@ -91,6 +99,10 @@ public class TreeTableTest extends AbstractGuiTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the Enter key expands a row. A verify method is not used, as this tests the GUI
+     * classes directly and no check runs over a file.
+     */
     @Test
     public void testExpandOnEnterKey() {
         final ActionEvent expandCollapseActionEvent =
@@ -110,6 +122,12 @@ public class TreeTableTest extends AbstractGuiTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that an XPath query selects all class definitions. A verify method is not used, as
+     * this tests the GUI classes directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testFindNodesAllClassDefs() throws IOException {
         final MainFrame mainFrame = new MainFrame();
@@ -135,6 +153,12 @@ public class TreeTableTest extends AbstractGuiTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies that an XPath query selects identifiers. A verify method is not used, as this tests
+     * the GUI classes directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testFindNodesIdent() throws IOException {
         final MainFrame mainFrame = new MainFrame();
@@ -174,6 +198,12 @@ public class TreeTableTest extends AbstractGuiTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the message for an XPath query that selects nothing. A verify method is not used, as
+     * this tests the GUI classes directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testFindNodesMissingElements() throws IOException {
         final MainFrame mainFrame = new MainFrame();
@@ -192,6 +222,12 @@ public class TreeTableTest extends AbstractGuiTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the message for an XPath query starting with an unexpected token. A verify method is
+     * not used, as this tests the GUI classes directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testFindNodesUnexpectedTokenAtStart() throws IOException {
         final MainFrame mainFrame = new MainFrame();
@@ -210,6 +246,12 @@ public class TreeTableTest extends AbstractGuiTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the message for an XPath query with an invalid character. A verify method is not
+     * used, as this tests the GUI classes directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testFindNodesInvalidCharacterInExpression() throws IOException {
         final MainFrame mainFrame = new MainFrame();
@@ -228,6 +270,12 @@ public class TreeTableTest extends AbstractGuiTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the table model adapter of the tree table. A verify method is not used, as this
+     * tests the GUI classes directly and no check runs over a file.
+     *
+     * @throws IOException if an error occurs
+     */
     @Test
     public void testTreeModelAdapterMethods() throws IOException {
         final MainFrame mainFrame = new MainFrame();
