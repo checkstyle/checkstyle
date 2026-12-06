@@ -41,6 +41,10 @@ public class FullIdentTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/api/fullident/";
     }
 
+    /**
+     * Verifies the {@code toString} output of the class directly. A verify method is not used, as
+     * no check runs over a file in this test.
+     */
     @Test
     public void testToString() {
         final DetailAstImpl ast = new DetailAstImpl();
