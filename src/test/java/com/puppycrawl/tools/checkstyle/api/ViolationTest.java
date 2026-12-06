@@ -32,6 +32,10 @@ import nl.jqno.equalsverifier.EqualsVerifierReport;
 
 public class ViolationTest {
 
+    /**
+     * Verifies that the violation keeps its own copy of the arguments. A verify method is not used,
+     * as the class is used directly and no check runs over a file.
+     */
     @DefaultLocale("en")
     @Test
     public void testArgumentsAreCopied() {
@@ -55,6 +59,10 @@ public class ViolationTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the severity level of a violation. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testGetSeverityLevel() {
         final Violation violation = createSampleViolation();
@@ -64,6 +72,10 @@ public class ViolationTest {
             .isEqualTo(SeverityLevel.ERROR);
     }
 
+    /**
+     * Verifies the module id of a violation. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testGetModuleId() {
         final Violation violation = createSampleViolation();
@@ -73,6 +85,10 @@ public class ViolationTest {
             .isEqualTo("module");
     }
 
+    /**
+     * Verifies the source name of a violation. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testGetSourceName() {
         final Violation violation = createSampleViolation();
@@ -82,6 +98,10 @@ public class ViolationTest {
             .isEqualTo("com.puppycrawl.tools.checkstyle.api.Violation");
     }
 
+    /**
+     * Verifies the message of a violation in English. A verify method is not used, as the class is
+     * used directly and no check runs over a file.
+     */
     @DefaultLocale("en")
     @Test
     public void testMessageInEnglish() {
@@ -92,6 +112,10 @@ public class ViolationTest {
             .isEqualTo("Empty statement.");
     }
 
+    /**
+     * Verifies the key of a violation. A verify method is not used, as the class is used directly
+     * and no check runs over a file.
+     */
     @DefaultLocale("fr")
     @Test
     public void testGetKey() {
@@ -102,6 +126,10 @@ public class ViolationTest {
             .isEqualTo("empty.statement");
     }
 
+    /**
+     * Verifies the token type of a violation. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testTokenType() {
         final Violation violation1 = new Violation(1, 1, TokenTypes.CLASS_DEF,
@@ -119,6 +147,10 @@ public class ViolationTest {
             .isEqualTo(TokenTypes.OBJBLOCK);
     }
 
+    /**
+     * Verifies the column character index of a violation. A verify method is not used, as the class
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testGetColumnCharIndex() {
         final Violation violation1 = new Violation(1, 1, 123,
@@ -130,6 +162,10 @@ public class ViolationTest {
             .isEqualTo(123);
     }
 
+    /**
+     * Verifies the order for different module ids. A verify method is not used, as the class is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testCompareToWithDifferentModuleId() {
         final Violation violation1 = createSampleViolationWithId("module1");
@@ -147,6 +183,10 @@ public class ViolationTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the order for violations of different checks. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testCompareToWithDifferentClass() {
         final Violation violation1 = createSampleViolationWithClass(AnnotationLocationCheck.class);
@@ -165,6 +205,10 @@ public class ViolationTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the order for different lines. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testCompareToWithDifferentLines() {
         final Violation violation1 = createSampleViolationWithLine(1);
@@ -183,6 +227,10 @@ public class ViolationTest {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the order for different columns. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testCompareToWithDifferentColumns() {
         final Violation violation1 = createSampleViolationWithColumn(1);
@@ -201,6 +249,10 @@ public class ViolationTest {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the order for different token types. A verify method is not used, as the class is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testCompareToWithDifferentTokenType() {
         final Violation violation1 = new Violation(1, 1, TokenTypes.CLASS_DEF,
@@ -218,6 +270,10 @@ public class ViolationTest {
                 .isEqualTo(-Integer.signum(violation2.compareTo(violation1)));
     }
 
+    /**
+     * Verifies the order for different column character indexes. A verify method is not used, as
+     * the class is used directly and no check runs over a file.
+     */
     @Test
     public void testCompareToWithDifferentColumnCharIndex() {
         final Violation violation1 = new Violation(1, 1, 1, TokenTypes.CLASS_DEF,
@@ -235,6 +291,10 @@ public class ViolationTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the order for different severity levels. A verify method is not used, as the class
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testCompareToWithDifferentSeverityLevel() {
         final Violation violation1 = new Violation(1, 1, TokenTypes.CLASS_DEF,
@@ -252,6 +312,10 @@ public class ViolationTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the order for different keys with the same custom message. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testCompareToWithDifferentKeySameCustomMessage() {
         final Violation violation1 = new Violation(1, 1,
@@ -269,6 +333,10 @@ public class ViolationTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the order for different bundles with the same custom message. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testCompareToWithDifferentBundleSameCustomMessage() {
         final Violation violation1 = new Violation(1, 1,
@@ -286,6 +354,10 @@ public class ViolationTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the order when a custom message matches the bundle message. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     */
     @DefaultLocale("en")
     @Test
     public void testCompareToWithCustomMessageMatchingBundleMessage() {
@@ -307,6 +379,10 @@ public class ViolationTest {
                 .isEqualTo(-Integer.signum(violation2.compareTo(violation1)));
     }
 
+    /**
+     * Verifies the order for different arguments with the same message. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testCompareToWithDifferentArgsSameRenderedMessage() {
         final Violation violation1 = new Violation(1, 1,
@@ -327,6 +403,10 @@ public class ViolationTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the message comes before the token type in the order. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testCompareToOrdersByTextBeforeTokenType() {
         // OBJBLOCK sorts before CLASS_DEF, so the token type alone would order these
@@ -346,6 +426,10 @@ public class ViolationTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the order is consistent with {@code equals}. A verify method is not used, as
+     * the class is used directly and no check runs over a file.
+     */
     @Test
     public void testCompareToConsistentWithEquals() {
         final Violation violation1 = new Violation(1, 1, 1, TokenTypes.CLASS_DEF,

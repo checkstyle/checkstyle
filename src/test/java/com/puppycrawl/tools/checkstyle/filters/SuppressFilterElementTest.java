@@ -40,6 +40,10 @@ public class SuppressFilterElementTest {
         filter = new SuppressFilterElement("Test", "Test", null, null, null, null);
     }
 
+    /**
+     * Verifies the decision for an event without a violation. A verify method is not used, as the
+     * filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideDefault() {
         final AuditEvent ev = new AuditEvent(this, "Test.java");
@@ -48,6 +52,10 @@ public class SuppressFilterElementTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the decision for an event with a violation. A verify method is not used, as the
+     * filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideViolation() {
         final Violation violation =
@@ -59,6 +67,10 @@ public class SuppressFilterElementTest {
             .isFalse();
     }
 
+    /**
+     * Verifies the decision by message. A verify method is not used, as the filter element is
+     * called directly and no check runs over a file.
+     */
     @Test
     public void testDecideByMessage() {
         final Violation violation =
@@ -76,6 +88,10 @@ public class SuppressFilterElementTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the decision by line. A verify method is not used, as the filter element is called
+     * directly and no check runs over a file.
+     */
     @Test
     public void testDecideByLine() {
         final Violation violation =
@@ -99,6 +115,10 @@ public class SuppressFilterElementTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the decision by column. A verify method is not used, as the filter element is called
+     * directly and no check runs over a file.
+     */
     @Test
     public void testDecideByColumn() {
         final Violation violation =
@@ -118,6 +138,10 @@ public class SuppressFilterElementTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the decision when no criteria are set. A verify method is not used, as the filter
+     * element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideByNoCriteriaConfigured() {
         final Violation violation =
@@ -130,6 +154,10 @@ public class SuppressFilterElementTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the decision when only the checks pattern is set. A verify method is not used, as
+     * the filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideByCheckRegExpOnlyConfigured() {
         final Violation matchingViolation =
@@ -143,6 +171,10 @@ public class SuppressFilterElementTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the decision when only the module id is set. A verify method is not used, as the
+     * filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideByModuleIdOnlyConfigured() {
         final Violation matchingViolation =
@@ -155,6 +187,10 @@ public class SuppressFilterElementTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the decision when only the lines are set. A verify method is not used, as the filter
+     * element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideByLineOnlyConfigured() {
         final Violation violation =
@@ -167,6 +203,10 @@ public class SuppressFilterElementTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the decision when only the columns are set. A verify method is not used, as the
+     * filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideByColumnOnlyConfigured() {
         final Violation violation =
@@ -179,6 +219,10 @@ public class SuppressFilterElementTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the decision for an event without a file name. A verify method is not used, as the
+     * filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideByFileNameAndModuleMatchingFileNameNull() {
         final Violation violation =
@@ -189,6 +233,10 @@ public class SuppressFilterElementTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the decision for an event without a violation. A verify method is not used, as the
+     * filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideByFileNameAndModuleMatchingMessageNull() {
         final AuditEvent ev = new AuditEvent(this, "FirstTest.java", null);
@@ -197,6 +245,10 @@ public class SuppressFilterElementTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the decision when no module id is set. A verify method is not used, as the filter
+     * element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideByFileNameAndModuleMatchingModuleNull() {
         final Violation violation =
@@ -207,6 +259,10 @@ public class SuppressFilterElementTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the decision when the module id matches. A verify method is not used, as the filter
+     * element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideByFileNameAndModuleMatchingModuleEqual() {
         final Violation violation =
@@ -220,6 +276,10 @@ public class SuppressFilterElementTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the decision when the module id differs. A verify method is not used, as the filter
+     * element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideByFileNameAndModuleMatchingModuleNotEqual() {
         final Violation violation =
@@ -233,6 +293,10 @@ public class SuppressFilterElementTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the decision when the file pattern does not match. A verify method is not used, as
+     * the filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideByFileNameAndModuleMatchingRegExpNotMatch() {
         final Violation violation =
@@ -243,6 +307,10 @@ public class SuppressFilterElementTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the decision when the file pattern matches. A verify method is not used, as the
+     * filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideByFileNameAndModuleMatchingRegExpMatch() {
         final Violation violation =
@@ -255,6 +323,10 @@ public class SuppressFilterElementTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the decision when the file matches but the checks pattern does not. A verify method
+     * is not used, as the filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideByFileNameAndModuleMatchingCheckRegExpNotMatch() {
         final Violation violation =
@@ -267,6 +339,10 @@ public class SuppressFilterElementTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the decision when the file and the checks pattern match. A verify method is not
+     * used, as the filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideByFileNameAndModuleMatchingCheckRegExpMatch() {
         final Violation violation =
@@ -280,6 +356,10 @@ public class SuppressFilterElementTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies the decision when the source name does not match the checks pattern. A verify method
+     * is not used, as the filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideByFileNameAndSourceNameCheckRegExpNotMatch() {
         final Violation violation =
@@ -294,6 +374,10 @@ public class SuppressFilterElementTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies {@code equals} and {@code hashCode} for elements with different criteria. A verify
+     * method is not used, as the filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testEquals() {
         // filterBased is used instead of filter field only to satisfy IntelliJ IDEA Inspection
@@ -374,6 +458,10 @@ public class SuppressFilterElementTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies that a Windows path does not match an unrelated file pattern. A verify method is not
+     * used, as the filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testWindowsPathSeparatorFallbackNoMatch() {
         final SuppressFilterElement testFilter = new SuppressFilterElement(
@@ -388,6 +476,10 @@ public class SuppressFilterElementTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies that a Windows path matches a file pattern with backslashes. A verify method is not
+     * used, as the filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testWindowsPathSeparatorFallbackWithBackslashesInRegex() {
         final SuppressFilterElement testFilter = new SuppressFilterElement(

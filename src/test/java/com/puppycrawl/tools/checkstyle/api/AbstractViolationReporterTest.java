@@ -42,6 +42,12 @@ public class AbstractViolationReporterTest {
         return new DefaultConfiguration(clazz.getName());
     }
 
+    /**
+     * Verifies the message bundle name for a class in a package. A verify method is not used, as
+     * the reporter is configured and called directly instead of running a check over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetMessageBundleWithPackage() throws Exception {
         assertWithMessage("violation bundle differs from expected")
@@ -51,6 +57,12 @@ public class AbstractViolationReporterTest {
                 .isEqualTo("com.mycompany.checks.messages");
     }
 
+    /**
+     * Verifies the message bundle name for a class without a package. A verify method is not used,
+     * as the reporter is configured and called directly instead of running a check over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetMessageBundleWithoutPackage() throws Exception {
         assertWithMessage("violation bundle differs from expected")
@@ -59,6 +71,10 @@ public class AbstractViolationReporterTest {
                 .isEqualTo("messages");
     }
 
+    /**
+     * Verifies that a custom id is used in the violation. A verify method is not used, as the
+     * reporter is configured and called directly instead of running a check over a file.
+     */
     @Test
     public void testCustomId() {
         emptyCheck.setId("MyId");
@@ -67,6 +83,13 @@ public class AbstractViolationReporterTest {
                 .isEqualTo("MyId");
     }
 
+    /**
+     * Verifies that the severity of the reporter is used in the violation. A verify method is not
+     * used, as the reporter is configured and called directly instead of running a check over a
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testSeverity() throws Exception {
         final DefaultConfiguration config = createModuleConfig(emptyCheck.getClass());
@@ -81,6 +104,12 @@ public class AbstractViolationReporterTest {
                 .isEqualTo("error");
     }
 
+    /**
+     * Verifies that a custom message replaces the default one. A verify method is not used, as the
+     * reporter is configured and called directly instead of running a check over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCustomMessage() throws Exception {
         final DefaultConfiguration config = createModuleConfig(emptyCheck.getClass());
@@ -99,6 +128,12 @@ public class AbstractViolationReporterTest {
                 .isEqualTo("This is a custom violation.");
     }
 
+    /**
+     * Verifies that a custom message gets its parameters. A verify method is not used, as the
+     * reporter is configured and called directly instead of running a check over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCustomMessageWithParameters() throws Exception {
         final DefaultConfiguration config = createModuleConfig(emptyCheck.getClass());
@@ -117,6 +152,13 @@ public class AbstractViolationReporterTest {
                 .isEqualTo("This is a custom violation with TestParam.");
     }
 
+    /**
+     * Verifies the error for a custom message with an invalid parameter. A verify method is not
+     * used, as the reporter is configured and called directly instead of running a check over a
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCustomMessageWithParametersNegative() throws Exception {
         final DefaultConfiguration config = createModuleConfig(emptyCheck.getClass());
@@ -132,6 +174,12 @@ public class AbstractViolationReporterTest {
                 .isEqualTo("Unmatched braces in the pattern.");
     }
 
+    /**
+     * Verifies that the configured severity is used. A verify method is not used, as the reporter
+     * is configured and called directly instead of running a check over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testSetSeverity() throws Exception {
         final DefaultConfiguration config = createModuleConfig(EmptyCheck.class);

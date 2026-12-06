@@ -55,6 +55,10 @@ public class ParseTreeTableModelTest extends AbstractPathTestSupport {
             JavaParser.Options.WITH_COMMENTS).findFirstToken(CLASS_DEF);
     }
 
+    /**
+     * Verifies the child count of a node of the Java tree. A verify method is not used, as this
+     * tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testChildCount() {
         final int childCount = new ParseTreeTableModel(null).getChildCount(classDef);
@@ -63,6 +67,10 @@ public class ParseTreeTableModelTest extends AbstractPathTestSupport {
             .isEqualTo(5);
     }
 
+    /**
+     * Verifies the child returned for a node of the Java tree. A verify method is not used, as this
+     * tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testChild() {
         final Object child = new ParseTreeTableModel(null).getChild(classDef, 1);
@@ -75,6 +83,10 @@ public class ParseTreeTableModelTest extends AbstractPathTestSupport {
             .isEqualTo(BLOCK_COMMENT_BEGIN);
     }
 
+    /**
+     * Verifies the child count of a comment node. A verify method is not used, as this tests the
+     * GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testCommentChildCount() {
         final DetailAST commentContentNode = classDef
@@ -87,6 +99,10 @@ public class ParseTreeTableModelTest extends AbstractPathTestSupport {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the child count of a node when Javadoc is parsed. A verify method is not used, as
+     * this tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testChildCountInJavaAndJavadocMode() {
         final ParseTreeTableModel parseTree = new ParseTreeTableModel(null);
@@ -97,6 +113,10 @@ public class ParseTreeTableModelTest extends AbstractPathTestSupport {
             .isEqualTo(5);
     }
 
+    /**
+     * Verifies the child returned for a node when Javadoc is parsed. A verify method is not used,
+     * as this tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testChildInJavaAndJavadocMode() {
         final ParseTreeTableModel parseTree = new ParseTreeTableModel(null);
@@ -111,6 +131,10 @@ public class ParseTreeTableModelTest extends AbstractPathTestSupport {
             .isEqualTo(BLOCK_COMMENT_BEGIN);
     }
 
+    /**
+     * Verifies the child count of a comment node when Javadoc is parsed. A verify method is not
+     * used, as this tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testCommentChildCountInJavaAndJavadocMode() {
         final DetailAST commentContentNode = classDef
@@ -123,6 +147,10 @@ public class ParseTreeTableModelTest extends AbstractPathTestSupport {
             .isEqualTo(1);
     }
 
+    /**
+     * Verifies the child of a comment node when Javadoc is parsed. A verify method is not used, as
+     * this tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testCommentChildInJavaAndJavadocMode() {
         final DetailAST commentContentNode = classDef
@@ -135,6 +163,10 @@ public class ParseTreeTableModelTest extends AbstractPathTestSupport {
             .isNotNull();
     }
 
+    /**
+     * Verifies the child count of the Javadoc content node. A verify method is not used, as this
+     * tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testJavadocCommentChildCount() {
         final DetailAST commentContentNode = classDef
@@ -151,6 +183,10 @@ public class ParseTreeTableModelTest extends AbstractPathTestSupport {
             .isEqualTo(1);
     }
 
+    /**
+     * Verifies the child of the Javadoc content node. A verify method is not used, as this tests
+     * the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testJavadocCommentChild() {
         final DetailAST commentContentNode = classDef
@@ -175,6 +211,10 @@ public class ParseTreeTableModelTest extends AbstractPathTestSupport {
             .isEqualTo(JavadocCommentsTokenTypes.JAVADOC_CONTENT);
     }
 
+    /**
+     * Verifies the child count of a Javadoc comment node. A verify method is not used, as this
+     * tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testJavadocChildCount() {
         final DetailAST commentContentNode = classDef
@@ -195,6 +235,10 @@ public class ParseTreeTableModelTest extends AbstractPathTestSupport {
             .isEqualTo(4);
     }
 
+    /**
+     * Verifies the child of a Javadoc comment node. A verify method is not used, as this tests the
+     * GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testJavadocChild() {
         final DetailAST commentContentNode = classDef
@@ -219,6 +263,10 @@ public class ParseTreeTableModelTest extends AbstractPathTestSupport {
             .isEqualTo(JavadocCommentsTokenTypes.TEXT);
     }
 
+    /**
+     * Verifies the index returned for each child of a node. A verify method is not used, as this
+     * tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testGetIndexOfChild() {
         DetailAST child = classDef.findFirstToken(MODIFIERS);
@@ -241,6 +289,10 @@ public class ParseTreeTableModelTest extends AbstractPathTestSupport {
             .isEqualTo(-1);
     }
 
+    /**
+     * Verifies the values shown for a node of the Java tree. A verify method is not used, as this
+     * tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testGetValueAt() {
         final DetailAST classIdentNode = classDef.findFirstToken(IDENT);
@@ -282,6 +334,10 @@ public class ParseTreeTableModelTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies the values shown for a node of the Javadoc tree. A verify method is not used, as
+     * this tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testGetValueAtDetailNode() {
         final DetailAST commentContentNode = classDef
@@ -331,6 +387,10 @@ public class ParseTreeTableModelTest extends AbstractPathTestSupport {
             .isEqualTo(expectedText);
     }
 
+    /**
+     * Verifies the column class and editable state of the table model. A verify method is not used,
+     * as this tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testColumnMethods() {
         final ParseTreeTableModel parseTree = new ParseTreeTableModel(null);
@@ -365,6 +425,10 @@ public class ParseTreeTableModelTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the column names of the table model. A verify method is not used, as this tests the
+     * GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testColumnNames() {
         final ParseTreeTableModel parseTree = new ParseTreeTableModel(null);

@@ -43,6 +43,10 @@ public class AbstractFileSetCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/api/abstractfileset";
     }
 
+    /**
+     * Verifies the tab width used by the check. A verify method is not used, as a file set check is
+     * driven directly to test the base class instead of running it over a file.
+     */
     @Test
     public void testTabWidth() {
         final DummyFileSetCheck check = new DummyFileSetCheck();
@@ -52,6 +56,10 @@ public class AbstractFileSetCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(12345);
     }
 
+    /**
+     * Verifies the file contents given to the check. A verify method is not used, as a file set
+     * check is driven directly to test the base class instead of running it over a file.
+     */
     @Test
     public void testFileContents() {
         final FileContents contents = new FileContents(
@@ -63,6 +71,12 @@ public class AbstractFileSetCheckTest extends AbstractModuleTestSupport {
                 .isSameInstanceAs(contents);
     }
 
+    /**
+     * Verifies the violations of files processed one after another. A verify method is not used, as
+     * a file set check is driven directly to test the base class instead of running it over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testProcessSequential() throws Exception {
         final DummyFileSetCheck check = new DummyFileSetCheck();
@@ -92,6 +106,12 @@ public class AbstractFileSetCheckTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies that a file with another extension is not processed. A verify method is not used, as
+     * a file set check is driven directly to test the base class instead of running it over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testNotProcessed() throws Exception {
         final ExceptionFileSetCheck check = new ExceptionFileSetCheck();
@@ -107,6 +127,12 @@ public class AbstractFileSetCheckTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies that an exception during processing is passed on. A verify method is not used, as a
+     * file set check is driven directly to test the base class instead of running it over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testProcessException() throws Exception {
         final ExceptionFileSetCheck check = new ExceptionFileSetCheck();
@@ -147,6 +173,10 @@ public class AbstractFileSetCheckTest extends AbstractModuleTestSupport {
                 .hasSize(1);
     }
 
+    /**
+     * Verifies how file extensions are normalized. A verify method is not used, as a file set check
+     * is driven directly to test the base class instead of running it over a file.
+     */
     @Test
     public void testGetFileExtension() {
         final DummyFileSetCheck check = new DummyFileSetCheck();
@@ -173,6 +203,13 @@ public class AbstractFileSetCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo("Extensions array can not be null");
     }
 
+    /**
+     * Verifies the position of a violation logged by line and column. A verify method is not used,
+     * as a file set check is driven directly to test the base class instead of running it over a
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testLineColumnLog() throws Exception {
         final ViolationFileSetCheck check = new ViolationFileSetCheck();
@@ -198,6 +235,10 @@ public class AbstractFileSetCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(SeverityLevel.ERROR);
     }
 
+    /**
+     * Verifies the message dispatcher given to the check. A verify method is not used, as a file
+     * set check is driven directly to test the base class instead of running it over a file.
+     */
     @Test
     public void testGetMessageDispatcher() {
         final DummyFileSetCheck check = new DummyFileSetCheck();
@@ -217,6 +258,12 @@ public class AbstractFileSetCheckTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParser(getPath("InputAbstractFileSetLineColumn.java"), expected);
     }
 
+    /**
+     * Verifies the violations fired for several files. A verify method is not used, as a file set
+     * check is driven directly to test the base class instead of running it over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testMultiFileFireErrors() throws Exception {
         final MultiFileViolationFileSetCheck check = new MultiFileViolationFileSetCheck();

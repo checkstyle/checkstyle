@@ -38,6 +38,10 @@ public class BaseCellEditorTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies that stopping the editing succeeds. A verify method is not used, as this tests the
+     * GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testStopCellEditing() {
 
@@ -48,6 +52,10 @@ public class BaseCellEditorTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the editor notifies its listeners when editing stops or is canceled. A verify
+     * method is not used, as this tests the GUI classes directly and no check runs over a file.
+     */
     @Test
     public void testFireEditingStoppedAndCanceled() {
 

@@ -28,6 +28,10 @@ import nl.jqno.equalsverifier.EqualsVerifierReport;
 
 public class IntRangeFilterElementTest {
 
+    /**
+     * Verifies that the range accepts the values inside it. A verify method is not used, as the
+     * filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecide() {
         final IntFilterElement filter = new IntRangeFilterElement(0, 10);
@@ -48,6 +52,10 @@ public class IntRangeFilterElementTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies that a range of one value accepts only it. A verify method is not used, as the
+     * filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideSingle() {
         final IntFilterElement filter = new IntRangeFilterElement(0, 0);
@@ -62,6 +70,10 @@ public class IntRangeFilterElementTest {
                 .isFalse();
     }
 
+    /**
+     * Verifies that a reversed range accepts no value. A verify method is not used, as the filter
+     * element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideEmpty() {
         final IntFilterElement filter = new IntRangeFilterElement(10, 0);

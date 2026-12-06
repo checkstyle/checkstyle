@@ -382,6 +382,10 @@ public class SuppressWithNearbyCommentFilterTest
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies {@code equals} and {@code hashCode} of the tag class. A verify method is not used,
+     * as the internal tag class is used directly and no check runs over a file.
+     */
     @Test
     public void testEqualsAndHashCodeOfTagClass() {
         final SuppressWithNearbyCommentFilter filter = new SuppressWithNearbyCommentFilter();
@@ -408,6 +412,10 @@ public class SuppressWithNearbyCommentFilterTest
                                            removeSuppressed(messages, suppressed));
     }
 
+    /**
+     * Verifies the error for an influence format that is not a number. A verify method is not used,
+     * as the configuration error stops the run before any violation is reported.
+     */
     @Test
     public void testInvalidInfluenceFormat() {
         final DefaultConfiguration treeWalkerConfig =
@@ -471,6 +479,10 @@ public class SuppressWithNearbyCommentFilterTest
             suppressed);
     }
 
+    /**
+     * Verifies the error for a check format with an invalid back reference. A verify method is not
+     * used, as the configuration error stops the run before any violation is reported.
+     */
     @Test
     public void testInvalidCheckFormat() {
         final DefaultConfiguration treeWalkerConfig =
@@ -496,6 +508,10 @@ public class SuppressWithNearbyCommentFilterTest
             .isEqualTo("unable to parse expanded comment a[l");
     }
 
+    /**
+     * Verifies that an event without a violation is accepted. A verify method is not used, as the
+     * filter is called directly with an audit event instead of from a run over a file.
+     */
     @Test
     public void testAcceptNullViolation() {
         final SuppressWithNearbyCommentFilter filter = new SuppressWithNearbyCommentFilter();
@@ -509,6 +525,10 @@ public class SuppressWithNearbyCommentFilterTest
                 .isTrue();
     }
 
+    /**
+     * Verifies that an event without file contents is accepted. A verify method is not used, as the
+     * filter is called directly with an audit event instead of from a run over a file.
+     */
     @Test
     public void testAcceptNullFileContents() {
         final SuppressWithNearbyCommentFilter filter = new SuppressWithNearbyCommentFilter();
@@ -520,6 +540,10 @@ public class SuppressWithNearbyCommentFilterTest
                 .isTrue();
     }
 
+    /**
+     * Verifies {@code toString} of the tag class. A verify method is not used, as the internal tag
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testToStringOfTagClass() {
         final SuppressWithNearbyCommentFilter filter = new SuppressWithNearbyCommentFilter();
@@ -536,6 +560,10 @@ public class SuppressWithNearbyCommentFilterTest
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies {@code toString} of the tag class with an id format. A verify method is not used, as
+     * the internal tag class is used directly and no check runs over a file.
+     */
     @Test
     public void testToStringOfTagClassWithId() {
         final SuppressWithNearbyCommentFilter filter = new SuppressWithNearbyCommentFilter();
@@ -811,6 +839,10 @@ public class SuppressWithNearbyCommentFilterTest
             expectedViolationMessages, suppressedViolationMessages);
     }
 
+    /**
+     * Verifies that the tags are collected again for each file. A verify method is not used, as the
+     * internal tag class is used directly and no check runs over a file.
+     */
     @Test
     public void testTagsAreClearedEachRun() {
         final SuppressWithNearbyCommentFilter suppressionCommentFilter =

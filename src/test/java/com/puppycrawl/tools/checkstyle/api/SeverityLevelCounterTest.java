@@ -26,6 +26,10 @@ import org.junit.jupiter.api.Test;
 
 public class SeverityLevelCounterTest {
 
+    /**
+     * Verifies that a counter without a level is rejected. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testCtorException() {
         final IllegalArgumentException exc =
@@ -38,6 +42,10 @@ public class SeverityLevelCounterTest {
                 .isEqualTo("'level' cannot be null");
     }
 
+    /**
+     * Verifies that errors of the counted level are counted. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testAddError() {
         final SeverityLevelCounter counter = new SeverityLevelCounter(SeverityLevel.ERROR);
@@ -56,6 +64,10 @@ public class SeverityLevelCounterTest {
                 .isEqualTo(1);
     }
 
+    /**
+     * Verifies that exceptions count as errors. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testAddException() {
         final SeverityLevelCounter counter = new SeverityLevelCounter(SeverityLevel.ERROR);
@@ -69,6 +81,10 @@ public class SeverityLevelCounterTest {
                 .isEqualTo(1);
     }
 
+    /**
+     * Verifies that exceptions are not counted as warnings. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testAddExceptionWarning() {
         final SeverityLevelCounter counter = new SeverityLevelCounter(SeverityLevel.WARNING);
@@ -82,6 +98,10 @@ public class SeverityLevelCounterTest {
                 .isEqualTo(0);
     }
 
+    /**
+     * Verifies that a new audit resets the count. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testAuditStartedClearsState() {
         final SeverityLevelCounter counter = new SeverityLevelCounter(SeverityLevel.ERROR);

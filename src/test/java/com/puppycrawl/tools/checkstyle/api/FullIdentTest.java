@@ -71,6 +71,10 @@ public class FullIdentTest extends AbstractModuleTestSupport {
                 .isEqualTo(14);
     }
 
+    /**
+     * Verifies the full identifier created below an empty node. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testCreateFullIdentBelow() {
         final DetailAST ast = new DetailAstImpl();
@@ -81,6 +85,12 @@ public class FullIdentTest extends AbstractModuleTestSupport {
                 .isEqualTo("");
     }
 
+    /**
+     * Verifies the node of a full identifier. A verify method is not used, as the class is used
+     * directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testGetDetailAst() throws Exception {
         final FileText testFileText = new FileText(
@@ -95,6 +105,10 @@ public class FullIdentTest extends AbstractModuleTestSupport {
                 .isEqualTo("com[1x8]");
     }
 
+    /**
+     * Verifies a full identifier built from nodes with other coordinates. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testNonValidCoordinatesWithNegative() {
         final FullIdent fullIdent = prepareFullIdentWithCoordinates(14, 15);
@@ -103,6 +117,10 @@ public class FullIdentTest extends AbstractModuleTestSupport {
                 .isEqualTo("MyTest.MyInnerTest[15x14]");
     }
 
+    /**
+     * Verifies a full identifier built from nodes at zero coordinates. A verify method is not used,
+     * as the class is used directly and no check runs over a file.
+     */
     @Test
     public void testNonValidCoordinatesWithZero() {
         final FullIdent fullIdent = prepareFullIdentWithCoordinates(0, 0);
@@ -111,6 +129,12 @@ public class FullIdentTest extends AbstractModuleTestSupport {
                 .isEqualTo("MyTest.MyInnerTest[15x14]");
     }
 
+    /**
+     * Verifies the full identifier of an array type. A verify method is not used, as the class is
+     * used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testWithArrayCreateFullIdentWithArrayDeclare() throws Exception {
         final FileText testFileText = new FileText(
@@ -129,6 +153,12 @@ public class FullIdentTest extends AbstractModuleTestSupport {
                 .isEqualTo("int[][][5x12]");
     }
 
+    /**
+     * Verifies the full identifier of an annotated type. A verify method is not used, as the class
+     * is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullIdentAnnotation() throws Exception {
         final FileText testFileText = new FileText(
@@ -156,6 +186,12 @@ public class FullIdentTest extends AbstractModuleTestSupport {
                 .isEqualTo("char[][7x29]");
     }
 
+    /**
+     * Verifies the full identifier in an array initializer. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullIdentArrayInit() throws Exception {
         final FileText testFileText = new FileText(
@@ -212,6 +248,12 @@ public class FullIdentTest extends AbstractModuleTestSupport {
         return FullIdent.createFullIdent(ast);
     }
 
+    /**
+     * Verifies the full identifier of a return type without annotation. A verify method is not
+     * used, as the class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testReturnNoAnnotation() throws Exception {
         final FileText testFileText = new FileText(
@@ -227,6 +269,12 @@ public class FullIdentTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies the full identifier of a qualified array type. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testFullyQualifiedStringArray() throws Exception {
         final FileText testFileText = new FileText(

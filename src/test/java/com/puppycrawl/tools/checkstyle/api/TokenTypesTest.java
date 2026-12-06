@@ -35,6 +35,10 @@ import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 public class TokenTypesTest {
 
+    /**
+     * Verifies that every token type has a description. A verify method is not used, as the class
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testAllTokenTypesHasDescription() {
         final String tokenTypes = "com.puppycrawl.tools.checkstyle.api.tokentypes";
@@ -50,6 +54,10 @@ public class TokenTypesTest {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies that every token description ends with a period. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testAllDescriptionsEndsWithPeriod() {
         final Set<String> badDescriptions = Arrays.stream(TokenUtil.getAllTokenIds())
@@ -63,6 +71,10 @@ public class TokenTypesTest {
                 .isEqualTo(Collections.emptySet());
     }
 
+    /**
+     * Verifies the short description of a token type. A verify method is not used, as the class is
+     * used directly and no check runs over a file.
+     */
     @Test
     public void testGetShortDescription() {
         assertWithMessage("short description for EQUAL")

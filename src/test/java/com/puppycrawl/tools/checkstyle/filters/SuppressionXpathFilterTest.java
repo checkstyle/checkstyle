@@ -80,6 +80,12 @@ public class SuppressionXpathFilterTest extends AbstractModuleTestSupport {
             removeSuppressed(ALL_MESSAGES, suppressed));
     }
 
+    /**
+     * Verifies the error for a missing required suppressions file. A verify method is not used, as
+     * the filter is called directly with an audit event instead of from a run over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testNonExistentSuppressionFileWithFalseOptional() throws Exception {
         final String fileName = getPath("non_existent_suppression_file.xml");
@@ -94,6 +100,12 @@ public class SuppressionXpathFilterTest extends AbstractModuleTestSupport {
             .isEqualTo("Unable to find: " + fileName);
     }
 
+    /**
+     * Verifies the error for an invalid optional suppressions file. A verify method is not used, as
+     * the filter is called directly with an audit event instead of from a run over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testExistingInvalidSuppressionFileWithTrueOptional() throws Exception {
         final String fileName = getPath("InputSuppressionXpathFilterInvalidFile.xml");
@@ -147,6 +159,13 @@ public class SuppressionXpathFilterTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that the suppressions file is reported as an external resource. A verify method is
+     * not used, as the filter is called directly with an audit event instead of from a run over a
+     * file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testExternalResource() throws Exception {
         final boolean optional = false;

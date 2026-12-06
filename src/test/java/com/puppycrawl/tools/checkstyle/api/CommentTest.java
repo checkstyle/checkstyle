@@ -25,6 +25,10 @@ import org.junit.jupiter.api.Test;
 
 public class CommentTest {
 
+    /**
+     * Verifies the values of a comment. A verify method is not used, as the class is used directly
+     * and no check runs over a file.
+     */
     @Test
     public void test() {
         final String[] text = {"test"};
@@ -51,6 +55,10 @@ public class CommentTest {
                         + " endLineNo=2, startColNo=1, endColNo=3]");
     }
 
+    /**
+     * Verifies the intersection of a comment spanning lines. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testIntersects() {
         final String[] text = {"test", "test"};
@@ -74,6 +82,10 @@ public class CommentTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the intersection of a one character comment. A verify method is not used, as the
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testIntersects2() {
         final String[] text = {"a"};
@@ -84,6 +96,10 @@ public class CommentTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies the intersection of a comment on one line. A verify method is not used, as the class
+     * is used directly and no check runs over a file.
+     */
     @Test
     public void testIntersects3() {
         final String[] text = {"test"};

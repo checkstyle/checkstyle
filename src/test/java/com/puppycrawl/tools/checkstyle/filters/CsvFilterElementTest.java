@@ -37,6 +37,10 @@ public class CsvFilterElementTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/filters/csvfilterelement";
     }
 
+    /**
+     * Verifies that a single value accepts only itself. A verify method is not used, as the filter
+     * element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideSingle() {
         final IntFilterElement filter = new CsvFilterElement("0");
@@ -51,6 +55,10 @@ public class CsvFilterElementTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies that a list of two values accepts only them. A verify method is not used, as the
+     * filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecidePair() {
         final IntFilterElement filter = new CsvFilterElement("0, 2");
@@ -68,6 +76,10 @@ public class CsvFilterElementTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that a range accepts the values inside it. A verify method is not used, as the
+     * filter element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideRange() {
         final IntFilterElement filter = new CsvFilterElement("0-2");
@@ -88,6 +100,10 @@ public class CsvFilterElementTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies that a reversed range accepts no value. A verify method is not used, as the filter
+     * element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideEmptyRange() {
         final IntFilterElement filter = new CsvFilterElement("2-0");
@@ -108,6 +124,10 @@ public class CsvFilterElementTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies a list with a range and a single value. A verify method is not used, as the filter
+     * element is called directly and no check runs over a file.
+     */
     @Test
     public void testDecideRangePlusValue() {
         final IntFilterElement filter = new CsvFilterElement("0-2, 10");
@@ -131,6 +151,10 @@ public class CsvFilterElementTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies that an empty list accepts no value. A verify method is not used, as the filter
+     * element is called directly and no check runs over a file.
+     */
     @Test
     public void testEmptyChain() {
         final CsvFilterElement filter = new CsvFilterElement("");

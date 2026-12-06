@@ -300,6 +300,10 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
                 removeSuppressed(messages, suppressed));
     }
 
+    /**
+     * Verifies {@code equals} and {@code hashCode} of the tag class. A verify method is not used,
+     * as the internal tag class is used directly and no check runs over a file.
+     */
     @Test
     public void testEqualsAndHashCodeOfTagClass() {
         final Object tag = getTagsAfterExecutionOnDefaultFilter("//CHECKSTYLE:OFF").getFirst();
@@ -310,6 +314,10 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies {@code toString} of the tag class. A verify method is not used, as the internal tag
+     * class is used directly and no check runs over a file.
+     */
     @Test
     public void testToStringOfTagClass() {
         final Object tag = getTagsAfterExecutionOnDefaultFilter("//CHECKSTYLE:OFF").getFirst();
@@ -319,6 +327,10 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
                     + " tagCheckRegexp=.*, tagMessageRegexp=null, tagIdRegexp=null]");
     }
 
+    /**
+     * Verifies {@code toString} of the tag class with a message format. A verify method is not
+     * used, as the internal tag class is used directly and no check runs over a file.
+     */
     @Test
     public void testToStringOfTagClassWithMessage() {
         final SuppressionCommentFilter filter = new SuppressionCommentFilter();
@@ -331,6 +343,10 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
                 + " tagCheckRegexp=.*, tagMessageRegexp=.*, tagIdRegexp=null]");
     }
 
+    /**
+     * Verifies {@code toString} of the tag class with an id format. A verify method is not used, as
+     * the internal tag class is used directly and no check runs over a file.
+     */
     @Test
     public void testToStringOfTagClassWithIdFormat() {
         final SuppressionCommentFilter filter = new SuppressionCommentFilter();
@@ -343,6 +359,10 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
                     + " tagCheckRegexp=.*, tagMessageRegexp=null, tagIdRegexp=id]");
     }
 
+    /**
+     * Verifies the order of tags. A verify method is not used, as the internal tag class is used
+     * directly and no check runs over a file.
+     */
     @Test
     public void testCompareToOfTagClass() {
         final List<Comparable<Object>> tags1 =
@@ -376,6 +396,10 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the error for a check format with an invalid back reference. A verify method is not
+     * used, as the configuration error stops the run before any violation is reported.
+     */
     @Test
     public void testInvalidCheckFormat() {
         final DefaultConfiguration treeWalkerConfig =
@@ -401,6 +425,10 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
             .isEqualTo("unable to parse expanded comment e[l");
     }
 
+    /**
+     * Verifies the error for a message format with an invalid back reference. A verify method is
+     * not used, as the configuration error stops the run before any violation is reported.
+     */
     @Test
     public void testInvalidMessageFormat() {
         final DefaultConfiguration treeWalkerConfig =
@@ -426,6 +454,10 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
             .isEqualTo("unable to parse expanded comment e[l");
     }
 
+    /**
+     * Verifies that an event without a violation is accepted. A verify method is not used, as the
+     * filter is called directly with an audit event instead of from a run over a file.
+     */
     @Test
     public void testAcceptNullViolation() {
         final SuppressionCommentFilter filter = new SuppressionCommentFilter();
@@ -442,6 +474,10 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
             .isNull();
     }
 
+    /**
+     * Verifies that an event without file contents is accepted. A verify method is not used, as the
+     * filter is called directly with an audit event instead of from a run over a file.
+     */
     @Test
     public void testAcceptNullFileContents() {
         final SuppressionCommentFilter filter = new SuppressionCommentFilter();
@@ -622,6 +658,10 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
                 expectedViolation, suppressedViolation);
     }
 
+    /**
+     * Verifies that a tag in the same column as the event does not apply. A verify method is not
+     * used, as the filter is called directly with an audit event instead of from a run over a file.
+     */
     @Test
     public void testFindNearestMatchDontAllowSameColumn() {
         final SuppressionCommentFilter suppressionCommentFilter = new SuppressionCommentFilter();
@@ -636,6 +676,10 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
             .isFalse();
     }
 
+    /**
+     * Verifies that the tags are collected again for each file. A verify method is not used, as the
+     * internal tag class is used directly and no check runs over a file.
+     */
     @Test
     public void testTagsAreClearedEachRun() {
         final SuppressionCommentFilter suppressionCommentFilter = new SuppressionCommentFilter();
@@ -680,6 +724,12 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
         return TestUtil.getInternalStateListComparable(filter, "tags");
     }
 
+    /**
+     * Verifies that the tags are reused for the same file contents. A verify method is not used, as
+     * the filter is called directly with an audit event instead of from a run over a file.
+     *
+     * @throws Exception if an error occurs
+     */
     @Test
     public void testCachingByFileContentsInstance() throws Exception {
 
