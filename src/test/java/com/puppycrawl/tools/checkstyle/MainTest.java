@@ -86,10 +86,9 @@ public class MainTest {
     private static final String USAGE = denormalizeLineEnding(
             """
             Usage: checkstyle [-dEgGhjJtTV] [-b=<xpath>] [-c=<configurationFile>] \
-            [-f=<format>]... [-o=<file>]... [-x=<excludeRegex>]... \
-            [-p=<propertiesFile>] \
-            [-s=<suppressionLineColumnNumber>]
-            [-w=<tabWidth>] [-e=<exclude>]... \
+            [-p=<propertiesFile>]
+                              [-s=<suppressionLineColumnNumber>] [-w=<tabWidth>] [-e=<exclude>]...
+                              [-f=<format>]... [-o=<file>]... [-x=<excludeRegex>]... \
             <files or folders>...
             Checkstyle verifies that the specified source code files adhere to the\
              specified rules. By default,
@@ -118,11 +117,11 @@ public class MainTest {
             xml, sarif, plain for
                                           XMLLogger, SarifLogger, and \
             DefaultLogger respectively. Defaults to
-                                          plain. Can be given multiple times, each paired \
+                                          plain. Can be given multiple times, each paired\
              with the -o option at
-                                          the same position to write that format to that \
+                                          the same position to write that format to that\
              file. The number of -f
-                                          and -o options must be equal when both are \
+                                          and -o options must be equal when both are\
              given.
               -g, --generate-xpath-suppression
                                         Generates an output xpath suppression XML to use\
@@ -161,12 +160,13 @@ public class MainTest {
              only be used on a single
                                           file and cannot be combined\
              with other options.
-              -o=<file>                 Sets the output file. Defaults to stdout. Can be \
+              -o=<file>                 Sets the output file. Defaults to stdout. Can be\
              given multiple times,
-                                          each paired with the -f option at the same \
+                                          each paired with the -f option at the same\
              position to write that
-                                          format to that file. The number of -f and -o \
+                                          format to that file. The number of -f and -o\
              options must be equal
+                                          when both are given.
               -p=<propertiesFile>       Sets the property files to load.
               -s=<suppressionLineColumnNumber>
                                         Prints xpath suppressions at the file's line and\
@@ -440,7 +440,7 @@ public class MainTest {
             .isEqualTo("");
         assertWithMessage("Unexpected system error log")
             .that(systemErr.getCapturedData())
-            .isEqualTo("Invalid value for option '-f': expected one of [XML, SARIF, PLAIN]"
+            .isEqualTo("Invalid value for option '-f' (<format>): expected one of [XML, SARIF, PLAIN]"
                     + " (case-insensitive) but was 'xmlp'" + EOL + SHORT_USAGE);
     }
 
