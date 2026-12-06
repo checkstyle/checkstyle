@@ -27,6 +27,7 @@ import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.CheckUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
@@ -170,7 +171,7 @@ public class FinalParametersCheck extends AbstractCheck {
         // - native method
         if (method.findFirstToken(TokenTypes.SLIST) != null) {
             final DetailAST parameters =
-                method.findFirstToken(TokenTypes.PARAMETERS);
+                NullUtil.notNull(method.findFirstToken(TokenTypes.PARAMETERS));
             TokenUtil.forEachChild(parameters, TokenTypes.PARAMETER_DEF, this::checkParam);
         }
     }
@@ -181,7 +182,7 @@ public class FinalParametersCheck extends AbstractCheck {
      * @param catchClause catch block to check.
      */
     private void visitCatch(final DetailAST catchClause) {
-        checkParam(catchClause.findFirstToken(TokenTypes.PARAMETER_DEF));
+        checkParam(NullUtil.notNull(catchClause.findFirstToken(TokenTypes.PARAMETER_DEF)));
     }
 
     /**
@@ -204,7 +205,9 @@ public class FinalParametersCheck extends AbstractCheck {
      * @param param parameter to check.
      */
     private void checkParam(final DetailAST param) {
-        if (param.findFirstToken(TokenTypes.MODIFIERS).findFirstToken(TokenTypes.FINAL) == null
+        final DetailAST modifiers =
+                NullUtil.notNull(param.findFirstToken(TokenTypes.MODIFIERS));
+        if (modifiers.findFirstToken(TokenTypes.FINAL) == null
                 && !isIgnoredPrimitiveParam(param)
                 && !isIgnoredUnnamedParam(param)
                 && !CheckUtil.isReceiverParameter(param)) {
@@ -224,7 +227,7 @@ public class FinalParametersCheck extends AbstractCheck {
     private boolean isIgnoredPrimitiveParam(DetailAST paramDef) {
         boolean result = false;
         if (ignorePrimitiveTypes) {
-            final DetailAST type = paramDef.findFirstToken(TokenTypes.TYPE);
+            final DetailAST type = NullUtil.notNull(paramDef.findFirstToken(TokenTypes.TYPE));
             final DetailAST parameterType = type.getFirstChild();
             final DetailAST arrayDeclarator = type
                     .findFirstToken(TokenTypes.ARRAY_DECLARATOR);
