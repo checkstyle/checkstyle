@@ -494,6 +494,9 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * Multiple {@code -f}/{@code -o} pairs write each format to its own file and nothing to stdout.
+     */
     @Test
     public void testMultipleOutputFormatsWriteSeparateFiles(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
@@ -528,6 +531,9 @@ public class MainTest {
             .isNotEqualTo(xmlContent);
     }
 
+    /**
+     * Unequal numbers of {@code -f} and {@code -o} options are rejected with an error.
+     */
     @Test
     public void testMismatchedFormatAndOutputCounts(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
@@ -545,6 +551,9 @@ public class MainTest {
             .isEqualTo("");
     }
 
+    /**
+     * A lone {@code -o} without {@code -f} writes the plain format to that file.
+     */
     @Test
     public void testOutputWithoutFormatWritesPlainToFile(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
@@ -569,6 +578,9 @@ public class MainTest {
             .contains("Starting audit");
     }
 
+    /**
+     * A lone {@code -f} without {@code -o} writes that format to stdout.
+     */
     @Test
     public void testFormatWithoutOutputWritesToStdout(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
