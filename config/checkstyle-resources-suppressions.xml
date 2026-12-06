@@ -5,8 +5,6 @@
   "https://checkstyle.org/dtds/suppressions_1_1.dtd">
 
 <suppressions>
-  <suppress checks="PackageDeclarationCheck"
-    files="indentation/flexible-constructor-bodies/InputIndentationFlexibleConstructorBodies(Custom|Strict)?\.java"/>
 
   <!-- intentional problem for testing -->
   <suppress checks="PackageDeclaration"

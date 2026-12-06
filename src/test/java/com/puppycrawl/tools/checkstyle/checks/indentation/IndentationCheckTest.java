@@ -226,8 +226,7 @@ public class IndentationCheckTest extends AbstractModuleTestSupport {
             "18:9: " + getCheckMessage(MSG_CHILD_ERROR, "ctor def", 8, 12),
         };
         verifyWithInlineConfigParser(
-                getNonCompilablePath("flexible-constructor-bodies/"
-                        + "InputIndentationFlexibleConstructorBodies.java"),
+                getNonCompilablePath("InputIndentationFlexibleConstructorBodies.java"),
                 expected);
     }
 
@@ -237,8 +236,7 @@ public class IndentationCheckTest extends AbstractModuleTestSupport {
             "20:21: " + getCheckMessage(MSG_CHILD_ERROR, "ctor def", 20, 24),
         };
         verifyWithInlineConfigParser(
-                getNonCompilablePath("flexible-constructor-bodies/"
-                        + "InputIndentationFlexibleConstructorBodiesCustom.java"),
+                getNonCompilablePath("InputIndentationFlexibleConstructorBodiesCustom.java"),
                 expected);
     }
 
@@ -246,8 +244,7 @@ public class IndentationCheckTest extends AbstractModuleTestSupport {
     public void testFlexibleConstructorBodiesStrict() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
         verifyWithInlineConfigParser(
-                getNonCompilablePath("flexible-constructor-bodies/"
-                        + "InputIndentationFlexibleConstructorBodiesStrict.java"),
+                getNonCompilablePath("InputIndentationFlexibleConstructorBodiesStrict.java"),
                 expected);
     }
 
