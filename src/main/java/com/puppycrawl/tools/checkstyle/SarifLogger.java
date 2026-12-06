@@ -52,7 +52,7 @@ import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 /**
  * Simple SARIF logger.
  * SARIF stands for the static analysis results interchange format.
- * See <a href="https://sarifweb.azurewebsites.net/">reference</a>
+ * See <a href="https://sarif.info/">reference</a>
  */
 public final class SarifLogger extends AbstractAutomaticBean implements AuditListener {
 
