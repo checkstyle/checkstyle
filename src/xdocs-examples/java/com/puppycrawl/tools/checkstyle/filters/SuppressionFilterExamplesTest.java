@@ -21,9 +21,18 @@ package com.puppycrawl.tools.checkstyle.filters;
 
 import static com.puppycrawl.tools.checkstyle.checks.naming.MemberNameCheck.MSG_INVALID_PATTERN;
 
+import java.io.File;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Map;
+
 import org.junit.jupiter.api.Test;
 
 import com.puppycrawl.tools.checkstyle.AbstractExamplesModuleTestSupport;
+import com.puppycrawl.tools.checkstyle.Checker;
+import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
+import com.puppycrawl.tools.checkstyle.api.Violation;
+import com.puppycrawl.tools.checkstyle.bdd.InlineConfigParser;
 import com.puppycrawl.tools.checkstyle.checks.UniquePropertiesCheck;
 import com.puppycrawl.tools.checkstyle.checks.blocks.EmptyBlockCheck;
 import com.puppycrawl.tools.checkstyle.checks.coding.EqualsAvoidNullCheck;
@@ -31,6 +40,7 @@ import com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck;
 import com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck;
 import com.puppycrawl.tools.checkstyle.checks.naming.MemberNameCheck;
 import com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck;
+import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 
 public class SuppressionFilterExamplesTest extends AbstractExamplesModuleTestSupport {
 
@@ -74,6 +84,25 @@ public class SuppressionFilterExamplesTest extends AbstractExamplesModuleTestSup
         verifyFilterWithInlineConfigParser(getPath("Example2.java"),
                 expectedWithoutFilter,
                 expectedWithFilter);
+    }
+
+    @Test
+    public void testExample4() throws Exception {
+        final String inputFile = getPath("Example4.java");
+        final String suppressionsFile =
+                Path.of(getPath("suppressionexample2.xml")).toAbsolutePath().toString();
+        final DefaultConfiguration config =
+                InlineConfigParser.parseWithFilteredViolations(inputFile).createConfiguration();
+        final Checker checker = createChecker(config);
+        final String message = new Violation(0,
+                "com.puppycrawl.tools.checkstyle.filters.messages",
+                SuppressionFilter.MSG_KEY_UNUSED, CommonUtil.EMPTY_OBJECT_ARRAY, null,
+                SuppressionFilter.class, null).getViolation();
+
+        verify(checker, new File[] {new File(inputFile)}, Map.of(
+                inputFile, List.of("28:15: " + getCheckMessage(EmptyBlockCheck.class,
+                        EmptyBlockCheck.MSG_KEY_BLOCK_NO_STATEMENT)),
+                suppressionsFile, List.of("10: " + message)));
     }
 
     @Test
