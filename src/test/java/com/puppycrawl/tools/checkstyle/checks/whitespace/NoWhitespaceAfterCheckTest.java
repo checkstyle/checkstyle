@@ -143,7 +143,9 @@ public class NoWhitespaceAfterCheckTest extends AbstractModuleTestSupport {
     public void testTypecastWrapped() throws Exception {
         final String[] expected = {
             "16:22: " + getCheckMessage(MSG_KEY, ")"),
-            "18:22: " + getCheckMessage(MSG_KEY, ")"),
+            "19:22: " + getCheckMessage(MSG_KEY, ")"),
+            "24:22: " + getCheckMessage(MSG_KEY, ")"),
+            "29:22: " + getCheckMessage(MSG_KEY, ")"),
         };
         verifyWithInlineConfigParser(
                 getPath("InputNoWhitespaceAfterTestTypecastWrapped.java"), expected);
@@ -155,6 +157,8 @@ public class NoWhitespaceAfterCheckTest extends AbstractModuleTestSupport {
             "16:22: " + getCheckMessage(MSG_KEY, ")"),
             "19:22: " + getCheckMessage(MSG_KEY, ")"),
             "24:22: " + getCheckMessage(MSG_KEY, ")"),
+            "29:22: " + getCheckMessage(MSG_KEY, ")"),
+            "33:22: " + getCheckMessage(MSG_KEY, ")"),
         };
         verifyWithInlineConfigParser(
                 getPath("InputNoWhitespaceAfterTestTypecastNoLineBreaks.java"), expected);

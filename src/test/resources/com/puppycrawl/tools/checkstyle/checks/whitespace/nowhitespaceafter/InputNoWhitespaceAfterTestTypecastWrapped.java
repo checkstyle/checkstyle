@@ -14,11 +14,20 @@ public class InputNoWhitespaceAfterTestTypecastWrapped {
     void method() {
         // violation below '')' is followed by whitespace.'
         Runnable a = (Runnable & Serializable) () -> { };
+        Runnable b = (Runnable & Serializable)() -> { };
         // violation below '')' is followed by whitespace.'
-        Runnable b = (Runnable
+        Runnable c = (Runnable
                 & Serializable) () -> { };
-        Runnable c = (Runnable & Serializable)() -> { };
         Runnable d = (Runnable
                 & Serializable)() -> { };
+        // violation below '')' is followed by whitespace.'
+        Runnable e = (Runnable & Serializable
+                ) () -> { };
+        Runnable f = (Runnable & Serializable
+                )() -> { };
+        // violation below '')' is followed by whitespace.'
+        Runnable g = (Runnable & Serializable) /* 😀 */ () -> { };
+        Runnable h = (Runnable
+                & Serializable)/* 😀 */() -> { };
     }
 }

@@ -25,5 +25,13 @@ public class InputNoWhitespaceAfterTestTypecastNoLineBreaks {
                 & Serializable
                 )
                 () -> { };
+        // violation below '')' is followed by whitespace.'
+        Runnable f = (Runnable & Serializable
+                )
+                () -> { };
+        // violation below '')' is followed by whitespace.'
+        Runnable g = (Runnable & Serializable) /* 😀 */ () -> { };
+        Runnable h = (Runnable
+                & Serializable)/* 😀 */() -> { };
     }
 }
