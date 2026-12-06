@@ -86,10 +86,9 @@ public class MainTest {
     private static final String USAGE = denormalizeLineEnding(
             """
             Usage: checkstyle [-dEgGhjJtTV] [-b=<xpath>] [-c=<configurationFile>] \
-            [-f=<format>]
-                              [-o=<outputPath>] [-p=<propertiesFile>] \
-            [-s=<suppressionLineColumnNumber>]
-                              [-w=<tabWidth>] [-e=<exclude>]... [-x=<excludeRegex>]... \
+            [-p=<propertiesFile>]
+                              [-s=<suppressionLineColumnNumber>] [-w=<tabWidth>] [-e=<exclude>]...
+                              [-f=<format>]... [-o=<file>]... [-x=<excludeRegex>]... \
             <files or folders>...
             Checkstyle verifies that the specified source code files adhere to the\
              specified rules. By default,
@@ -118,7 +117,12 @@ public class MainTest {
             xml, sarif, plain for
                                           XMLLogger, SarifLogger, and \
             DefaultLogger respectively. Defaults to
-                                          plain.
+                                          plain. Can be given multiple times, each paired\
+             with the -o option at
+                                          the same position to write that format to that\
+             file. The number of -f
+                                          and -o options must be equal when both are\
+             given.
               -g, --generate-xpath-suppression
                                         Generates an output xpath suppression XML to use\
              to suppress all
@@ -156,7 +160,13 @@ public class MainTest {
              only be used on a single
                                           file and cannot be combined\
              with other options.
-              -o=<outputPath>           Sets the output file. Defaults to stdout.
+              -o=<file>                 Sets the output file. Defaults to stdout. Can be\
+             given multiple times,
+                                          each paired with the -f option at the same\
+             position to write that
+                                          format to that file. The number of -f and -o\
+             options must be equal
+                                          when both are given.
               -p=<propertiesFile>       Sets the property files to load.
               -s=<suppressionLineColumnNumber>
                                         Prints xpath suppressions at the file's line and\
@@ -430,7 +440,7 @@ public class MainTest {
             .isEqualTo("");
         assertWithMessage("Unexpected system error log")
             .that(systemErr.getCapturedData())
-            .isEqualTo("Invalid value for option '-f': expected one of [XML, SARIF, PLAIN]"
+            .isEqualTo("Invalid value for option '-f' (<format>): expected one of [XML, SARIF, PLAIN]"
                     + " (case-insensitive) but was 'xmlp'" + EOL + SHORT_USAGE);
     }
 
@@ -479,6 +489,107 @@ public class MainTest {
                 "<file name=\"" + expectedPath + "\">",
                 "</file>",
                 "</checkstyle>"));
+        assertWithMessage("Unexpected system error log")
+            .that(systemErr.getCapturedData())
+            .isEqualTo("");
+    }
+
+    /**
+     * Multiple {@code -f}/{@code -o} pairs write each format to its own file and nothing to stdout.
+     */
+    @Test
+    public void testMultipleOutputFormatsWriteSeparateFiles(@SysErr Capturable systemErr,
+            @SysOut Capturable systemOut)
+                    throws Exception {
+        final Path plainOutput =
+                Files.createTempFile(temporaryFolder.toPath(), "plain", ".output");
+        final Path xmlOutput =
+                Files.createTempFile(temporaryFolder.toPath(), "xml", ".output");
+        assertMainReturnCode(0, "-c", getPath("InputMainConfig-classname.xml"),
+                "-f", "plain", "-o", plainOutput.toString(),
+                "-f", "xml", "-o", xmlOutput.toString(),
+                getPath("InputMain.java"));
+        assertWithMessage("Unexpected output log")
+            .that(systemOut.getCapturedData())
+            .isEqualTo("");
+        assertWithMessage("Unexpected system error log")
+            .that(systemErr.getCapturedData())
+            .isEqualTo("");
+        final String xmlContent = Files.readString(xmlOutput);
+        assertWithMessage("XML output must be written to the second file")
+            .that(xmlContent)
+            .contains("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
+        assertWithMessage("XML output must contain the checkstyle root element")
+            .that(xmlContent)
+            .contains("<checkstyle");
+        final String plainContent = Files.readString(plainOutput);
+        assertWithMessage("Plain output must not be XML")
+            .that(plainContent)
+            .doesNotContain("<?xml");
+        assertWithMessage("Plain and XML outputs must differ")
+            .that(plainContent)
+            .isNotEqualTo(xmlContent);
+    }
+
+    /**
+     * Unequal numbers of {@code -f} and {@code -o} options are rejected with an error.
+     */
+    @Test
+    public void testMismatchedFormatAndOutputCounts(@SysErr Capturable systemErr,
+            @SysOut Capturable systemOut)
+                    throws Exception {
+        final Path output =
+                Files.createTempFile(temporaryFolder.toPath(), "out", ".output");
+        assertMainReturnCode(-1, "-c", getPath("InputMainConfig-classname.xml"),
+                "-f", "plain", "-f", "xml", "-o", output.toString(),
+                getPath("InputMain.java"));
+        assertWithMessage("Expected a count mismatch error")
+            .that(systemOut.getCapturedData())
+            .contains("The number of -f and -o options must be equal.");
+        assertWithMessage("Unexpected system error log")
+            .that(systemErr.getCapturedData())
+            .isEqualTo("");
+    }
+
+    /**
+     * A lone {@code -o} without {@code -f} writes the plain format to that file.
+     */
+    @Test
+    public void testOutputWithoutFormatWritesPlainToFile(@SysErr Capturable systemErr,
+            @SysOut Capturable systemOut)
+                    throws Exception {
+        final Path output =
+                Files.createTempFile(temporaryFolder.toPath(), "plain", ".output");
+        assertMainReturnCode(0, "-c", getPath("InputMainConfig-classname.xml"),
+                "-o", output.toString(),
+                getPath("InputMain.java"));
+        assertWithMessage("No format given, so nothing should go to stdout")
+            .that(systemOut.getCapturedData())
+            .isEqualTo("");
+        assertWithMessage("Unexpected system error log")
+            .that(systemErr.getCapturedData())
+            .isEqualTo("");
+        final String content = Files.readString(output);
+        assertWithMessage("Plain output must not be XML")
+            .that(content)
+            .doesNotContain("<?xml");
+        assertWithMessage("Plain output should contain the audit result")
+            .that(content)
+            .contains("Starting audit");
+    }
+
+    /**
+     * A lone {@code -f} without {@code -o} writes that format to stdout.
+     */
+    @Test
+    public void testFormatWithoutOutputWritesToStdout(@SysErr Capturable systemErr,
+            @SysOut Capturable systemOut) {
+        assertMainReturnCode(0, "-c", getPath("InputMainConfig-classname.xml"),
+                "-f", "xml",
+                getPath("InputMain.java"));
+        assertWithMessage("XML output must go to stdout when no -o is given")
+            .that(systemOut.getCapturedData())
+            .contains("<?xml version=\"1.0\" encoding=\"UTF-8\"?>");
         assertWithMessage("Unexpected system error log")
             .that(systemErr.getCapturedData())
             .isEqualTo("");
