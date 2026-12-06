@@ -619,6 +619,10 @@
           <Method name="isSingleLineIf"/>
         </Or>
       </And>
+      <!--
+        In Java grammar and Checkstyle AST, a METHOD_DEF always has IDENT, PARAMETERS, and
+        MODIFIERS children, so findFirstToken for these tokens is never null.
+      -->
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.AbstractSuperCheck"/>
         <Or>
@@ -662,6 +666,10 @@
           <Method name="visitToken"/>
         </Or>
       </And>
+      <!--
+        In Checkstyle AST, a METHOD_CALL always has an ELIST child, and a VARIABLE_DEF always has a
+        TYPE child, so findFirstToken for these tokens is never null.
+      -->
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.EqualsAvoidNullCheck"/>
         <Or>
@@ -677,6 +685,11 @@
           <Method name="isObjectParam"/>
         </Or>
       </And>
+      <!--
+        In Java grammar and Checkstyle AST, RECORD_DEF always has RECORD_COMPONENTS, COMPACT_CTOR_DEF
+        always has SLIST, PARAMETER_DEF/VARIABLE_DEF always have IDENT and TYPE, and LITERAL_CATCH
+        always has PARAMETER_DEF, so findFirstToken for these tokens is never null.
+      -->
       <And>
         <Class
           name=
@@ -693,6 +706,10 @@
           <Method name="visitToken"/>
         </Or>
       </And>
+      <!--
+        In Java grammar and Checkstyle AST, a VARIABLE_DEF always has TYPE, IDENT, and MODIFIERS
+        children, and ASSIGN always has an expression child, so findFirstToken is never null.
+      -->
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.ExplicitInitializationCheck"/>
         <Or>
@@ -701,6 +718,10 @@
           <Method name="visitToken"/>
         </Or>
       </And>
+      <!--
+        In Java grammar and Checkstyle AST, a PARAMETER_DEF in a catch clause always has a TYPE
+        child, and VARIABLE_DEF/PARAMETER_DEF always have IDENT and MODIFIERS children.
+      -->
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.FinalLocalVariableCheck"/>
         <Or>
@@ -708,6 +729,10 @@
           <Method name="visitToken"/>
         </Or>
       </And>
+      <!--
+        In Java grammar and Checkstyle AST, a PATTERN_VARIABLE_DEF always has IDENT and MODIFIERS
+        children, and switch/if/instanceof pattern nodes always have their expected structural children.
+      -->
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.FinalPatternVariableCheck"/>
         <Or>
@@ -715,6 +740,10 @@
           <Method name="shouldBeFinal"/>
         </Or>
       </And>
+      <!--
+        In Java grammar and Checkstyle AST, METHOD_DEF, PARAMETER_DEF, and VARIABLE_DEF always have
+        MODIFIERS, TYPE, IDENT, and PARAMETERS children, so findFirstToken is never null.
+      -->
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.HiddenFieldCheck"/>
         <Or>
@@ -751,6 +780,10 @@
           <Method name="isVerifiable"/>
         </Or>
       </And>
+      <!--
+        In Java grammar and Checkstyle AST, VARIABLE_DEF always has MODIFIERS and METHOD_DEF always
+        has IDENT and PARAMETERS children, so findFirstToken is never null.
+      -->
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
         <Or>
@@ -764,6 +797,10 @@
           <Method name="visitToken"/>
         </Or>
       </And>
+      <!--
+        In Java grammar and Checkstyle AST, FOR_INIT, FOR_ITERATOR, and FOR_EACH_CLAUSE always have
+        their expected structural children (VARIABLE_DEF/IDENT), so findFirstToken is never null.
+      -->
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.ModifiedControlVariableCheck"/>
         <Or>
