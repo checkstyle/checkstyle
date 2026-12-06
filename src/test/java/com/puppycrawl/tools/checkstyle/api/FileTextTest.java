@@ -103,7 +103,7 @@ public class FileTextTest extends AbstractPathTestSupport {
                 .that(TestUtil.getInternalState(copy, "lineBreaks", int[].class))
                 .isNotNull();
         final LineColumn actual = copy.lineColumn(100);
-        assertWithMessage("Invalid line column")
+        assertWithMessage("Invalid linecolumn")
                 .that(actual)
                 .isEqualTo(lineColumn);
     }

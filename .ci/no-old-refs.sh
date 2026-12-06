@@ -27,8 +27,7 @@ grep -IPonr "(after|[Tt]il[l]?) (<a href=\")?$GITHUB_HOST/[\w.-]+/[\w.-]+/issues
 grep -IPonr "[Tt]il[l]? #\d{1,5}" . \
   | sed -e 's/:[a-zA-Z].*#/:checkstyle\/checkstyle\/issues\//' >> $MENTIONED_ISSUES_GREP_OUTPUT
 
-while IFS= read -r MENTIONED_ISSUES_GREP_OUTPUT_LINE \
-      || [ -n "$MENTIONED_ISSUES_GREP_OUTPUT_LINE" ]; do
+for MENTIONED_ISSUES_GREP_OUTPUT_LINE in $(cat $MENTIONED_ISSUES_GREP_OUTPUT); do
   ISSUE=${MENTIONED_ISSUES_GREP_OUTPUT_LINE#*[0-9]:}
 
   FILE_PATH=${MENTIONED_ISSUES_GREP_OUTPUT_LINE%:[0-9]*}
@@ -45,14 +44,14 @@ while IFS= read -r MENTIONED_ISSUES_GREP_OUTPUT_LINE \
   if [ "$STATE" = "closed" ]; then
     echo "$LINK" >> $CLOSED_ISSUES
   fi
-  if [ -f "$LINKED_ISSUES" ]; then
-    while IFS= read -r LINKED_ISSUE || [ -n "$LINKED_ISSUE" ]; do
+  if [ -n "$LINKED_ISSUES" ]; then
+    for LINKED_ISSUE in $(cat "$LINKED_ISSUES"); do
       if [ "$LINKED_ISSUE" = "$GITHUB_HOST/$ISSUE" ]; then
         echo "$LINK" >> $LINKED_ISSUES_MENTIONED
       fi
-    done < "$LINKED_ISSUES"
+    done
   fi
-done < "$MENTIONED_ISSUES_GREP_OUTPUT"
+done
 
 EXIT_CODE=0
 

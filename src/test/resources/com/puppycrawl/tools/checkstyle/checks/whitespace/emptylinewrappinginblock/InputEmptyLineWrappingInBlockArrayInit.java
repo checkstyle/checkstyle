@@ -23,11 +23,9 @@ public class InputEmptyLineWrappingInBlockArrayInit {
         String[] value();
     }
 
-    // violation 2 lines below ''{' must have exactly one empty line after.'
-    // violation 4 lines below ''}' must have exactly one empty line before'
-    @WithArray({
+    @WithArray({ // violation ''{' must have exactly one empty line after.'
         "a",
         "b"
-    })
+    }) // violation ''}' must have exactly one empty line before'
     void multilineAnnotation() { }
 }

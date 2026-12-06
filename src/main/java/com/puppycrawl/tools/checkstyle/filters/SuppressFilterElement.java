@@ -22,7 +22,7 @@ package com.puppycrawl.tools.checkstyle.filters;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
-import org.jspecify.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
 import com.puppycrawl.tools.checkstyle.api.Filter;
@@ -255,7 +255,8 @@ public class SuppressFilterElement implements Filter {
      * @param pattern pattern object
      * @return value of pattern or null
      */
-    private static @Nullable String getPatternSafely(Pattern pattern) {
+    @Nullable
+    private static String getPatternSafely(Pattern pattern) {
         String result = null;
         if (pattern != null) {
             result = pattern.pattern();

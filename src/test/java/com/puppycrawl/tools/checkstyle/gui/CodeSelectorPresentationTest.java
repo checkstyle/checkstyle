@@ -102,13 +102,8 @@ public class CodeSelectorPresentationTest extends AbstractPathTestSupport {
                 .isEqualTo(131);
     }
 
-    /**
-     * Checks that an AST node without source text produces a zero-length GUI selection.
-     * The test asserts the selection offsets directly because the {@code verify} methods
-     * only compare audit events.
-     */
     @Test
-    public void testDetailAstNoSelection() {
+    public void testDetailASTNoSelection() {
         final DetailAST leaf = tree.getFirstChild();
         final CodeSelectorPresentation selector = new CodeSelectorPresentation(leaf,
                 linesToPosition);

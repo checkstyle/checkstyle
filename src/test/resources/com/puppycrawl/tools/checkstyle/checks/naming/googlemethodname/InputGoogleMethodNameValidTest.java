@@ -4,9 +4,6 @@ GoogleMethodName
 */
 package com.puppycrawl.tools.checkstyle.checks.naming.googlemethodname;
 
-import java.util.stream.Stream;
-
-import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestFactory;
 import org.junit.jupiter.api.TestTemplate;
@@ -59,8 +56,7 @@ public class InputGoogleMethodNameValidTest {
     }
 
     @TestFactory
-    Stream<DynamicTest> testingTest_factory() {
-        return Stream.empty();
+    void testingTest_factory() {
     }
 
     @Test

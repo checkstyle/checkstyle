@@ -72,7 +72,10 @@ import com.puppycrawl.tools.checkstyle.utils.ScopeUtil;
  * </p>
  *
  * @since 8.16
- * @noinspection PackageVisibleInnerClass
+ * @noinspection EmptyClass, ConfusingMainMethod, NewClassNamingConvention, PackageVisibleInnerClass
+ * @noinspectionreason EmptyClass - until IDEA-394242
+ * @noinspectionreason ConfusingMainMethod - until IDEA-394246
+ * @noinspectionreason NewClassNamingConvention - until IDEA-394247
  * @noinspectionreason PackageVisibleInnerClass - until IDEA-394411
  */
 @StatelessCheck

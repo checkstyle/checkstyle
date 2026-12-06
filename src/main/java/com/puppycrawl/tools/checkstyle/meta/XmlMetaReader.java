@@ -161,7 +161,9 @@ public final class XmlMetaReader {
         final List<String> messageKeys =
                 getListContentByAttribute(mod,
                         "message-keys", "message-key", "key");
-        moduleDetails.addToViolationMessages(messageKeys);
+        if (messageKeys != null) {
+            moduleDetails.addToViolationMessages(messageKeys);
+        }
     }
 
     /**

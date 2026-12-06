@@ -29,7 +29,7 @@ import java.util.Queue;
 import java.util.Set;
 import java.util.stream.Stream;
 
-import org.jspecify.annotations.Nullable;
+import javax.annotation.Nullable;
 
 import com.puppycrawl.tools.checkstyle.FileStatefulCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
@@ -603,7 +603,8 @@ public class RequireThisCheck extends AbstractCheck {
      * @param ast IDENT ast to check.
      * @return the class frame where violation is found or null otherwise.
      */
-    private @Nullable AbstractFrame getClassFrameWhereViolationIsFound(DetailAST ast) {
+    @Nullable
+    private AbstractFrame getClassFrameWhereViolationIsFound(DetailAST ast) {
         AbstractFrame frameWhereViolationIsFound = null;
         final AbstractFrame variableDeclarationFrame = findFrame(ast, LookMode.NO_LOOK_FOR_METHOD);
         final FrameType variableDeclarationFrameType = variableDeclarationFrame.getType();

@@ -9,8 +9,8 @@ package /** invalid */ com.puppycrawl.tools // violation 'Javadoc .* placed in t
 
 /** invalid */ // violation 'Javadoc .* placed in the wrong location.'
 import java.lang.String;
-// violation below 'Javadoc .* placed in the wrong location.'
-/** invalid */
+
+/** invalid */ // violation 'Javadoc .* placed in the wrong location.'
 /** valid */
 class InputInvalidJavadocPosition {
     /** invalid */ // violation 'Javadoc .* placed in the wrong location.'
@@ -50,9 +50,8 @@ class InputInvalidJavadocPosition2 {
     void method24() { /** invalid */ } // violation 'Javadoc .* placed in the wrong location.'
     void method25() { /** invalid */ int variable; } // violation '.* placed in the wrong location.'
 }
-// violation 2 lines below 'Javadoc .* placed in the wrong location.'
 @Deprecated
-/** invalid */
+/** invalid */ // violation 'Javadoc .* placed in the wrong location.'
 class InputInvalidJavadocPosition3 {}
 /** valid */
 @Deprecated

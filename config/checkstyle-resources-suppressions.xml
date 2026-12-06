@@ -117,10 +117,6 @@
   <suppress checks="OuterTypeFilename"
     files="src/it/resources/.*/InputFileName3\.java"/>
 
-  <!-- The filename contains a space to test URI encoding in SARIF reports. -->
-  <suppress checks="OuterTypeFilename"
-    files="/sariflogger/InputSarifLogger Space\.java$"/>
-
   <!-- intentional problem for testing -->
   <suppress id="noTrailingWhitespace"
     files="rule462horizontalwhitespace/InputWhitespaceTrailingWhitespace\.java"/>
@@ -290,7 +286,7 @@
     files="/InputCheckerTabCharacterCustomWidth\.java"/>
   <suppress checks="FileTabCharacter"
     files="src/test/resources/com/puppycrawl/tools/checkstyle/checks/coding/textblockgooglestyleformatting/InputTextBlockGoogleStyleFormattingWithTabs\.java"/>
-  <!-- intentional tabs for testing SummaryJavadocCheck with tab-formatted Javadoc -->
+  <!-- intentional tabs for testing SummaryJavadocCheck with tab-formatted javadoc -->
   <suppress checks="FileTabCharacter"
     files="/InputSummaryJavadocForbiddenFragmentsTabFormatted\.java"/>
   <!-- intentional tabs, the check expands them to the configured tab width -->
@@ -311,4 +307,29 @@
   <suppress checks="FileLength"
     files="/test/resources/com/puppycrawl/tools/checkstyle/checks/avoidescapedunicodecharacters/InputAvoidEscapedUnicodeCharactersAllEscapedUnicodeCharacters\.java"/>
 
+  <!-- Until https://github.com/checkstyle/checkstyle/issues/11163 -->
+  <suppress checks="FileLength"
+    files="/test/resources/com/puppycrawl/tools/checkstyle/checks/javadoc/javadoctype/InputJavadocTypeNoJavadoc\.java"/>
+  <suppress checks="FileLength"
+    files="/test/resources/com/puppycrawl/tools/checkstyle/checks/javadoc/javadoctype/InputJavadocTypeNoJavadoc_1\.java"/>
+  <suppress checks="FileLength"
+    files="/test/resources/com/puppycrawl/tools/checkstyle/checks/javadoc/javadoctype/InputJavadocTypePublicOnly\.java"/>
+  <suppress checks="FileLength"
+    files="/test/resources/com/puppycrawl/tools/checkstyle/checks/javadoc/javadoctype/InputJavadocTypeNoJavadoc_2\.java"/>
+  <suppress checks="FileLength"
+    files="/test/resources/com/puppycrawl/tools/checkstyle/checks/javadoc/javadoctype/InputJavadocTypeJavadoc_1\.java"/>
+  <suppress checks="FileLength"
+    files="/test/resources/com/puppycrawl/tools/checkstyle/checks/javadoc/javadoctype/InputJavadocTypeJavadoc_2\.java"/>
+  <suppress checks="FileLength"
+    files="/test/resources/com/puppycrawl/tools/checkstyle/checks/javadoc/javadoctype/InputJavadocTypeJavadoc\.java"/>
+  <suppress checks="FileLength"
+    files="/test/resources/com/puppycrawl/tools/checkstyle/checks/javadoc/javadoctype/InputJavadocTypeJavadoc_3\.java"/>
+  <suppress checks="FileLength"
+    files="/test/resources/com/puppycrawl/tools/checkstyle/checks/regexp/regexp/InputRegexpCheckStopEarly\.java"/>
+  <suppress checks="FileLength"
+    files="/test/resources/com/puppycrawl/tools/checkstyle/xpath/xpathmapper/InputXpathMapperStringConcat\.java"/>
+  <suppress checks="OuterTypeFilename"
+    files=".*/sariflogger/InputSarifLogger Space\.java"/>
+  <suppress id="resourceFileName"
+    files=".*/sariflogger/InputSarifLogger Space\.java"/>
 </suppressions>

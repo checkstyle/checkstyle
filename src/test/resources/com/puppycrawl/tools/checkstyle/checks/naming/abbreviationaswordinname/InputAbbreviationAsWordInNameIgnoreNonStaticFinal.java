@@ -70,30 +70,30 @@ public class InputAbbreviationAsWordInNameIgnoreNonStaticFinal {
     abstract static class NonAAAAbstractClassName2 {
         // violation below 'Abbreviation in name 'serialNUMBER''
         public int serialNUMBER = 6;
-        public final int serial1NUMBER = 6;
-        private static int serial2NUMBER = 6;
-        // violation below 'Abbreviation in name 'serial3NUMBER''
-        private static final int serial3NUMBER = 6;
+        public final int s1erialNUMBER = 6;
+        private static int s2erialNUMBER = 6;
+        // violation below 'Abbreviation in name 's3erialNUMBER''
+        private static final int s3erialNUMBER = 6;
     }
 
     interface Interface1 {
-        // violation below 'Abbreviation in name 'PARAMETER''
-        String PARAMETER = "value";
+        // violation below 'Abbreviation in name 'VALUELONG''
+        String VALUELONG = "value";
     }
 
     interface Interface2 {
-        // violation below 'Abbreviation in name 'PARAMETER''
-        static String PARAMETER = "value";
+        // violation below 'Abbreviation in name 'VALUELONG''
+        static String VALUELONG = "value";
     }
 
     interface Interface3 {
-        // violation below 'Abbreviation in name 'PARAMETER''
-        final String PARAMETER = "value";
+        // violation below 'Abbreviation in name 'VALUELONG''
+        final String VALUELONG = "value";
     }
 
     interface Interface4 {
-        // violation below 'Abbreviation in name 'PARAMETER''
-        final static String PARAMETER = "value";
+        // violation below 'Abbreviation in name 'VALUELONG''
+        final static String VALUELONG = "value";
     }
 
     class FIleNameFormatException extends Exception {

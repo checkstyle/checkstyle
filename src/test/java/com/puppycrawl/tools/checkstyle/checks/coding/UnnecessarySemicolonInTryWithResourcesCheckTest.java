@@ -42,9 +42,10 @@ public class UnnecessarySemicolonInTryWithResourcesCheckTest extends AbstractMod
             "15:43: " + getCheckMessage(MSG_SEMI),
         };
         verifyWithInlineConfigParser(
-            getNonCompilablePath("compact/"
-                + "InputUnnecessarySemicolonInTryWithResourcesCompactSourceFileDefault.java"),
-            expected);
+                getNonCompilablePath("compact/"
+                    + "InputUnnecessarySemicolonInTryWithResourcesCompactSourceFile"
+                    + "Default.java"),
+                expected);
     }
 
     @Test
@@ -55,9 +56,10 @@ public class UnnecessarySemicolonInTryWithResourcesCheckTest extends AbstractMod
             "19:42: " + getCheckMessage(MSG_SEMI),
         };
         verifyWithInlineConfigParser(
-            getNonCompilablePath("compact/"
-                + "InputUnnecessarySemicolonInTryWithResourcesCompactSourceFileProperties.java"),
-            expected);
+                getNonCompilablePath("compact/"
+                    + "InputUnnecessarySemicolonInTryWithResourcesCompactSourceFile"
+                    + "Properties.java"),
+                expected);
     }
 
     @Test

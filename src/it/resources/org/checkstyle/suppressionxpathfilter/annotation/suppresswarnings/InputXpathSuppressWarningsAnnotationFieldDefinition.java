@@ -11,7 +11,6 @@ tokens = (default)CLASS_DEF, INTERFACE_DEF, ENUM_DEF, ANNOTATION_DEF, \
 package org.checkstyle.suppressionxpathfilter.annotation.suppresswarnings;
 
 public @interface InputXpathSuppressWarningsAnnotationFieldDefinition {
-        // violation below 'The warning '' cannot be suppressed at this location'
-        @SuppressWarnings("")
+        @SuppressWarnings("") // violation 'The warning '' cannot be suppressed at this location'
         String foo() default "bar";
 }
