@@ -75,6 +75,8 @@ import com.puppycrawl.tools.checkstyle.api.FileText;
 import com.puppycrawl.tools.checkstyle.api.Filter;
 import com.puppycrawl.tools.checkstyle.api.FilterSet;
 import com.puppycrawl.tools.checkstyle.api.MessageDispatcher;
+import com.puppycrawl.tools.checkstyle.api.ReportingFilter;
+import com.puppycrawl.tools.checkstyle.api.SeverityLevel;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.api.Violation;
 import com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck;
@@ -312,6 +314,27 @@ public class CheckerTest extends AbstractModuleTestSupport {
         assertWithMessage("Checker.fireErrors() doesn't call filter")
                 .that(filter.wasCalled())
                 .isTrue();
+    }
+
+    @Test
+    public void testReportingFilterReportsWhenProcessingFinishes() throws Exception {
+        final Checker checker = new Checker();
+        final DebugAuditAdapter auditAdapter = new DebugAuditAdapter();
+        checker.addListener(auditAdapter);
+        checker.addFilter(new DebugFilter());
+        checker.addFilter(new TestReportingFilter());
+
+        final int errorCount = checker.process(List.of());
+
+        assertWithMessage("Violations of a reporting filter should be counted")
+                .that(errorCount)
+                .isEqualTo(1);
+        assertWithMessage("The file of a reporting filter should be started")
+                .that(auditAdapter.getNumFilesStarted())
+                .isEqualTo(1);
+        assertWithMessage("The file of a reporting filter should be finished")
+                .that(auditAdapter.getNumFilesFinished())
+                .isEqualTo(1);
     }
 
     @Test
@@ -2079,6 +2102,26 @@ public class CheckerTest extends AbstractModuleTestSupport {
 
         public MessageDispatcher getInternalMessageDispatcher() {
             return getMessageDispatcher();
+        }
+
+    }
+
+    /** A filter that reports one violation of its own when processing finishes. */
+    private static final class TestReportingFilter implements Filter, ReportingFilter {
+
+        @Override
+        public boolean accept(AuditEvent event) {
+            return true;
+        }
+
+        @Override
+        public void finishProcessing(MessageDispatcher dispatcher) {
+            final SortedSet<Violation> violations = new TreeSet<>();
+            violations.add(new Violation(1, "a Bundle", "message.key", null,
+                    SeverityLevel.ERROR, null, getClass(), null));
+            dispatcher.fireFileStarted("suppressions.xml");
+            dispatcher.fireErrors("suppressions.xml", violations);
+            dispatcher.fireFileFinished("suppressions.xml");
         }
 
     }

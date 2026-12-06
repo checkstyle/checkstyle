@@ -247,6 +247,17 @@ files="com[\\/]mycompany[\\/]app[\\/].*IT.java"/&gt;
           </li>
         </ul>
       </subsection>
+      <subsection name="Violation Messages" id="SuppressionFilter_Violation_Messages">
+        <macro name="violation-messages">
+          <param name="checkName" value="SuppressionFilter"/>
+        </macro>
+        <p>
+          All messages can be customized if the default message doesn't suit you.
+          Please <a href="../../config.html#Custom_messages">see the documentation</a>
+          to learn how to.
+        </p>
+      </subsection>
+
       <subsection name="Fully Qualified Name" id="SuppressionFilter_Fully_Qualified_Name">
         <p> com.puppycrawl.tools.checkstyle.filters.SuppressionFilter </p>
         <p>
