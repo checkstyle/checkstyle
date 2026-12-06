@@ -1737,6 +1737,24 @@ public class IndentationCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testArrayInitializerColumns() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
+        checkConfig.addProperty("tabWidth", "8");
+        checkConfig.addProperty("forceStrictCondition", "true");
+        final String[] expected = {
+            "24:36: " + getCheckMessage(MSG_CHILD_ERROR_MULTI,
+                    "annotation array initialization", 35, "8, 36, 38"),
+            "37:28: " + getCheckMessage(MSG_CHILD_ERROR_MULTI,
+                    "array initialization", 27, "8, 30, 32"),
+            "49:39: " + getCheckMessage(MSG_CHILD_ERROR,
+                    "annotation array initialization", 38, 8),
+            "56:13: " + getCheckMessage(MSG_CHILD_ERROR,
+                    "array initialization", 12, 8),
+        };
+        verifyWarns(checkConfig, getPath("InputIndentationArrayInitColumns.java"), expected);
+    }
+
+    @Test
     public void testArrayInitWithEmoji() throws Exception {
         final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
 
