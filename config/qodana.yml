@@ -46,6 +46,8 @@ exclude:
       - .ci/error-prone-check.groovy
 
       - .mvn/
+      - mvnw
+      - mvnw.cmd
 
       - src/main/java/com/puppycrawl/tools/checkstyle/site/
       - src/xdocs-examples/resources/
