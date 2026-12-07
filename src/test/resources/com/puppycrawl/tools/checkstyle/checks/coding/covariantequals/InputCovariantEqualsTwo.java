@@ -45,5 +45,9 @@ public class InputCovariantEqualsTwo {
     int equals(Integer integer) { // violation 'covariant equals'
         return 0;
     }
+
+    boolean equals() { // ok, no parameters
+        return false;
+    }
   }
 }
