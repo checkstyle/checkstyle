@@ -129,7 +129,7 @@ public final class XpathFileGeneratorAuditListener
 
     @Override
     public void addException(AuditEvent event, Throwable throwable) {
-        throw new UnsupportedOperationException("Operation is not supported");
+        // Exceptions do not produce suppressions, so there is nothing to generate.
     }
 
     /**
