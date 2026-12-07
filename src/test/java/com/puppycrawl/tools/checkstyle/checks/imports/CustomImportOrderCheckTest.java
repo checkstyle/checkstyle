@@ -53,6 +53,10 @@ public class CustomImportOrderCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/checks/imports/customimportorder";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final CustomImportOrderCheck checkObj = new CustomImportOrderCheck();

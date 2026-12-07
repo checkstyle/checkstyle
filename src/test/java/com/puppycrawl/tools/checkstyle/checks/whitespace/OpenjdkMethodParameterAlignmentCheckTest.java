@@ -35,6 +35,10 @@ public class OpenjdkMethodParameterAlignmentCheckTest extends AbstractModuleTest
         return "com/puppycrawl/tools/checkstyle/checks/whitespace/openjdkmethodparameteralignment";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final OpenjdkMethodParameterAlignmentCheck checkObj =
