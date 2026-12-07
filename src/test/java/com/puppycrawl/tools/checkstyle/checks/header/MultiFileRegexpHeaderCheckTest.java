@@ -30,7 +30,6 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Files;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -65,15 +64,32 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testSetHeaderUriNotSupport() {
-        final MultiFileRegexpHeaderCheck instance = new MultiFileRegexpHeaderCheck();
-        final IllegalArgumentException exc =
-                getExpectedThrowable(IllegalArgumentException.class,
-                        () -> instance.setHeaderFiles(String.valueOf(URI.create("file://test"))));
+        final CheckstyleException exc =
+                getExpectedThrowable(CheckstyleException.class,
+                        () -> {
+                            verifyWithInlineConfigParser(
+                                    getPath("InputMultiFileRegexpHeaderUriNotSupported.java"),
+                                    EMPTY_STRING_ARRAY);
+                        });
         assertWithMessage("Invalid exception message")
                 .that(exc.getMessage())
+                .isEqualTo("cannot initialize module"
+                        + " com.puppycrawl.tools.checkstyle.checks.header"
+                        + ".MultiFileRegexpHeaderCheck");
+        assertWithMessage("Invalid cause exception message")
+                .that(exc)
+                .hasCauseThat()
+                .hasCauseThat()
+                .hasCauseThat()
+                .hasMessageThat()
                 .isEqualTo("unable to load header file file://test");
     }
 
+    /**
+     * Checks that omitting {@code headerFiles} leaves external resource locations empty.
+     * Cannot use {@code verify} because {@code verify} does not assert
+     * {@code getExternalResourceLocations()}.
+     */
     @Test
     public void testSetHeaderFilesNull() throws CheckstyleException {
         final DefaultConfiguration checkConfig =
@@ -90,6 +106,11 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
             .isEmpty();
     }
 
+    /**
+     * Checks that blank {@code headerFiles} leaves external resource locations empty.
+     * Cannot use {@code verify} because {@code verify} does not assert
+     * {@code getExternalResourceLocations()}.
+     */
     @Test
     public void testSetHeaderFilesIsBlank() throws CheckstyleException {
         final DefaultConfiguration checkConfig =
@@ -148,17 +169,26 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
-    public void testEmptyHeaderFile() throws IOException {
-        final File emptyFile = new File(temporaryFolder, "empty.header");
-        Files.write(emptyFile.toPath(), new ArrayList<>());
-        final URI fileUri = emptyFile.toURI();
-
-        final IllegalArgumentException exc =
-                getExpectedThrowable(IllegalArgumentException.class,
-                        () -> MultiFileRegexpHeaderCheck.getLines("empty.header", fileUri));
-        assertWithMessage("Unexpected exception message")
+    public void testEmptyHeaderFile() {
+        final CheckstyleException exc =
+                getExpectedThrowable(CheckstyleException.class,
+                        () -> {
+                            verifyWithInlineConfigParser(
+                                    getPath("InputMultiFileRegexpHeaderEmptyHeaderFile.java"),
+                                    EMPTY_STRING_ARRAY);
+                        });
+        assertWithMessage("Invalid exception message")
                 .that(exc.getMessage())
-                .contains("Header file is empty: empty.header");
+                .isEqualTo("cannot initialize module"
+                        + " com.puppycrawl.tools.checkstyle.checks.header"
+                        + ".MultiFileRegexpHeaderCheck");
+        assertWithMessage("Unexpected exception message")
+                .that(exc)
+                .hasCauseThat()
+                .hasCauseThat()
+                .hasCauseThat()
+                .hasMessageThat()
+                .contains("Header file is empty: ");
     }
 
     @Test
@@ -288,6 +318,11 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
         verify(checkConfig, headerFile.getPath(), EMPTY_STRING_ARRAY);
     }
 
+    /**
+     * Checks that {@code getExternalResourceLocations} is empty when no header files are set.
+     * Cannot use {@code verify} because {@code verify} does not assert
+     * {@code getExternalResourceLocations()}.
+     */
     @Test
     public void testGetExternalResourceLocationsWithNoPropertySet() throws Exception {
         final DefaultConfiguration configNoHeaderFiles =
@@ -302,6 +337,11 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
             .isEmpty();
     }
 
+    /**
+     * Checks that {@code getExternalResourceLocations} returns URIs for all configured header
+     * files. Cannot use {@code verify} because {@code verify} does not assert
+     * {@code getExternalResourceLocations()}.
+     */
     @Test
     public void testGetExternalResourceLocationsFromMultipleFilesSet() throws Exception {
         final DefaultConfiguration configWithHeaderFiles =
@@ -407,31 +447,49 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
-    public void testInvalidRegex() throws Exception {
-        final File corruptedHeaderFile = new File(temporaryFolder, "corrupted.header");
-        Files.write(corruptedHeaderFile.toPath(), List.of("Invalid regex [a-z"));
-
-        final MultiFileRegexpHeaderCheck check = new MultiFileRegexpHeaderCheck();
-
-        final IllegalArgumentException exc =
-                getExpectedThrowable(IllegalArgumentException.class,
-                        () -> check.setHeaderFiles(corruptedHeaderFile.getPath()));
+    public void testInvalidRegex() {
+        final CheckstyleException exc =
+                getExpectedThrowable(CheckstyleException.class,
+                        () -> {
+                            verifyWithInlineConfigParser(
+                                    getPath("InputMultiFileRegexpHeaderInvalidRegex.java"),
+                                    EMPTY_STRING_ARRAY);
+                        });
         assertWithMessage("Invalid exception message")
                 .that(exc.getMessage())
+                .isEqualTo("cannot initialize module"
+                        + " com.puppycrawl.tools.checkstyle.checks.header"
+                        + ".MultiFileRegexpHeaderCheck");
+        assertWithMessage("Invalid exception message")
+                .that(exc)
+                .hasCauseThat()
+                .hasCauseThat()
+                .hasCauseThat()
+                .hasMessageThat()
                 .isEqualTo("Invalid regex pattern: Invalid regex [a-z");
     }
 
     @Test
     public void testInvalidFileName() {
-        final MultiFileRegexpHeaderCheck check = new MultiFileRegexpHeaderCheck();
-        final String headerFile = "UnExisted file";
-        final IllegalArgumentException thrown =
-                getExpectedThrowable(IllegalArgumentException.class, () -> {
-                    check.setHeaderFiles(headerFile);
-                });
+        final CheckstyleException exc =
+                getExpectedThrowable(CheckstyleException.class,
+                        () -> {
+                            verifyWithInlineConfigParser(
+                                    getPath("InputMultiFileRegexpHeaderInvalidFileName.java"),
+                                    EMPTY_STRING_ARRAY);
+                        });
+        assertWithMessage("Invalid exception message")
+                .that(exc.getMessage())
+                .isEqualTo("cannot initialize module"
+                        + " com.puppycrawl.tools.checkstyle.checks.header"
+                        + ".MultiFileRegexpHeaderCheck");
         assertWithMessage("Exception message did not match for invalid file name.")
-                .that(thrown.getMessage())
-                .isEqualTo("Error reading or corrupted header file: " + headerFile);
+                .that(exc)
+                .hasCauseThat()
+                .hasCauseThat()
+                .hasCauseThat()
+                .hasMessageThat()
+                .isEqualTo("Error reading or corrupted header file: UnExisted file");
     }
 
     @Test
@@ -596,6 +654,11 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
         verify(checkConfig, testFile.getPath(), EMPTY_STRING_ARRAY);
     }
 
+    /**
+     * Checks that {@code setHeaderFiles((String) null)} throws {@link IllegalArgumentException}.
+     * Cannot use {@code verify} because {@code Configuration} property conversion cannot pass a
+     * {@code null} element inside a {@code String...} property.
+     */
     @Test
     public void testSetHeaderFilesWithNullPathThrowsException() {
         final MultiFileRegexpHeaderCheck check = new MultiFileRegexpHeaderCheck();
@@ -608,6 +671,12 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
                 .that(thrown.getMessage()).isEqualTo("Header file is not set");
     }
 
+    /**
+     * Checks that {@code setHeaderFiles((String[]) null)} leaves external resource locations
+     * empty. Cannot use {@code verify} because {@code Configuration} cannot pass a {@code null}
+     * {@code String[]} array to a {@code String...} property, and {@code verify} does not assert
+     * {@code getExternalResourceLocations()}.
+     */
     @Test
     public void testSetHeaderFilesWithNullVarargsArray() {
         final MultiFileRegexpHeaderCheck check = new MultiFileRegexpHeaderCheck();
@@ -622,6 +691,11 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
             .isEmpty();
     }
 
+    /**
+     * Checks that subsequent {@code setHeaderFiles} calls replace previous locations.
+     * Cannot use {@code verify} because {@code verify} configures {@code headerFiles} once per
+     * {@code Checker} run and does not assert {@code getExternalResourceLocations()}.
+     */
     @Test
     public void testSetHeaderFilesClearsPreviousConfiguration() throws IOException {
         final MultiFileRegexpHeaderCheck check = new MultiFileRegexpHeaderCheck();
@@ -647,6 +721,11 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
                 .containsExactly(uriB.toASCIIString());
     }
 
+    /**
+     * Checks that {@code getExternalResourceLocations} includes the loaded header file URI.
+     * Cannot use {@code verify} because {@code verify} does not assert
+     * {@code getExternalResourceLocations()}.
+     */
     @Test
     public void testHeaderFileMetadataMethods() throws Exception {
         final File headerFile = new File(temporaryFolder, "header.header");
@@ -668,6 +747,12 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
             .isTrue();
     }
 
+    /**
+     * Checks that {@code getLines} wraps an I/O failure for a nonexistent header file.
+     * Cannot use {@code verify} because {@code verify} resolves {@code headerFiles} via
+     * {@code CommonUtil.getUriByFilename} and fails before {@code getLines} is reached, whereas
+     * this test invokes {@code getLines} directly with a nonexistent file URI.
+     */
     @Test
     public void testIoExceptionInGetLines() {
         final File nonExistentFile = new File(temporaryFolder, "nonexistent.header");

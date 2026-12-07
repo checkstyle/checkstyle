@@ -80,11 +80,13 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
-    public void testNonExistentHeaderFile() throws Exception {
-        final DefaultConfiguration checkConfig = createModuleConfig(HeaderCheck.class);
-        checkConfig.addProperty("headerFile", getPath("nonExistent.file"));
+    public void testNonExistentHeaderFile() {
         final CheckstyleException ex = getExpectedThrowable(CheckstyleException.class,
-                () -> createChecker(checkConfig));
+                () -> {
+                    verifyWithInlineConfigParser(
+                            getPath("InputHeaderNonExistentFile.java"),
+                            CommonUtil.EMPTY_STRING_ARRAY);
+                });
         assertWithMessage("Invalid exception message")
                 .that(ex)
                 .hasMessageThat()
@@ -105,12 +107,13 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
-    public void testInvalidCharset() throws Exception {
-        final DefaultConfiguration checkConfig = createModuleConfig(HeaderCheck.class);
-        checkConfig.addProperty("headerFile", getPath("InputHeaderJava.header"));
-        checkConfig.addProperty("charset", "UNKNOWN-8859-1");
+    public void testInvalidCharset() {
         final CheckstyleException ex = getExpectedThrowable(CheckstyleException.class,
-                () -> createChecker(checkConfig));
+                () -> {
+                    verifyWithInlineConfigParser(
+                            getPath("InputHeaderInvalidCharset.java"),
+                            CommonUtil.EMPTY_STRING_ARRAY);
+                });
         assertWithMessage("Invalid exception message")
                 .that(ex)
                 .hasMessageThat()
@@ -132,10 +135,12 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testEmptyFilename() {
-        final DefaultConfiguration checkConfig = createModuleConfig(HeaderCheck.class);
-        checkConfig.addProperty("headerFile", "");
         final CheckstyleException ex = getExpectedThrowable(CheckstyleException.class,
-                () -> createChecker(checkConfig));
+                () -> {
+                    verifyWithInlineConfigParser(
+                            getPath("InputHeaderEmptyFilename.java"),
+                            CommonUtil.EMPTY_STRING_ARRAY);
+                });
         assertWithMessage("Invalid exception message")
                 .that(ex)
                 .hasMessageThat()
@@ -158,10 +163,12 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testNullFilename() {
-        final DefaultConfiguration checkConfig = createModuleConfig(HeaderCheck.class);
-        checkConfig.addProperty("headerFile", null);
         final CheckstyleException ex = getExpectedThrowable(CheckstyleException.class,
-                () -> createChecker(checkConfig));
+                () -> {
+                    verifyWithInlineConfigParser(
+                            getPath("InputHeaderNullFilename.java"),
+                            CommonUtil.EMPTY_STRING_ARRAY);
+                });
         assertWithMessage("Invalid exception message")
                 .that(ex)
                 .hasMessageThat()
@@ -194,6 +201,12 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
                 getPath("InputHeaderJava2.header"), expected);
     }
 
+    /**
+     * Checks that calling {@code setHeader} twice throws {@link IllegalArgumentException}.
+     * Cannot use {@code verify} because {@code Configuration} only sets {@code header} once
+     * during module setup, whereas this test invokes {@code setHeader} twice on the same
+     * {@code HeaderCheck} instance.
+     */
     @Test
     public void testSetHeaderTwice() {
         final HeaderCheck check = new HeaderCheck();
@@ -208,6 +221,13 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
                                 + "set either header or headerFile, not both");
     }
 
+    /**
+     * Checks that {@code loadHeaderFile} wraps an I/O failure for an invalid URI.
+     * Cannot use {@code verify} because {@code verify} resolves {@code headerFile} via
+     * {@code CommonUtil.getUriByFilename} and fails before {@code loadHeaderFile} is reached,
+     * whereas this test sets a {@code test://bad} {@link URI} directly and invokes
+     * {@code loadHeaderFile} via reflection.
+     */
     @Test
     public void testIoExceptionWhenLoadingHeaderFile() throws Exception {
         final HeaderCheck check = new HeaderCheck();
@@ -271,6 +291,12 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
                 getPath("InputHeaderJava3.header"), expected);
     }
 
+    /**
+     * Checks that {@code loadHeaderFile} rejects loading a file after {@code setHeader}.
+     * Cannot use {@code verify} because {@code verify} only calls {@code loadHeaderFile} when
+     * {@code headerFile} is configured, whereas this test invokes {@code loadHeaderFile} directly
+     * via reflection after {@code setHeader}.
+     */
     @Test
     public void testLoadHeaderFileTwice() {
         final HeaderCheck check = new HeaderCheck();
@@ -300,6 +326,11 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
                 getPath("InputHeaderBlankLines2.java"));
     }
 
+    /**
+     * Checks that {@code getExternalResourceLocations} returns the configured header file URI.
+     * Cannot use {@code verify} because {@code verify} only checks audit violations, not
+     * {@code ExternalResourceHolder} locations.
+     */
     @Test
     public void testExternalResource() throws Exception {
         final HeaderCheck check = new HeaderCheck();
@@ -314,6 +345,11 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
             .isEqualTo(uri.toASCIIString());
     }
 
+    /**
+     * Checks that {@code setHeader} wraps an {@link IOException} thrown while reading lines.
+     * Cannot use {@code verify} because mocking {@link LineNumberReader} construction during
+     * {@code verify} would interfere with reading the test input file itself.
+     */
     @Test
     public void testIoExceptionWhenLoadingHeader() {
         final HeaderCheck check = new HeaderCheck();
