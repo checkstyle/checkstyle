@@ -117,16 +117,15 @@ public class CheckUtilTest extends AbstractModuleTestSupport {
     }
 
     @Test
-    public void testGetAccessModifierFromModifiersTokenWrongTokenType() {
-        final DetailAstImpl modifiers = new DetailAstImpl();
-        modifiers.setType(TokenTypes.METHOD_DEF);
+    public void testGetAccessModifierFromModifiersTokenWrongTokenType() throws Exception {
+        final DetailAST node = getNodeFromFile(TokenTypes.IDENT);
 
         final IllegalArgumentException exc =
-            getExpectedThrowable(IllegalArgumentException.class, () -> {
-                CheckUtil.getAccessModifierFromModifiersToken(modifiers);
-            });
+                getExpectedThrowable(IllegalArgumentException.class, () -> {
+                    CheckUtil.getAccessModifierFromModifiersToken(node);
+                });
 
-        final String expectedExceptionMsg = "expected non-null AST-token with type 'MODIFIERS'";
+        final String expectedExceptionMsg = "Expected a MODIFIERS child for AST node " + node;
         final String actualExceptionMsg = exc.getMessage();
         assertWithMessage("Invalid exception message")
             .that(actualExceptionMsg)

@@ -174,7 +174,8 @@ public abstract class AbstractFileSetCheck
      */
     public void setFileExtensions(String... extensions) {
         if (extensions == null) {
-            throw new IllegalArgumentException("Extensions array can not be null");
+            throw new IllegalArgumentException(
+                    "Extensions array can not be null for " + getClass().getName());
         }
 
         fileExtensions = new String[extensions.length];

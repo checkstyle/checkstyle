@@ -75,7 +75,8 @@ public final class ChecksAndFilesSuppressionFileGeneratorAuditListener
     public ChecksAndFilesSuppressionFileGeneratorAuditListener(OutputStream out,
                                            OutputStreamOptions outputStreamOptions) {
         if (outputStreamOptions == null) {
-            throw new IllegalArgumentException("Parameter outputStreamOptions can not be null");
+            throw new IllegalArgumentException("Parameter outputStreamOptions can not be null. Use "
+                    + OutputStreamOptions.CLOSE + " or " + OutputStreamOptions.NONE + '.');
         }
 
         writer = new PrintWriter(new OutputStreamWriter(out, StandardCharsets.UTF_8));
