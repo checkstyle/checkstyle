@@ -1441,6 +1441,208 @@ public class CheckerTest extends AbstractModuleTestSupport {
         verifyWithInlineXmlConfig(filePath, expected);
     }
 
+    /**
+     * This test asserts on the callbacks a listener receives, in particular that
+     * {@code addException} is called with the thrown exception, so it can not use a
+     * verify method, which only validates the violations reported for an input file.
+     *
+     * @throws Exception on error
+     */
+    @Test
+    public void testExceptionReportedToListenersWhenHaltOnExceptionOff() throws Exception {
+        final DefaultConfiguration checkConfig =
+                createModuleConfig(CheckWhichThrowsError.class);
+        final DefaultConfiguration treeWalkerConfig = createModuleConfig(TreeWalker.class);
+        treeWalkerConfig.addChild(checkConfig);
+        final DefaultConfiguration checkerConfig = createRootConfig(treeWalkerConfig);
+        checkerConfig.addProperty("haltOnException", "false");
+
+        final ExceptionRecordingAuditListener listener = new ExceptionRecordingAuditListener();
+        final Checker checker = new Checker();
+        checker.setModuleClassLoader(Thread.currentThread().getContextClassLoader());
+        checker.configure(checkerConfig);
+        checker.addListener(listener);
+        checker.process(Collections.singletonList(new File(getPath("InputChecker.java"))));
+        checker.destroy();
+
+        assertWithMessage("Unexpected exceptions")
+            .that(listener.getExceptions())
+            .hasSize(1);
+        assertWithMessage("Unexpected exception type")
+            .that(listener.getExceptions().getFirst())
+            .isInstanceOf(IndexOutOfBoundsException.class);
+        assertWithMessage("Unexpected exception message")
+            .that(listener.getExceptions().getFirst().getMessage())
+            .isEqualTo("test");
+        assertWithMessage("Unexpected violation messages")
+            .that(listener.getMessages())
+            .containsExactly(getCheckMessage(EXCEPTION_MSG,
+                    "java.lang.IndexOutOfBoundsException: test"));
+        assertWithMessage("Unexpected exception event file name")
+            .that(listener.getExceptionEvents().getFirst().getFileName())
+            .endsWith("InputChecker.java");
+        assertWithMessage("Unexpected exception event violation")
+            .that(listener.getExceptionEvents().getFirst().getViolation())
+            .isNotNull();
+        assertWithMessage("Unexpected exception event message")
+            .that(listener.getExceptionEvents().getFirst().getMessage())
+            .isEqualTo(getCheckMessage(EXCEPTION_MSG,
+                    "java.lang.IndexOutOfBoundsException: test"));
+    }
+
+    /**
+     * This test asserts on the callbacks a listener receives when a file can not be
+     * read, so it can not use a verify method, which only validates the violations
+     * reported for an input file.
+     *
+     * @throws Exception on error
+     */
+    @Test
+    public void testIoExceptionReportedToListenersWhenHaltOnExceptionOff() throws Exception {
+        final DefaultConfiguration checkConfig =
+                createModuleConfig(CheckWhichThrowsError.class);
+        final DefaultConfiguration treeWalkerConfig = createModuleConfig(TreeWalker.class);
+        treeWalkerConfig.addChild(checkConfig);
+        final DefaultConfiguration checkerConfig = createRootConfig(treeWalkerConfig);
+        checkerConfig.addProperty("haltOnException", "false");
+
+        final ExceptionRecordingAuditListener listener = new ExceptionRecordingAuditListener();
+        final Checker checker = new Checker();
+        checker.setModuleClassLoader(Thread.currentThread().getContextClassLoader());
+        checker.configure(checkerConfig);
+        checker.addListener(listener);
+        final File missingFile = new File(temporaryFolder, "InputCheckerMissing.java");
+        checker.process(Collections.singletonList(missingFile));
+        checker.destroy();
+
+        assertWithMessage("Unexpected exceptions")
+            .that(listener.getExceptions())
+            .hasSize(1);
+        assertWithMessage("Unexpected exception type")
+            .that(listener.getExceptions().getFirst())
+            .isInstanceOf(IOException.class);
+        assertWithMessage("Unexpected exception event file name")
+            .that(listener.getExceptionEvents().getFirst().getFileName())
+            .endsWith("InputCheckerMissing.java");
+        assertWithMessage("Unexpected exception event violation")
+            .that(listener.getExceptionEvents().getFirst().getViolation())
+            .isNotNull();
+        assertWithMessage("Unexpected exception event message")
+            .that(listener.getExceptionEvents().getFirst().getMessage())
+            .isEqualTo(getCheckMessage(EXCEPTION_MSG,
+                    listener.getExceptions().getFirst().getMessage()));
+    }
+
+    /**
+     * This test asserts that an exception is reported only for the file which caused
+     * it and is not reported again for the next file, so it can not use a verify
+     * method, which only validates the violations reported for an input file.
+     *
+     * @throws Exception on error
+     */
+    @Test
+    public void testExceptionNotReportedAgainForNextFile() throws Exception {
+        final DefaultConfiguration checkConfig =
+                createModuleConfig(CheckWhichThrowsError.class);
+        final DefaultConfiguration treeWalkerConfig = createModuleConfig(TreeWalker.class);
+        treeWalkerConfig.addChild(checkConfig);
+        final DefaultConfiguration checkerConfig = createRootConfig(treeWalkerConfig);
+        checkerConfig.addProperty("haltOnException", "false");
+
+        final File cleanFile = new File(temporaryFolder, "InputCheckerClean.java");
+        Files.writeString(cleanFile.toPath(), "// no class definition" + System.lineSeparator(),
+                StandardCharsets.UTF_8);
+
+        final ExceptionRecordingAuditListener listener = new ExceptionRecordingAuditListener();
+        final Checker checker = new Checker();
+        checker.setModuleClassLoader(Thread.currentThread().getContextClassLoader());
+        checker.configure(checkerConfig);
+        checker.addListener(listener);
+        checker.process(Arrays.asList(new File(getPath("InputChecker.java")), cleanFile));
+        checker.destroy();
+
+        assertWithMessage("Unexpected exceptions")
+            .that(listener.getExceptions())
+            .hasSize(1);
+        assertWithMessage("Unexpected exception event file name")
+            .that(listener.getExceptionEvents().getFirst().getFileName())
+            .endsWith("InputChecker.java");
+        assertWithMessage("File exception was not cleared")
+            .that(TestUtil.getInternalState(checker, "fileException", Object.class))
+            .isNull();
+        assertWithMessage("File exception violation was not cleared")
+            .that(TestUtil.getInternalState(checker, "fileExceptionViolation", Object.class))
+            .isNull();
+    }
+
+    /**
+     * This test asserts on the callbacks a listener receives when a filter rejects
+     * the exception violation, so it can not use a verify method, which only
+     * validates the violations reported for an input file.
+     *
+     * @throws Exception on error
+     */
+    @Test
+    public void testExceptionNotReportedWhenFilteredOut() throws Exception {
+        final DefaultConfiguration checkConfig =
+                createModuleConfig(CheckWhichThrowsError.class);
+        final DefaultConfiguration treeWalkerConfig = createModuleConfig(TreeWalker.class);
+        treeWalkerConfig.addChild(checkConfig);
+        final DefaultConfiguration checkerConfig = createRootConfig(treeWalkerConfig);
+        checkerConfig.addProperty("haltOnException", "false");
+
+        final ExceptionRecordingAuditListener listener = new ExceptionRecordingAuditListener();
+        final Checker checker = new Checker();
+        checker.setModuleClassLoader(Thread.currentThread().getContextClassLoader());
+        checker.configure(checkerConfig);
+        checker.addListener(listener);
+        checker.addFilter(new RejectAllFilter());
+        checker.process(Collections.singletonList(new File(getPath("InputChecker.java"))));
+        checker.destroy();
+
+        assertWithMessage("Unexpected exceptions")
+            .that(listener.getExceptions())
+            .isEmpty();
+        assertWithMessage("Unexpected violation messages")
+            .that(listener.getMessages())
+            .isEmpty();
+    }
+
+    /**
+     * This test asserts that the file name in the exception event is relativized against the
+     * basedir, like the file names in the other audit events, so it can not use a verify method,
+     * which only validates the violations reported for an input file.
+     *
+     * @throws Exception on error
+     */
+    @Test
+    public void testExceptionEventFileNameRelativizedWithBasedir() throws Exception {
+        final DefaultConfiguration checkConfig =
+                createModuleConfig(CheckWhichThrowsError.class);
+        final DefaultConfiguration treeWalkerConfig = createModuleConfig(TreeWalker.class);
+        treeWalkerConfig.addChild(checkConfig);
+        final DefaultConfiguration checkerConfig = createRootConfig(treeWalkerConfig);
+        checkerConfig.addProperty("haltOnException", "false");
+
+        final File inputFile = new File(getPath("InputChecker.java"));
+        checkerConfig.addProperty("basedir", inputFile.getParent());
+
+        final ExceptionRecordingAuditListener listener = new ExceptionRecordingAuditListener();
+        final Checker checker = new Checker();
+        checker.setModuleClassLoader(Thread.currentThread().getContextClassLoader());
+        checker.configure(checkerConfig);
+        checker.addListener(listener);
+        checker.process(Collections.singletonList(inputFile));
+        checker.destroy();
+
+        assertWithMessage("Unexpected exceptions")
+            .that(listener.getExceptions())
+            .hasSize(1);
+        assertWithMessage("Unexpected exception event file name")
+            .that(listener.getExceptionEvents().getFirst().getFileName())
+            .isEqualTo("InputChecker.java");
+    }
+
     @Test
     public void testTabViolationDefault() throws Exception {
         final String[] expected = {
@@ -2030,6 +2232,68 @@ public class CheckerTest extends AbstractModuleTestSupport {
                         cacheChildCount, actualChildCount);
                 log(ast, msg);
             }
+        }
+
+    }
+
+    private static final class ExceptionRecordingAuditListener implements AuditListener {
+
+        private final List<Throwable> exceptions = new ArrayList<>();
+
+        private final List<AuditEvent> exceptionEvents = new ArrayList<>();
+
+        private final List<String> messages = new ArrayList<>();
+
+        @Override
+        public void auditStarted(AuditEvent event) {
+            // No code by default
+        }
+
+        @Override
+        public void auditFinished(AuditEvent event) {
+            // No code by default
+        }
+
+        @Override
+        public void fileStarted(AuditEvent event) {
+            // No code by default
+        }
+
+        @Override
+        public void fileFinished(AuditEvent event) {
+            // No code by default
+        }
+
+        @Override
+        public void addError(AuditEvent event) {
+            messages.add(event.getMessage());
+        }
+
+        @Override
+        public void addException(AuditEvent event, Throwable throwable) {
+            exceptions.add(throwable);
+            exceptionEvents.add(event);
+        }
+
+        public List<Throwable> getExceptions() {
+            return Collections.unmodifiableList(exceptions);
+        }
+
+        public List<AuditEvent> getExceptionEvents() {
+            return Collections.unmodifiableList(exceptionEvents);
+        }
+
+        public List<String> getMessages() {
+            return Collections.unmodifiableList(messages);
+        }
+
+    }
+
+    private static final class RejectAllFilter implements Filter {
+
+        @Override
+        public boolean accept(AuditEvent event) {
+            return false;
         }
 
     }
