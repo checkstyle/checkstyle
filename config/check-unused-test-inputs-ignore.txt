@@ -21,6 +21,5 @@ InputVisibilityModifierLocalAnnotations
 
 # Google and OpenJDK integration test inputs
 InputFormattedEmptyLineSeparator3
-InputMultilineStatementsCorrect
 InputOpenjdkAnnotationLocationPackage
 InputXpathInappropriateJavadocBlockTagsOnType
