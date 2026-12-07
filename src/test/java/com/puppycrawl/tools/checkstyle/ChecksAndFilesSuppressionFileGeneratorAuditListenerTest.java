@@ -25,8 +25,11 @@ import static com.puppycrawl.tools.checkstyle.internal.utils.TestUtil.getExpecte
 import java.io.ByteArrayOutputStream;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import com.puppycrawl.tools.checkstyle.AbstractAutomaticBean.OutputStreamOptions;
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
@@ -36,6 +39,7 @@ import com.puppycrawl.tools.checkstyle.api.Violation;
 import com.puppycrawl.tools.checkstyle.checks.blocks.LeftCurlyCheck;
 import com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocVariableCheck;
 import com.puppycrawl.tools.checkstyle.checks.whitespace.MethodParamPadCheck;
+import com.puppycrawl.tools.checkstyle.filters.SuppressionsLoader;
 import com.puppycrawl.tools.checkstyle.internal.utils.CloseAndFlushTestByteArrayOutputStream;
 import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 
@@ -50,6 +54,17 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
             <!DOCTYPE suppressions PUBLIC
                 "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
                 "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+            """.replace("\n", EOL);
+
+    /** Suppressions file content when no suppressions are generated. */
+    private static final String EMPTY_SUPPRESSIONS =
+            """
+            <?xml version="1.0" encoding="UTF-8"?>
+            <!DOCTYPE suppressions PUBLIC
+                "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+                "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+            <suppressions>
+            </suppressions>
             """.replace("\n", EOL);
 
     private static final Violation FIRST_MESSAGE = createViolation(3, 51,
@@ -75,7 +90,7 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
     }
 
     /**
-     * Verifies the fileStarted method separately to give empty output
+     * Verifies the fileStarted method separately to give an empty suppressions file
      * which is not possible to get from the CLI run test.
      */
     @Test
@@ -88,13 +103,13 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
         listener.fileStarted(ev);
         listener.auditFinished(null);
         final String actual = out.toString();
-        assertWithMessage("Output should be empty")
+        assertWithMessage("Output should be an empty suppressions file")
             .that(actual)
-            .isEmpty();
+            .isEqualTo(EMPTY_SUPPRESSIONS);
     }
 
     /**
-     * Verifies the fileFinished method separately to give empty output.
+     * Verifies the fileFinished method separately to give an empty suppressions file.
      */
     @Test
     public void testFileFinished() {
@@ -106,9 +121,9 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
         listener.fileFinished(ev);
         listener.auditFinished(null);
         final String actual = out.toString();
-        assertWithMessage("Output should be empty")
+        assertWithMessage("Output should be an empty suppressions file")
             .that(actual)
-            .isEmpty();
+            .isEqualTo(EMPTY_SUPPRESSIONS);
     }
 
     /**
@@ -249,7 +264,27 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
     }
 
     /**
-     * Verifies the finishLocalSetup method separately to give empty output.
+     * Verifies that the output of a run without violations is a suppressions file that can be
+     * loaded. A verify method is not used, as it checks the report and not the generated file.
+     */
+    @Test
+    public void testNoViolationsOutputIsLoadable(@TempDir Path tempDir) throws Exception {
+        final Path suppressionsFile = tempDir.resolve("suppressions.xml");
+        try (OutputStream out = Files.newOutputStream(suppressionsFile)) {
+            final ChecksAndFilesSuppressionFileGeneratorAuditListener listener =
+                    new ChecksAndFilesSuppressionFileGeneratorAuditListener(
+                            out, OutputStreamOptions.NONE);
+            listener.auditStarted(null);
+            listener.auditFinished(null);
+        }
+
+        assertWithMessage("Generated suppressions file should have no suppressions")
+            .that(SuppressionsLoader.loadSuppressions(suppressionsFile.toString()).getFilters())
+            .isEmpty();
+    }
+
+    /**
+     * Verifies the finishLocalSetup method separately to give an empty suppressions file.
      */
     @Test
     public void testFinishLocalSetup() {
@@ -262,9 +297,9 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
         listener.auditStarted(null);
         listener.auditFinished(null);
         final String actual = out.toString();
-        assertWithMessage("Output should be empty")
+        assertWithMessage("Output should be an empty suppressions file")
             .that(actual)
-            .isEmpty();
+            .isEqualTo(EMPTY_SUPPRESSIONS);
     }
 
     @Test

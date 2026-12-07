@@ -1521,7 +1521,15 @@ public class MainTest {
     @Test
     public void testGenerateXpathSuppressionOptionEmptyConfig(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
-        final String expected = "";
+        final String expected =
+                """
+                <?xml version="1.0" encoding="UTF-8"?>
+                <!DOCTYPE suppressions PUBLIC
+                    "-//Checkstyle//DTD SuppressionXpathFilter Configuration 1.2//EN"
+                    "https://checkstyle.org/dtds/suppressions_1_2_xpath.dtd">
+                <suppressions>
+                </suppressions>
+                """.replace("\n", EOL);
 
         assertMainReturnCode(0, "-c", getPath("InputMainConfig-empty.xml"),
                 "--generate-xpath-suppression", getPath("InputMainComplexityOverflow.java"));
@@ -1599,7 +1607,15 @@ public class MainTest {
     @Test
     public void testGenerateXpathSuppressionOptionCustomTabWidth(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
-        final String expected = "";
+        final String expected =
+                """
+                <?xml version="1.0" encoding="UTF-8"?>
+                <!DOCTYPE suppressions PUBLIC
+                    "-//Checkstyle//DTD SuppressionXpathFilter Configuration 1.2//EN"
+                    "https://checkstyle.org/dtds/suppressions_1_2_xpath.dtd">
+                <suppressions>
+                </suppressions>
+                """.replace("\n", EOL);
 
         assertMainReturnCode(0, "-c", getPath("InputMainConfig-xpath-suppressions.xml"),
                 "--generate-xpath-suppression", "--tabWidth", "20",
@@ -1681,7 +1697,15 @@ public class MainTest {
     @Test
     public void testGenerateChecksAndFilesSuppressionOptionEmptyConfig(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
-        final String expected = "";
+        final String expected =
+                """
+                <?xml version="1.0" encoding="UTF-8"?>
+                <!DOCTYPE suppressions PUBLIC
+                    "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+                    "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+                <suppressions>
+                </suppressions>
+                """.replace("\n", EOL);
 
         assertMainReturnCode(0, "-c", getPath("InputMainConfig-empty.xml"),
                 "--generate-checks-and-files-suppression",
