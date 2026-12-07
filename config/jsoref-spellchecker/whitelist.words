@@ -34,6 +34,7 @@ annotationwithoutjavadoc
 anoninner
 anoninnerlength
 antfile
+antipattern
 antlib
 antlr
 ANTLRv
@@ -49,6 +50,7 @@ appveyor
 APRV
 Aqj
 archunit
+archunitverifymethod
 arity
 Arquillian
 arraybracketnowhitespace
@@ -60,7 +62,6 @@ ASF
 Aspectj
 Asrc
 assertj
-ASTNo
 asttreestringprinter
 atclause
 atclauseorder
@@ -91,7 +92,6 @@ avoidstaticimport
 Awarns
 aws
 awt
-azurewebsites
 Backquote
 backticks
 baeldung
@@ -127,7 +127,6 @@ BSR
 Bsubscribe
 btn
 btnfrs
-buf
 bugdatabase
 Bugzilla
 buildkite
@@ -204,6 +203,7 @@ codecov
 codehaus
 codenarc
 codeql
+codeselector
 codeselectorpresentation
 codestyle
 COLGROUP
@@ -290,7 +290,6 @@ dependabot
 deprecatedtag
 deque
 descendanttoken
-descr
 Deserializable
 designforextension
 destfile
@@ -391,7 +390,6 @@ eot
 equalsavoidnull
 equalshashcode
 equalsverifier
-erial
 ERRORLEVEL
 errorprone
 esac
@@ -484,7 +482,6 @@ formatofdoccomment
 forstatements
 Fpuppycrawl
 fq
-Fqcn
 freemarker
 Fregexp
 Fresources
@@ -533,6 +530,7 @@ gpgv
 gradle
 gradlew
 graphicsenv
+grazi
 grep
 grepped
 groovyism
@@ -551,13 +549,12 @@ gz
 hadoop
 hamcrest
 Haml
-Hardcoded
+hardcoded
 hashcode
 hashtable
 hazelcast
 hbase
 hcoles
-Headerjava
 Hejl
 HEXCHARS
 hexliteralcase
@@ -580,7 +577,6 @@ httpcomponents
 HXKS
 hyperlink
 hz
-iae
 IAOM
 ico
 icu
@@ -698,6 +694,7 @@ javascript
 javase
 javax
 Jax
+JAXP
 jb
 JBoss
 JButton
@@ -794,7 +791,6 @@ libcore
 liberapay
 lifecycle
 linebreak
-linecolumn
 lineending
 linelength
 linewrapping
@@ -837,6 +833,7 @@ mebigfatguy
 mega
 membername
 meminitial
+metacharacter
 metadata
 Metaspace
 methodcount
@@ -909,7 +906,6 @@ Mycheckstyle
 mycompany
 mycustom
 mycustomtag
-myname
 Mysql
 mytag
 NAMEFILE
@@ -1252,7 +1248,6 @@ salto
 Saludo
 Sameline
 sariflogger
-sarifweb
 savemaster
 savepull
 saverefs
@@ -1279,6 +1274,7 @@ sevntu
 shellcheck
 shengchen
 Shiell
+shortcodes
 sickboy
 simplestatements
 Simplifiable
@@ -1331,7 +1327,6 @@ stackoverflowerror
 stacktrace
 standalone
 staticvariablename
-stdin
 Stdlib
 stdout
 sthref
@@ -1382,9 +1377,9 @@ tac
 tagconventions
 Taglib
 taglist
+tanvd
 taskdef
 tbody
-tcr
 td
 teamcity
 technotes
@@ -1523,7 +1518,6 @@ Vuillamy
 Wadl
 Wakelock
 walkthrough
-Warni
 Weakento
 Webflow
 webjar

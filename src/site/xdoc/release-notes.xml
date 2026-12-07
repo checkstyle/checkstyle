@@ -10,6 +10,262 @@
 
   <body>
     <!-- placeholder for a new section -->
+    <section name="Release 14.5.0">
+      <div class="releaseDate">29.11.2026</div>
+      <p>New:</p>
+        <ul>
+          <li>
+            RegexpMultilineCheck: Add option to specify which capturing group determines violation
+            position.
+            Author: Hariom
+            <a href="https://github.com/checkstyle/checkstyle/issues/18812">#18812</a>
+          </li>
+        </ul>
+      <p>Bug fixes:</p>
+        <ul>
+          <li>
+            openjdk_checks.xml: False positive on Java 22 unnamed variables and patterns
+            (&#39;_&#39;).
+            Author: arimu1
+            <a href="https://github.com/checkstyle/checkstyle/issues/22914">#22914</a>
+          </li>
+          <li>
+            Add ExpressionOverBlockLambda in openjdk_checks.xml.
+            Author: Aman-Baliyan
+            <a href="https://github.com/checkstyle/checkstyle/issues/22398">#22398</a>
+          </li>
+          <li>
+            ExceptionThrowShouldUseContext: NullPointerException on a method with a receiver
+            parameter.
+            Author: Carbon14-48
+            <a href="https://github.com/checkstyle/checkstyle/issues/22746">#22746</a>
+          </li>
+          <li>
+            FinalLocalVariable: NullPointerException when assigning variable in record static
+            initializer.
+            Author: vishal
+            <a href="https://github.com/checkstyle/checkstyle/issues/22503">#22503</a>
+          </li>
+          <li>
+            ExceptionThrowShouldUseContext: NullPointerException on a lambda field in a compact
+            source file.
+            Author: Anugrah
+            <a href="https://github.com/checkstyle/checkstyle/issues/22430">#22430</a>
+          </li>
+          <li>
+            PatternVariableAssignment: false negative for increment and decrement operators (++/--).
+            Author: Ayaan Kapoor
+            <a href="https://github.com/checkstyle/checkstyle/issues/22447">#22447</a>
+          </li>
+          <li>
+            JavadocEndCommentDelimiter: false positive on empty Javadoc comment /***/.
+            Author: vishal
+            <a href="https://github.com/checkstyle/checkstyle/issues/22279">#22279</a>
+          </li>
+          <li>
+            VariableDeclarationUsageDistance: false positive for a compact-source field with
+            validateBetweenScopes.
+            Author: Shreyash Neeraj
+            <a href="https://github.com/checkstyle/checkstyle/issues/22458">#22458</a>
+          </li>
+          <li>
+            HiddenField: false positive in implicitly static nested enums and interface member
+            classes.
+            Author: Anugrah
+            <a href="https://github.com/checkstyle/checkstyle/issues/22113">#22113</a>
+          </li>
+        </ul>
+      <p>Notes:</p>
+        <ul>
+          <li>
+            Enforce beginTree method for all FileStatefulCheck checks.
+            Author: tejasng053, Reassoonn, Yeo Wen Qin
+            <a href="https://github.com/checkstyle/checkstyle/issues/22175">#22175</a>
+          </li>
+          <li>
+            Solve fb-contrib errors.
+            Author: Zaheer Ahmad, Kirtan, Arshil Ahmed, anushkagupta200615-jpg, Muntasir Mamun
+            <a href="https://github.com/checkstyle/checkstyle/issues/11140">#11140</a>
+          </li>
+          <li>
+            Update tests to use embedded configs instead of old style verify.
+            Author: SidheshwarSarangal, Arshil Ahmed, anushkagupta200615-jpg, Muntasir Mamun
+            <a href="https://github.com/checkstyle/checkstyle/issues/21480">#21480</a>
+          </li>
+          <li>
+            Migrate XpathRegression tests to verifyXpathWithInlineConfigParser and remove
+            suppressions.
+            Author: Anugrah, hrushikeshramilla, Tanishq Choudhary, Aarush Shetty, Himanshu Jha,
+            Arshil Ahmed, anushkagupta200615-jpg, Shreyash Neeraj, Sarab, Muntasir Mamun, Rupesh
+            Kumar, abhi-byte62
+            <a href="https://github.com/checkstyle/checkstyle/issues/21861">#21861</a>
+          </li>
+          <li>
+            Remove from whitelist file odd words that came from test imput files.
+            Author: tejasng053, SidheshwarSarangal, Arshil Ahmed, anushkagupta200615-jpg, Muntasir
+            Mamun, Yash Bais
+            <a href="https://github.com/checkstyle/checkstyle/issues/5741">#5741</a>
+          </li>
+          <li>
+            Input files not run by any test: restore their coverage.
+            Author: SidheshwarSarangal, shreyo2005, Ashutosh Panda, Muntasir Mamun
+            <a href="https://github.com/checkstyle/checkstyle/issues/22929">#22929</a>
+          </li>
+          <li>
+            Replace multi-line string concatenations with text blocks for better readability.
+            Author: tejasng053, thecodexbit-svg, cs_xuhuan, anushkagupta200615-jpg, Muntasir Mamun
+            <a href="https://github.com/checkstyle/checkstyle/issues/21417">#21417</a>
+          </li>
+          <li>
+            Extend violationBetweenAnnotationAndMethod and violationBetweenJavadocAndMethod xpath
+            to catch comments outside MODIFIERS.
+            Author: Dennis Kuß, Yuvraj Lamba, Sayan Pal, Kirtan, jaimedeluiz, DarkKnight765, Arshil
+            Ahmed, WildTrio, Muntasir Mamun
+            <a href="https://github.com/checkstyle/checkstyle/issues/22775">#22775</a>
+          </li>
+          <li>
+            update github regression report workflow to use more general trigger.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/22785">#22785</a>
+          </li>
+          <li>
+            Enforce file size on Java inputs.
+            Author: SidheshwarSarangal, thecodexbit-svg, somanshu5011, Kirtan, Aarush Shetty,
+            Arshil Ahmed, anushkagupta200615-jpg, rys888, Amrit Kang, Muntasir Mamun, satyadedeepya
+            <a href="https://github.com/checkstyle/checkstyle/issues/11163">#11163</a>
+          </li>
+          <li>
+            Violation on the closing parenthesis on a new line in an annotation array.
+            Author: jayyyyqwq
+            <a href="https://github.com/checkstyle/checkstyle/issues/10582">#10582</a>
+          </li>
+          <li>
+            docs: fix doubled word.
+            Author: Chareonwit Kunna
+          </li>
+          <li>
+            Fix minor typos, punctuation, and capitalization inconsistencies in Javadocs and
+            comments.
+            Author: Sayan Pal
+            <a href="https://github.com/checkstyle/checkstyle/issues/22931">#22931</a>
+          </li>
+          <li>
+            Cover all xml files by xml structure validation.
+            Author: Sarab
+            <a href="https://github.com/checkstyle/checkstyle/issues/2785">#2785</a>
+          </li>
+          <li>
+            Improve installation of Groovy with retry on network failure.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/22787">#22787</a>
+          </li>
+          <li>
+            Move violation comments above of annotated methods.
+            Author: Pratyush Kiran Das, Harsh Raj, Himanshu Jha, Arshil Ahmed, WildTrio, siddiqui
+            irshad, chagumu, Sarab, Muntasir Mamun, Laggy-Ryon, prakhardixit9793, RiadDeveloper
+            <a href="https://github.com/checkstyle/checkstyle/issues/19803">#19803</a>
+          </li>
+          <li>
+            Rename references of Messages to Violation.
+            Author: Arshil Ahmed
+            <a href="https://github.com/checkstyle/checkstyle/issues/9834">#9834</a>
+          </li>
+          <li>
+            Enable enableSchemaCaching for xml-maven-plugin:validate.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/22731">#22731</a>
+          </li>
+          <li>
+            Improve Input coverage for compact sources (JEP 512) for all Checks.
+            Author: SidheshwarSarangal, hrushikeshramilla, Usman Shaikh, Ashutosh Panda, Krish-876,
+            krish, Rupesh Kumar, Ayush Keshri, Ankit Singh Chandel, tejasng053, Anugrah, Arshil
+            Ahmed, Shreyash Neeraj, anushkagupta200615-jpg, Muntasir Mamun, satyadedeepya
+            <a href="https://github.com/checkstyle/checkstyle/issues/20590">#20590</a>
+          </li>
+          <li>
+            Anonymous class indentation is wrongly reported as incorrect in some cases.
+            Author: Arshil Ahmed
+            <a href="https://github.com/checkstyle/checkstyle/issues/2829">#2829</a>
+          </li>
+          <li>
+            Restore and Re-enable Remaining no-error CI Jobs (no-error-configurate,
+            no-error-strata).
+            Author: Muntasir Mamun
+            <a href="https://github.com/checkstyle/checkstyle/issues/19767">#19767</a>
+          </li>
+          <li>
+            Improve contribution documentation regarding commit messages.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/9369">#9369</a>
+          </li>
+          <li>
+            Indentation check incorrectly marks constants defined in an annotation as having the
+            wrong indentation level.
+            Author: Arshil Ahmed
+            <a href="https://github.com/checkstyle/checkstyle/issues/3302">#3302</a>
+          </li>
+          <li>
+            Resolve ArchUnit suppressions.
+            Author: Swayam-code
+            <a href="https://github.com/checkstyle/checkstyle/issues/12191">#12191</a>
+          </li>
+          <li>
+            Update dependabot config to bump versions for net.bytebuddy by one PR.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/22451">#22451</a>
+          </li>
+          <li>
+            Move duplicated ArchConditionWithSuppression to a common test class.
+            Author: Somesh-coding
+            <a href="https://github.com/checkstyle/checkstyle/issues/22377">#22377</a>
+          </li>
+          <li>
+            OneStatementPerLineCheck does not clear nestingScope state on beginTree.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/22166">#22166</a>
+          </li>
+          <li>
+            builds are not stable due to failure to downlaod apache-maven-X.XX.X-bin.zip.
+            Author: anushkagupta200615-jpg, Muntasir Mamun
+            <a href="https://github.com/checkstyle/checkstyle/issues/22020">#22020</a>
+          </li>
+          <li>
+            suppress warning from java compilation over test resources.
+            Author: anushkagupta200615-jpg
+            <a href="https://github.com/checkstyle/checkstyle/issues/22129">#22129</a>
+          </li>
+          <li>
+            Report outdated ArchUnit suppressions for items that already follow the rule.
+            Author: Anugrah
+            <a href="https://github.com/checkstyle/checkstyle/issues/22293">#22293</a>
+          </li>
+          <li>
+            Website: Last Published is 1980-02-01.
+            Author: Muntasir Mamun
+            <a href="https://github.com/checkstyle/checkstyle/issues/22340">#22340</a>
+          </li>
+          <li>
+            extend XdocsPagesTest to validate site.xml file for Check names.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/22364">#22364</a>
+          </li>
+          <li>
+            Website:  inconsistent module name.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/22353">#22353</a>
+          </li>
+          <li>
+            Fix modules suppressed from the default-config example test.
+            Author: ritikalata
+            <a href="https://github.com/checkstyle/checkstyle/issues/21137">#21137</a>
+          </li>
+          <li>
+            Improve Input coverage for compact sources (JEP 512) for remaining Checks.
+            Author: Himesh9966
+            <a href="https://github.com/checkstyle/checkstyle/issues/22336">#22336</a>
+          </li>
+        </ul>
+    </section>
     <section name="Release 14.4.0">
       <div class="releaseDate">31.10.2026</div>
       <p>New:</p>

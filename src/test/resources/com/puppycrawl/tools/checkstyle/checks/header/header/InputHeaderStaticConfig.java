@@ -1,6 +1,6 @@
 /*
 Header
-headerFile = (file)InputHeaderjava.header
+headerFile = (file)InputHeaderJava.header
 charset = (default)null
 fileExtensions = (default)""
 header = (default)null

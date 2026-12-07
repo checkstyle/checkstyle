@@ -725,6 +725,33 @@ module-path-run)
   echo "Module path:"
   cat target/module-path.txt
   mkdir -p .ci-temp
+  mkdir -p .ci-temp/module-consumer-source .ci-temp/module-consumer-classes
+  cat > .ci-temp/module-consumer-source/module-info.java <<'EOF'
+module consumer {
+    requires com.puppycrawl.tools.checkstyle;
+}
+EOF
+  cat > .ci-temp/module-consumer-source/Consumer.java <<'EOF'
+package consumer;
+
+import org.jspecify.annotations.Nullable;
+
+import com.puppycrawl.tools.checkstyle.api.DetailAST;
+
+public final class Consumer {
+    private Consumer() {
+    }
+
+    public static @Nullable DetailAST findFirstToken(DetailAST ast) {
+        return ast.findFirstToken(0);
+    }
+}
+EOF
+  echo "Compilation of named module consumer:"
+  javac --module-path "$MODULE_PATH" -d .ci-temp/module-consumer-classes \
+    .ci-temp/module-consumer-source/module-info.java \
+    .ci-temp/module-consumer-source/Consumer.java
+  rm -rf .ci-temp/module-consumer-source .ci-temp/module-consumer-classes
   cat > .ci-temp/Input.java <<'EOF'
 public class Input {
     private int x = 12345;
@@ -827,7 +854,7 @@ check-since-version)
     fi
 
     echo "Grep for @since $CS_RELEASE_VERSION"
-    grep "* @since $CS_RELEASE_VERSION" "$NEW_CHECK_FILE"
+    grep -F "* @since $CS_RELEASE_VERSION" "$NEW_CHECK_FILE"
   else
     echo "No new Check, all is good."
   fi
@@ -1013,7 +1040,10 @@ jdeprscan)
   ./mvnw -e --no-transfer-progress clean compile test-compile \
     dependency:build-classpath -Dmdep.outputFile=target/classpath.txt -Pno-validations
   mkdir -p .ci-temp
-  jdeprscan --class-path "$(cat target/classpath.txt)" --release 25 \
+  jdeprscan_release=$(java -version 2>&1 \
+    | sed -n 's/.* version "\([0-9][0-9]*\).*/\1/p' \
+    | head -n 1)
+  jdeprscan --class-path "$(cat target/classpath.txt)" --release "$jdeprscan_release" \
         target/classes target/test-classes > .ci-temp/jdeprscan.log 2>&1 || true
   if grep -qvE '(^Directory)|(^$)|(^Picked up JAVA_TOOL_OPTIONS)' .ci-temp/jdeprscan.log ; then
     cat .ci-temp/jdeprscan.log
@@ -1037,18 +1067,17 @@ sonarqube)
   # SONAR_TOKEN=xxxxxx PR_NUMBER=xxxxxx PR_BRANCH_NAME=xxxxxx ./.ci/validation.sh sonarqube
   checkForVariable "SONAR_TOKEN"
 
+  SONAR_PR_VARIABLES=()
   if [[ $PR_NUMBER =~ ^([0-9]+)$ ]]; then
-      SONAR_PR_VARIABLES="-Dsonar.pullrequest.key=$PR_NUMBER"
-      SONAR_PR_VARIABLES+=" -Dsonar.pullrequest.branch=$PR_BRANCH_NAME"
-      SONAR_PR_VARIABLES+=" -Dsonar.pullrequest.base=master"
-      echo "SONAR_PR_VARIABLES: ""$SONAR_PR_VARIABLES"
+      SONAR_PR_VARIABLES+=("-Dsonar.pullrequest.key=$PR_NUMBER")
+      SONAR_PR_VARIABLES+=("-Dsonar.pullrequest.branch=$PR_BRANCH_NAME")
+      SONAR_PR_VARIABLES+=("-Dsonar.pullrequest.base=master")
+      echo "SONAR_PR_VARIABLES: ${SONAR_PR_VARIABLES[*]}"
   fi
 
   export MAVEN_OPTS='-Xmx2g'
-  # until https://github.com/checkstyle/checkstyle/issues/11637
-  # shellcheck disable=SC2086
   ./mvnw -e --no-transfer-progress -Pno-validations clean package sonar:sonar \
-       $SONAR_PR_VARIABLES \
+       "${SONAR_PR_VARIABLES[@]}" \
        -Dsonar.host.url=https://sonarcloud.io \
        -Dsonar.login="$SONAR_TOKEN" \
        -Dsonar.projectKey=org.checkstyle:checkstyle \
@@ -1601,7 +1630,7 @@ no-warning-imports-java-design-patterns)
   ;;
 
 git-diff)
-  if [ "$(git status | grep 'Changes not staged\|Untracked files')" ]; then
+  if git status | grep -q 'Changes not staged\|Untracked files'; then
     printf "Please clean up or update .gitattributes file.\nGit status output:\n"
     printf "Top 300 lines of diff:\n"
     git status

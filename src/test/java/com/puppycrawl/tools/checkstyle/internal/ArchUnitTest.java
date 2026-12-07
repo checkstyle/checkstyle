@@ -46,16 +46,6 @@ import com.tngtech.archunit.lang.SimpleConditionEvent;
 public class ArchUnitTest {
 
     /**
-     * List of checks not following {@link #testFileStatefulCheckOverridesBeginTree()} rule.
-     * until #22175.
-     */
-    // until https://github.com/checkstyle/checkstyle/issues/22175
-    private static final Set<String> SUPPRESSED_CHECKS_WITHOUT_BEGIN_TREE = Set.of(
-        "com.puppycrawl.tools.checkstyle.checks.DescendantTokenCheck",
-        "com.puppycrawl.tools.checkstyle.checks.coding.NestedIfDepthCheck"
-    );
-
-    /**
      * The goal is to ensure all classes of a specific name pattern have non-protected methods,
      * except for those which are annotated with {@code Override}. In the bytecode there is no
      * trace anymore if this method was annotated with {@code Override} or not (limitation of
@@ -127,8 +117,7 @@ public class ArchUnitTest {
                 .importPackages("com.puppycrawl.tools.checkstyle.checks");
 
         final ArchConditionWithSuppression<JavaClass> overrideBeginTreeOrBeSuppressed =
-            new ArchConditionWithSuppression<>(overrideBeginTree(),
-                    SUPPRESSED_CHECKS_WITHOUT_BEGIN_TREE);
+            new ArchConditionWithSuppression<>(overrideBeginTree(), Set.of());
 
         final ArchRule fileStatefulChecksShouldOverrideBeginTree = classes()
             .that()

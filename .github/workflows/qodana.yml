@@ -24,7 +24,7 @@ jobs:
           fetch-depth: 1
 
       - name: Run Qodana Scan
-        uses: JetBrains/qodana-action@3e8d76ff0e0241618abd808682f426afe84bab3f  # v2026.2.2
+        uses: JetBrains/qodana-action@ebc36052f1e11cb3d0c02c2de950d70d538d9e30  # v2026.3.2
         with:
           use-caches: false
           use-annotations: false

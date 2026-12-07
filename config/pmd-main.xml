@@ -10,6 +10,8 @@
   <exclude-pattern>.*/src/it/.*</exclude-pattern>
   <exclude-pattern>.*/src/test/.*</exclude-pattern>
   <exclude-pattern>.*/src/xdocs-examples/.*</exclude-pattern>
+  <!-- PMD cannot parse requires directives with both transitive and static modifiers. -->
+  <exclude-pattern>.*/src/main/java/module-info\.java</exclude-pattern>
   <rule ref="config/pmd.xml"/>
 
   <rule ref="category/java/design.xml/ImmutableField">

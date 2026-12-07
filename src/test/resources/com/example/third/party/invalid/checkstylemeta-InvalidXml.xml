@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle-metadata>
+  <module>
+    <check fully-qualified-name="com.example.checks.InvalidCheck"
+           name="InvalidCheck"
+           parent="com.puppycrawl.tools.checkstyle.TreeWalker">
+      <description>Malformed XML for error handling test</description>
+    </check>
+  </module>
+<!-- unclosed checkstyle-metadata root element -->

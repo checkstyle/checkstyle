@@ -70,9 +70,9 @@ interface BadNameForInterface3
 
 abstract class NonAAAAbstractClassName23 {
     public int serialNUMBER = 6;
-    public final int s1erialNUMBER = 6;
-    private static int s2erialNUMBER = 6;
-    private static final int s3erialNUMBER = 6;
+    public final int serial1NUMBER = 6;
+    private static int serial2NUMBER = 6;
+    private static final int serial3NUMBER = 6;
 }
 
 interface Interface13 {
