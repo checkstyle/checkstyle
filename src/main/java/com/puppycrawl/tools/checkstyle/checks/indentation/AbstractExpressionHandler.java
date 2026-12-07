@@ -309,13 +309,13 @@ public abstract class AbstractExpressionHandler {
         // indentation is absorbed by the nesting
         final DetailAST startLineAst = astSet.firstLine();
         final int endLine = astSet.lastLine();
+        final boolean isAnnotationOnStartOfLine =
+                startLineAst.getType() == TokenTypes.ANNOTATION && isOnStartOfLine(startLineAst);
         IndentLevel level = indentLevel;
 
         if (shouldIncreaseIndent()
-                && startLineAst.getType() != TokenTypes.ANNOTATION
                 && (firstLineMatches || firstLine > mainAst.getLineNo())) {
-            level = new IndentLevel(indentLevel,
-                    context.getLineWrappingIndentation());
+            level = getWrappedLinesLevel(indentLevel, startLineAst, isAnnotationOnStartOfLine);
         }
 
         // check following lines
@@ -327,15 +327,63 @@ public abstract class AbstractExpressionHandler {
 
             if (col != null) {
                 final DetailAST ast = astSet.getAst(index);
-                final boolean textBlockEndAligned =
-                    ast.getType() == TokenTypes.TEXT_BLOCK_LITERAL_END
-                        && isOnStartOfLine(ast.getParent())
-                        && indentLevel.isAcceptable(expandedTabsColumnNo(ast));
-                if (!textBlockEndAligned) {
+                if (!isEndOfWrappedLines(ast, indentLevel, startLineAst,
+                        isAnnotationOnStartOfLine)) {
                     checkLineIndent(ast, level, false);
                 }
             }
         }
+    }
+
+    /**
+     * Checks whether the given node starts a line that ends the expression and is not checked
+     * against the wrapped lines level: the end of a text block aligned with the expression, or the
+     * closing parenthesis of an annotation that starts its line.
+     *
+     * @param ast          the first node on the line
+     * @param indentLevel  the indentation level of the expression
+     * @param startLineAst the first node of the expression
+     * @param isAnnotationOnStartOfLine whether the expression is an annotation that starts its line
+     * @return true if the line is not checked against the wrapped lines level
+     */
+    private boolean isEndOfWrappedLines(DetailAST ast, IndentLevel indentLevel,
+                                        DetailAST startLineAst,
+                                        boolean isAnnotationOnStartOfLine) {
+        final boolean textBlockEndAligned =
+            ast.getType() == TokenTypes.TEXT_BLOCK_LITERAL_END
+                && isOnStartOfLine(ast.getParent())
+                && indentLevel.isAcceptable(expandedTabsColumnNo(ast));
+        final boolean annotationEnd = isAnnotationOnStartOfLine
+                && ast.getType() == TokenTypes.RPAREN
+                && ast.getParent() == startLineAst;
+        return textBlockEndAligned || annotationEnd;
+    }
+
+    /**
+     * Gets the indentation level of the wrapped lines of an expression. Wrapped lines of an
+     * annotation that starts its line are measured from the start of that annotation, wrapped lines
+     * of an annotation that does not start its line keep the given level, and wrapped lines of any
+     * other expression are indented by the line wrapping indentation.
+     *
+     * @param indentLevel  the indentation level of the expression
+     * @param startLineAst the first node of the expression
+     * @param isAnnotationOnStartOfLine whether the expression is an annotation that starts its line
+     * @return the indentation level of the wrapped lines
+     */
+    private IndentLevel getWrappedLinesLevel(IndentLevel indentLevel, DetailAST startLineAst,
+                                             boolean isAnnotationOnStartOfLine) {
+        final IndentLevel level;
+        if (isAnnotationOnStartOfLine) {
+            level = new IndentLevel(expandedTabsColumnNo(startLineAst)
+                    + Math.min(getBasicOffset(), context.getLineWrappingIndentation()));
+        }
+        else if (startLineAst.getType() == TokenTypes.ANNOTATION) {
+            level = indentLevel;
+        }
+        else {
+            level = new IndentLevel(indentLevel, context.getLineWrappingIndentation());
+        }
+        return level;
     }
 
     /**
