@@ -34,6 +34,11 @@ public class MissingOverrideOnRecordAccessorCheckTest extends AbstractModuleTest
         return "com/puppycrawl/tools/checkstyle/checks/annotation/missingoverrideonrecordaccessor";
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final MissingOverrideOnRecordAccessorCheck check =
