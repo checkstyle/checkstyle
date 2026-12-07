@@ -592,7 +592,7 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
                     check.setHeaderFiles((String) null);
                 });
         assertWithMessage("Exception message mismatch for null header path")
-                .that(thrown.getMessage()).isEqualTo("Header file is not set");
+                .that(thrown.getMessage()).isEqualTo("Header file is not set: null");
     }
 
     @Test

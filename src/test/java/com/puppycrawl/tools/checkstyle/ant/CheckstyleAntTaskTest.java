@@ -589,15 +589,26 @@ public class CheckstyleAntTaskTest extends AbstractPathTestSupport {
         final File file = new File(getPath(CONFIG_FILE));
         final URL url = file.toURI().toURL();
 
-        final CheckstyleAntTask antTask = new CheckstyleAntTask();
+        final Project project = new Project();
+        project.init();
+        final String taskName = "custom-checkstyle";
+        project.addTaskDefinition(taskName, CheckstyleAntTask.class);
+        final CheckstyleAntTask antTask = (CheckstyleAntTask) project.createTask(taskName);
+        final Location fileLocation = new Location("build.xml", 42, 10);
+        antTask.setLocation(fileLocation);
         antTask.setConfig(url.toString());
+
         final BuildException ex = getExpectedThrowable(BuildException.class,
-                () -> antTask.setConfig("Any string value"),
+                () -> antTask.setConfig(getPath(CUSTOM_ROOT_CONFIG_FILE)),
                 "BuildException is expected");
-        final String expected = "Attribute 'config' has already been set";
+        final String expected =
+                "Attribute 'config' has already been set on task '" + taskName + "'";
         assertWithMessage("Error message is unexpected")
                 .that(ex.getMessage())
                 .isEqualTo(expected);
+        assertWithMessage("Location is missing in the exception")
+                .that(ex.getLocation())
+                .isEqualTo(fileLocation);
     }
 
     @Test

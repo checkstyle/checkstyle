@@ -283,7 +283,7 @@ public class MultiFileRegexpHeaderCheck
          */
         /* package */ static HeaderFileMetadata createFromFile(String headerPath) {
             if (CommonUtil.isBlank(headerPath)) {
-                throw new IllegalArgumentException("Header file is not set");
+                throw new IllegalArgumentException("Header file is not set: " + headerPath);
             }
             try {
                 final URI uri = CommonUtil.getUriByFilename(headerPath);
