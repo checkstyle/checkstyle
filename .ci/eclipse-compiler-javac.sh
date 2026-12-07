@@ -16,6 +16,8 @@ ECLIPSE_URL="http://ftp-stud.fht-esslingen.de/pub/Mirrors/eclipse/eclipse/downlo
 ECJ_MAVEN_VERSION=$(curl --fail-with-body -s "$ECLIPSE_URL/" \
     | grep -o "R-[^/]*" | sort -V | tail -n1)
 echo "Latest eclipse release is $ECJ_MAVEN_VERSION"
+ECJ_MAVEN_VERSION="R-4.41-202608281142"
+echo "Manual set of eclipse release to $ECJ_MAVEN_VERSION"
 
 ECJ_JAR=$(curl --fail-with-body -s "$ECLIPSE_URL/$ECJ_MAVEN_VERSION/" \
     | grep -o "ecj-[^\"]*" | head -n1)
