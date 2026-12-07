@@ -22,7 +22,6 @@ package com.puppycrawl.tools.checkstyle.site;
 import static com.google.common.truth.Truth.assertWithMessage;
 
 import java.io.File;
-import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
@@ -39,6 +38,8 @@ import org.junit.jupiter.api.io.TempDir;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
+
+import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 
 /**
  * Verifies that {@link SearchIndexGenerator}'s check category display names
@@ -107,18 +108,13 @@ public class SearchIndexGeneratorTest {
     /**
      * Reads the directory-name-to-display-name map directly from
      * {@link SearchIndexGenerator}'s private {@code CHECKS_CATEGORY_DISPLAY_NAMES}
-     * field via reflection, so the test can catch drift without needing to
+     * field using {@link TestUtil}, so the test can catch drift without needing to
      * widen that field's visibility just for testing.
      *
      * @return the generator's category display name map
-     * @throws ReflectiveOperationException if the field cannot be accessed
      */
-    @SuppressWarnings("unchecked")
-    private static Map<String, String> readGeneratorCategoryNames()
-            throws ReflectiveOperationException {
-        final Field field = SearchIndexGenerator.class.getDeclaredField(CATEGORY_FIELD_NAME);
-        field.setAccessible(true);
-        return (Map<String, String>) field.get(null);
+    private static Map<String, String> readGeneratorCategoryNames() {
+        return TestUtil.getInternalStaticStateMap(SearchIndexGenerator.class, CATEGORY_FIELD_NAME);
     }
 
     /**
