@@ -223,7 +223,7 @@ public class IndentationCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testFlexibleConstructorBodies() throws Exception {
         final String[] expected = {
-            "18:9: " + getCheckMessage(MSG_CHILD_ERROR, "ctor def", 8, 12),
+            "24:9: " + getCheckMessage(MSG_CHILD_ERROR, "ctor def", 8, 12),
         };
         verifyWithInlineConfigParser(
                 getNonCompilablePath("InputIndentationFlexibleConstructorBodies.java"),
@@ -233,7 +233,7 @@ public class IndentationCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testFlexibleConstructorBodiesCustom() throws Exception {
         final String[] expected = {
-            "20:21: " + getCheckMessage(MSG_CHILD_ERROR, "ctor def", 20, 24),
+            "24:21: " + getCheckMessage(MSG_CHILD_ERROR, "ctor def", 20, 24),
         };
         verifyWithInlineConfigParser(
                 getNonCompilablePath("InputIndentationFlexibleConstructorBodiesCustom.java"),

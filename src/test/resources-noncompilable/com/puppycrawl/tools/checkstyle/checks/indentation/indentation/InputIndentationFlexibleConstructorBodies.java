@@ -1,9 +1,15 @@
-/*xml
-<module name="Checker">
-  <module name="TreeWalker">
-    <module name="Indentation"/>
-  </module>
-</module>
+/*
+Indentation
+arrayInitIndent = (default)4
+basicOffset = (default)4
+braceAdjustment = (default)0
+caseIndent = (default)4
+forceStrictCondition = (default)false
+lineWrappingIndentation = (default)4
+tabWidth = 4
+throwsIndent = (default)4
+
+
 */
 
 // non-compiled with javac: Compilable with Java25
