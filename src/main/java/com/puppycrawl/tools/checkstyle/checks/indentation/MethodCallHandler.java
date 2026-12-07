@@ -114,17 +114,21 @@ public class MethodCallHandler extends AbstractExpressionHandler {
     private boolean isChainedMethodCallWrapped() {
         final DetailAST main = getMainAst();
         final DetailAST dot = main.getFirstChild();
-        final DetailAST target = dot.getFirstChild();
-
-        final DetailAST dot1 = target.getFirstChild();
-        DetailAST target1 = dot1;
-        while (target1.getFirstChild() != null
-                && target1.getType() != TokenTypes.METHOD_CALL) {
-            target1 = target1.getFirstChild();
+        boolean result = false;
+        if (dot.getType() == TokenTypes.DOT) {
+            final DetailAST target = dot.getFirstChild();
+            final DetailAST dot1 = target.getFirstChild();
+            DetailAST target1 = dot1;
+            while (target1 != null
+                    && target1.getFirstChild() != null
+                    && target1.getType() != TokenTypes.METHOD_CALL) {
+                target1 = target1.getFirstChild();
+            }
+            result = dot1 != null
+                    && dot1.getType() == TokenTypes.DOT
+                    && target1.getType() == TokenTypes.METHOD_CALL;
         }
-
-        return dot1.getType() == TokenTypes.DOT
-                && target1.getType() == TokenTypes.METHOD_CALL;
+        return result;
     }
 
     /**
@@ -218,9 +222,13 @@ public class MethodCallHandler extends AbstractExpressionHandler {
         DetailAST lparen = null;
         if (getMainAst().getType() == TokenTypes.METHOD_CALL) {
             final DetailAST exprNode = getMainAst().getParent();
+            final DetailAST slistExpr = findEnclosingSlistExpr();
             if (exprNode.getParent().getType() == TokenTypes.SLIST) {
                 checkExpressionSubtree(getMainAst().getFirstChild(), getIndent(), false, false);
                 lparen = getMainAst();
+            }
+            else if (slistExpr != null) {
+                checkWrappedMethodCallInSlistExpression(slistExpr);
             }
         }
         else {
@@ -275,6 +283,150 @@ public class MethodCallHandler extends AbstractExpressionHandler {
                         }
                     }
                 }
+            }
+        }
+    }
+
+    /**
+     * Finds the enclosing {@code EXPR} node inside a {@code SLIST} if this method call is
+     * nested inside a statement expression (such as an assignment, binary expression, or
+     * chained call) and not inside another block or argument list.
+     *
+     * @return the enclosing {@code EXPR} node, or {@code null} if not applicable.
+     */
+    private DetailAST findEnclosingSlistExpr() {
+        DetailAST result = null;
+        DetailAST node = getMainAst().getParent();
+        while (!isExpressionBoundary(node.getType())) {
+            if (node.getType() == TokenTypes.EXPR) {
+                if (node.getParent().getType() == TokenTypes.SLIST) {
+                    result = node;
+                }
+                break;
+            }
+            node = node.getParent();
+        }
+        return result;
+    }
+
+    /**
+     * Checks whether the given token type is a statement or expression boundary that stops
+     * traversal when looking for an enclosing {@code SLIST} expression.
+     *
+     * @param type token type from {@link TokenTypes}.
+     * @return {@code true} if traversal should stop at this token type.
+     */
+    private static boolean isExpressionBoundary(int type) {
+        return TokenUtil.isOfType(type, TokenTypes.SLIST, TokenTypes.VARIABLE_DEF,
+                TokenTypes.ELIST, TokenTypes.LAMBDA, TokenTypes.LITERAL_NEW,
+                TokenTypes.CTOR_CALL, TokenTypes.SUPER_CTOR_CALL, TokenTypes.INDEX_OP,
+                TokenTypes.ARRAY_INIT, TokenTypes.METHOD_DEF, TokenTypes.CTOR_DEF);
+    }
+
+    /**
+     * Checks the receiver expression indentation for a method call nested inside a
+     * {@code SLIST} expression statement.
+     *
+     * @param slistExpr the enclosing {@code EXPR} node of the statement.
+     */
+    private void checkWrappedMethodCallInSlistExpression(DetailAST slistExpr) {
+        final DetailAST receiver = getMainAst().getFirstChild();
+        if (shouldCheckWrappedReceiver(receiver)) {
+            checkReceiverWrappedLines(receiver, slistExpr);
+        }
+        else if (!isAlignedToChainedDot(receiver)) {
+            checkExpressionSubtree(receiver, getIndent(), false, false);
+        }
+    }
+
+    /**
+     * Checks whether a wrapped chained sub-method call is aligned to the first
+     * dot of the enclosing method-call chain.
+     *
+     * @param receiver the receiver subtree (DOT) of the current method call
+     * @return true if the wrapped call is dot-aligned with the chain root
+     */
+    private boolean isAlignedToChainedDot(DetailAST receiver) {
+        boolean result = false;
+        if (!getContext().isForceStrictCondition()
+                && getParent() instanceof MethodCallHandler
+                && TokenUtil.areOnSameLine(receiver, getMethodIdentAst())) {
+            AbstractExpressionHandler root = this;
+            AbstractExpressionHandler childOfRoot = this;
+            while (root.getParent() instanceof final MethodCallHandler outerParent) {
+                childOfRoot = root;
+                root = outerParent;
+            }
+            DetailAST firstLineDot = root.getMainAst().getFirstChild();
+            if (firstLineDot.getType() != TokenTypes.DOT) {
+                firstLineDot = childOfRoot.getMainAst().getFirstChild();
+            }
+            if (TokenUtil.areOnSameLine(getFirstAst(root.getMainAst()), firstLineDot)) {
+                final int dotColumn = expandedTabsColumnNo(firstLineDot);
+                result = !root.getIndent().isGreaterThan(dotColumn)
+                        && expandedTabsColumnNo(receiver) == dotColumn;
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Checks whether the given receiver is a dot-qualified expression on the initial method call
+     * in a chain that wraps its receiver across lines.
+     *
+     * @param receiver first child AST of the method call.
+     * @return {@code true} if continuation lines of the receiver need line-wrapping validation.
+     */
+    private boolean shouldCheckWrappedReceiver(DetailAST receiver) {
+        return !(getParent() instanceof MethodCallHandler)
+                && receiver.getType() == TokenTypes.DOT
+                && !TokenUtil.areOnSameLine(getFirstAst(getMainAst()), getMethodIdentAst());
+    }
+
+    /**
+     * Checks continuation lines of a wrapped dot receiver inside a {@code SLIST} expression.
+     *
+     * @param receiver first child AST of the method call.
+     * @param slistExpr enclosing {@code EXPR} node of the statement.
+     */
+    private void checkReceiverWrappedLines(DetailAST receiver, DetailAST slistExpr) {
+        final DetailAstSet astSet = new DetailAstSet(context);
+        findSubtreeAst(astSet, receiver, false);
+        final int stmtFirstLine = getFirstLine(slistExpr);
+        IndentLevel continuationIndent = getIndent();
+        if (getParent() instanceof BlockParentHandler
+                || getFirstAst(getMainAst()).getLineNo() == stmtFirstLine) {
+            continuationIndent = new IndentLevel(
+                continuationIndent, getContext().getLineWrappingIndentation());
+        }
+        final int startLine = astSet.firstLine().getLineNo();
+        for (int lineNo = startLine; lineNo <= astSet.lastLine(); lineNo++) {
+            checkReceiverLineIndent(
+                astSet.getAst(lineNo), lineNo, stmtFirstLine, continuationIndent);
+        }
+    }
+
+    /**
+     * Checks a single line start token of a wrapped receiver expression.
+     *
+     * @param ast first AST node on the line, or {@code null}.
+     * @param lineNo line number being checked.
+     * @param stmtFirstLine first line number of the enclosing statement.
+     * @param continuationIndent expected indent level for wrapped continuation lines.
+     */
+    private void checkReceiverLineIndent(DetailAST ast, int lineNo,
+            int stmtFirstLine, IndentLevel continuationIndent) {
+        if (ast != null && isOnStartOfLine(ast)) {
+            final IndentLevel expected;
+            if (lineNo > stmtFirstLine) {
+                expected = continuationIndent;
+            }
+            else {
+                expected = getIndent();
+            }
+            final int actualIndent = expandedTabsColumnNo(ast);
+            if (expected.isGreaterThan(actualIndent)) {
+                logChildError(ast, actualIndent, expected);
             }
         }
     }
