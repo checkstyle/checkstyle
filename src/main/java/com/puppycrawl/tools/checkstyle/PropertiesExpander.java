@@ -41,7 +41,8 @@ public final class PropertiesExpander implements PropertyResolver {
      */
     public PropertiesExpander(Properties properties) {
         if (properties == null) {
-            throw new IllegalArgumentException("cannot pass null");
+            throw new IllegalArgumentException("properties cannot be null. Pass an empty "
+                    + Properties.class.getSimpleName() + " instance if no properties are set.");
         }
         values = properties.stringPropertyNames()
                 .stream()

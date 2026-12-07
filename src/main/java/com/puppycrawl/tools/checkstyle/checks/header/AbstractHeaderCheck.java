@@ -113,7 +113,7 @@ public abstract class AbstractHeaderCheck extends AbstractFileSetCheck
      * @throws CheckstyleException if the file cannot be loaded
      */
     private void loadHeaderFile() throws CheckstyleException {
-        checkHeaderNotInitialized();
+        checkHeaderNotInitialized("headerFile");
         try (Reader headerReader = new InputStreamReader(new BufferedInputStream(
                     headerFile.toURL().openStream()), charset)) {
             loadHeader(headerReader);
@@ -127,13 +127,14 @@ public abstract class AbstractHeaderCheck extends AbstractFileSetCheck
     /**
      * Called before initializing the header.
      *
+     * @param propertyName the property being used to set the header
      * @throws IllegalArgumentException if header has already been set
      */
-    private void checkHeaderNotInitialized() {
+    private void checkHeaderNotInitialized(String propertyName) {
         if (!readerLines.isEmpty()) {
-            throw new IllegalArgumentException(
-                    "header has already been set - "
-                    + "set either header or headerFile, not both");
+            throw new IllegalArgumentException("Cannot set '" + propertyName
+                    + "' because the header has already been set. "
+                    + "Configure either 'header' or 'headerFile'.");
         }
     }
 
@@ -162,7 +163,7 @@ public abstract class AbstractHeaderCheck extends AbstractFileSetCheck
      */
     public void setHeader(String header) {
         if (!CommonUtil.isBlank(header)) {
-            checkHeaderNotInitialized();
+            checkHeaderNotInitialized("header");
 
             final String headerExpandedNewLines = ESCAPED_LINE_FEED_PATTERN
                     .matcher(header).replaceAll("\n");
