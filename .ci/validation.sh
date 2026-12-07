@@ -1067,18 +1067,17 @@ sonarqube)
   # SONAR_TOKEN=xxxxxx PR_NUMBER=xxxxxx PR_BRANCH_NAME=xxxxxx ./.ci/validation.sh sonarqube
   checkForVariable "SONAR_TOKEN"
 
+  SONAR_PR_VARIABLES=()
   if [[ $PR_NUMBER =~ ^([0-9]+)$ ]]; then
-      SONAR_PR_VARIABLES="-Dsonar.pullrequest.key=$PR_NUMBER"
-      SONAR_PR_VARIABLES+=" -Dsonar.pullrequest.branch=$PR_BRANCH_NAME"
-      SONAR_PR_VARIABLES+=" -Dsonar.pullrequest.base=master"
-      echo "SONAR_PR_VARIABLES: ""$SONAR_PR_VARIABLES"
+      SONAR_PR_VARIABLES+=("-Dsonar.pullrequest.key=$PR_NUMBER")
+      SONAR_PR_VARIABLES+=("-Dsonar.pullrequest.branch=$PR_BRANCH_NAME")
+      SONAR_PR_VARIABLES+=("-Dsonar.pullrequest.base=master")
+      echo "SONAR_PR_VARIABLES: ${SONAR_PR_VARIABLES[*]}"
   fi
 
   export MAVEN_OPTS='-Xmx2g'
-  # until https://github.com/checkstyle/checkstyle/issues/11637
-  # shellcheck disable=SC2086
   ./mvnw -e --no-transfer-progress -Pno-validations clean package sonar:sonar \
-       $SONAR_PR_VARIABLES \
+       "${SONAR_PR_VARIABLES[@]}" \
        -Dsonar.host.url=https://sonarcloud.io \
        -Dsonar.login="$SONAR_TOKEN" \
        -Dsonar.projectKey=org.checkstyle:checkstyle \
