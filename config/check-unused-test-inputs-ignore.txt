@@ -35,8 +35,6 @@ InputSuppressionXpathFilter4
 InputMissingJavadocPackageNotPackageInfo-package-info
 InputSarifLogger Space
 InputUnusedImportsWithLinkAndMethodTagSuperClass
-InputVisibilityModifierGregorianCalendar
-InputVisibilityModifierLocalAnnotations
 
 # Google and OpenJDK integration test inputs
 InputAnnotationArrayInitMultilineCorrect
