@@ -213,30 +213,46 @@ public class EmptyLineSeparatorCheck extends AbstractCheck {
      * @param nextToken next sibling of the token
      */
     private void checkToken(DetailAST ast, DetailAST nextToken) {
-        final int astType = ast.getType();
+        if (!isLocalTypeDeclaration(ast)) {
+            final int astType = ast.getType();
 
-        switch (astType) {
-            case TokenTypes.VARIABLE_DEF -> processVariableDef(ast, nextToken);
+            switch (astType) {
+                case TokenTypes.VARIABLE_DEF -> processVariableDef(ast, nextToken);
 
-            case TokenTypes.IMPORT, TokenTypes.STATIC_IMPORT, TokenTypes.MODULE_IMPORT ->
-                processImport(ast, nextToken);
+                case TokenTypes.IMPORT, TokenTypes.STATIC_IMPORT, TokenTypes.MODULE_IMPORT ->
+                    processImport(ast, nextToken);
 
-            case TokenTypes.ENUM_CONSTANT_DEF -> processEnumConstant(ast);
+                case TokenTypes.ENUM_CONSTANT_DEF -> processEnumConstant(ast);
 
-            default -> {
-                if (nextToken.getType() == TokenTypes.RCURLY) {
-                    if (hasNotAllowedTwoEmptyLinesBefore(nextToken)) {
-                        final DetailAST result = getLastElementBeforeEmptyLines(
-                                ast, nextToken.getLineNo()
-                        );
-                        log(result, MSG_MULTIPLE_LINES_AFTER, result.getText());
+                default -> {
+                    if (nextToken.getType() == TokenTypes.RCURLY) {
+                        if (hasNotAllowedTwoEmptyLinesBefore(nextToken)) {
+                            final DetailAST result = getLastElementBeforeEmptyLines(
+                                    ast, nextToken.getLineNo()
+                            );
+                            log(result, MSG_MULTIPLE_LINES_AFTER, result.getText());
+                        }
                     }
-                }
-                else if (!hasEmptyLineAfter(ast)) {
-                    log(nextToken, MSG_SHOULD_BE_SEPARATED, nextToken.getText());
+                    else if (!hasEmptyLineAfter(ast)) {
+                        log(nextToken, MSG_SHOULD_BE_SEPARATED, nextToken.getText());
+                    }
                 }
             }
         }
+    }
+
+    /**
+     * Checks whether the given AST is a class, interface, enum or record declared
+     * directly inside a code block, such as a method or constructor body. Such local
+     * type declarations are outside this check's documented scope.
+     *
+     * @param ast the AST to check
+     * @return true if ast is a local type declaration
+     */
+    private static boolean isLocalTypeDeclaration(DetailAST ast) {
+        return TokenUtil.isOfType(ast, TokenTypes.CLASS_DEF, TokenTypes.INTERFACE_DEF,
+                TokenTypes.ENUM_DEF, TokenTypes.RECORD_DEF)
+                && ast.getParent().getType() == TokenTypes.SLIST;
     }
 
     /**
