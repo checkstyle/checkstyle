@@ -237,7 +237,7 @@
     <checkerframework.version>4.5.0</checkerframework.version>
     <jspecify.version>1.0.1</jspecify.version>
     <error-prone.version>2.53.0</error-prone.version>
-    <error-prone-support.version>0.30.0</error-prone-support.version>
+    <error-prone-support.version>0.31.0</error-prone-support.version>
     <error-prone.configuration-args>
       -Xep:AmbiguousJsonCreator:ERROR
       -Xep:AssertJNullnessAssertion:ERROR
