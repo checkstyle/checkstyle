@@ -43,10 +43,6 @@ import org.xml.sax.helpers.DefaultHandler;
  * scrupulous, set, severe, square, stern, stickler, straight, strait-laced,
  * stringent, stuffy, stuffy, tough, unpermissive, unsparing and uptight.
  * </p>
- *
- * @noinspection ThisEscapedInObjectConstruction
- * @noinspectionreason ThisEscapedInObjectConstruction - only reference is used and not
- *      accessed until initialized
  */
 public class XmlLoader extends DefaultHandler {
 
@@ -65,7 +61,7 @@ public class XmlLoader extends DefaultHandler {
     protected XmlLoader(Map<String, String> publicIdToResourceNameMap)
             throws SAXException, ParserConfigurationException {
         this.publicIdToResourceNameMap = Map.copyOf(publicIdToResourceNameMap);
-        parser = createXmlReader(this);
+        parser = createXmlReader();
     }
 
     /**
@@ -77,6 +73,9 @@ public class XmlLoader extends DefaultHandler {
      */
     public void parseInputSource(InputSource inputSource)
             throws IOException, SAXException {
+        parser.setContentHandler(this);
+        parser.setEntityResolver(this);
+        parser.setErrorHandler(this);
         parser.parse(inputSource);
     }
 
@@ -103,21 +102,16 @@ public class XmlLoader extends DefaultHandler {
     /**
      * Helper method to create {@code XMLReader}.
      *
-     * @param handler the content handler
      * @return new XMLReader instance
      * @throws ParserConfigurationException if a parser cannot be created
      * @throws SAXException for SAX errors
      */
-    private static XMLReader createXmlReader(DefaultHandler handler)
+    private static XMLReader createXmlReader()
             throws SAXException, ParserConfigurationException {
         final SAXParserFactory factory = SAXParserFactory.newInstance();
         LoadExternalDtdFeatureProvider.setFeaturesBySystemProperty(factory);
         factory.setValidating(true);
-        final XMLReader xmlReader = factory.newSAXParser().getXMLReader();
-        xmlReader.setContentHandler(handler);
-        xmlReader.setEntityResolver(handler);
-        xmlReader.setErrorHandler(handler);
-        return xmlReader;
+        return factory.newSAXParser().getXMLReader();
     }
 
     /**
