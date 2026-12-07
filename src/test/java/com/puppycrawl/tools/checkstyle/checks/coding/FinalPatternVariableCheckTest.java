@@ -43,6 +43,10 @@ public class FinalPatternVariableCheckTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the default tokens of the check directly. A verify method is not used, as an input
+     * file can only show the default tokens that produce violations, not the full default list.
+     */
     @Test
     public void testGetDefaultTokens() {
         final FinalPatternVariableCheck check = new FinalPatternVariableCheck();
@@ -52,6 +56,11 @@ public class FinalPatternVariableCheckTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final FinalPatternVariableCheck check = new FinalPatternVariableCheck();
