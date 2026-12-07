@@ -15,7 +15,7 @@ immutableClassCanonicalNames = (default)java.io.File, java.lang.Boolean, java.la
                                java.util.Locale, java.util.UUID
 ignoreAnnotationCanonicalNames = com.google.common.annotations.VisibleForTesting, \
                                  com.puppycrawl.tools.checkstyle.checks.design.visibilitymodifier \
-                                 .InputVisibilityModifierLocalAnnotations.ClassRule
+                                 .inputs.VisibilityModifierLocalAnnotations.ClassRule
 
 
 */
