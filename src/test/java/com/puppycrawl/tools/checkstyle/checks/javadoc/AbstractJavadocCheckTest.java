@@ -287,6 +287,11 @@ public class AbstractJavadocCheckTest extends AbstractModuleTestSupport {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies the Java and Javadoc token lists of the check directly. A verify method is not used,
+     * as an input file can only show the tokens that produce violations, not the full token lists
+     * of the check.
+     */
     @Test
     public void testTokens() {
         final int[] defaultJavadocTokens = {JavadocCommentsTokenTypes.JAVADOC_CONTENT};

@@ -75,6 +75,10 @@ public class IllegalSymbolCheckExamplesTest extends AbstractExamplesModuleTestSu
                 getPath("Example3.java"), expected);
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testTokens() {
         final IllegalSymbolCheck check = new IllegalSymbolCheck();
