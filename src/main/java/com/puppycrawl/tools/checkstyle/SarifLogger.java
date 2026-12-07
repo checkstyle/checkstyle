@@ -187,7 +187,8 @@ public final class SarifLogger extends AbstractAutomaticBean implements AuditLis
         OutputStreamOptions outputStreamOptions)
                 throws IOException {
         if (outputStreamOptions == null) {
-            throw new IllegalArgumentException("Parameter outputStreamOptions can not be null");
+            throw new IllegalArgumentException("Parameter outputStreamOptions can not be null. Use "
+                    + OutputStreamOptions.CLOSE + " or " + OutputStreamOptions.NONE + '.');
         }
         writer = new PrintWriter(new OutputStreamWriter(outputStream, StandardCharsets.UTF_8));
         closeStream = outputStreamOptions == OutputStreamOptions.CLOSE;
