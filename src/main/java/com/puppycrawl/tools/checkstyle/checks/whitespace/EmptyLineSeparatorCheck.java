@@ -232,11 +232,25 @@ public class EmptyLineSeparatorCheck extends AbstractCheck {
                         log(result, MSG_MULTIPLE_LINES_AFTER, result.getText());
                     }
                 }
-                else if (!hasEmptyLineAfter(ast)) {
+                else if (!isLocalTypeDeclaration(ast) && !hasEmptyLineAfter(ast)) {
                     log(nextToken, MSG_SHOULD_BE_SEPARATED, nextToken.getText());
                 }
             }
         }
+    }
+
+    /**
+     * Checks whether the given AST is a class, interface, enum or record declared
+     * directly inside a code block, such as a method or constructor body. Such local
+     * type declarations are outside this check's documented scope.
+     *
+     * @param ast the AST to check
+     * @return true if ast is a local type declaration
+     */
+    private static boolean isLocalTypeDeclaration(DetailAST ast) {
+        return TokenUtil.isOfType(ast, TokenTypes.CLASS_DEF, TokenTypes.INTERFACE_DEF,
+                TokenTypes.ENUM_DEF, TokenTypes.RECORD_DEF)
+                && ast.getParent().getType() == TokenTypes.SLIST;
     }
 
     /**

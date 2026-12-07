@@ -1149,4 +1149,15 @@ public class EmptyLineSeparatorCheckTest extends AbstractModuleTestSupport {
         );
     }
 
+    @Test
+    public void testEmptyLineSeparatorLocalTypeDeclaration() throws Exception {
+        final String[] expected = {
+            "34:5: " + getCheckMessage(MSG_SHOULD_BE_SEPARATED, "VARIABLE_DEF"),
+            "38:5: " + getCheckMessage(MSG_SHOULD_BE_SEPARATED, "METHOD_DEF"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputEmptyLineSeparatorLocalTypeDeclaration.java"),
+                expected);
+    }
+
 }
