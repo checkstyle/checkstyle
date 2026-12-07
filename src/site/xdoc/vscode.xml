@@ -43,9 +43,9 @@
       <p>
         Open a Check's source file or unit test file in the Explorer sidebar and set a
         breakpoint by clicking to the left of the line number in the editor gutter.
-        Click the <b>Debug Test</b> lens above a <code>@Test</code> method to start debugging,
-        then use the Debug toolbar (<b>Continue (F5)</b>, <b>Step Over (F10)</b>,
-        <b>Step Into (F11)</b>, and <b>Step Out (Shift+F11)</b>) to control execution.<br/>
+       
+        Right-click inside a <code>@Test</code> method and select <b>Debug Java</b> to start debugging,
+        then use the debug controls (<b>Continue (F5)</b>, <b>Step Over (F10)</b>),
         <span class="wrapper block">
           <img alt="Debug unit test in Visual Studio Code"
             src="images/gui_screenshot_debug_vscode.png"/>
