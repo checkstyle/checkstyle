@@ -1412,7 +1412,6 @@ tokenizer
 tokentype
 tolist
 toml
-Toolbar
 Toolchains
 toolongpackagetotestcoveragegooglesjavastylerule
 TOSTRING
@@ -1511,6 +1510,7 @@ Vladlis
 vm
 vnd
 Vnen
+vscjava
 vscode
 Vtl
 Vuillamy
