@@ -1790,7 +1790,7 @@ check-unused-test-inputs)
 
   # Collect all Input class names referenced in test java files and configs
   find src/test/java src/it/java config -type f ! -name "*.jar" ! -name "*.class" \
-    -exec grep -hoE "Input[A-Za-z0-9_]+" {} + | sort -u > "$TEMP_DIR/referenced-inputs.txt"
+    -exec grep -hoE "Input[A-Za-z0-9_-]+" {} + | sort -u > "$TEMP_DIR/referenced-inputs.txt"
 
   # Read ignore list, stripping comments and empty lines
   grep -v -E "^\s*(#|$)" "$IGNORE_LIST_FILE" | sort -u > "$TEMP_DIR/ignored-inputs.txt"
