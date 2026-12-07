@@ -72,12 +72,12 @@ public class FinalLocalVariableCheckTest extends AbstractModuleTestSupport {
         final Deque<?> scopes = getInternalState(check, "scopeStack", Deque.class);
         final Deque<?> assignments = getInternalState(check,
                 "currentScopeAssignedVariables", Deque.class);
-        final Map<?, ?> branches = getInternalState(check, "throwingBranches", Map.class);
+        final Map<?, ?> branches = getInternalState(check, "nonCompletingBranches", Map.class);
         assertWithMessage("Scope stack must be populated before reset")
                 .that(scopes).isNotEmpty();
         assertWithMessage("Assigned-variable stack must be populated before reset")
                 .that(assignments).isNotEmpty();
-        assertWithMessage("Throwing-branch map must be populated before reset")
+        assertWithMessage("Non-completing-branch map must be populated before reset")
                 .that(branches).isNotEmpty();
 
         check.beginTree(root);
@@ -86,7 +86,7 @@ public class FinalLocalVariableCheckTest extends AbstractModuleTestSupport {
                 .that(scopes).isEmpty();
         assertWithMessage("Assigned-variable stack must be cleared on beginTree")
                 .that(assignments).isEmpty();
-        assertWithMessage("Throwing-branch map must be cleared on beginTree")
+        assertWithMessage("Non-completing-branch map must be cleared on beginTree")
                 .that(branches).isEmpty();
     }
 
@@ -600,6 +600,64 @@ public class FinalLocalVariableCheckTest extends AbstractModuleTestSupport {
         };
         verifyWithInlineConfigParser(
                 getPath("InputFinalLocalVariableThrowBranches.java"), expected);
+    }
+
+    @Test
+    public void testReturn() throws Exception {
+        final String[] expected = {
+            "13:13: " + getCheckMessage(MSG_KEY, "value"),
+            "22:13: " + getCheckMessage(MSG_KEY, "value"),
+            "33:13: " + getCheckMessage(MSG_KEY, "value"),
+            "48:13: " + getCheckMessage(MSG_KEY, "value"),
+            "56:13: " + getCheckMessage(MSG_KEY, "value"),
+        };
+        verifyWithInlineConfigParser(getPath("InputFinalLocalVariableReturn.java"), expected);
+    }
+
+    @Test
+    public void testReturnBranches() throws Exception {
+        final String[] expected = {
+            "13:13: " + getCheckMessage(MSG_KEY, "value"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableReturnBranches.java"), expected);
+    }
+
+    @Test
+    public void testReturnInLoop() throws Exception {
+        final String[] expected = {
+            "13:13: " + getCheckMessage(MSG_KEY, "value"),
+            "21:13: " + getCheckMessage(MSG_KEY, "value"),
+            "50:13: " + getCheckMessage(MSG_KEY, "value"),
+            "68:13: " + getCheckMessage(MSG_KEY, "value"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableReturnInLoop.java"), expected);
+        final String[] expected2 = {
+            "23:13: " + getCheckMessage(MSG_KEY, "value"),
+            "76:17: " + getCheckMessage(MSG_KEY, "value"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableReturnInLoop2.java"), expected2);
+    }
+
+    @Test
+    public void testReturnInLabeledLoop() throws Exception {
+        final String[] expected = {
+            "49:13: " + getCheckMessage(MSG_KEY, "value"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableReturnInLabeledLoop.java"), expected);
+    }
+
+    @Test
+    public void testReturnInLoop3() throws Exception {
+        final String[] expected = {
+            "13:13: " + getCheckMessage(MSG_KEY, "value"),
+            "21:13: " + getCheckMessage(MSG_KEY, "value"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableReturnInLoop3.java"), expected);
     }
 
     @Test
