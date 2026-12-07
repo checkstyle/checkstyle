@@ -72,6 +72,11 @@ public class IllegalBlockTagCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(checkObj.getAcceptableTokens());
     }
 
+    /**
+     * Verifies the acceptable, default and required Javadoc tokens of the check directly. A verify
+     * method is not used, as an input file can only show the Javadoc tokens that produce
+     * violations, not the full token lists of the check.
+     */
     @Test
     public void testJavadocTokens() {
         final IllegalBlockTagCheck checkObj = new IllegalBlockTagCheck();
