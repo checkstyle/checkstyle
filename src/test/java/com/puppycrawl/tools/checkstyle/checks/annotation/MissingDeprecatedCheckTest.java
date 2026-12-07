@@ -36,6 +36,11 @@ public class MissingDeprecatedCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/checks/annotation/missingdeprecated";
     }
 
+    /**
+     * Verifies the default Javadoc tokens of the check directly. A verify method is not used, as an
+     * input file can only show the default Javadoc tokens that produce violations, not the full
+     * default list.
+     */
     @Test
     public void testGetDefaultJavadocTokens() {
         final MissingDeprecatedCheck missingDeprecatedCheck =
@@ -49,6 +54,10 @@ public class MissingDeprecatedCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the required Javadoc tokens of the check directly. A verify method is not used, as
+     * an input file cannot show which Javadoc tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredJavadocTokens() {
         final MissingDeprecatedCheck checkObj = new MissingDeprecatedCheck();

@@ -62,6 +62,11 @@ public class InappropriateJavadocBlockTagsOnFieldCheckTest extends AbstractModul
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the default Javadoc tokens of the check directly. A verify method is not used, as an
+     * input file can only show the default Javadoc tokens that produce violations, not the full
+     * default list.
+     */
     @Test
     public void testGetDefaultJavadocTokens() {
         final InappropriateJavadocBlockTagsOnFieldCheck checkObj =
@@ -81,6 +86,10 @@ public class InappropriateJavadocBlockTagsOnFieldCheckTest extends AbstractModul
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the required Javadoc tokens of the check directly. A verify method is not used, as
+     * an input file cannot show which Javadoc tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredJavadocTokens() {
         final InappropriateJavadocBlockTagsOnFieldCheck checkObj =
