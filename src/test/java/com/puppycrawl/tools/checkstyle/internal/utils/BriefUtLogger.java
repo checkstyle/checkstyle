@@ -44,4 +44,10 @@ public class BriefUtLogger extends DefaultLogger {
         // has to NOT log audit started event
     }
 
+    @Override
+    public void addException(AuditEvent event, Throwable throwable) {
+        // has to NOT log exception event, as the stack trace would break
+        // the violation parsing in AbstractModuleTestSupport
+    }
+
 }
