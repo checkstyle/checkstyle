@@ -193,10 +193,17 @@ prepare-environment)
   ;;
 
 generate-report)
+  REF="forked/$BRANCH"
+  REPO="../../.."
+  if [ -z "$DIFF_PROJECTS_LINK" ]; then
+    # Keep the scan sources fixed while diff.groovy switches the build checkout.
+    PR_SOURCES=$(mktemp -d .ci-temp/checkstyle-pr-sources.XXXXXX)
+    git worktree add --detach "$PR_SOURCES" "$REF"
+    sed -i "s~^checkstyle|[^|]*|[^|]*|[^|]*|~checkstyle|local|$REPO/$PR_SOURCES||~" \
+      .ci-temp/contribution/checkstyle-tester/projects.properties
+  fi
   cd .ci-temp/contribution/checkstyle-tester
   bash
-  REF="forked/$BRANCH"
-  REPO="../../../../checkstyle"
   BASE_BRANCH="upstream/master"
   export MAVEN_OPTS="-Xmx5g"
   if [ -f new_module_config.xml ]; then
