@@ -304,6 +304,7 @@ DFFF
 Dfile
 Dforbiddenapis
 Dforce
+Dgenerate
 Dgpg
 Dhttp
 Diachenko
@@ -337,6 +338,7 @@ doxia
 Dpi
 Dpmd
 Dpom
+Dproperty
 Dpush
 Drewrite
 dropbox
