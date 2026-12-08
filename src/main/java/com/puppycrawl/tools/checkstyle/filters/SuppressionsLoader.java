@@ -23,6 +23,7 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
@@ -31,8 +32,10 @@ import java.util.regex.PatternSyntaxException;
 
 import javax.xml.parsers.ParserConfigurationException;
 
+import org.jspecify.annotations.Nullable;
 import org.xml.sax.Attributes;
 import org.xml.sax.InputSource;
+import org.xml.sax.Locator;
 import org.xml.sax.SAXException;
 
 import com.puppycrawl.tools.checkstyle.TreeWalkerFilter;
@@ -40,6 +43,7 @@ import com.puppycrawl.tools.checkstyle.XmlLoader;
 import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
 import com.puppycrawl.tools.checkstyle.api.FilterSet;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * Loads a filter chain of suppressions.
@@ -139,6 +143,13 @@ public final class SuppressionsLoader extends XmlLoader {
      */
     private final Set<TreeWalkerFilter> treeWalkerFilters = new HashSet<>();
 
+    /** Line numbers of the {@code suppress} elements, in document order. */
+    private final Map<SuppressFilterElement, Integer> suppressLines = new LinkedHashMap<>();
+
+    /** Locator of the current position in the parsed document. */
+    @Nullable
+    private Locator locator;
+
     /**
      * Creates a new {@code SuppressionsLoader} instance.
      *
@@ -151,6 +162,11 @@ public final class SuppressionsLoader extends XmlLoader {
     }
 
     @Override
+    public void setDocumentLocator(Locator documentLocator) {
+        locator = documentLocator;
+    }
+
+    @Override
     public void startElement(String namespaceUri,
                              String localName,
                              String qName,
@@ -160,6 +176,7 @@ public final class SuppressionsLoader extends XmlLoader {
             // add SuppressFilterElement filter to the filter chain
             final SuppressFilterElement suppress = getSuppressElement(attributes);
             filterChain.addFilter(suppress);
+            suppressLines.putIfAbsent(suppress, NullUtil.notNull(locator).getLineNumber());
         }
         else if (TAG_NAME_SUPPRESS_XPATH.equals(qName)) {
             final XpathFilterElement filter = getXpathFilter(attributes);
@@ -265,6 +282,21 @@ public final class SuppressionsLoader extends XmlLoader {
             InputSource source, String sourceName)
                     throws CheckstyleException {
         return getSuppressionLoader(source, sourceName).filterChain;
+    }
+
+    /**
+     * Returns the {@code suppress} elements in a specified file, with the line
+     * number of each element, in the order of the file.
+     *
+     * @param filename name of the suppressions file.
+     * @return the {@code suppress} elements mapped to their line numbers.
+     * @throws CheckstyleException if there is an error.
+     */
+    /* package */ static Map<SuppressFilterElement, Integer> loadSuppressLines(String filename)
+            throws CheckstyleException {
+        return new LinkedHashMap<>(
+            getSuppressionLoader(CommonUtil.sourceFromFilename(filename), filename)
+                .suppressLines);
     }
 
     /**
