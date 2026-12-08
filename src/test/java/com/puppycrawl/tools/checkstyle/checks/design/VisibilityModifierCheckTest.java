@@ -203,8 +203,8 @@ public class VisibilityModifierCheckTest extends AbstractModuleTestSupport {
     public void testImmutableSpecifiedSameTypeName() throws Exception {
         final String[] expected = {
             "23:46: " + getCheckMessage(MSG_KEY, "calendar"),
-            "27:36: " + getCheckMessage(MSG_KEY, "address"),
-            "29:36: " + getCheckMessage(MSG_KEY, "socketAddress"),
+            "29:36: " + getCheckMessage(MSG_KEY, "address"),
+            "31:36: " + getCheckMessage(MSG_KEY, "socketAddress"),
         };
         verifyWithInlineConfigParser(
                 getPath("InputVisibilityModifierImmutableSameTypeName.java"),
@@ -215,8 +215,8 @@ public class VisibilityModifierCheckTest extends AbstractModuleTestSupport {
     public void testImmutableValueSameTypeName() throws Exception {
         final String[] expected = {
             "28:46: " + getCheckMessage(MSG_KEY, "calendar"),
-            "30:59: " + getCheckMessage(MSG_KEY, "calendar2"),
-            "32:59: " + getCheckMessage(MSG_KEY, "calendar3"),
+            "31:46: " + getCheckMessage(MSG_KEY, "calendar2"),
+            "34:46: " + getCheckMessage(MSG_KEY, "calendar3"),
         };
         verifyWithInlineConfigParser(
                 getPath("InputVisibilityModifierImmutableSameTypeName2.java"),
