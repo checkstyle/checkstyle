@@ -730,7 +730,7 @@ public class CheckerTest extends AbstractModuleTestSupport {
             .that(cache)
             .hasSize(expectedNumberOfObjectsInCache);
 
-        final String expectedConfigHash = "2695A8A00936EDE2CF4424C52B8479E6206D89C6";
+        final String expectedConfigHash = "32806F89298938FCE4E0201014BE16956F343193";
         assertWithMessage("Cache has unexpected hash")
             .that(cache.getProperty(PropertyCacheFile.CONFIG_HASH_KEY))
             .isEqualTo(expectedConfigHash);

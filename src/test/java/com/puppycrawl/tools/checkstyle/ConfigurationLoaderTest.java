@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.Properties;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.junitpioneer.jupiter.SetSystemProperty;
 import org.mockito.MockedConstruction;
 import org.xml.sax.InputSource;
@@ -44,11 +45,15 @@ import com.puppycrawl.tools.checkstyle.ConfigurationLoader.IgnoredModulesOptions
 import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
 import com.puppycrawl.tools.checkstyle.api.Configuration;
 import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
+import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 
 /**
  * Unit test for ConfigurationLoader.
  */
 public class ConfigurationLoaderTest extends AbstractPathTestSupport {
+
+    @TempDir
+    public File temporaryFolder;
 
     @Override
     public String getPackageLocation() {
@@ -836,6 +841,52 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
         // charset property uses 2 variables, one is not defined, so default becomes a result value
         expectedPropertyValues.setProperty("charset", "ASCII");
         verifyConfigNode(config, "Checker", 0, expectedPropertyValues);
+    }
+
+    /**
+     * Tests that every loaded module knows the document it was loaded from and the line
+     * where its start tag ends.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testLoadedModulesKnowTheirLocation() throws Exception {
+        final File config = new File(temporaryFolder, "config with space.xml");
+        Files.write(config.toPath(), List.of(
+                "<?xml version=\"1.0\"?>",
+                "<!DOCTYPE module PUBLIC \"-//Checkstyle//DTD Checkstyle Configuration 1.3//EN\"",
+                "  \"https://checkstyle.org/dtds/configuration_1_3.dtd\">",
+                "<module name=\"Checker\">",
+                "  <property name=\"charset\" value=\"UTF-8\"/>",
+                "  <module",
+                "      name=\"TreeWalker\">",
+                "    <module name=\"MemberName\"/>",
+                "  </module>",
+                "</module>"));
+        final String location =
+                CommonUtil.getUriByFilename(config.getAbsolutePath()).toASCIIString();
+
+        final DefaultConfiguration checker = (DefaultConfiguration) ConfigurationLoader
+                .loadConfiguration(config.getAbsolutePath(),
+                        new PropertiesExpander(new Properties()));
+        final DefaultConfiguration treeWalker = (DefaultConfiguration) checker.getChildren()[0];
+        final DefaultConfiguration memberName = (DefaultConfiguration) treeWalker.getChildren()[0];
+
+        assertWithMessage("Invalid location of the root module")
+                .that(checker.getLocation())
+                .isEqualTo(location);
+        assertWithMessage("Invalid line of the root module")
+                .that(checker.getLineNumber())
+                .isEqualTo(4);
+        assertWithMessage("Invalid location of a child module")
+                .that(treeWalker.getLocation())
+                .isEqualTo(location);
+        assertWithMessage("The line should be the one where the start tag ends")
+                .that(treeWalker.getLineNumber())
+                .isEqualTo(7);
+        assertWithMessage("Invalid line of a nested module")
+                .that(memberName.getLineNumber())
+                .isEqualTo(8);
     }
 
 }

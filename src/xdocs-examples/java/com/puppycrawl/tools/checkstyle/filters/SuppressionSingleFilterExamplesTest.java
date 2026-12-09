@@ -22,15 +22,30 @@ package com.puppycrawl.tools.checkstyle.filters;
 import static com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck.MSG_KEY;
 import static com.puppycrawl.tools.checkstyle.checks.regexp.RegexpCheck.MSG_ILLEGAL_REGEXP;
 
+import java.io.File;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.List;
+import java.util.Map;
+
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import com.puppycrawl.tools.checkstyle.AbstractExamplesModuleTestSupport;
+import com.puppycrawl.tools.checkstyle.Checker;
+import com.puppycrawl.tools.checkstyle.ConfigurationLoader;
+import com.puppycrawl.tools.checkstyle.PropertiesExpander;
+import com.puppycrawl.tools.checkstyle.api.Violation;
 import com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck;
 import com.puppycrawl.tools.checkstyle.checks.naming.MemberNameCheck;
 import com.puppycrawl.tools.checkstyle.checks.regexp.RegexpCheck;
 import com.puppycrawl.tools.checkstyle.checks.whitespace.NoWhitespaceAfterCheck;
+import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 
 public class SuppressionSingleFilterExamplesTest extends AbstractExamplesModuleTestSupport {
+
+    @TempDir
+    public File temporaryFolder;
 
     @Override
     public String getPackageLocation() {
@@ -146,6 +161,48 @@ public class SuppressionSingleFilterExamplesTest extends AbstractExamplesModuleT
 
         verifyFilterWithInlineConfigParser(getPath("UseCase1.java"),
                 expectedWithoutFilter, expectedWithFilter);
+    }
+
+    @Test
+    public void testExample8() throws Exception {
+        verifyUnusedFilterExample("Example8.java", 9);
+    }
+
+    @Test
+    public void testExample9() throws Exception {
+        verifyUnusedFilterExample("Example9.java", 5);
+    }
+
+    /**
+     * Verifies an example of {@code reportUnused}. The configuration of the example is
+     * written to a file, as unused filters are reported only for a configuration loaded
+     * from a file. The DTD is put on the first line so that the lines of the file are
+     * the lines of the configuration shown in the example.
+     *
+     * @param example the name of the example file.
+     * @param line the line of the unused filter in the configuration.
+     * @throws Exception if an error occurs.
+     */
+    private void verifyUnusedFilterExample(String example, int line) throws Exception {
+        final String inputFile = getPath(example);
+        final String content = Files.readString(new File(inputFile).toPath(),
+                StandardCharsets.UTF_8);
+        final String xml = "<!DOCTYPE module PUBLIC"
+                + " \"-//Checkstyle//DTD Checkstyle Configuration 1.3//EN\""
+                + " \"https://checkstyle.org/dtds/configuration_1_3.dtd\">"
+                + content.substring(content.indexOf("<module"), content.indexOf("*/"));
+        final File config = new File(temporaryFolder, "checkstyle.xml");
+        Files.writeString(config.toPath(), xml, StandardCharsets.UTF_8);
+        final Checker checker = createChecker(ConfigurationLoader.loadConfiguration(
+                config.getAbsolutePath(), new PropertiesExpander(System.getProperties())));
+        final String message = new Violation(0,
+                "com.puppycrawl.tools.checkstyle.filters.messages",
+                SuppressionSingleFilter.MSG_KEY_UNUSED, CommonUtil.EMPTY_OBJECT_ARRAY, null,
+                SuppressionSingleFilter.class, null).getViolation();
+
+        verify(checker, new File[] {new File(inputFile)}, Map.of(
+                inputFile, List.of(),
+                config.getAbsolutePath(), List.of(line + ": " + message)));
     }
 
 }

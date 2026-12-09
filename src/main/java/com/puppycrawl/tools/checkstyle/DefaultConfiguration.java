@@ -37,7 +37,7 @@ public final class DefaultConfiguration implements Configuration {
 
     /** A unique serial version identifier. */
     @Serial
-    private static final long serialVersionUID = 9086924942941574881L;
+    private static final long serialVersionUID = -5804392022889733782L;
 
     /** Constant for optimization. */
     private static final Configuration[] EMPTY_CONFIGURATION_ARRAY = new Configuration[0];
@@ -56,6 +56,17 @@ public final class DefaultConfiguration implements Configuration {
 
     /** The thread mode configuration. */
     private final ThreadModeSettings threadModeSettings;
+
+    /**
+     * The system identifier of the document this configuration was loaded from, or
+     * {@code null} if it is not known. It is not serialized, so that the hash of the
+     * configuration in the cache file does not depend on where the file is or on the
+     * line of the module in it.
+     */
+    private transient String location;
+
+    /** The line of the module element in that document, or 0 if it is not known. */
+    private transient int lineNumber;
 
     /**
      * Instantiates a DefaultConfiguration.
@@ -191,6 +202,37 @@ public final class DefaultConfiguration implements Configuration {
      */
     public ThreadModeSettings getThreadModeSettings() {
         return threadModeSettings;
+    }
+
+    /**
+     * Gets the system identifier, usually a URI, of the document this configuration was
+     * loaded from.
+     *
+     * @return the system identifier, or {@code null} if it is not known.
+     */
+    public String getLocation() {
+        return location;
+    }
+
+    /**
+     * Gets the line of the module element in the document this configuration was loaded
+     * from. It is the line where the parser reports the start tag.
+     *
+     * @return the line, or 0 if it is not known.
+     */
+    public int getLineNumber() {
+        return lineNumber;
+    }
+
+    /**
+     * Sets where the module element of this configuration is.
+     *
+     * @param systemId the system identifier of the document, or {@code null}.
+     * @param line the line of the module element in the document.
+     */
+    /* package */ void setLocation(String systemId, int line) {
+        location = systemId;
+        lineNumber = line;
     }
 
 }
