@@ -29,8 +29,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.SortedSet;
+import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -261,12 +263,13 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
      * listeners without filtering, so that a filter cannot hide them.
      */
     private void finishReportingFilters() {
-        final MessageDispatcher unfilteredDispatcher = new UnfilteredMessageDispatcher();
+        final CollectingMessageDispatcher dispatcher = new CollectingMessageDispatcher();
         for (final Filter filter : filters.getFilters()) {
             if (filter instanceof final ReportingFilter reportingFilter) {
-                reportingFilter.finishProcessing(unfilteredDispatcher);
+                reportingFilter.finishProcessing(dispatcher);
             }
         }
+        dispatcher.fireCollectedErrors();
     }
 
     /**
@@ -728,37 +731,54 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
     }
 
     /**
-     * Passes the violations reported by filters to the listeners, without
-     * passing them through the filters.
+     * Collects the violations reported by filters, so that several filters reporting on
+     * the same file give one audit of that file, and then passes them to the listeners
+     * without passing them through the filters.
      */
-    private final class UnfilteredMessageDispatcher implements MessageDispatcher {
+    private final class CollectingMessageDispatcher implements MessageDispatcher {
+
+        /** The collected violations, by file name. */
+        private final Map<String, SortedSet<Violation>> collected = new TreeMap<>();
 
         /**
-         * Creates a new {@code UnfilteredMessageDispatcher} instance.
+         * Creates a new {@code CollectingMessageDispatcher} instance.
          */
-        private UnfilteredMessageDispatcher() {
+        private CollectingMessageDispatcher() {
             // no code by default
         }
 
         @Override
         public void fireFileStarted(String fileName) {
-            Checker.this.fireFileStarted(fileName);
+            // the file is started when the collected violations are fired
         }
 
         @Override
         public void fireErrors(String fileName, SortedSet<Violation> errors) {
-            final String stripped = relativizePathWithCatch(fileName);
-            for (final Violation element : errors) {
-                final AuditEvent event = new AuditEvent(Checker.this, stripped, element);
-                for (final AuditListener listener : listeners) {
-                    listener.addError(event);
-                }
-            }
+            collected.computeIfAbsent(fileName, key -> new TreeSet<>()).addAll(errors);
         }
 
         @Override
         public void fireFileFinished(String fileName) {
-            Checker.this.fireFileFinished(fileName);
+            // the file is finished when the collected violations are fired
+        }
+
+        /**
+         * Passes the collected violations of each file to the listeners, in the order
+         * of the file names.
+         */
+        private void fireCollectedErrors() {
+            for (final Map.Entry<String, SortedSet<Violation>> entry : collected.entrySet()) {
+                final String fileName = entry.getKey();
+                Checker.this.fireFileStarted(fileName);
+                final String stripped = relativizePathWithCatch(fileName);
+                for (final Violation element : entry.getValue()) {
+                    final AuditEvent event = new AuditEvent(Checker.this, stripped, element);
+                    for (final AuditListener listener : listeners) {
+                        listener.addError(event);
+                    }
+                }
+                Checker.this.fireFileFinished(fileName);
+            }
         }
 
     }

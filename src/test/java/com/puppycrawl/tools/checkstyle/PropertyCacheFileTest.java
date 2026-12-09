@@ -393,7 +393,7 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
         final PropertyCacheFile cache = new PropertyCacheFile(config, cacheFile.getPath());
         cache.load();
 
-        final String expectedInitialConfigHash = "1386DB509CDA7B5EFAB6A2A8926F0A850F4020" + "EF";
+        final String expectedInitialConfigHash = "4FDAC6ECDF50E618F6EC698A1A9481F1FC9E6C" + "CF";
         final String actualInitialConfigHash = cache.get(PropertyCacheFile.CONFIG_HASH_KEY);
         assertWithMessage("Invalid config hash")
             .that(actualInitialConfigHash)
@@ -416,7 +416,7 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
             new PropertyCacheFile(config, cacheFile.getPath());
         cacheAfterChangeInConfig.load();
 
-        final String expectedConfigHashAfterChange = "97A5805714F3C1E184AAC215A46F22577CBA57B3";
+        final String expectedConfigHashAfterChange = "678939A37B16052BA9A4453D31A702E17DFCAEBB";
         final String actualConfigHashAfterChange =
             cacheAfterChangeInConfig.get(PropertyCacheFile.CONFIG_HASH_KEY);
         assertWithMessage("Invalid config hash")
