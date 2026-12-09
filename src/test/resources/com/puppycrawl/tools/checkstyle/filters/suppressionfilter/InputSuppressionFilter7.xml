@@ -6,5 +6,5 @@
 <suppressions>
   <suppress checks="ConstantNameCheck"
     files="InputSuppressionFilter7.java"
-    lines="19"/>
+    lines="20"/>
 </suppressions>
