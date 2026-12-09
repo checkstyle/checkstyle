@@ -174,6 +174,7 @@ public class ExceptionThrowShouldUseContextCheckTest extends AbstractModuleTestS
         final String[] expected = {
             "19:13: " + getCheckMessage(MSG_KEY),
             "43:17: " + getCheckMessage(MSG_KEY),
+            "65:17: " + getCheckMessage(MSG_KEY),
         };
 
         verifyWithInlineConfigParser(
@@ -216,6 +217,15 @@ public class ExceptionThrowShouldUseContextCheckTest extends AbstractModuleTestS
         verifyWithInlineConfigParser(
                 getPath("InputExceptionThrowShouldUseContextReceiverParameter.java"),
                 expected);
+    }
+
+    @Test
+    public void testLocalEnums() throws Exception {
+        final String[] expected = {
+            "24:13: " + getCheckMessage(MSG_KEY),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextLocalEnums.java"), expected);
     }
 
 }
