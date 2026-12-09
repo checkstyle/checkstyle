@@ -1,3 +1,10 @@
+/*
+UnusedImports
+processJavadoc = (default)true
+violateExecutionOnNonTightHtml = true
+
+
+*/
 package com.puppycrawl.tools.checkstyle.checks.imports.unusedimports;
 
 import java.net.URI;

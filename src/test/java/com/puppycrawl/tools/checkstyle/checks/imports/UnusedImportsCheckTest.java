@@ -432,6 +432,14 @@ public class UnusedImportsCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testUnusedImportsWithLinkAndMethodTagSuperClass() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verifyWithInlineConfigParser(
+                getPath("InputUnusedImportsWithLinkAndMethodTagSuperClass.java"), expected);
+    }
+
+    @Test
     public void testJavadocSetters() throws Exception {
         final String[] expected = {
             "14: " + getCheckMessage(MSG_KEY_UNCLOSED_HTML_TAG, "p"),
