@@ -14,7 +14,6 @@ InputSuppressionXpathFilter4
 
 # Auxiliary / special test inputs
 InputSarifLogger Space
-InputUnusedImportsWithLinkAndMethodTagSuperClass
 InputVisibilityModifierGregorianCalendar
 InputVisibilityModifierLocalAnnotations
 
