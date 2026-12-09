@@ -54,4 +54,16 @@ public @interface InputExceptionThrowShouldUseContextAnnotation {
             }
         };
     }
+
+    class NestedClass {
+        void run(String name) {
+            try {
+                System.out.println(name);
+            }
+            catch (IllegalStateException ex) {
+                // violation below 'Exception throw should always use context variables.'
+                throw new IllegalArgumentException("failed", ex);
+            }
+        }
+    }
 }
