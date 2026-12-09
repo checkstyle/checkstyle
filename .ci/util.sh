@@ -35,6 +35,30 @@ function getPomVersionWithoutSnapshot {
   getPomVersion | sed "s/-SNAPSHOT//"
 }
 
+function runDiffGroovyWithRetry {
+  # Runs diff.groovy with retries on Groovy Grape artifact download failures.
+  # A lightweight probe (--printArgs) forces Grape to initialize and download
+  # the required artifacts; it is retried up to 5 times before the real run.
+  # All arguments are passed to diff.groovy as is, and the real run is done once.
+  local max_attempts=5
+  local attempt=1
+  while [ "$attempt" -le "$max_attempts" ]; do
+    if groovy ./diff.groovy --printArgs "$@"; then
+      echo "Groovy Grape artifacts are ready (attempt $attempt of $max_attempts)."
+      groovy ./diff.groovy "$@"
+      return
+    fi
+    echo "Groovy Grape initialization failed (attempt $attempt of $max_attempts)."
+    if [ "$attempt" -lt "$max_attempts" ]; then
+      echo "Retrying in 15 seconds..."
+      sleep 15s
+    fi
+    attempt=$((attempt + 1))
+  done
+  echo "Error: Groovy Grape failed to download artifacts after $max_attempts attempts."
+  exit 1
+}
+
 function checkout_from {
   CLONE_URL=$1
   TARGET_SHA=$2
