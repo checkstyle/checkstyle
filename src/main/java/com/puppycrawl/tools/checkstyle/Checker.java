@@ -51,6 +51,7 @@ import com.puppycrawl.tools.checkstyle.api.FileText;
 import com.puppycrawl.tools.checkstyle.api.Filter;
 import com.puppycrawl.tools.checkstyle.api.FilterSet;
 import com.puppycrawl.tools.checkstyle.api.MessageDispatcher;
+import com.puppycrawl.tools.checkstyle.api.ReportingFilter;
 import com.puppycrawl.tools.checkstyle.api.RootModule;
 import com.puppycrawl.tools.checkstyle.api.SeverityLevel;
 import com.puppycrawl.tools.checkstyle.api.SeverityLevelCounter;
@@ -221,6 +222,7 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
             for (final FileSetCheck fsc : fileSetChecks) {
                 fsc.beginProcessing(charset);
             }
+            beginReportingFilters();
 
             final List<File> targetFiles = files.stream()
                     .filter(file -> CommonUtil.matchesFileExtension(file, fileExtensions))
@@ -232,11 +234,39 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
             fileSetChecks.forEach(FileSetCheck::finishProcessing);
 
             // It may also log!!!
+            finishReportingFilters();
+
+            // It may also log!!!
             fileSetChecks.forEach(FileSetCheck::destroy);
 
             errorCount = counter.getCount();
         }
         return errorCount;
+    }
+
+    /**
+     * Lets the filters that report violations of their own start a new run.
+     */
+    private void beginReportingFilters() {
+        for (final Filter filter : filters.getFilters()) {
+            if (filter instanceof final ReportingFilter reportingFilter) {
+                reportingFilter.beginProcessing();
+            }
+        }
+    }
+
+    /**
+     * Lets the filters that report violations of their own report them,
+     * now that all files are processed. These violations are passed to the
+     * listeners without filtering, so that a filter cannot hide them.
+     */
+    private void finishReportingFilters() {
+        final MessageDispatcher unfilteredDispatcher = new UnfilteredMessageDispatcher();
+        for (final Filter filter : filters.getFilters()) {
+            if (filter instanceof final ReportingFilter reportingFilter) {
+                reportingFilter.finishProcessing(unfilteredDispatcher);
+            }
+        }
     }
 
     /**
@@ -693,6 +723,42 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
         @Override
         public void close() {
             fireFileFinished(fileName);
+        }
+
+    }
+
+    /**
+     * Passes the violations reported by filters to the listeners, without
+     * passing them through the filters.
+     */
+    private final class UnfilteredMessageDispatcher implements MessageDispatcher {
+
+        /**
+         * Creates a new {@code UnfilteredMessageDispatcher} instance.
+         */
+        private UnfilteredMessageDispatcher() {
+            // no code by default
+        }
+
+        @Override
+        public void fireFileStarted(String fileName) {
+            Checker.this.fireFileStarted(fileName);
+        }
+
+        @Override
+        public void fireErrors(String fileName, SortedSet<Violation> errors) {
+            final String stripped = relativizePathWithCatch(fileName);
+            for (final Violation element : errors) {
+                final AuditEvent event = new AuditEvent(Checker.this, stripped, element);
+                for (final AuditListener listener : listeners) {
+                    listener.addError(event);
+                }
+            }
+        }
+
+        @Override
+        public void fireFileFinished(String fileName) {
+            Checker.this.fireFileFinished(fileName);
         }
 
     }
