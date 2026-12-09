@@ -75,6 +75,8 @@ import com.puppycrawl.tools.checkstyle.api.FileText;
 import com.puppycrawl.tools.checkstyle.api.Filter;
 import com.puppycrawl.tools.checkstyle.api.FilterSet;
 import com.puppycrawl.tools.checkstyle.api.MessageDispatcher;
+import com.puppycrawl.tools.checkstyle.api.ReportingFilter;
+import com.puppycrawl.tools.checkstyle.api.SeverityLevel;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.api.Violation;
 import com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck;
@@ -312,6 +314,85 @@ public class CheckerTest extends AbstractModuleTestSupport {
         assertWithMessage("Checker.fireErrors() doesn't call filter")
                 .that(filter.wasCalled())
                 .isTrue();
+    }
+
+    /**
+     * Tests that a reporting filter is begun and reports its violations when processing finishes.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportingFilterReportsWhenProcessingFinishes() throws Exception {
+        final Checker checker = new Checker();
+        final DebugAuditAdapter auditAdapter = new DebugAuditAdapter();
+        checker.addListener(auditAdapter);
+        checker.addFilter(new DebugFilter());
+        checker.addFilter(new TestReportingFilter());
+
+        final int errorCount = checker.process(List.of());
+
+        assertWithMessage("Violations of a reporting filter should be counted")
+                .that(errorCount)
+                .isEqualTo(1);
+        assertWithMessage("The file of a reporting filter should be started")
+                .that(auditAdapter.getNumFilesStarted())
+                .isEqualTo(1);
+        assertWithMessage("The file of a reporting filter should be finished")
+                .that(auditAdapter.getNumFilesFinished())
+                .isEqualTo(1);
+    }
+
+    /**
+     * Tests that the violations of a reporting filter are not passed to the filters,
+     * so that a filter which rejects every event does not hide them.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportingFilterViolationsAreNotFiltered() throws Exception {
+        final Checker checker = new Checker();
+        final DebugAuditAdapter auditAdapter = new DebugAuditAdapter();
+        checker.addListener(auditAdapter);
+        checker.addFilter(event -> false);
+        checker.addFilter(new TestReportingFilter());
+
+        final int errorCount = checker.process(List.of());
+
+        assertWithMessage("A filter should not hide the violations of a reporting filter")
+                .that(errorCount)
+                .isEqualTo(1);
+        assertWithMessage("The violation of a reporting filter should reach the listener")
+                .that(auditAdapter.wasEventPassed())
+                .isTrue();
+    }
+
+    /**
+     * Tests that the violations of a reporting filter are reported with the file name
+     * relative to the base directory, like the violations of checks.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportingFilterViolationsAreRelativeToBasedir() throws Exception {
+        final Checker checker = new Checker();
+        checker.setBasedir(temporaryFolder.getAbsolutePath());
+        final List<String> fileNames = new ArrayList<>();
+        checker.addListener(new DefaultLogger(OutputStream.nullOutputStream(),
+                OutputStreamOptions.CLOSE) {
+            @Override
+            public void addError(AuditEvent event) {
+                fileNames.add(event.getFileName());
+            }
+        });
+        final String suppressionsFile =
+                new File(temporaryFolder, "suppressions.xml").getAbsolutePath();
+        checker.addFilter(new TestReportingFilter(suppressionsFile));
+
+        checker.process(List.of());
+
+        assertWithMessage("The file name should be relative to the base directory")
+                .that(fileNames)
+                .containsExactly("suppressions.xml");
     }
 
     @Test
@@ -647,7 +728,7 @@ public class CheckerTest extends AbstractModuleTestSupport {
             .that(cache)
             .hasSize(expectedNumberOfObjectsInCache);
 
-        final String expectedConfigHash = "2695A8A00936EDE2CF4424C52B8479E6206D89C6";
+        final String expectedConfigHash = "32806F89298938FCE4E0201014BE16956F343193";
         assertWithMessage("Cache has unexpected hash")
             .that(cache.getProperty(PropertyCacheFile.CONFIG_HASH_KEY))
             .isEqualTo(expectedConfigHash);
@@ -2079,6 +2160,56 @@ public class CheckerTest extends AbstractModuleTestSupport {
 
         public MessageDispatcher getInternalMessageDispatcher() {
             return getMessageDispatcher();
+        }
+
+    }
+
+    /**
+     * A filter that reports one violation of its own when processing finishes,
+     * if processing was begun.
+     */
+    private static final class TestReportingFilter implements Filter, ReportingFilter {
+
+        /** The name of the file the violation is reported on. */
+        private final String fileName;
+
+        /** Whether processing was begun. */
+        private boolean begun;
+
+        /** Creates a filter that reports on {@code suppressions.xml}. */
+        private TestReportingFilter() {
+            this("suppressions.xml");
+        }
+
+        /**
+         * Creates a filter that reports on the given file.
+         *
+         * @param fileName the name of the file the violation is reported on.
+         */
+        private TestReportingFilter(String fileName) {
+            this.fileName = fileName;
+        }
+
+        @Override
+        public boolean accept(AuditEvent event) {
+            return true;
+        }
+
+        @Override
+        public void beginProcessing() {
+            begun = true;
+        }
+
+        @Override
+        public void finishProcessing(MessageDispatcher dispatcher) {
+            if (begun) {
+                final SortedSet<Violation> violations = new TreeSet<>();
+                violations.add(new Violation(1, "a Bundle", "message.key", null,
+                        SeverityLevel.ERROR, null, getClass(), null));
+                dispatcher.fireFileStarted(fileName);
+                dispatcher.fireErrors(fileName, violations);
+                dispatcher.fireFileFinished(fileName);
+            }
         }
 
     }

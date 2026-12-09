@@ -5,6 +5,18 @@
     <Package name="~com\.puppycrawl\.tools\.checkstyle\.grammar.*" />
   </Match>
   <Match>
+    <!-- The location of a configuration is not serialized on purpose: the serialized
+         configuration is hashed for the cache file, and the hash must not change when the
+         configuration file is moved or a line is added before a module. A deserialized
+         configuration has no known location, as a configuration made in code. -->
+    <Class name="com.puppycrawl.tools.checkstyle.DefaultConfiguration" />
+    <Or>
+      <Field name="location" />
+      <Field name="lineNumber" />
+    </Or>
+    <Bug pattern="SE_TRANSIENT_FIELD_NOT_RESTORED" />
+  </Match>
+  <Match>
     <!-- see a reason of suppression at #910 -->
     <Class name="com.puppycrawl.tools.checkstyle.checks.UniquePropertiesCheck$UniqueProperties" />
     <Bug pattern="EQ_DOESNT_OVERRIDE_EQUALS" />
