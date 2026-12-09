@@ -206,4 +206,24 @@ public class ExceptionThrowShouldUseContextCheckTest extends AbstractModuleTestS
                 expected);
     }
 
+    @Test
+    public void testAnnotationType() throws Exception {
+        final String[] expected = {
+            "17:13: " + getCheckMessage(MSG_KEY),
+            "37:17: " + getCheckMessage(MSG_KEY),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextAnnotationType.java"),
+                expected);
+    }
+
+    @Test
+    public void testLocalEnums() throws Exception {
+        final String[] expected = {
+            "24:13: " + getCheckMessage(MSG_KEY),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextLocalEnums.java"), expected);
+    }
+
 }
