@@ -127,6 +127,23 @@ public class LineWrappingHandler {
      */
     public void checkIndentation(DetailAST firstNode, DetailAST lastNode, int indentLevel,
             int startIndent, LineWrappingOptions ignoreFirstLine) {
+        checkIndentation(firstNode, lastNode, indentLevel,
+                startIndent, startIndent, ignoreFirstLine);
+    }
+
+    /**
+     * Checks line wrapping into expressions and definitions, allowing {@code RPAREN} tokens
+     * aligned at {@code altRparenIndent} in addition to the baseline start indentation.
+     *
+     * @param firstNode First node to start examining.
+     * @param lastNode Last node to examine inclusively.
+     * @param indentLevel Indentation all wrapped lines should use.
+     * @param startIndent Indentation first line before wrapped lines used.
+     * @param altRparenIndent Alternate acceptable indentation for closing parentheses.
+     * @param ignoreFirstLine Test if first line's indentation should be checked or not.
+     */
+    /* package */ void checkIndentation(DetailAST firstNode, DetailAST lastNode, int indentLevel,
+            int startIndent, int altRparenIndent, LineWrappingOptions ignoreFirstLine) {
         final NavigableMap<Integer, DetailAST> firstNodesOnLines = collectFirstNodes(firstNode,
                 lastNode);
 
@@ -141,16 +158,19 @@ public class LineWrappingHandler {
         }
 
         final int firstNodeIndent;
+        final int rparenAltIndent;
         if (startIndent == -1) {
             firstNodeIndent = getLineStart(firstLineNode);
+            rparenAltIndent = firstNodeIndent;
         }
         else {
             firstNodeIndent = startIndent;
+            rparenAltIndent = altRparenIndent;
         }
         final int currentIndent = firstNodeIndent + indentLevel;
 
         for (DetailAST node : firstNodesOnLines.values()) {
-            checkNodeIndentation(node, firstNodeIndent, currentIndent);
+            checkNodeIndentation(node, firstNodeIndent, currentIndent, rparenAltIndent);
         }
     }
 
@@ -160,8 +180,10 @@ public class LineWrappingHandler {
      * @param node the node for which to check.
      * @param firstNodeIndent indentation first line before wrapped lines used.
      * @param currentIndent indentation all wrapped lines should use.
+     * @param rparenAltIndent alternate acceptable indentation for closing parentheses.
      */
-    private void checkNodeIndentation(DetailAST node, int firstNodeIndent, int currentIndent) {
+    private void checkNodeIndentation(DetailAST node, int firstNodeIndent, int currentIndent,
+            int rparenAltIndent) {
         if (!checkForNullParameterChild(node) && !checkForMethodLparenNewLine(node)
                 && shouldProcessTextBlockLiteral(node)) {
             final int currentType = node.getType();
@@ -169,7 +191,7 @@ public class LineWrappingHandler {
                 if (node.getParent().getType() == TokenTypes.RECORD_PATTERN_DEF) {
                     logWarningMessage(node, currentIndent);
                 }
-                else {
+                else if (expandedTabsColumnNo(node) != rparenAltIndent) {
                     logWarningMessage(node, firstNodeIndent);
                 }
             }

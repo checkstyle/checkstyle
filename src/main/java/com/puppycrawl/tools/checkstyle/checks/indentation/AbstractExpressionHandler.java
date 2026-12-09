@@ -389,6 +389,25 @@ public abstract class AbstractExpressionHandler {
     }
 
     /**
+     * Checks indentation on wrapped lines between and including
+     * {@code firstNode} and {@code lastNode}, allowing closing parentheses at
+     * {@code altRparenIndent}.
+     *
+     * @param firstNode First node to start examining.
+     * @param lastNode Last node to examine inclusively.
+     * @param wrappedIndentLevel Indentation all wrapped lines should use.
+     * @param startIndent Indentation first line before wrapped lines used.
+     * @param altRparenIndent Alternate acceptable indentation for closing parentheses.
+     * @param ignoreFirstLine Test if first line's indentation should be checked or not.
+     */
+    protected void checkWrappingIndentation(DetailAST firstNode, DetailAST lastNode,
+            int wrappedIndentLevel, int startIndent, int altRparenIndent,
+            LineWrappingHandler.LineWrappingOptions ignoreFirstLine) {
+        context.getLineWrappingHandler().checkIndentation(firstNode, lastNode,
+                wrappedIndentLevel, startIndent, altRparenIndent, ignoreFirstLine);
+    }
+
+    /**
      * Check the indent level of the children of the specified parent expression.
      *
      * @param parentNode         the parent whose children we are checking
