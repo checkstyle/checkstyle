@@ -75,6 +75,8 @@ import com.puppycrawl.tools.checkstyle.api.FileText;
 import com.puppycrawl.tools.checkstyle.api.Filter;
 import com.puppycrawl.tools.checkstyle.api.FilterSet;
 import com.puppycrawl.tools.checkstyle.api.MessageDispatcher;
+import com.puppycrawl.tools.checkstyle.api.ReportingFilter;
+import com.puppycrawl.tools.checkstyle.api.SeverityLevel;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.api.Violation;
 import com.puppycrawl.tools.checkstyle.checks.NewlineAtEndOfFileCheck;
@@ -314,6 +316,302 @@ public class CheckerTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Tests that a reporting filter is begun and reports its violations when processing finishes.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportingFilterReportsWhenProcessingFinishes() throws Exception {
+        final Checker checker = new Checker();
+        final DebugAuditAdapter auditAdapter = new DebugAuditAdapter();
+        checker.addListener(auditAdapter);
+        checker.addFilter(new DebugFilter());
+        checker.addFilter(new TestReportingFilter());
+
+        final int errorCount = checker.process(List.of());
+
+        assertWithMessage("Violations of a reporting filter should be counted")
+                .that(errorCount)
+                .isEqualTo(1);
+        assertWithMessage("The file of a reporting filter should be started")
+                .that(auditAdapter.getNumFilesStarted())
+                .isEqualTo(1);
+        assertWithMessage("The file of a reporting filter should be finished")
+                .that(auditAdapter.getNumFilesFinished())
+                .isEqualTo(1);
+    }
+
+    /**
+     * Tests that the violations of a reporting filter are not passed to the filters,
+     * so that a filter which rejects every event does not hide them.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportingFilterViolationsAreNotFiltered() throws Exception {
+        final Checker checker = new Checker();
+        final DebugAuditAdapter auditAdapter = new DebugAuditAdapter();
+        checker.addListener(auditAdapter);
+        checker.addFilter(event -> false);
+        checker.addFilter(new TestReportingFilter());
+
+        final int errorCount = checker.process(List.of());
+
+        assertWithMessage("A filter should not hide the violations of a reporting filter")
+                .that(errorCount)
+                .isEqualTo(1);
+        assertWithMessage("The violation of a reporting filter should reach the listener")
+                .that(auditAdapter.wasEventPassed())
+                .isTrue();
+    }
+
+    /**
+     * Tests that the violations of a reporting filter are reported with the file name
+     * relative to the base directory, like the violations of checks.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportingFilterViolationsAreRelativeToBasedir() throws Exception {
+        final Checker checker = new Checker();
+        checker.setBasedir(temporaryFolder.getAbsolutePath());
+        final List<String> fileNames = new ArrayList<>();
+        checker.addListener(new DefaultLogger(OutputStream.nullOutputStream(),
+                OutputStreamOptions.CLOSE) {
+            @Override
+            public void fileStarted(AuditEvent event) {
+                fileNames.add("started " + event.getFileName());
+            }
+
+            @Override
+            public void addError(AuditEvent event) {
+                fileNames.add("error " + event.getFileName());
+            }
+
+            @Override
+            public void fileFinished(AuditEvent event) {
+                fileNames.add("finished " + event.getFileName());
+            }
+        });
+        final String suppressionsFile =
+                new File(temporaryFolder, "suppressions.xml").getAbsolutePath();
+        checker.addFilter(new TestReportingFilter(suppressionsFile));
+
+        checker.process(List.of());
+
+        assertWithMessage("The file name should be relative to the base directory")
+                .that(fileNames)
+                .containsExactly("started suppressions.xml", "error suppressions.xml",
+                        "finished suppressions.xml")
+                .inOrder();
+    }
+
+    /**
+     * Tests that a reporting filter reports when the files were processed.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportingFilterReportsAfterProcessedFile() throws Exception {
+        final Checker checker = new Checker();
+        checker.addFilter(new TestReportingFilter());
+        final File file = new File(temporaryFolder, "Processed.java");
+        Files.writeString(file.toPath(), "class Processed {}");
+
+        final int errorCount = checker.process(List.of(file));
+
+        assertWithMessage("The reporting filter should report after a processed file")
+                .that(errorCount)
+                .isEqualTo(1);
+    }
+
+    /**
+     * Tests that a reporting filter still reports when a processed file has an ordinary
+     * violation, as only the violations of a file that could not be processed stop it.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportingFilterReportsAfterFileWithViolation() throws Exception {
+        final Checker checker = new Checker();
+        final DummyFileSetViolationCheck check = new DummyFileSetViolationCheck();
+        check.configure(new DefaultConfiguration("check"));
+        checker.addFileSetCheck(check);
+        checker.addFilter(new TestReportingFilter());
+        final File file = new File(temporaryFolder, "Violation.java");
+        Files.writeString(file.toPath(), "class Violation {}");
+
+        final int errorCount = checker.process(List.of(file));
+
+        assertWithMessage("The violation of the file and of the reporting filter should count")
+                .that(errorCount)
+                .isEqualTo(2);
+    }
+
+    /**
+     * Tests that the file name of a violation of a reporting filter is kept as it is when
+     * it cannot be relativized against the base directory, as a filter reports on its own
+     * file, which may lie outside the base directory.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportingFilterKeepsFileNameThatCannotBeRelativized() throws Exception {
+        final Checker checker = new Checker();
+        checker.setBasedir(temporaryFolder.getAbsolutePath());
+        final List<String> fileNames = new ArrayList<>();
+        checker.addListener(new DefaultLogger(OutputStream.nullOutputStream(),
+                OutputStreamOptions.CLOSE) {
+            @Override
+            public void fileStarted(AuditEvent event) {
+                fileNames.add("started " + event.getFileName());
+            }
+
+            @Override
+            public void addError(AuditEvent event) {
+                fileNames.add("error " + event.getFileName());
+            }
+
+            @Override
+            public void fileFinished(AuditEvent event) {
+                fileNames.add("finished " + event.getFileName());
+            }
+        });
+        // a relative path cannot be relativized against an absolute base directory,
+        // like a path on another drive or network share on Windows
+        checker.addFilter(new TestReportingFilter("suppressions.xml"));
+
+        checker.process(List.of());
+
+        assertWithMessage("The file name should be kept as it is")
+                .that(fileNames)
+                .containsExactly("started suppressions.xml", "error suppressions.xml",
+                        "finished suppressions.xml")
+                .inOrder();
+    }
+
+    /**
+     * Tests that a reporting filter does not report when a file set check could not read
+     * a file when processing finishes, because the filter did not see all violations.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportingFilterDoesNotReportWhenFileSetCheckFailsToFinish()
+            throws Exception {
+        final Checker checker =
+                createChecker(createRootConfig(createModuleConfig(TranslationCheck.class)));
+        checker.addFilter(new TestReportingFilter());
+        final List<String> fileNames = new ArrayList<>();
+        checker.addListener(new DefaultLogger(OutputStream.nullOutputStream(),
+                OutputStreamOptions.CLOSE) {
+            @Override
+            public void addError(AuditEvent event) {
+                fileNames.add(new File(event.getFileName()).getName());
+            }
+        });
+        final File base = new File(temporaryFolder, "messages.properties");
+        Files.writeString(base.toPath(), "a=1\n");
+        final File malformed = new File(temporaryFolder, "messages_de.properties");
+        Files.writeString(malformed.toPath(), "a=\\u1\n");
+
+        checker.process(List.of(base, malformed));
+
+        assertWithMessage("The reporting filter should not report")
+                .that(fileNames)
+                .doesNotContain("suppressions.xml");
+        assertWithMessage("The failure to read the translation file should be reported")
+                .that(fileNames)
+                .contains("messages_de.properties");
+    }
+
+    /**
+     * Tests that a reporting filter does not report when a file could not be read,
+     * because the filter did not see the violations of that file.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportingFilterDoesNotReportWhenFileCannotBeRead() throws Exception {
+        final Checker checker = new Checker();
+        checker.addFilter(new TestReportingFilter());
+        final File missingFile = new File(temporaryFolder, "Missing.java");
+
+        final int errorCount = checker.process(List.of(missingFile));
+
+        assertWithMessage("Only the failure to read the file should be reported")
+                .that(errorCount)
+                .isEqualTo(1);
+    }
+
+    /**
+     * Tests that a reporting filter does not report when a file set check failed on a file
+     * and {@code haltOnException} is off, because the filter did not see the violations
+     * of that file.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportingFilterDoesNotReportWhenFileProcessingFails() throws Exception {
+        final Checker checker = new Checker();
+        checker.setHaltOnException(false);
+        checker.addFileSetCheck(new FailingFileSetCheck());
+        checker.addFilter(new TestReportingFilter());
+        final File file = new File(temporaryFolder, "Failing.java");
+        Files.writeString(file.toPath(), "class Failing {}");
+
+        final int errorCount = checker.process(List.of(file));
+
+        assertWithMessage("Only the failure to process the file should be reported")
+                .that(errorCount)
+                .isEqualTo(1);
+    }
+
+    /**
+     * Tests that a reporting filter does not report when {@code TreeWalker} skips a file
+     * that it could not parse, because the checks of that file did not run.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportingFilterDoesNotReportWhenTreeWalkerSkipsFile() throws Exception {
+        final DefaultConfiguration treeWalkerConfig = createModuleConfig(TreeWalker.class);
+        treeWalkerConfig.addProperty("skipFileOnJavaParseException", "true");
+        treeWalkerConfig.addChild(createModuleConfig(HiddenFieldCheck.class));
+        final DefaultConfiguration checkerConfig = createRootConfig(treeWalkerConfig);
+        checkerConfig.addProperty("charset", StandardCharsets.UTF_8.name());
+        final Checker checker = createChecker(checkerConfig);
+        checker.addFilter(new TestReportingFilter());
+        final File file = new File(temporaryFolder, "Unparseable.java");
+        Files.writeString(file.toPath(), "class Unparseable { void m( { } }");
+
+        final int errorCount = checker.process(List.of(file));
+
+        assertWithMessage("Only the parse failure of the file should be reported")
+                .that(errorCount)
+                .isEqualTo(1);
+    }
+
+    /**
+     * Tests that a run in which a file could not be processed does not keep a reporting
+     * filter from reporting in a later run of the same {@code Checker}.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testReportingFilterReportsAgainAfterFailedRun() throws Exception {
+        final Checker checker = new Checker();
+        checker.addFilter(new TestReportingFilter());
+        checker.process(List.of(new File(temporaryFolder, "Missing.java")));
+
+        final int errorCount = checker.process(List.of());
+
+        assertWithMessage("The reporting filter should report in the next run")
+                .that(errorCount)
+                .isEqualTo(1);
+    }
+
     @Test
     public void testRemoveFilter() {
         final Checker checker = new Checker();
@@ -480,6 +778,8 @@ public class CheckerTest extends AbstractModuleTestSupport {
         checker.setBasedir("testBaseDir");
         checker.setLocaleLanguage("it");
         checker.setLocaleCountry("IT");
+        // the locale is static, so it is reset to make sure the Checker sets it
+        LocalizedMessage.setLocale(Locale.ROOT);
         checker.finishLocalSetup();
 
         final Context context = TestUtil.getInternalState(checker, "childContext", Context.class);
@@ -2079,6 +2379,68 @@ public class CheckerTest extends AbstractModuleTestSupport {
 
         public MessageDispatcher getInternalMessageDispatcher() {
             return getMessageDispatcher();
+        }
+
+    }
+
+    /**
+     * A file set check that fails on every file.
+     */
+    private static final class FailingFileSetCheck extends AbstractFileSetCheck {
+
+        @Override
+        protected void processFiltered(File file, FileText fileText) {
+            throw new IllegalStateException("test");
+        }
+
+    }
+
+    /**
+     * A filter that reports one violation of its own when processing finishes,
+     * if processing was begun.
+     */
+    private static final class TestReportingFilter implements Filter, ReportingFilter {
+
+        /** The name of the file the violation is reported on. */
+        private final String fileName;
+
+        /** Whether processing was begun. */
+        private boolean begun;
+
+        /** Creates a filter that reports on {@code suppressions.xml}. */
+        private TestReportingFilter() {
+            this("suppressions.xml");
+        }
+
+        /**
+         * Creates a filter that reports on the given file.
+         *
+         * @param fileName the name of the file the violation is reported on.
+         */
+        private TestReportingFilter(String fileName) {
+            this.fileName = fileName;
+        }
+
+        @Override
+        public boolean accept(AuditEvent event) {
+            return true;
+        }
+
+        @Override
+        public void beginProcessing() {
+            begun = true;
+        }
+
+        @Override
+        public void finishProcessing(MessageDispatcher dispatcher) {
+            if (begun) {
+                final SortedSet<Violation> violations = new TreeSet<>();
+                violations.add(new Violation(1, "a Bundle", "message.key", null,
+                        SeverityLevel.ERROR, null, getClass(), null));
+                dispatcher.fireFileStarted(fileName);
+                dispatcher.fireErrors(fileName, violations);
+                dispatcher.fireFileFinished(fileName);
+            }
         }
 
     }
