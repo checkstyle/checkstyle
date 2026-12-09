@@ -86,6 +86,24 @@
 
  &lt;p&gt;
  SuppressionFilter can suppress Checks that have Treewalker or Checker as parent module.
+ &lt;/p&gt;
+
+ &lt;p&gt;
+ When &lt;code&gt;reportUnused&lt;/code&gt; is &lt;code&gt;true&lt;/code&gt;, each &lt;code&gt;suppress&lt;/code&gt; element that did not suppress
+ any violation is reported, at the line and column where its start tag ends, once all files are
+ processed. A &lt;code&gt;suppress&lt;/code&gt; element that comes from an external entity is reported in the file
+ of that entity.
+ A &lt;code&gt;suppress&lt;/code&gt; element that repeats an earlier one is reported too. The reports are not
+ passed to the filters, so no suppression can hide them, and they have the severity set by the
+ &lt;code&gt;severity&lt;/code&gt; property.
+ Use it only when the suppressions file belongs to the audited project and all its files are
+ audited in one run: a suppressions file shared by several projects, a run over part of the files,
+ or files skipped by the cache file give false reports. A violation that another filter of
+ &lt;code&gt;Checker&lt;/code&gt; suppresses may not reach this filter, so a &lt;code&gt;suppress&lt;/code&gt; element for it can
+ also be reported. The same happens for a violation that a filter of &lt;code&gt;TreeWalker&lt;/code&gt;
+ suppresses, or that its check reports with the &lt;code&gt;ignore&lt;/code&gt; severity, as such violations never
+ reach this filter. Unused suppressions are reported only for a suppressions file on the file
+ system, not for a URL or a classpath resource.
  &lt;/p&gt;</description>
          <properties>
             <property name="file" type="java.lang.String">
@@ -94,7 +112,18 @@
             <property default-value="false" name="optional" type="boolean">
                <description>Control what to do when the file is not existing. If &lt;code&gt;optional&lt;/code&gt; is set to &lt;code&gt;false&lt;/code&gt; the file must exist, or else it ends with error. On the other hand if optional is &lt;code&gt;true&lt;/code&gt; and file is not found, the filter accept all audit events.</description>
             </property>
+            <property default-value="false" name="reportUnused" type="boolean">
+               <description>Control whether to report the &lt;code&gt;suppress&lt;/code&gt; elements that did not suppress any violation when all files are processed.</description>
+            </property>
+            <property default-value="error"
+                      name="severity"
+                      type="com.puppycrawl.tools.checkstyle.api.SeverityLevel">
+               <description>Specify the severity level of the reported unused suppressions.</description>
+            </property>
          </properties>
+         <message-keys>
+            <message-key key="unused.suppression"/>
+         </message-keys>
       </filter>
    </module>
 </checkstyle-metadata>
