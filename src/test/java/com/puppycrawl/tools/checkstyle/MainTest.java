@@ -696,19 +696,31 @@ public class MainTest {
     public void testExistingTargetFileWithOneErrorAgainstSunCheck(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
                     throws Exception {
-        assertMainReturnCode(1, "-c", "/sun_checks.xml", getPath("InputMain1.java"));
+        assertMainReturnCode(3, "-c", "/sun_checks.xml", getPath("InputMain1.java"));
         final Violation errorCounterTwoMessage = new Violation(1,
                 Definitions.CHECKSTYLE_BUNDLE, Main.ERROR_COUNTER,
-                new String[] {String.valueOf(1)}, null, getClass(), null);
+                new String[] {String.valueOf(3)}, null, getClass(), null);
         final Violation message = new Violation(1,
                 "com.puppycrawl.tools.checkstyle.checks.javadoc.messages",
                 "javadoc.packageInfo", new String[] {},
+                null, getClass(), null);
+        final Violation commentSeparator = new Violation(1,
+                "com.puppycrawl.tools.checkstyle.checks.whitespace.messages",
+                "empty.line.separator", new String[] {"/*"},
+                null, getClass(), null);
+        final Violation classSeparator = new Violation(1,
+                "com.puppycrawl.tools.checkstyle.checks.whitespace.messages",
+                "empty.line.separator", new String[] {"CLASS_DEF"},
                 null, getClass(), null);
         final String expectedPath = getFilePath("InputMain1.java");
         assertWithMessage("Unexpected output log")
             .that(systemOut.getCapturedData())
             .isEqualTo(addEndOfLine(auditStartMessage.getMessage(),
                 "[ERROR] " + expectedPath + ":1: " + message.getViolation() + " [JavadocPackage]",
+                "[ERROR] " + expectedPath + ":2:1: " + commentSeparator.getViolation()
+                    + " [EmptyLineSeparator]",
+                "[ERROR] " + expectedPath + ":3:1: " + classSeparator.getViolation()
+                    + " [EmptyLineSeparator]",
                 auditFinishMessage.getMessage()));
         assertWithMessage("Unexpected system error log")
             .that(systemErr.getCapturedData())
