@@ -21,6 +21,10 @@ package com.puppycrawl.tools.checkstyle;
 
 import static com.google.common.truth.Truth.assertWithMessage;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.Map;
 import java.util.TreeMap;
 
@@ -149,6 +153,53 @@ public class DefaultConfigurationTest {
         assertWithMessage("Invalid thread mode")
             .that(config.getThreadModeSettings())
             .isEqualTo(multiThreadMode);
+    }
+
+    @Test
+    public void testLocationIsUnknownByDefault() {
+        final DefaultConfiguration config = new DefaultConfiguration("MyConfig");
+
+        assertWithMessage("Location should be unknown")
+                .that(config.getLocation())
+                .isNull();
+        assertWithMessage("Line should be unknown")
+                .that(config.getLineNumber())
+                .isEqualTo(0);
+    }
+
+    /**
+     * Tests that the location is not serialized, so that the hash of the configuration in
+     * the cache file does not depend on where the configuration file is.
+     *
+     * @throws Exception if an error occurs.
+     */
+    @Test
+    public void testLocationIsNotSerialized() throws Exception {
+        final DefaultConfiguration config = new DefaultConfiguration("MyConfig");
+        config.setLocation("file:/config.xml", 7);
+        final ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        try (ObjectOutputStream output = new ObjectOutputStream(bytes)) {
+            output.writeObject(config);
+        }
+
+        final DefaultConfiguration copy;
+        try (ObjectInputStream input =
+                new ObjectInputStream(new ByteArrayInputStream(bytes.toByteArray()))) {
+            copy = (DefaultConfiguration) input.readObject();
+        }
+
+        assertWithMessage("Location should be set before serialization")
+                .that(config.getLocation())
+                .isEqualTo("file:/config.xml");
+        assertWithMessage("Line should be set before serialization")
+                .that(config.getLineNumber())
+                .isEqualTo(7);
+        assertWithMessage("Location should not be serialized")
+                .that(copy.getLocation())
+                .isNull();
+        assertWithMessage("Line should not be serialized")
+                .that(copy.getLineNumber())
+                .isEqualTo(0);
     }
 
 }
