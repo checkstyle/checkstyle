@@ -28,6 +28,7 @@ import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
  * <div>
@@ -116,7 +117,7 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
 
     /**
      * Recursively collects all throw statements in a block, skipping nested catches,
-     * classes, records, interfaces, and lambdas.
+     * type declarations, and lambdas.
      *
      * @param node AST node to search
      * @param result list to collect throw statements into
@@ -125,13 +126,13 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
         for (DetailAST child = node.getFirstChild(); child != null;
                 child = child.getNextSibling()) {
             final int type = child.getType();
-            switch (type) {
-                case TokenTypes.LITERAL_THROW -> result.add(child);
-                case TokenTypes.CLASS_DEF, TokenTypes.RECORD_DEF, TokenTypes.INTERFACE_DEF,
-                        TokenTypes.LAMBDA, TokenTypes.LITERAL_CATCH -> {
-                    // Do not descend into nested scopes
-                }
-                default -> collectThrowStatements(child, result);
+            if (type == TokenTypes.LITERAL_THROW) {
+                result.add(child);
+            }
+            else if (type != TokenTypes.LAMBDA
+                    && type != TokenTypes.LITERAL_CATCH
+                    && !TokenUtil.isTypeDeclaration(type)) {
+                collectThrowStatements(child, result);
             }
         }
     }
@@ -324,10 +325,7 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
                 continue;
             }
             processLocalVariableDef(child, contextVars);
-            final int type = child.getType();
-            if (type != TokenTypes.CLASS_DEF
-                    && type != TokenTypes.RECORD_DEF
-                    && type != TokenTypes.INTERFACE_DEF) {
+            if (!TokenUtil.isTypeDeclaration(child.getType())) {
                 collectLocalVariablesOutsideCatch(child, catchAst, contextVars);
             }
         }
@@ -404,23 +402,18 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
     }
 
     /**
-     * Finds the nearest enclosing class, record, interface, or enum.
+     * Finds the nearest enclosing type declaration or compact compilation unit.
      *
      * @param node starting AST node
-     * @return enclosing type AST node, or null if none
+     * @return enclosing type or compact compilation unit AST node
      */
     private static DetailAST findEnclosingClassLike(DetailAST node) {
         DetailAST current = node.getParent();
-        while (true) {
-            final int type = current.getType();
-            switch (type) {
-                case TokenTypes.CLASS_DEF, TokenTypes.RECORD_DEF, TokenTypes.INTERFACE_DEF,
-                        TokenTypes.ENUM_DEF, TokenTypes.COMPACT_COMPILATION_UNIT -> {
-                    return current;
-                }
-                default -> current = current.getParent();
-            }
+        while (!TokenUtil.isTypeDeclaration(current.getType())
+                && current.getType() != TokenTypes.COMPACT_COMPILATION_UNIT) {
+            current = current.getParent();
         }
+        return current;
     }
 
     /**
