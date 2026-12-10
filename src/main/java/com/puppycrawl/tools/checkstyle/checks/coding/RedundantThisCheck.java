@@ -212,7 +212,7 @@ public class RedundantThisCheck extends AbstractCheck {
      */
     private void checkUnnecessaryThis(DetailAST literalThis) {
         final DetailAST parent = literalThis.getParent();
-        if (parent.getType() == TokenTypes.DOT) {
+        if (parent.getType() == TokenTypes.DOT && !isQualifierOfCreation(literalThis)) {
             final DetailAST grandParent = parent.getParent();
             final String name = literalThis.getNextSibling().getText();
             final DetailAST statement = findEnclosingStatement(literalThis);
@@ -233,6 +233,18 @@ public class RedundantThisCheck extends AbstractCheck {
                     new RedundantUsage(literalThis, statement, MSG_KEY_FIELD, name));
             }
         }
+    }
+
+    /**
+     * Checks whether the given {@code this} qualifies a class instance creation,
+     * as in {@code this.new Inner()}. The qualifier selects a member class over a
+     * local class of the same name, so it is never redundant and is not a field access.
+     *
+     * @param literalThis the {@code LITERAL_THIS} token to check
+     * @return {@code true} if the {@code this} qualifies a class instance creation
+     */
+    private static boolean isQualifierOfCreation(DetailAST literalThis) {
+        return literalThis.getNextSibling().getType() == TokenTypes.LITERAL_NEW;
     }
 
     /**
