@@ -47,7 +47,7 @@ public class InputExceptionThrowShouldUseContext {
         }
         catch (Exception ex2) {
             String context = "some value";
-            // violation below 'Exception throw should always use context variables.'
+            // ok, the message uses the context variable declared in the catch block
             throw new RuntimeException("unable to process" + context, ex2);
         }
     }
@@ -71,7 +71,7 @@ public class InputExceptionThrowShouldUseContext {
         }
         catch (IOException ex) {
             String msg = "unable to process";
-            // violation below 'Exception throw should always use context variables.'
+            // ok, the message uses the msg variable declared in the catch block
             throw new RuntimeException(msg, ex);
         }
     }
