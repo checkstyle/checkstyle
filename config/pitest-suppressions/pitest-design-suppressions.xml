@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suppressedMutations>
+  <mutation unstable="false">
+    <sourceFile>DesignForExtensionCheck.java</sourceFile>
+    <mutatedClass>com.puppycrawl.tools.checkstyle.checks.design.DesignForExtensionCheck</mutatedClass>
+    <mutatedMethod>getAnnotationName</mutatedMethod>
+    <mutator>org.pitest.mutationtest.engine.gregor.mutators.experimental.ArgumentPropagationMutator</mutator>
+    <description>replaced call to com/puppycrawl/tools/checkstyle/utils/NullUtil::notNull with argument</description>
+    <lineContent>return NullUtil.notNull(parent.findFirstToken(TokenTypes.IDENT)).getText();</lineContent>
+  </mutation>
+  <mutation unstable="false">
+    <sourceFile>DesignForExtensionCheck.java</sourceFile>
+    <mutatedClass>com.puppycrawl.tools.checkstyle.checks.design.DesignForExtensionCheck</mutatedClass>
+    <mutatedMethod>hasDefaultOrExplicitNonPrivateCtor</mutatedMethod>
+    <mutator>org.pitest.mutationtest.engine.gregor.mutators.experimental.ArgumentPropagationMutator</mutator>
+    <description>replaced call to com/puppycrawl/tools/checkstyle/utils/NullUtil::notNull with argument</description>
+    <lineContent>NullUtil.notNull(candidate.findFirstToken(TokenTypes.MODIFIERS));</lineContent>
+  </mutation>
+  <mutation unstable="false">
+    <sourceFile>DesignForExtensionCheck.java</sourceFile>
+    <mutatedClass>com.puppycrawl.tools.checkstyle.checks.design.DesignForExtensionCheck</mutatedClass>
+    <mutatedMethod>hasDefaultOrExplicitNonPrivateCtor</mutatedMethod>
+    <mutator>org.pitest.mutationtest.engine.gregor.mutators.experimental.ArgumentPropagationMutator</mutator>
+    <description>replaced call to com/puppycrawl/tools/checkstyle/utils/NullUtil::notNull with argument</description>
+    <lineContent>final DetailAST objBlock = NullUtil.notNull(classDef.findFirstToken(TokenTypes.OBJBLOCK));</lineContent>
+  </mutation>
+  <mutation unstable="false">
+    <sourceFile>DesignForExtensionCheck.java</sourceFile>
+    <mutatedClass>com.puppycrawl.tools.checkstyle.checks.design.DesignForExtensionCheck</mutatedClass>
+    <mutatedMethod>hasEmptyImplementation</mutatedMethod>
+    <mutator>org.pitest.mutationtest.engine.gregor.mutators.experimental.ArgumentPropagationMutator</mutator>
+    <description>replaced call to com/puppycrawl/tools/checkstyle/utils/NullUtil::notNull with argument</description>
+    <lineContent>NullUtil.notNull(ast.findFirstToken(TokenTypes.SLIST));</lineContent>
+  </mutation>
+  <mutation unstable="false">
+    <sourceFile>DesignForExtensionCheck.java</sourceFile>
+    <mutatedClass>com.puppycrawl.tools.checkstyle.checks.design.DesignForExtensionCheck</mutatedClass>
+    <mutatedMethod>hasIgnoredAnnotation</mutatedMethod>
+    <mutator>org.pitest.mutationtest.engine.gregor.mutators.experimental.ArgumentPropagationMutator</mutator>
+    <description>replaced call to com/puppycrawl/tools/checkstyle/utils/NullUtil::notNull with argument</description>
+    <lineContent>NullUtil.notNull(methodDef.findFirstToken(TokenTypes.MODIFIERS));</lineContent>
+  </mutation>
+  <mutation unstable="false">
+    <sourceFile>DesignForExtensionCheck.java</sourceFile>
+    <mutatedClass>com.puppycrawl.tools.checkstyle.checks.design.DesignForExtensionCheck</mutatedClass>
+    <mutatedMethod>isNativeMethod</mutatedMethod>
+    <mutator>org.pitest.mutationtest.engine.gregor.mutators.experimental.ArgumentPropagationMutator</mutator>
+    <description>replaced call to com/puppycrawl/tools/checkstyle/utils/NullUtil::notNull with argument</description>
+    <lineContent>final DetailAST mods = NullUtil.notNull(ast.findFirstToken(TokenTypes.MODIFIERS));</lineContent>
+  </mutation>
+  <mutation unstable="false">
+    <sourceFile>DesignForExtensionCheck.java</sourceFile>
+    <mutatedClass>com.puppycrawl.tools.checkstyle.checks.design.DesignForExtensionCheck</mutatedClass>
+    <mutatedMethod>visitToken</mutatedMethod>
+    <mutator>org.pitest.mutationtest.engine.gregor.mutators.experimental.ArgumentPropagationMutator</mutator>
+    <description>replaced call to com/puppycrawl/tools/checkstyle/utils/NullUtil::notNull with argument</description>
+    <lineContent>NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT)).getText();</lineContent>
+  </mutation>
+  <mutation unstable="false">
+    <sourceFile>DesignForExtensionCheck.java</sourceFile>
+    <mutatedClass>com.puppycrawl.tools.checkstyle.checks.design.DesignForExtensionCheck</mutatedClass>
+    <mutatedMethod>visitToken</mutatedMethod>
+    <mutator>org.pitest.mutationtest.engine.gregor.mutators.experimental.ArgumentPropagationMutator</mutator>
+    <description>replaced call to com/puppycrawl/tools/checkstyle/utils/NullUtil::notNull with argument</description>
+    <lineContent>NullUtil.notNull(classDef.findFirstToken(TokenTypes.IDENT)).getText();</lineContent>
+  </mutation>
+</suppressedMutations>
