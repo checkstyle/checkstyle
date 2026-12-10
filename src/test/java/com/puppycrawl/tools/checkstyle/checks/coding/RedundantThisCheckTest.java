@@ -160,6 +160,16 @@ public class RedundantThisCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testQualifiedNew() throws Exception {
+        final String[] expected = {
+            "24:16: " + getCheckMessage(MSG_KEY_FIELD, "count"),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputRedundantThisQualifiedNew.java"), expected);
+    }
+
+    @Test
     public void testPatternVariables() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
 
