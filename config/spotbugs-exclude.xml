@@ -934,19 +934,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.design.FinalClassCheck"/>
-        <Or>
-          <Method name="extractQualifiedTypeName"/>
-          <Method name="visitCtor"/>
-        </Or>
-      </And>
-      <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.design.FinalClassCheck$ClassDesc"/>
-        <Or>
-          <Method name="&lt;init&gt;"/>
-        </Or>
-      </And>
-      <And>
         <Class
           name=
           "com.puppycrawl.tools.checkstyle.checks.design.HideUtilityClassConstructorCheck"/>
