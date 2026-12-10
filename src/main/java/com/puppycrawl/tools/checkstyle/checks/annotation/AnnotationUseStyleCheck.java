@@ -25,6 +25,7 @@ import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * <div>
@@ -448,11 +449,12 @@ public final class AnnotationUseStyleCheck extends AbstractCheck {
     /**
      * Logs a trailing array comma violation if one exists.
      *
-     * @param ast the array init
+     * @param annotationArrayInit the array init
      *     {@link TokenTypes#ANNOTATION_ARRAY_INIT ANNOTATION_ARRAY_INIT}.
      */
-    private void logCommaViolation(final DetailAST ast) {
-        final DetailAST rCurly = ast.findFirstToken(TokenTypes.RCURLY);
+    private void logCommaViolation(final DetailAST annotationArrayInit) {
+        final DetailAST rCurly =
+                NullUtil.notNull(annotationArrayInit.findFirstToken(TokenTypes.RCURLY));
 
         // comma can be null if array is empty
         final DetailAST comma = rCurly.getPreviousSibling();
