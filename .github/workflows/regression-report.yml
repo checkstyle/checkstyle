@@ -741,7 +741,9 @@ jobs:
           path: |
             ~/.m2/repository
             ~/.m2/wrapper
-          key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml') }}
+          key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml', '**/maven-wrapper.properties') }}
+          restore-keys: |
+            checkstyle-maven-cache-
 
       - name: Download DiffTool JAR
         uses: robinraju/release-downloader@28fc21f50d76778e7023361aa1f863e717d3d56f  # v1.13
