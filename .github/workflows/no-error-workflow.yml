@@ -34,6 +34,9 @@ jobs:
             ~/.m2/wrapper
           key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml') }}
 
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
+
       - name: Run Checkstyle on Apache Kafka
         run: ./.ci/validation.sh no-error-kafka
 
@@ -57,6 +60,9 @@ jobs:
             ~/.m2/repository
             ~/.m2/wrapper
           key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml') }}
+
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
 
       - name: Run Checkstyle on Trino
         run: ./.ci/validation.sh no-error-trino

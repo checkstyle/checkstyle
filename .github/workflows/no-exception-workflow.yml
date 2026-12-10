@@ -57,6 +57,9 @@ jobs:
             ~/.m2/wrapper
           key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml') }}
 
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
+
       - run: .ci/no-exception-test.sh openjdk17-with-checks-nonjavadoc-error
   # this execution should stay on GitHub Actions due to time/ memory limits in other CI
   no-exception-openjdk19:
@@ -101,6 +104,9 @@ jobs:
             ~/.m2/repository
             ~/.m2/wrapper
           key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml') }}
+
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
 
       - run: .ci/no-exception-test.sh openjdk19-with-checks-nonjavadoc-error
   # this execution should stay on GitHub Actions due to time/ memory limits in other CI
@@ -147,6 +153,9 @@ jobs:
             ~/.m2/wrapper
           key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml') }}
 
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
+
       - run: .ci/no-exception-test.sh openjdk20-with-checks-nonjavadoc-error
   # this execution should stay on GitHub Actions due to time/ memory limits in other CI
   no-exception-openjdk25:
@@ -191,5 +200,8 @@ jobs:
             ~/.m2/repository
             ~/.m2/wrapper
           key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml') }}
+
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
 
       - run: .ci/no-exception-test.sh openjdk25-with-checks-nonjavadoc-error
