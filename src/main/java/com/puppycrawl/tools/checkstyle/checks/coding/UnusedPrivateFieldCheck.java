@@ -113,7 +113,8 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
     /**
      * Specify a regular expression pattern for field names to ignore.
      */
-    private Pattern ignoredFieldPattern = Pattern.compile("serialVersionUID");
+    private Pattern ignoredFieldPattern =
+            Pattern.compile("serialVersionUID|serialPersistentFields");
 
     /**
      * Set of ignore annotations short names.
@@ -142,8 +143,8 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
      * Setter to specify a regular expression pattern for field names to ignore, even
      * if they otherwise satisfy this check's detection of an unused private field.
      * Note this replaces the default value entirely — to keep {@code serialVersionUID}
-     * ignored alongside your own pattern, include it explicitly, e.g.
-     * {@code ^(serialVersionUID|LOG|LOGGER)$}.
+     * and {@code serialPersistentFields} ignored alongside your own pattern, include
+     * them explicitly, e.g. {@code ^(serialVersionUID|serialPersistentFields|LOG|LOGGER)$}.
      *
      * @param pattern regular expression pattern for field names to ignore.
      * @since 14.1.0
