@@ -446,6 +446,17 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testHeaderEqualLinesMismatch() throws Exception {
+        final String headerPath = getPath("InputRegexpHeaderEqualLinesMismatch.header");
+        final String[] expected = {
+            "3: " + getCheckMessage(MSG_HEADER_MISMATCH, "// Third line", headerPath),
+        };
+        verifyWithInlineConfigParserSeparateConfigAndTarget(
+                getPath("InputRegexpHeaderEqualLinesMismatchConfig.java"),
+                getPath("InputRegexpHeaderEqualLinesMismatch.txt"), expected);
+    }
+
+    @Test
     public void testMismatchLineCondition() throws Exception {
         final String headerPath = getPath("InputRegexpHeaderMismatchLineCondition.header");
         final String[] expected = {
