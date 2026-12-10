@@ -878,11 +878,29 @@ section#Properties .wrapper table td a {
   }
 
   .breadcrumb {
-    padding: 5px 10px 5px 5px;
+    padding: 5px 5px 5px 5px;
     display: flex;
     align-items: center;
     background-color: transparent;
     gap: 7px;
+  }
+
+  #breadcrumbs .breadcrumb,
+  #breadcrumbs .breadcrumb li,
+  #breadcrumbs .breadcrumb span {
+    font-size: 16px;
+  }
+
+  #breadcrumbs .breadcrumb {
+    gap: 0;
+  }
+
+  #breadcrumbs .breadcrumb .divider {
+    padding: 0 1px;
+  }
+
+  #breadcrumbs .breadcrumb #projectVersion .divider {
+    margin-right: 4px;
   }
 
   #breadcrumbs {
