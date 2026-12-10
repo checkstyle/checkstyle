@@ -181,6 +181,40 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
         execute(checkerConfig, filePath.toString());
     }
 
+    /**
+     * This test should remain as a low level pure unit test.
+     * It checks the external resource locations of a filter without a file directly,
+     * as they are not part of the violations that a verify method compares.
+     */
+    @Test
+    public void testExternalResourceWithoutFile() throws CheckstyleException {
+        final SuppressionFilter filter = createSuppressionFilter(null, false);
+        assertWithMessage("Filter without a file should have no external resources")
+                .that(filter.getExternalResourceLocations())
+                .isEmpty();
+    }
+
+    /**
+     * This test should remain as a unit test that runs the Checker twice.
+     * The crash happened while the cache collected external resource locations,
+     * before any file was checked, so there are no violations to verify.
+     */
+    @Test
+    public void testUseCacheWithoutFile() throws Exception {
+        final DefaultConfiguration filterConfig = createModuleConfig(SuppressionFilter.class);
+
+        final DefaultConfiguration checkerConfig = createRootConfig(filterConfig);
+        final String uniqueFileName = "junit_" + UUID.randomUUID() + ".java";
+        final File cacheFile = new File(temporaryFolder, uniqueFileName);
+        checkerConfig.addProperty("cacheFile", cacheFile.getPath());
+
+        final File filePath = new File(temporaryFolder, uniqueFileName);
+
+        execute(checkerConfig, filePath.toString());
+        // One more time to use cache.
+        execute(checkerConfig, filePath.toString());
+    }
+
     @Test
     public void testUseCacheRemoteFileExternalResourceContentDoesNotChange() throws Exception {
         final String[] urlCandidates = {
