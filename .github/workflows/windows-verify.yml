@@ -37,6 +37,10 @@ jobs:
             ~/.m2/wrapper
           key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml') }}
 
+      - name: Warm up Maven cache
+        shell: bash
+        run: ./.ci/maven-warmup.sh
+
       - name: Build and verify
         shell: bash
         run: ./mvnw -e --no-transfer-progress clean verify
