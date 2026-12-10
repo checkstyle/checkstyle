@@ -1705,15 +1705,22 @@ git-check-pull-number)
 
 git-changed-check)
   # Prints the name of the first Check changed in the latest commit.
-  # Checks are detected from the file paths in the diff stat, they are
-  # the files named *Check.java. Used by the regression report workflow
-  # to resolve the "generate report for changed check" trigger.
-  DIFF_STAT=$(git diff --stat HEAD~1)
-  CHANGED_CHECK=$(printf '%s\n' "$DIFF_STAT" | grep -o '[A-Za-z0-9]*Check\.java' | head -1)
+  # Checks are the production files named *Check.java under the checks
+  # package that still exist after the commit, so test fixtures,
+  # deleted Checks and the Abstract*Check base classes are skipped and
+  # a renamed Check gives its new name.
+  # Used by the regression report workflow to resolve the
+  # "generate report for changed check" trigger.
+  CHECKS_DIR='src/main/java/com/puppycrawl/tools/checkstyle/checks'
+  CHANGED_CHECK=$(git diff --name-only --diff-filter=d HEAD~1 \
+    | grep -E "^${CHECKS_DIR}/(.+/)?[A-Za-z0-9]+Check\.java$" \
+    | grep -v '/Abstract[A-Za-z0-9]*Check\.java$' \
+    | head -1) || true
   if [ -z "$CHANGED_CHECK" ]; then
-    echo "Error: no Check.java file found in the diff of the latest commit." >&2
+    echo "Error: no changed Check found in the diff of the latest commit." >&2
     exit 1
   fi
+  CHANGED_CHECK="${CHANGED_CHECK##*/}"
   echo "${CHANGED_CHECK%.java}"
   ;;
 
