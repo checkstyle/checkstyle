@@ -1788,9 +1788,12 @@ check-unused-test-inputs)
   TEMP_DIR=".ci-temp/check-unused-test-inputs"
   mkdir -p "$TEMP_DIR"
 
-  # Collect all Input class names referenced in test java files and configs
+  # Collect all Input class names referenced in test java files and configs.
+  # The first alternative matches input file names that contain spaces
+  # (for example "InputSarifLogger Space.java"); the ".java" suffix is stripped.
   find src/test/java src/it/java config -type f ! -name "*.jar" ! -name "*.class" \
-    -exec grep -hoE "Input[A-Za-z0-9_]+" {} + | sort -u > "$TEMP_DIR/referenced-inputs.txt"
+    -exec grep -hoE "Input[A-Za-z0-9_]+( [A-Za-z0-9_]+)+\.java|Input[A-Za-z0-9_]+" {} + \
+    | sed 's/\.java$//' | sort -u > "$TEMP_DIR/referenced-inputs.txt"
 
   # Read ignore list, stripping comments and empty lines
   grep -v -E "^\s*(#|$)" "$IGNORE_LIST_FILE" | sort -u > "$TEMP_DIR/ignored-inputs.txt"
