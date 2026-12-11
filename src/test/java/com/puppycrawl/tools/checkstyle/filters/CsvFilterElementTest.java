@@ -32,111 +32,75 @@ import nl.jqno.equalsverifier.EqualsVerifierReport;
 
 public class CsvFilterElementTest extends AbstractModuleTestSupport {
 
+    private static final int[] ALL_TODO_LINES = {26, 28, 30, 32, 34};
+
     @Override
     public String getPackageLocation() {
         return "com/puppycrawl/tools/checkstyle/filters/csvfilterelement";
     }
 
-    @Test
-    public void testDecideSingle() {
-        final IntFilterElement filter = new CsvFilterElement("0");
-        assertWithMessage("less than")
-                .that(filter.accept(-1))
-                .isFalse();
-        assertWithMessage("equal")
-                .that(filter.accept(0))
-                .isTrue();
-        assertWithMessage("greater than")
-                .that(filter.accept(1))
-                .isFalse();
+    /**
+     * Creates the expected violations of {@code RegexpSinglelineCheck} on the given lines.
+     *
+     * @param lines lines with a violation
+     * @return expected violations
+     */
+    private String[] getExpected(int... lines) {
+        final String message = getCheckMessage(RegexpSinglelineCheck.class,
+                MSG_REGEXP_EXCEEDED, "TODO$");
+        final String[] expected = new String[lines.length];
+        for (int index = 0; index < lines.length; index++) {
+            expected[index] = lines[index] + ": " + message;
+        }
+        return expected;
     }
 
     @Test
-    public void testDecidePair() {
-        final IntFilterElement filter = new CsvFilterElement("0, 2");
-        assertWithMessage("less than")
-                .that(filter.accept(-1))
-                .isFalse();
-        assertWithMessage("equal 0")
-                .that(filter.accept(0))
-                .isTrue();
-        assertWithMessage("greater than")
-                .that(filter.accept(1))
-                .isFalse();
-        assertWithMessage("equal 2")
-                .that(filter.accept(2))
-                .isTrue();
+    public void testDecideSingle() throws Exception {
+        verifyFilterWithInlineConfigParser(
+                getPath("InputCsvFilterElementSingle.java"),
+                getExpected(ALL_TODO_LINES),
+                getExpected(26, 30, 32, 34));
     }
 
     @Test
-    public void testDecideRange() {
-        final IntFilterElement filter = new CsvFilterElement("0-2");
-        assertWithMessage("less than")
-                .that(filter.accept(-1))
-                .isFalse();
-        assertWithMessage("equal 0")
-                .that(filter.accept(0))
-                .isTrue();
-        assertWithMessage("equal 1")
-                .that(filter.accept(1))
-                .isTrue();
-        assertWithMessage("equal 2")
-                .that(filter.accept(2))
-                .isTrue();
-        assertWithMessage("greater than")
-                .that(filter.accept(3))
-                .isFalse();
+    public void testDecidePair() throws Exception {
+        verifyFilterWithInlineConfigParser(
+                getPath("InputCsvFilterElementPair.java"),
+                getExpected(ALL_TODO_LINES),
+                getExpected(26, 30, 34));
     }
 
     @Test
-    public void testDecideEmptyRange() {
-        final IntFilterElement filter = new CsvFilterElement("2-0");
-        assertWithMessage("less than")
-                .that(filter.accept(-1))
-                .isFalse();
-        assertWithMessage("equal 0")
-                .that(filter.accept(0))
-                .isFalse();
-        assertWithMessage("equal 1")
-                .that(filter.accept(1))
-                .isFalse();
-        assertWithMessage("equal 2")
-                .that(filter.accept(2))
-                .isFalse();
-        assertWithMessage("greater than")
-                .that(filter.accept(3))
-                .isFalse();
+    public void testDecideRange() throws Exception {
+        verifyFilterWithInlineConfigParser(
+                getPath("InputCsvFilterElementRange.java"),
+                getExpected(ALL_TODO_LINES),
+                getExpected(26, 34));
     }
 
     @Test
-    public void testDecideRangePlusValue() {
-        final IntFilterElement filter = new CsvFilterElement("0-2, 10");
-        assertWithMessage("less than")
-                .that(filter.accept(-1))
-                .isFalse();
-        assertWithMessage("equal 0")
-                .that(filter.accept(0))
-                .isTrue();
-        assertWithMessage("equal 1")
-                .that(filter.accept(1))
-                .isTrue();
-        assertWithMessage("equal 2")
-                .that(filter.accept(2))
-                .isTrue();
-        assertWithMessage("greater than")
-                .that(filter.accept(3))
-                .isFalse();
-        assertWithMessage("equal 10")
-                .that(filter.accept(10))
-                .isTrue();
+    public void testDecideEmptyRange() throws Exception {
+        verifyFilterWithInlineConfigParser(
+                getPath("InputCsvFilterElementEmptyRange.java"),
+                getExpected(ALL_TODO_LINES),
+                getExpected(26, 28, 30, 32, 34));
     }
 
     @Test
-    public void testEmptyChain() {
-        final CsvFilterElement filter = new CsvFilterElement("");
-        assertWithMessage("0")
-                .that(filter.accept(0))
-                .isFalse();
+    public void testDecideRangePlusValue() throws Exception {
+        verifyFilterWithInlineConfigParser(
+                getPath("InputCsvFilterElementRangePlusValue.java"),
+                getExpected(ALL_TODO_LINES),
+                getExpected(30, 34));
+    }
+
+    @Test
+    public void testEmptyChain() throws Exception {
+        verifyFilterWithInlineConfigParser(
+                getPath("InputCsvFilterElementEmptyChain.java"),
+                getExpected(ALL_TODO_LINES),
+                getExpected(26, 28, 30, 32, 34));
     }
 
     @Test
