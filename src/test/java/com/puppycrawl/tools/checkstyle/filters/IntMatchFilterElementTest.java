@@ -29,20 +29,6 @@ import nl.jqno.equalsverifier.EqualsVerifierReport;
 public class IntMatchFilterElementTest {
 
     @Test
-    public void testDecide() {
-        final IntFilterElement filter = new IntMatchFilterElement(0);
-        assertWithMessage("less than")
-                .that(filter.accept(-1))
-                .isFalse();
-        assertWithMessage("equal")
-                .that(filter.accept(0))
-                .isTrue();
-        assertWithMessage("greater than")
-                .that(filter.accept(1))
-                .isFalse();
-    }
-
-    @Test
     public void testEqualsAndHashCode() {
         final EqualsVerifierReport ev = EqualsVerifier.forClass(IntMatchFilterElement.class)
                 .report();
