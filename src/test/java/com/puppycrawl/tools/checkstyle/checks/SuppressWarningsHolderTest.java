@@ -25,6 +25,7 @@ import static com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck.MSG_K
 import static com.puppycrawl.tools.checkstyle.internal.utils.TestUtil.getExpectedThrowable;
 
 import java.io.File;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -34,10 +35,14 @@ import org.junit.jupiter.api.Test;
 
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
 import com.puppycrawl.tools.checkstyle.Checker;
+import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
 import com.puppycrawl.tools.checkstyle.DetailAstImpl;
 import com.puppycrawl.tools.checkstyle.JavaParser;
+import com.puppycrawl.tools.checkstyle.TreeWalker;
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
+import com.puppycrawl.tools.checkstyle.api.FileContents;
+import com.puppycrawl.tools.checkstyle.api.FileText;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.api.Violation;
 import com.puppycrawl.tools.checkstyle.checks.coding.UnusedLocalVariableCheck;
@@ -47,6 +52,7 @@ import com.puppycrawl.tools.checkstyle.checks.naming.MethodNameCheck;
 import com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck;
 import com.puppycrawl.tools.checkstyle.checks.sizes.ParameterNumberCheck;
 import com.puppycrawl.tools.checkstyle.checks.whitespace.TypecastParenPadCheck;
+import com.puppycrawl.tools.checkstyle.filters.SuppressWarningsFilter;
 import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 
@@ -61,7 +67,7 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
     public void cleanUp() {
         // clear cache that may have been set by tests
 
-        new SuppressWarningsHolder().beginTree(null);
+        new SuppressWarningsHolder().destroy();
 
         final Map<String, String> map = TestUtil.getInternalStaticStateMap(
                 SuppressWarningsHolder.class, "CHECK_ALIAS_MAP");
@@ -234,7 +240,8 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
 
     @Test
     public void testIsSuppressedWithAllArgument() throws Exception {
-        populateHolder("all", 100, 100, 350, 350);
+        setLastParsedFile("fileName");
+        addEntry("all", 100, 100, 350, 350);
 
         final Checker source = new Checker();
         final Violation firstViolationForTest =
@@ -260,6 +267,107 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
         assertWithMessage("Event is not suppressed")
                 .that(SuppressWarningsHolder.isSuppressed(thirdEventForTest))
                 .isTrue();
+    }
+
+    /**
+     * Reason of non-Input based testing:
+     * the file name of an audit event depends on the base directory of the Checker,
+     * so this test populates the holder directly and checks the file name forms
+     * relative to the base directory, including a file outside of it.
+     *
+     * @throws Exception if an error occurs while populating the holder.
+     */
+    @Test
+    public void testIsSuppressedWithFileNameRelativeToBasedir() throws Exception {
+        final String parsedFile = Path.of("base", "dir", "File.java").toAbsolutePath().toString();
+        setLastParsedFile(parsedFile);
+        addEntry("check", 100, 100, 350, 350);
+
+        final AuditEvent insideBasedir =
+                createAuditEvent(Path.of("dir", "File.java").toString(), "check", 110, 10);
+        assertWithMessage("Event is not suppressed")
+                .that(SuppressWarningsHolder.isSuppressed(insideBasedir))
+                .isTrue();
+
+        final AuditEvent outsideBasedir =
+                createAuditEvent(Path.of("..", "dir", "File.java").toString(), "check", 110, 10);
+        assertWithMessage("Event is not suppressed")
+                .that(SuppressWarningsHolder.isSuppressed(outsideBasedir))
+                .isTrue();
+
+        final AuditEvent otherFile = createAuditEvent(
+                Path.of("..", "dir", "File.properties").toString(), "check", 110, 10);
+        assertWithMessage("Event is suppressed")
+                .that(SuppressWarningsHolder.isSuppressed(otherFile))
+                .isFalse();
+    }
+
+    /**
+     * Reason of non-Input based testing:
+     * two input files with the same name in different directories can not be
+     * audited with an inline configuration, so this test populates the holder
+     * directly with an absolute file name and checks an event of the other file.
+     *
+     * @throws Exception if an error occurs while populating the holder.
+     */
+    @Test
+    public void testIsSuppressedInOtherFileWithSameName() throws Exception {
+        final Path parsedFile = Path.of("base", "dir", "File.java").toAbsolutePath();
+        setLastParsedFile(parsedFile.toString());
+        addEntry("check", 100, 100, 350, 350);
+
+        final String otherFile = parsedFile.getRoot().resolve(Path.of("dir", "File.java"))
+                .toString();
+        final AuditEvent event = createAuditEvent(otherFile, "check", 110, 10);
+        assertWithMessage("Event is suppressed")
+                .that(SuppressWarningsHolder.isSuppressed(event))
+                .isFalse();
+    }
+
+    /**
+     * Reason of non-Input based testing:
+     * every audit of an input file parses that file first, so the state of the
+     * holder before any file is parsed can only be checked directly.
+     */
+    @Test
+    public void testIsSuppressedWithoutParsedFile() {
+        final AuditEvent event = createAuditEvent("check", 110, 10);
+
+        assertWithMessage("Event is suppressed")
+                .that(SuppressWarningsHolder.isSuppressed(event))
+                .isFalse();
+    }
+
+    @Test
+    public void testSuppressionsInFileOutsideOfBasedir() throws Exception {
+        final DefaultConfiguration treeWalkerConfig = createModuleConfig(TreeWalker.class);
+        treeWalkerConfig.addChild(createModuleConfig(SuppressWarningsHolder.class));
+
+        final DefaultConfiguration checkerConfig = createRootConfig(treeWalkerConfig);
+        checkerConfig.addChild(createModuleConfig(SuppressWarningsFilter.class));
+        checkerConfig.addChild(createModuleConfig(LineLengthCheck.class));
+
+        final Path javaFile = Path.of(getPath("InputSuppressWarningsHolderNextFile.java"));
+        // -@cs[CheckstyleTestMakeup] base directory is needed for a file outside of it
+        checkerConfig.addProperty("basedir",
+                javaFile.toAbsolutePath().resolveSibling("basedir").toString());
+
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verify(createChecker(checkerConfig), javaFile.toString(),
+                Path.of("..", javaFile.getFileName().toString()).toString(), expected);
+    }
+
+    @Test
+    public void testSuppressionsDoNotApplyToNextFile() throws Exception {
+        final List<String> expectedFromJavaFile = List.of();
+        final List<String> expectedFromPropertiesFile = List.of(
+            "19: " + getCheckMessage(LineLengthCheck.class, MSG_KEY, 80, 91));
+
+        verifyWithInlineConfigParser(
+                getPath("InputSuppressWarningsHolderNextFile.java"),
+                getPath("InputSuppressWarningsHolderNextFile.properties"),
+                expectedFromJavaFile, expectedFromPropertiesFile);
     }
 
     @Test
@@ -393,10 +501,12 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
     @Test
     public void testClearState() throws Exception {
         final SuppressWarningsHolder check = new SuppressWarningsHolder();
+        final File inputFile = Path.of(getPath("InputSuppressWarningsHolder.java")).toFile();
+        check.setFileContents(new FileContents(new FileText(inputFile, List.of())));
 
         final Optional<DetailAST> annotationDef = TestUtil.findTokenInAstByPredicate(
                 JavaParser.parseFile(
-                    new File(getPath("InputSuppressWarningsHolder.java")),
+                    inputFile,
                     JavaParser.Options.WITHOUT_COMMENTS),
             ast -> ast.getType() == TokenTypes.ANNOTATION);
 
@@ -414,6 +524,20 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
                                                          int firstColumn, int lastLine,
                                                          int lastColumn)
             throws Exception {
+        setLastParsedFile("filename");
+        addEntry(checkName, firstLine, firstColumn, lastLine, lastColumn);
+    }
+
+    private static void setLastParsedFile(String fileName) {
+        final SuppressWarningsHolder holder = new SuppressWarningsHolder();
+        holder.setFileContents(
+                new FileContents(new FileText(Path.of(fileName).toFile(), List.of())));
+        holder.beginTree(null);
+    }
+
+    private static void addEntry(String checkName, int firstLine, int firstColumn,
+                                 int lastLine, int lastColumn)
+            throws Exception {
         final Class<?> entry = Class
                 .forName("com.puppycrawl.tools.checkstyle.checks.SuppressWarningsHolder$Entry");
 
@@ -427,10 +551,15 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
     }
 
     private static AuditEvent createAuditEvent(String moduleId, int line, int column) {
+        return createAuditEvent("filename", moduleId, line, column);
+    }
+
+    private static AuditEvent createAuditEvent(String fileName, String moduleId, int line,
+                                               int column) {
         final Checker source = new Checker();
         final Violation violation = new Violation(line, column, null, null, null,
                 moduleId, MemberNameCheck.class, "violation");
-        return new AuditEvent(source, "filename", violation);
+        return new AuditEvent(source, fileName, violation);
     }
 
     @Test
