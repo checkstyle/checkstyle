@@ -52,7 +52,7 @@ import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 /**
  * Simple SARIF logger.
  * SARIF stands for the static analysis results interchange format.
- * See <a href="https://sarifweb.azurewebsites.net/">reference</a>
+ * See <a href="https://sarif.info/">reference</a>
  */
 public final class SarifLogger extends AbstractAutomaticBean implements AuditListener {
 
@@ -187,7 +187,8 @@ public final class SarifLogger extends AbstractAutomaticBean implements AuditLis
         OutputStreamOptions outputStreamOptions)
                 throws IOException {
         if (outputStreamOptions == null) {
-            throw new IllegalArgumentException("Parameter outputStreamOptions can not be null");
+            throw new IllegalArgumentException("Parameter outputStreamOptions can not be null. Use "
+                    + OutputStreamOptions.CLOSE + " or " + OutputStreamOptions.NONE + '.');
         }
         writer = new PrintWriter(new OutputStreamWriter(outputStream, StandardCharsets.UTF_8));
         closeStream = outputStreamOptions == OutputStreamOptions.CLOSE;
@@ -271,8 +272,8 @@ public final class SarifLogger extends AbstractAutomaticBean implements AuditLis
                         generateMessageStrings(module));
             }
             result.add(rule
-                    .replace(RULE_ID_PLACEHOLDER, ruleKey.toRuleId())
-                    .replace("${shortDescription}", shortDescription)
+                    .replace(RULE_ID_PLACEHOLDER, escape(ruleKey.toRuleId()))
+                    .replace("${shortDescription}", escape(shortDescription))
                     .replace("${fullDescription}", escape(fullDescription))
                     .replace("${messageStrings}", messageStringsFragment));
         }
@@ -350,7 +351,7 @@ public final class SarifLogger extends AbstractAutomaticBean implements AuditLis
                 COLUMN_PLACEHOLDER, Integer.toString(event.getColumn()),
                 LINE_PLACEHOLDER, Integer.toString(event.getLine()),
                 MESSAGE_PLACEHOLDER, message,
-                RULE_ID_PLACEHOLDER, ruleKey.toRuleId())));
+                RULE_ID_PLACEHOLDER, escape(ruleKey.toRuleId()))));
         }
         else {
             results.add(fillTemplate(resultLineOnly, Map.of(
@@ -358,7 +359,7 @@ public final class SarifLogger extends AbstractAutomaticBean implements AuditLis
                 URI_PLACEHOLDER, renderFileNameUri(event.getFileName()),
                 LINE_PLACEHOLDER, Integer.toString(event.getLine()),
                 MESSAGE_PLACEHOLDER, message,
-                RULE_ID_PLACEHOLDER, ruleKey.toRuleId())));
+                RULE_ID_PLACEHOLDER, escape(ruleKey.toRuleId()))));
         }
     }
 
@@ -389,7 +390,7 @@ public final class SarifLogger extends AbstractAutomaticBean implements AuditLis
         final String result;
         if (module != null && module.getViolationMessageKeys().contains(violationKey)) {
             result = messageWithId
-                    .replace(MESSAGE_ID_PLACEHOLDER, violationKey)
+                    .replace(MESSAGE_ID_PLACEHOLDER, escape(violationKey))
                     .replace(MESSAGE_TEXT_PLACEHOLDER, escape(event.getMessage()));
         }
         else {

@@ -430,7 +430,7 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
                 () -> holder.visitToken(methodDef));
         assertWithMessage("Error message is unexpected")
             .that(exc4.getMessage())
-            .isEqualTo("Identifier AST expected, but get null.");
+            .isEqualTo("Expected an identifier AST under " + methodDef);
     }
 
     @Test

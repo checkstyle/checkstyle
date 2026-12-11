@@ -300,8 +300,11 @@ public class FinalLocalVariableCheckTest extends AbstractModuleTestSupport {
         final DetailAstImpl lambdaAst = new DetailAstImpl();
         lambdaAst.setType(TokenTypes.LAMBDA);
 
-        getExpectedThrowable(IllegalStateException.class,
+        final IllegalStateException exc = getExpectedThrowable(IllegalStateException.class,
                 () -> check.visitToken(lambdaAst));
+        assertWithMessage("Invalid error message")
+                .that(exc.getMessage())
+                .isEqualTo("Incorrect token type: " + TokenTypes.LAMBDA);
     }
 
     @Test
@@ -609,6 +612,29 @@ public class FinalLocalVariableCheckTest extends AbstractModuleTestSupport {
         };
         verifyWithInlineConfigParser(
                 getPath("InputFinalLocalVariableBreak.java"), expected);
+    }
+
+    @Test
+    public void testBreakInLoop() throws Exception {
+        final String[] expected = {
+            "17:13: " + getCheckMessage(MSG_KEY, "a"),
+            "28:16: " + getCheckMessage(MSG_KEY, "first"),
+            "38:16: " + getCheckMessage(MSG_KEY, "first"),
+            "46:13: " + getCheckMessage(MSG_KEY, "a"),
+            "56:16: " + getCheckMessage(MSG_KEY, "first"),
+            "68:20: " + getCheckMessage(MSG_KEY, "first"),
+            "79:16: " + getCheckMessage(MSG_KEY, "first"),
+            "91:16: " + getCheckMessage(MSG_KEY, "element"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableBreakInLoop.java"), expected);
+    }
+
+    @Test
+    public void testBreakInLoopNotFinal() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableBreakInLoopNotFinal.java"), expected);
     }
 
     @Test

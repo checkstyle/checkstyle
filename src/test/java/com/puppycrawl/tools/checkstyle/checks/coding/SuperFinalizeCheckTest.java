@@ -62,4 +62,16 @@ public class SuperFinalizeCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    @Test
+    public void testLambdaAndCompactCtor() throws Exception {
+        final String[] expected = {
+            "36:24: " + getCheckMessage(MSG_KEY, "finalize", "super.finalize"),
+            "68:24: " + getCheckMessage(MSG_KEY, "finalize", "super.finalize"),
+            "85:24: " + getCheckMessage(MSG_KEY, "finalize", "super.finalize"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputSuperFinalizeLambdaAndCompactCtor.java"),
+                expected);
+    }
+
 }

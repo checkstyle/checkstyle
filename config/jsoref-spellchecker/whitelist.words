@@ -34,6 +34,7 @@ annotationwithoutjavadoc
 anoninner
 anoninnerlength
 antfile
+antipattern
 antlib
 antlr
 ANTLRv
@@ -91,7 +92,6 @@ avoidstaticimport
 Awarns
 aws
 awt
-azurewebsites
 Backquote
 backticks
 baeldung
@@ -127,7 +127,6 @@ BSR
 Bsubscribe
 btn
 btnfrs
-buf
 bugdatabase
 Bugzilla
 buildkite
@@ -204,6 +203,7 @@ codecov
 codehaus
 codenarc
 codeql
+codeselector
 codeselectorpresentation
 codestyle
 COLGROUP
@@ -290,7 +290,6 @@ dependabot
 deprecatedtag
 deque
 descendanttoken
-descr
 Deserializable
 designforextension
 destfile
@@ -483,7 +482,6 @@ formatofdoccomment
 forstatements
 Fpuppycrawl
 fq
-Fqcn
 freemarker
 Fregexp
 Fresources
@@ -532,6 +530,7 @@ gpgv
 gradle
 gradlew
 graphicsenv
+grazi
 grep
 grepped
 groovyism
@@ -550,7 +549,7 @@ gz
 hadoop
 hamcrest
 Haml
-Hardcoded
+hardcoded
 hashcode
 hashtable
 hazelcast
@@ -578,7 +577,6 @@ httpcomponents
 HXKS
 hyperlink
 hz
-iae
 IAOM
 ico
 icu
@@ -696,6 +694,7 @@ javascript
 javase
 javax
 Jax
+JAXP
 jb
 JBoss
 JButton
@@ -834,6 +833,7 @@ mebigfatguy
 mega
 membername
 meminitial
+metacharacter
 metadata
 Metaspace
 methodcount
@@ -1248,7 +1248,6 @@ salto
 Saludo
 Sameline
 sariflogger
-sarifweb
 savemaster
 savepull
 saverefs
@@ -1275,6 +1274,7 @@ sevntu
 shellcheck
 shengchen
 Shiell
+shortcodes
 sickboy
 simplestatements
 Simplifiable
@@ -1327,7 +1327,6 @@ stackoverflowerror
 stacktrace
 standalone
 staticvariablename
-stdin
 Stdlib
 stdout
 sthref
@@ -1378,9 +1377,9 @@ tac
 tagconventions
 Taglib
 taglist
+tanvd
 taskdef
 tbody
-tcr
 td
 teamcity
 technotes

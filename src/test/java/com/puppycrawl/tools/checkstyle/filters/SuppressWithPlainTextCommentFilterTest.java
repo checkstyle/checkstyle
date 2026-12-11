@@ -716,7 +716,7 @@ public class SuppressWithPlainTextCommentFilterTest extends AbstractModuleTestSu
     }
 
     @Test
-    public void testCheckFormatAnchoredToIndentationCheckFqcn() throws Exception {
+    public void testCheckFormatAnchoredToIndentationCheckFullyQualifiedName() throws Exception {
         final String[] suppressedViolationMessages = {
             "32:4: " + getCheckMessage(IndentationCheck.class, MSG_ERROR,
                 "member def type", 3, 4),

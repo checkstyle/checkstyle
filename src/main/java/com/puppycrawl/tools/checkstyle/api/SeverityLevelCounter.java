@@ -19,6 +19,8 @@
 
 package com.puppycrawl.tools.checkstyle.api;
 
+import java.util.Arrays;
+
 /**
  * An audit listener that counts how many {@link AuditEvent AuditEvents}
  * of a given severity have been generated.
@@ -40,7 +42,8 @@ public final class SeverityLevelCounter implements AuditListener {
      */
     public SeverityLevelCounter(SeverityLevel level) {
         if (level == null) {
-            throw new IllegalArgumentException("'level' cannot be null");
+            throw new IllegalArgumentException("'level' cannot be null. Valid levels: "
+                    + Arrays.toString(SeverityLevel.values()));
         }
         this.level = level;
     }

@@ -219,6 +219,19 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testHeaderSameSizeAsFileWithMismatch() throws Exception {
+        final String[] expected = {
+            "2: " + getCheckMessage(MSG_HEADER_MISMATCH, "^// line 2$",
+                    getPath("InputRegexpHeaderSameSize.header")),
+        };
+
+        verifyWithInlineConfigParserSeparateConfigAndTarget(
+                getPath("InputRegexpHeaderSameSize.java"),
+                getPath("InputRegexpHeaderSameSizeMismatch.java"),
+                expected);
+    }
+
+    @Test
     public void testAllHeaderLinesMatchedExactly() throws Exception {
         verifyWithInlineConfigParserSeparateConfigAndTarget(
                 getPath("InputRegexpHeaderIgnoreExactMatchConfig.java"),
@@ -246,18 +259,14 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testMismatchInHeaderLine() throws Exception {
-        final DefaultConfiguration checkConfig =
-                createModuleConfig(MultiFileRegexpHeaderCheck.class);
-        checkConfig.addProperty("headerFiles", getPath("InputRegexpHeader.header"));
-
-        final MultiFileRegexpHeaderCheck checkInstance = new MultiFileRegexpHeaderCheck();
-        checkInstance.configure(checkConfig);
-
+        final String headerPath = getPath("InputRegexpHeader.header");
         final String[] expected = {
-            "2: " + getCheckMessage(MSG_HEADER_MISMATCH, "// .*",
-                    getPath("InputRegexpHeader.header")),
+            "2: " + getCheckMessage(MSG_HEADER_MISMATCH, "// .*", headerPath),
         };
-        verify(checkConfig, getPath("InputRegexpHeaderMulti52.java"), expected);
+        verifyWithInlineConfigParserSeparateConfigAndTarget(
+                getPath("InputRegexpHeaderMismatchInHeaderLineConfig.java"),
+                getPath("InputRegexpHeaderMismatchInHeaderLine.txt"),
+                expected);
     }
 
     @Test
@@ -438,58 +447,28 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testMismatchLineCondition() throws Exception {
-        final File testFile = new File(temporaryFolder, "mismatchFile.java");
-        Files.write(testFile.toPath(), List.of(
-            "// First line matches",
-            "// This line doesn't match the header pattern",
-            "// Third line matches"));
-
-        final File headerFile = new File(temporaryFolder, "mismatchHeader.header");
-        Files.write(headerFile.toPath(), List.of(
-            "// First line matches",
-            "// Second line matches",
-            "// Third line matches"));
-
-        final DefaultConfiguration checkConfig =
-                createModuleConfig(MultiFileRegexpHeaderCheck.class);
-        checkConfig.addProperty("headerFiles", headerFile.getPath());
-
-        final MultiFileRegexpHeaderCheck checkInstance = new MultiFileRegexpHeaderCheck();
-        checkInstance.configure(checkConfig);
-
+        final String headerPath = getPath("InputRegexpHeaderMismatchLineCondition.header");
         final String[] expected = {
             "2: " + getCheckMessage(MSG_HEADER_MISMATCH,
-                "// Second line matches", headerFile.getPath()),
+                "// Second line matches", headerPath),
         };
-        verify(checkConfig, testFile.getPath(), expected);
+        verifyWithInlineConfigParserSeparateConfigAndTarget(
+                getPath("InputRegexpHeaderMismatchLineConditionConfig.java"),
+                getPath("InputRegexpHeaderMismatchLineCondition.txt"),
+                expected);
     }
 
     @Test
     public void testFindFirstMismatch() throws Exception {
-        final File testFile = new File(temporaryFolder, "test.java");
-        Files.write(testFile.toPath(), List.of(
-            "// First line",
-            "// Second line",
-            "// Third line"));
-
-        final File headerFile = new File(temporaryFolder, "header.header");
-        Files.write(headerFile.toPath(), List.of(
-            "// First line",
-            "// Different line",
-            "// Third line"));
-
-        final DefaultConfiguration checkConfig =
-                createModuleConfig(MultiFileRegexpHeaderCheck.class);
-        checkConfig.addProperty("headerFiles", headerFile.getPath());
-
-        final MultiFileRegexpHeaderCheck checkInstance = new MultiFileRegexpHeaderCheck();
-        checkInstance.configure(checkConfig);
-
+        final String headerPath = getPath("InputRegexpHeaderFindFirstMismatch.header");
         final String[] expected = {
             "2: " + getCheckMessage(MSG_HEADER_MISMATCH, "// Different line",
-                    headerFile.getPath()),
+                    headerPath),
         };
-        verify(checkConfig, testFile.getPath(), expected);
+        verifyWithInlineConfigParserSeparateConfigAndTarget(
+                getPath("InputRegexpHeaderFindFirstMismatchConfig.java"),
+                getPath("InputRegexpHeaderFindFirstMismatch.txt"),
+                expected);
     }
 
     @Test
@@ -528,29 +507,15 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testHeaderWithTrailingBlanksFailsWhenFileIsShorter() throws Exception {
-        final File headerFile = new File(temporaryFolder, "headerWithBlanks.header");
-        Files.write(headerFile.toPath(), List.of(
-            "// Line 1",
-            "",
-            "// Line 3"
-        ));
-
-        final File testFile = new File(temporaryFolder, "shorterFile.java");
-        Files.write(testFile.toPath(), List.of(
-            "// Line 1"
-        ));
-
-        final DefaultConfiguration checkConfig =
-            createModuleConfig(MultiFileRegexpHeaderCheck.class);
-        checkConfig.addProperty("headerFiles", headerFile.getPath());
-
-        final MultiFileRegexpHeaderCheck checkInstance = new MultiFileRegexpHeaderCheck();
-        checkInstance.configure(checkConfig);
-
+        final String headerPath =
+                getPath("InputRegexpHeaderTrailingBlanksFileShorter.header");
         final String[] expected = {
-            "1: " + getCheckMessage(MSG_HEADER_MISSING, headerFile.getPath(), headerFile.getPath()),
+            "1: " + getCheckMessage(MSG_HEADER_MISSING, headerPath, headerPath),
         };
-        verify(checkConfig, testFile.getPath(), expected);
+        verifyWithInlineConfigParserSeparateConfigAndTarget(
+                getPath("InputRegexpHeaderTrailingBlanksFileShorterConfig.java"),
+                getPath("InputRegexpHeaderTrailingBlanksFileShorter.txt"),
+                expected);
     }
 
     @Test
@@ -571,34 +536,15 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testSpecificLineMismatch() throws Exception {
-        final File headerFile = new File(temporaryFolder, "multiline.header");
-        Files.write(headerFile.toPath(), List.of(
-            "// First line",
-            "// Second line",
-            "// Third line with pattern .*",
-            "// Fourth line",
-            "// Fifth line"));
-
-        final File testFile = new File(temporaryFolder, "mismatchThirdLine.java");
-        Files.write(testFile.toPath(), List.of(
-            "// First line",
-            "// Second line",
-            "This line doesn't match the pattern",
-            "// Fourth line",
-            "// Fifth line"));
-
-        final DefaultConfiguration checkConfig =
-                createModuleConfig(MultiFileRegexpHeaderCheck.class);
-        checkConfig.addProperty("headerFiles", headerFile.getPath());
-
-        final MultiFileRegexpHeaderCheck checkInstance = new MultiFileRegexpHeaderCheck();
-        checkInstance.configure(checkConfig);
-
+        final String headerPath = getPath("InputRegexpHeaderSpecificLineMismatch.header");
         final String[] expected = {
             "3: " + getCheckMessage(MSG_HEADER_MISMATCH, "// Third line with pattern .*",
-                    headerFile.getPath()),
+                    headerPath),
         };
-        verify(checkConfig, testFile.getPath(), expected);
+        verifyWithInlineConfigParserSeparateConfigAndTarget(
+                getPath("InputRegexpHeaderSpecificLineMismatchConfig.java"),
+                getPath("InputRegexpHeaderSpecificLineMismatch.txt"),
+                expected);
     }
 
     @Test
@@ -659,7 +605,7 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
                     check.setHeaderFiles((String) null);
                 });
         assertWithMessage("Exception message mismatch for null header path")
-                .that(thrown.getMessage()).isEqualTo("Header file is not set");
+                .that(thrown.getMessage()).isEqualTo("Header file is not set: null");
     }
 
     @Test
