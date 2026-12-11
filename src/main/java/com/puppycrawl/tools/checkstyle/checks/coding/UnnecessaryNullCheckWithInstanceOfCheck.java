@@ -329,7 +329,10 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
      * @return the subject AST node, or {@code null} if unsupported
      */
     private static DetailAST getInstanceOfSubject(DetailAST instanceOfNode) {
-        final DetailAST subject = instanceOfNode.getFirstChild();
+        DetailAST subject = instanceOfNode.getFirstChild();
+        while (subject.getType() == TokenTypes.LPAREN) {
+            subject = subject.getNextSibling();
+        }
         final DetailAST result;
         if (isSupportedVariableExpression(subject)) {
             result = subject;
@@ -361,9 +364,8 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
         boolean result = false;
         if (ast.getType() == TokenTypes.DOT) {
             final DetailAST receiver = ast.getFirstChild();
-            final DetailAST member = receiver.getNextSibling();
-            result = member != null
-                    && member.getType() == TokenTypes.IDENT
+            final DetailAST member = ast.getLastChild();
+            result = member.getType() == TokenTypes.IDENT
                     && (receiver.getType() == TokenTypes.LITERAL_THIS
                         || isThisFieldChain(receiver));
         }
@@ -378,28 +380,11 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
      * @return true if both ASTs have identical structure and identifier names
      */
     private static boolean areExpressionsEqual(DetailAST first, DetailAST second) {
-        final boolean result;
-        if (first.getType() == second.getType()) {
-            if (first.getType() == TokenTypes.IDENT
-                    || first.getType() == TokenTypes.LITERAL_THIS) {
-                result = first.getText().equals(second.getText());
-            }
-            else if (first.getType() == TokenTypes.DOT) {
-                final DetailAST firstLeft = first.getFirstChild();
-                final DetailAST secondLeft = second.getFirstChild();
-                final DetailAST firstRight = firstLeft.getNextSibling();
-                final DetailAST secondRight = secondLeft.getNextSibling();
-                result = firstRight != null
-                        && secondRight != null
-                        && areExpressionsEqual(firstLeft, secondLeft)
-                        && areExpressionsEqual(firstRight, secondRight);
-            }
-            else {
-                result = false;
-            }
-        }
-        else {
-            result = false;
+        boolean result = first.getType() == second.getType()
+                && first.getText().equals(second.getText());
+        if (result && first.getType() == TokenTypes.DOT) {
+            result = areExpressionsEqual(first.getFirstChild(), second.getFirstChild())
+                    && areExpressionsEqual(first.getLastChild(), second.getLastChild());
         }
         return result;
     }
