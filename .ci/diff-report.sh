@@ -200,14 +200,17 @@ generate-report)
   BASE_BRANCH="upstream/master"
   export MAVEN_OPTS="-Xmx5g"
   if [ -f new_module_config.xml ]; then
+    warmupDiffGroovy
     groovy diff.groovy -r "$REPO" -p "$REF" -pc new_module_config.xml -m single\
       -l projects.properties -xm "-Dcheckstyle.failsOnError=false"\
       --allowExcludes
   elif [ -f patch_config.xml ]; then
+    warmupDiffGroovy
     groovy diff.groovy -r "$REPO" -b "$BASE_BRANCH" -p "$REF" -bc diff_config.xml\
       -pc patch_config.xml -l projects.properties -xm "-Dcheckstyle.failsOnError=false"\
       --allowExcludes
   else
+    warmupDiffGroovy
     groovy diff.groovy -r "$REPO" -b "$BASE_BRANCH" -p "$REF" -c diff_config.xml\
       -l projects.properties -xm "-Dcheckstyle.failsOnError=false"\
       --allowExcludes
