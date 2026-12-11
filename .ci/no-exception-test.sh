@@ -20,6 +20,10 @@ guava-with-google-checks)
   sed -i.'' 's/warning/ignore/' .ci-temp/google_checks.xml
   cd .ci-temp/contribution/checkstyle-tester
   export MAVEN_OPTS="-Xmx2g"
+  warmupDiffGroovy --listOfProjects projects-to-test-on.properties \
+      --patchConfig ../../google_checks.xml \
+      --mode single --allowExcludes -xm "-Dcheckstyle.failsOnError=false" \
+      -p "$BRANCH" -r ../../..
   groovy ./diff.groovy --listOfProjects projects-to-test-on.properties \
       --patchConfig ../../google_checks.xml \
       --mode single --allowExcludes -xm "-Dcheckstyle.failsOnError=false" \
@@ -44,6 +48,10 @@ guava-with-sun-checks)
   sed -i.'' 's/value=\"error\"/value=\"ignore\"/' .ci-temp/sun_checks.xml
   cd .ci-temp/contribution/checkstyle-tester
   export MAVEN_OPTS="-Xmx2g"
+  warmupDiffGroovy --listOfProjects projects-to-test-on.properties \
+      --patchConfig ../../sun_checks.xml \
+      --mode single --allowExcludes -xm "-Dcheckstyle.failsOnError=false" \
+      -p "$BRANCH" -r ../../..
   groovy ./diff.groovy --listOfProjects projects-to-test-on.properties \
       --patchConfig ../../sun_checks.xml \
       --mode single --allowExcludes -xm "-Dcheckstyle.failsOnError=false" \
@@ -66,6 +74,11 @@ openjdk17-with-checks-nonjavadoc-error)
   sed -i '/  <!-- Filters -->/r ../../../config/projects-to-test/openjdk17-excluded.files' \
       checks-nonjavadoc-error.xml
   export MAVEN_OPTS="-Xmx2g"
+  warmupDiffGroovy --listOfProjects openjdk-17-projects-to-test-on.config \
+      --mode single --allowExcludes \
+      --patchConfig checks-nonjavadoc-error.xml \
+      --localGitRepo  "$LOCAL_GIT_REPO" \
+      --patchBranch "$BRANCH" -xm "-Dcheckstyle.failsOnError=false"
   groovy ./diff.groovy --listOfProjects openjdk-17-projects-to-test-on.config \
       --mode single --allowExcludes \
       --patchConfig checks-nonjavadoc-error.xml \
@@ -89,6 +102,11 @@ openjdk19-with-checks-nonjavadoc-error)
   sed -i '/  <!-- Filters -->/r ../../../config/projects-to-test/openjdk19-excluded.files' \
       checks-nonjavadoc-error.xml
   export MAVEN_OPTS="-Xmx2g"
+  warmupDiffGroovy --listOfProjects openjdk-19-projects-to-test-on.config \
+      --mode single --allowExcludes \
+      --patchConfig checks-nonjavadoc-error.xml \
+      --localGitRepo  "$LOCAL_GIT_REPO" \
+      --patchBranch "$BRANCH" -xm "-Dcheckstyle.failsOnError=false"
   groovy ./diff.groovy --listOfProjects openjdk-19-projects-to-test-on.config \
       --mode single --allowExcludes \
       --patchConfig checks-nonjavadoc-error.xml \
@@ -112,6 +130,11 @@ openjdk20-with-checks-nonjavadoc-error)
   sed -i '/  <!-- Filters -->/r ../../../config/projects-to-test/openjdk20-excluded.files' \
       checks-nonjavadoc-error.xml
   export MAVEN_OPTS="-Xmx2g"
+  warmupDiffGroovy --listOfProjects openjdk-20-projects-to-test-on.config \
+      --mode single --allowExcludes \
+      --patchConfig checks-nonjavadoc-error.xml \
+      --localGitRepo  "$LOCAL_GIT_REPO" \
+      --patchBranch "$BRANCH" -xm "-Dcheckstyle.failsOnError=false"
   groovy ./diff.groovy --listOfProjects openjdk-20-projects-to-test-on.config \
       --mode single --allowExcludes \
       --patchConfig checks-nonjavadoc-error.xml \
@@ -135,6 +158,11 @@ openjdk25-with-checks-nonjavadoc-error)
   sed -i '/  <!-- Filters -->/r ../../../config/projects-to-test/openjdk25-excluded.files' \
       checks-nonjavadoc-error.xml
   export MAVEN_OPTS="-Xmx2g"
+  warmupDiffGroovy --listOfProjects openjdk-25-projects-to-test-on.config \
+      --mode single --allowExcludes \
+      --patchConfig checks-nonjavadoc-error.xml \
+      --localGitRepo  "$LOCAL_GIT_REPO" \
+      --patchBranch "$BRANCH" -xm "-Dcheckstyle.failsOnError=false"
   groovy ./diff.groovy --listOfProjects openjdk-25-projects-to-test-on.config \
       --mode single --allowExcludes \
       --patchConfig checks-nonjavadoc-error.xml \
@@ -161,6 +189,10 @@ no-exception-lucene-and-others-javadoc)
   sed -i'' 's/#jOOL/jOOL/' projects-for-no-exception-javadoc.config
   sed -i'' 's/#lucene-solr/lucene-solr/' projects-for-no-exception-javadoc.config
   export MAVEN_OPTS="-Xmx2g"
+  warmupDiffGroovy --listOfProjects projects-for-no-exception-javadoc.config \
+      --patchConfig checks-only-javadoc-error.xml \
+      --mode single --allowExcludes -xm "-Dcheckstyle.failsOnError=false" \
+      -p "$BRANCH" -r ../../..
   groovy ./diff.groovy --listOfProjects projects-for-no-exception-javadoc.config \
       --patchConfig checks-only-javadoc-error.xml \
       --mode single --allowExcludes -xm "-Dcheckstyle.failsOnError=false" \
@@ -184,6 +216,10 @@ no-exception-cassandra-storm-tapestry-javadoc)
   sed -i'' 's/#storm/storm/' projects-for-no-exception-javadoc.config
   sed -i'' 's/#cassandra/cassandra/' projects-for-no-exception-javadoc.config
   export MAVEN_OPTS="-Xmx2g"
+  warmupDiffGroovy --listOfProjects projects-for-no-exception-javadoc.config \
+      --patchConfig checks-only-javadoc-error.xml \
+      --mode single --allowExcludes  -xm "-Dcheckstyle.failsOnError=false" \
+      -p "$BRANCH" -r ../../..
   groovy ./diff.groovy --listOfProjects projects-for-no-exception-javadoc.config \
       --patchConfig checks-only-javadoc-error.xml \
       --mode single --allowExcludes  -xm "-Dcheckstyle.failsOnError=false" \
@@ -208,6 +244,10 @@ no-exception-hadoop-apache-groovy-scouter-javadoc)
   sed -i'' 's/#groovy/groovy/' projects-for-no-exception-javadoc.config
   sed -i'' 's/#scouter/scouter/' projects-for-no-exception-javadoc.config
   export MAVEN_OPTS="-Xmx2g"
+  warmupDiffGroovy --listOfProjects projects-for-no-exception-javadoc.config \
+      --patchConfig checks-only-javadoc-error.xml \
+      --mode single --allowExcludes -xm "-Dcheckstyle.failsOnError=false" \
+      -p "$BRANCH" -r ../../..
   groovy ./diff.groovy --listOfProjects projects-for-no-exception-javadoc.config \
       --patchConfig checks-only-javadoc-error.xml \
       --mode single --allowExcludes -xm "-Dcheckstyle.failsOnError=false" \
@@ -231,6 +271,10 @@ no-exception-only-javadoc)
   sed -i.'' 's/#pmd/pmd/' projects-to-test-on.properties
   sed -i.'' 's/#apache-ant/apache-ant/' projects-to-test-on.properties
   export MAVEN_OPTS="-Xmx2g"
+  warmupDiffGroovy --listOfProjects projects-to-test-on.properties \
+      --patchConfig checks-only-javadoc-error.xml --allowExcludes \
+      --mode single -xm "-Dcheckstyle.failsOnError=false" \
+      -p "$BRANCH" -r ../../..
   groovy ./diff.groovy --listOfProjects projects-to-test-on.properties \
       --patchConfig checks-only-javadoc-error.xml --allowExcludes \
       --mode single -xm "-Dcheckstyle.failsOnError=false" \
