@@ -44,6 +44,9 @@ jobs:
           restore-keys: |
             checkstyle-maven-cache-
 
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
+
       - name: Check links
         run: ./.ci/run-link-check-plugin.sh
         env:
