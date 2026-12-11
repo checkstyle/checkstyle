@@ -19,7 +19,19 @@
 
 package com.puppycrawl.tools.checkstyle.filters;
 
+import java.net.URI;
+import java.nio.file.Files;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
+import java.util.SortedSet;
+import java.util.TreeMap;
+import java.util.TreeSet;
 
 import com.puppycrawl.tools.checkstyle.AbstractAutomaticBean;
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
@@ -27,6 +39,11 @@ import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
 import com.puppycrawl.tools.checkstyle.api.ExternalResourceHolder;
 import com.puppycrawl.tools.checkstyle.api.Filter;
 import com.puppycrawl.tools.checkstyle.api.FilterSet;
+import com.puppycrawl.tools.checkstyle.api.MessageDispatcher;
+import com.puppycrawl.tools.checkstyle.api.ReportingFilter;
+import com.puppycrawl.tools.checkstyle.api.SeverityLevel;
+import com.puppycrawl.tools.checkstyle.api.Violation;
+import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 import com.puppycrawl.tools.checkstyle.utils.FilterUtil;
 import com.puppycrawl.tools.checkstyle.utils.UnmodifiableCollectionUtil;
 
@@ -116,12 +133,47 @@ import com.puppycrawl.tools.checkstyle.utils.UnmodifiableCollectionUtil;
  * SuppressionFilter can suppress Checks that have Treewalker or Checker as parent module.
  * </p>
  *
+ * <p>
+ * When {@code reportUnused} is {@code true}, each {@code suppress} element that did not suppress
+ * any violation is reported, at the line and column where its start tag ends, once all files are
+ * processed. A {@code suppress} element that comes from an external entity is reported in the file
+ * of that entity.
+ * A {@code suppress} element that repeats an earlier one is reported too. The reports are not
+ * passed to the filters, so no suppression can hide them, and they have the severity set by the
+ * {@code severity} property.
+ * Use it only when the suppressions file belongs to the audited project and all its files are
+ * audited in one run: a suppressions file shared by several projects, a run over part of the files,
+ * or files skipped by the cache file give false reports. A violation that another filter of
+ * {@code Checker} suppresses may not reach this filter, so a {@code suppress} element for it can
+ * also be reported. The same happens for a violation that a filter of {@code TreeWalker}
+ * suppresses, or that its check reports with the {@code ignore} severity, as such violations never
+ * reach this filter. Unused suppressions are reported only for a suppressions file on the file
+ * system, not for a URL or a classpath resource.
+ * </p>
+ *
  * @since 3.2
  */
 public class SuppressionFilter
         extends AbstractAutomaticBean
-        implements Filter, ExternalResourceHolder {
+        implements Filter, ReportingFilter, ExternalResourceHolder {
 
+    /** A key is pointing to the warning message text in "messages.properties" file. */
+    public static final String MSG_KEY_UNUSED = "unused.suppression";
+
+    /** Name of the resource bundle with the messages of the filters. */
+    private static final String MESSAGE_BUNDLE =
+        "com.puppycrawl.tools.checkstyle.filters.messages";
+
+    /** Set of individual suppresses. */
+    private final FilterSet filters = new FilterSet();
+    /** The individual suppresses with their locations, in the order of the file. */
+    private final List<SuppressLocation> suppressLocations =
+        new ArrayList<>();
+    /** Locations of the suppresses that repeat an earlier suppress. */
+    private final List<SuppressLocation> repeatedLocations =
+        new ArrayList<>();
+    /** Individual suppresses that suppressed at least one violation. */
+    private final Set<Filter> usedSuppressions = new HashSet<>();
     /** Specify the location of the <em>suppressions XML document</em> file. */
     private String file;
     /**
@@ -131,8 +183,13 @@ public class SuppressionFilter
      * the filter accept all audit events.
      */
     private boolean optional;
-    /** Set of individual suppresses. */
-    private FilterSet filters = new FilterSet();
+    /**
+     * Control whether to report the {@code suppress} elements that did not suppress
+     * any violation when all files are processed.
+     */
+    private boolean reportUnused;
+    /** Specify the severity level of the reported unused suppressions. */
+    private SeverityLevel severity = SeverityLevel.ERROR;
 
     /**
      * Creates a new {@code SuppressionFilter} instance.
@@ -164,21 +221,156 @@ public class SuppressionFilter
         this.optional = optional;
     }
 
+    /**
+     * Setter to control whether to report the {@code suppress} elements that did not
+     * suppress any violation when all files are processed.
+     *
+     * @param reportUnused whether to report unused suppressions.
+     * @since 14.6.0
+     */
+    public void setReportUnused(boolean reportUnused) {
+        this.reportUnused = reportUnused;
+    }
+
+    /**
+     * Setter to specify the severity level of the reported unused suppressions.
+     *
+     * @param severity the severity level of the reported unused suppressions.
+     * @since 14.6.0
+     */
+    public void setSeverity(SeverityLevel severity) {
+        this.severity = severity;
+    }
+
+    /**
+     * Checks the event against the individual suppresses. When unused suppressions are
+     * reported, every suppress is checked and each one that suppresses the event is
+     * recorded, so that a suppress is not reported as unused only because another
+     * suppress also matches the event.
+     *
+     * @param event the audit event.
+     * @return true if no individual suppress suppresses the event.
+     */
     @Override
     public boolean accept(AuditEvent event) {
-        return filters.accept(event);
+        boolean accepted = true;
+        if (reportUnused) {
+            for (final Filter suppression : filters.getFilters()) {
+                if (!suppression.accept(event)) {
+                    usedSuppressions.add(suppression);
+                    accepted = false;
+                }
+            }
+        }
+        else {
+            accepted = filters.accept(event);
+        }
+        return accepted;
+    }
+
+    /**
+     * Forgets which suppressions were used in an earlier run, keeping the loaded suppressions.
+     */
+    @Override
+    public void beginProcessing() {
+        usedSuppressions.clear();
+    }
+
+    @Override
+    public void finishProcessing(MessageDispatcher dispatcher) {
+        if (reportUnused && file != null && isLocalFile(file)) {
+            reportUnusedSuppressions(dispatcher);
+        }
+    }
+
+    /**
+     * Checks whether the suppressions file is a file on the file system.
+     *
+     * @param fileName the location of the suppressions file.
+     * @return {@code false} for a URL or a classpath resource.
+     */
+    private static boolean isLocalFile(String fileName) {
+        boolean localFile = false;
+        try {
+            localFile = Files.isRegularFile(Path.of(fileName));
+        }
+        catch (InvalidPathException ignored) {
+            // not a path on this file system, for example a URL on Windows
+        }
+        return localFile;
+    }
+
+    /**
+     * Gets the path of the document a suppress comes from, if it is a file on the file
+     * system. It is the suppressions file itself, or another file for a suppress that
+     * comes from an external entity.
+     *
+     * @param systemId the system identifier of the document, as the parser reported it.
+     * @return the absolute path, or empty for a document that is not a local file.
+     */
+    private static Optional<String> getLocalPath(String systemId) {
+        final URI uri = URI.create(systemId);
+        Optional<String> localPath = Optional.empty();
+        if ("file".equals(uri.getScheme())) {
+            localPath = Optional.of(Path.of(uri).toString());
+        }
+        return localPath;
+    }
+
+    /**
+     * Reports each individual suppress that did not suppress any violation, at its
+     * line and column in the file it comes from. A suppress that repeats an earlier one
+     * is reported too, because the earlier one already suppresses its violations.
+     *
+     * @param dispatcher the dispatcher to report the violations to.
+     */
+    private void reportUnusedSuppressions(MessageDispatcher dispatcher) {
+        final List<SuppressLocation> unused = new ArrayList<>();
+        for (final SuppressLocation location : suppressLocations) {
+            if (!usedSuppressions.contains(location.element())) {
+                unused.add(location);
+            }
+        }
+        unused.addAll(repeatedLocations);
+
+        final Map<String, SortedSet<Violation>> violationsByFile = new TreeMap<>();
+        for (final SuppressLocation location : unused) {
+            getLocalPath(location.systemId()).ifPresent(path -> {
+                violationsByFile.computeIfAbsent(path, key -> new TreeSet<>())
+                    .add(createUnusedViolation(location));
+            });
+        }
+        violationsByFile.forEach((fileName, violations) -> {
+            dispatcher.fireFileStarted(fileName);
+            dispatcher.fireErrors(fileName, violations);
+            dispatcher.fireFileFinished(fileName);
+        });
+    }
+
+    /**
+     * Creates the violation for an unused suppress at its location.
+     *
+     * @param location the location of the suppress.
+     * @return the violation.
+     */
+    private Violation createUnusedViolation(SuppressLocation location) {
+        return new Violation(location.line(), location.column(), MESSAGE_BUNDLE,
+            MSG_KEY_UNUSED, CommonUtil.EMPTY_OBJECT_ARRAY, severity, null, getClass(), null);
     }
 
     @Override
     protected void finishLocalSetup() throws CheckstyleException {
-        if (file != null) {
-            if (optional) {
-                if (FilterUtil.isFileExists(file)) {
-                    filters = SuppressionsLoader.loadSuppressions(file);
+        if (file != null && (!optional || FilterUtil.isFileExists(file))) {
+            final List<SuppressLocation> loaded =
+                SuppressionsLoader.loadSuppressLocations(file);
+            for (final SuppressLocation location : loaded) {
+                if (filters.getFilters().contains(location.element())) {
+                    repeatedLocations.add(location);
                 }
-            }
-            else {
-                filters = SuppressionsLoader.loadSuppressions(file);
+                else {
+                    filters.addFilter(location.element());
+                    suppressLocations.add(location);
+                }
             }
         }
     }
