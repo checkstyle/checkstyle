@@ -1,0 +1,54 @@
+/*xml
+<module name="Checker">
+  <module name="TreeWalker">
+    <module name="PatternVariableAssignment"/>
+  </module>
+</module>
+*/
+
+package com.puppycrawl.tools.checkstyle.checks.coding.patternvariableassignment;
+
+public class InputPatternVariableAssignmentLoopScope {
+
+    public void testWhile(Object obj) {
+        while (obj instanceof String s) {
+            s = s.trim(); // violation 'Assignment of pattern variable 's' is not allowed.'
+        }
+    }
+
+    public void testWhileUnbraced(Object obj) {
+        while (obj instanceof String s)
+            s = "a"; // violation 'Assignment of pattern variable 's' is not allowed.'
+    }
+
+    public void testFor(Object obj) {
+        for (; obj instanceof String s; ) {
+            s = s.trim(); // violation 'Assignment of pattern variable 's' is not allowed.'
+        }
+    }
+
+    public void testForUnbraced(Object obj) {
+        for (; obj instanceof String s; )
+            s = "a"; // violation 'Assignment of pattern variable 's' is not allowed.'
+    }
+
+    public void testWhileCompoundAssignment(Object obj) {
+        while (obj instanceof String s) {
+            s += "a"; // violation 'Assignment of pattern variable 's' is not allowed.'
+        }
+    }
+
+    public void testNoReassignment(Object obj) {
+        while (obj instanceof String s) {
+            System.out.println(s);
+        }
+    }
+
+    public void testSameNameAfterLoop(Object obj) {
+        while (obj instanceof String s) {
+            System.out.println(s);
+        }
+        int s = 0;
+        s = 1;
+    }
+}
