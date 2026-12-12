@@ -28,6 +28,20 @@
  &lt;p&gt;
  &lt;code&gt;SuppressionSingleFilter&lt;/code&gt; can suppress Checks that have &lt;code&gt;Treewalker&lt;/code&gt; or
  &lt;code&gt;Checker&lt;/code&gt; as parent module.
+ &lt;/p&gt;
+
+ &lt;p&gt;
+ When &lt;code&gt;reportUnused&lt;/code&gt; is &lt;code&gt;true&lt;/code&gt; and the filter did not suppress any violation, it is
+ reported once all files are processed, at the line of its &lt;code&gt;module&lt;/code&gt; element in the
+ configuration file. The report is not passed to the filters, so no suppression can hide it, and
+ it has the severity set by the &lt;code&gt;severity&lt;/code&gt; property.
+ Use it only when the configuration belongs to the audited project and all its files are audited
+ in one run: a configuration shared by several projects, a run over part of the files, or files
+ skipped by the cache file give false reports. A violation that another filter of
+ &lt;code&gt;Checker&lt;/code&gt; suppresses may not reach this filter, so the filter can also be reported.
+ It is reported only for a configuration loaded from a file on the file system, not from a URL
+ or from inside a jar, and the line is the one where the start tag of the &lt;code&gt;module&lt;/code&gt; element
+ ends in the configuration that was loaded, which can be a copy made by a build tool.
  &lt;/p&gt;</description>
          <properties>
             <property name="checks" type="java.util.regex.Pattern">
@@ -48,7 +62,18 @@
             <property name="message" type="java.util.regex.Pattern">
                <description>Define the RegExp for matching against the message of the check associated with an audit event.</description>
             </property>
+            <property default-value="false" name="reportUnused" type="boolean">
+               <description>Control whether to report the filter if it did not suppress any violation when all files are processed.</description>
+            </property>
+            <property default-value="error"
+                      name="severity"
+                      type="com.puppycrawl.tools.checkstyle.api.SeverityLevel">
+               <description>Specify the severity level of the report of an unused filter.</description>
+            </property>
          </properties>
+         <message-keys>
+            <message-key key="unused.suppression"/>
+         </message-keys>
       </filter>
    </module>
 </checkstyle-metadata>
