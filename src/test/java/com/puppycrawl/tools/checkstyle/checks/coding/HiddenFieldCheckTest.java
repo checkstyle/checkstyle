@@ -29,6 +29,7 @@ import java.util.function.Predicate;
 import org.junit.jupiter.api.Test;
 
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
+import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
 import com.puppycrawl.tools.checkstyle.JavaParser;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
@@ -864,6 +865,52 @@ public class HiddenFieldCheckTest extends AbstractModuleTestSupport {
         };
         verifyWithInlineConfigParser(
                 getNonCompilablePath("InputHiddenFieldRecordPattern.java"), expected);
+    }
+
+    @Test
+    public void testHiddenField8Enum() throws Exception {
+        final String[] expected = {
+            "30:17: " + getCheckMessage(MSG_KEY, "hidden"),
+            "40:31: " + getCheckMessage(MSG_KEY, "hidden"),
+            "47:13: " + getCheckMessage(MSG_KEY, "hidden"),
+            "53:13: " + getCheckMessage(MSG_KEY, "hiddenStatic"),
+            "60:41: " + getCheckMessage(MSG_KEY, "x"),
+            "66:30: " + getCheckMessage(MSG_KEY, "xAxis"),
+        };
+        final DefaultConfiguration checkConfig =
+            createModuleConfig(HiddenFieldCheck.class);
+        verify(checkConfig, getPath("InputHiddenField8Enum.java"), expected);
+    }
+
+    @Test
+    public void testHiddenField8NothingHidden() throws Exception {
+        final String[] expected = {
+            "29:29: " + getCheckMessage(MSG_KEY, "prop"),
+            "35:29: " + getCheckMessage(MSG_KEY, "prop"),
+            "41:29: " + getCheckMessage(MSG_KEY, "prop"),
+            "53:28: " + getCheckMessage(MSG_KEY, "prop"),
+            "67:13: " + getCheckMessage(MSG_KEY, "hidden"),
+            "72:13: " + getCheckMessage(MSG_KEY, "hidden"),
+            "77:13: " + getCheckMessage(MSG_KEY, "hidden"),
+            "81:13: " + getCheckMessage(MSG_KEY, "hidden"),
+            "108:23: " + getCheckMessage(MSG_KEY, "y"),
+        };
+        final DefaultConfiguration checkConfig =
+            createModuleConfig(HiddenFieldCheck.class);
+        verify(checkConfig, getPath("InputHiddenField8NothingHidden.java"), expected);
+    }
+
+    @Test
+    public void testHiddenField8PropertySetter() throws Exception {
+        final String[] expected = {
+            "27:56: " + getCheckMessage(MSG_KEY, "prop"),
+            "41:29: " + getCheckMessage(MSG_KEY, "prop"),
+            "52:42: " + getCheckMessage(MSG_KEY, "prop2"),
+            "64:19: " + getCheckMessage(MSG_KEY, "i"),
+        };
+        final DefaultConfiguration checkConfig =
+            createModuleConfig(HiddenFieldCheck.class);
+        verify(checkConfig, getPath("InputHiddenField8PropertySetter.java"), expected);
     }
 
     /**
