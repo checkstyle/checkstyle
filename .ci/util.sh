@@ -60,6 +60,34 @@ function warmupDiffGroovy {
   return 1
 }
 
+function warmupGradle {
+  # Downloads the Gradle distribution, build script plugins and dependency
+  # metadata before the real Gradle execution, so a transient network
+  # failure while downloading artifacts does not fail the job. This is the
+  # Gradle counterpart of the Maven go-offline warm-up in maven-warmup.sh:
+  # one bare call, agnostic to what executes next, with all flags inside.
+  # Returns 0 when the warm-up succeeds. When all attempts fail it returns
+  # 1, and set -e in the calling script fails the shell execution before
+  # the real run starts.
+  local max_attempts=5
+  local attempt=1
+  while [ "$attempt" -le "$max_attempts" ]; do
+    if ./gradlew --version \
+        && ./gradlew -q --no-daemon buildEnvironment dependencies; then
+      echo "Gradle artifacts are ready (attempt $attempt of $max_attempts)."
+      return 0
+    fi
+    echo "Gradle warm-up failed (attempt $attempt of $max_attempts)."
+    if [ "$attempt" -lt "$max_attempts" ]; then
+      echo "Retrying in 15 seconds..."
+      sleep 15s
+    fi
+    attempt=$((attempt + 1))
+  done
+  echo "Error: Gradle failed to download artifacts after $max_attempts attempts."
+  return 1
+}
+
 function checkout_from {
   CLONE_URL=$1
   TARGET_SHA=$2
