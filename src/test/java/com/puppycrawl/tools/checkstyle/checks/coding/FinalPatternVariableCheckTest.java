@@ -107,4 +107,16 @@ public class FinalPatternVariableCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    @Test
+    public void testFinalPatternVariableAnnotation() throws Exception {
+        final String[] expected = {
+            "19:35: " + getCheckMessage(MSG_KEY, "str"),
+            "24:36: " + getCheckMessage(MSG_KEY, "num"),
+            "29:35: " + getCheckMessage(MSG_KEY, "s1"),
+        };
+
+        verifyWithInlineConfigParser(getPath(
+            "InputFinalPatternVariableAnnotation.java"), expected);
+    }
+
 }
