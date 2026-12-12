@@ -60,6 +60,52 @@ function warmupDiffGroovy {
   return 1
 }
 
+function warmupGradle {
+  # Downloads the Gradle distribution, build script plugins and dependency
+  # artifacts before the real Gradle execution, so a transient network
+  # failure while downloading artifacts does not fail the job. This is the
+  # Gradle counterpart of the Maven go-offline warm-up in maven-warmup.sh.
+  # The dependencies report can exit 0 with unresolved dependencies, so the
+  # warm-up resolves every resolvable configuration through a small init
+  # script task instead, which fails when a dependency cannot be resolved.
+  # Callers pass the same properties and init scripts as the real run, so
+  # the warm-up resolves the same dependency graph. Returns 0 when the
+  # warm-up succeeds. When all attempts fail it returns 1, and set -e in
+  # the calling script fails the shell execution before the real run starts.
+  local max_attempts=5
+  local attempt=1
+  local init_dir
+  init_dir=$(mktemp -d)
+  cat > "$init_dir/warmup.gradle" << 'EOF'
+allprojects { project ->
+    project.tasks.register('warmupGradleResolve') {
+        doLast {
+            project.configurations.findAll { it.canBeResolved }
+                .each { configuration -> configuration.files }
+        }
+    }
+}
+EOF
+  while [ "$attempt" -le "$max_attempts" ]; do
+    if ./gradlew --version \
+        && ./gradlew -q --no-daemon "$@" -I "$init_dir/warmup.gradle" \
+            warmupGradleResolve; then
+      echo "Gradle artifacts are ready (attempt $attempt of $max_attempts)."
+      rm -rf "$init_dir"
+      return 0
+    fi
+    echo "Gradle warm-up failed (attempt $attempt of $max_attempts)."
+    if [ "$attempt" -lt "$max_attempts" ]; then
+      echo "Retrying in 15 seconds..."
+      sleep 15s
+    fi
+    attempt=$((attempt + 1))
+  done
+  echo "Error: Gradle failed to download artifacts after $max_attempts attempts."
+  rm -rf "$init_dir"
+  return 1
+}
+
 function checkout_from {
   CLONE_URL=$1
   TARGET_SHA=$2
