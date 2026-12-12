@@ -123,6 +123,22 @@ public class PatternVariableAssignmentCheckTest extends AbstractModuleTestSuppor
     }
 
     @Test
+    public void testLoopScope() throws Exception {
+        final String[] expected = {
+            "15:13: " + getCheckMessage(MSG_KEY, "s"),
+            "21:13: " + getCheckMessage(MSG_KEY, "s"),
+            "26:13: " + getCheckMessage(MSG_KEY, "s"),
+            "32:13: " + getCheckMessage(MSG_KEY, "s"),
+            "37:13: " + getCheckMessage(MSG_KEY, "s"),
+            "59:9: " + getCheckMessage(MSG_KEY, "s"),
+            "67:9: " + getCheckMessage(MSG_KEY, "s"),
+            "75:9: " + getCheckMessage(MSG_KEY, "s"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputPatternVariableAssignmentLoopScope.java"), expected);
+    }
+
+    @Test
     public void testPatternVariableAssignmentCheck3() throws Exception {
 
         final String[] expected = {
