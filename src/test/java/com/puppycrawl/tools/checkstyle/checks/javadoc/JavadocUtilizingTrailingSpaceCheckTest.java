@@ -440,6 +440,26 @@ public class JavadocUtilizingTrailingSpaceCheckTest extends AbstractModuleTestSu
     }
 
     @Test
+    public void testUnicode() throws Exception {
+        final String[] expected = {
+            "26:7: " + getCheckMessage(MSG_TOO_LONG, 80, 81),
+            "32:7: " + getCheckMessage(MSG_TOO_SHORT, 80, 76),
+            "57:8: " + getCheckMessage(MSG_TOO_LONG, 80, 83),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocUtilizingTrailingSpaceUnicode.java"), expected);
+    }
+
+    @Test
+    public void testUnicodeJoinableLines() throws Exception {
+        final String[] expected = {
+            "20:7: " + getCheckMessage(MSG_TOO_SHORT, 80, 75),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocUtilizingTrailingSpaceUnicodeJoinableLines.java"), expected);
+    }
+
+    @Test
     public void testCompactSourceFile() throws Exception {
         final String[] expected = {
             "22:3: " + getCheckMessage(MSG_TOO_SHORT, 80, 35),
