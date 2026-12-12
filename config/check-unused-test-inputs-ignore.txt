@@ -33,7 +33,6 @@ InputSuppressionXpathFilter4
 
 # Auxiliary / special test inputs
 InputMissingJavadocPackageNotPackageInfo-package-info
-InputSarifLogger Space
 InputUnusedImportsWithLinkAndMethodTagSuperClass
 InputVisibilityModifierGregorianCalendar
 InputVisibilityModifierLocalAnnotations
