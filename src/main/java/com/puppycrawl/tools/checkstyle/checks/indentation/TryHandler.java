@@ -21,6 +21,7 @@ package com.puppycrawl.tools.checkstyle.checks.indentation;
 
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * Handler for try blocks.
@@ -136,7 +137,8 @@ public class TryHandler extends BlockParentHandler {
      * @param resourcesSpecAst   Resource specification ast
      */
     private void checkTryResources(final DetailAST resourcesSpecAst) {
-        final DetailAST resourcesAst = resourcesSpecAst.findFirstToken(TokenTypes.RESOURCES);
+        final DetailAST resourcesAst =
+                NullUtil.notNull(resourcesSpecAst.findFirstToken(TokenTypes.RESOURCES));
         final int indentation = getIndent().getFirstIndentLevel()
             + getContext().getLineWrappingIndentation();
         final IndentLevel expectedResourceIndent = new IndentLevel(indentation);

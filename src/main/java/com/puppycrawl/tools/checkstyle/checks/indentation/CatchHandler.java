@@ -21,6 +21,7 @@ package com.puppycrawl.tools.checkstyle.checks.indentation;
 
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * Handler for catch blocks.
@@ -45,7 +46,7 @@ public class CatchHandler extends BlockParentHandler {
      * Check the indentation level of the conditional expression.
      */
     private void checkCondExpr() {
-        final DetailAST condAst = getMainAst().findFirstToken(TokenTypes.LPAREN)
+        final DetailAST condAst = NullUtil.notNull(getMainAst().findFirstToken(TokenTypes.LPAREN))
                 .getNextSibling();
         IndentLevel level = getIndent();
         if (isOnStartOfLine(condAst)) {

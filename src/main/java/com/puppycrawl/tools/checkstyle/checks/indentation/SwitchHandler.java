@@ -21,6 +21,7 @@ package com.puppycrawl.tools.checkstyle.checks.indentation;
 
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
@@ -82,7 +83,7 @@ public class SwitchHandler extends BlockParentHandler {
      */
     private void checkSwitchExpr() {
         checkExpressionSubtree(
-            getMainAst().findFirstToken(TokenTypes.LPAREN).getNextSibling(),
+            NullUtil.notNull(getMainAst().findFirstToken(TokenTypes.LPAREN)).getNextSibling(),
             getIndent(),
             false,
             false);
