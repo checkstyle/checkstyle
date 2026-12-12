@@ -339,6 +339,7 @@ public class RedundantModifierCheckTest extends AbstractModuleTestSupport {
             "53:5: " + getCheckMessage(MSG_KEY, "static"),
             "57:9: " + getCheckMessage(MSG_KEY, "final"),
             "57:15: " + getCheckMessage(MSG_KEY, "static"),
+            "68:9: " + getCheckMessage(MSG_KEY, "final"),
         };
         verifyWithInlineConfigParser(
                 getPath("InputRedundantModifierRecords.java"), expected);
