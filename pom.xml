@@ -1646,17 +1646,18 @@
         <version>3.7.0</version>
         <executions>
           <execution>
-            <id>enforce-versions</id>
+            <!-- Override the Enforcer execution inherited from oss-parent. -->
+            <id>enforce-maven</id>
             <goals>
               <goal>enforce</goal>
             </goals>
-            <configuration>
+            <configuration combine.self="override">
               <rules>
                 <requireJavaVersion>
                   <version>${java.version}</version>
                 </requireJavaVersion>
                 <requireMavenVersion>
-                  <version>3.7.0</version>
+                  <version>3.9.0</version>
                 </requireMavenVersion>
                 <dependencyConvergence>
                   <excludes>
