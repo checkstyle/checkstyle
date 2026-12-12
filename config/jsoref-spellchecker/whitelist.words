@@ -254,6 +254,7 @@ daniilyar
 Dantlr
 Darguments
 DArray
+Dartifact
 Datasource
 Datatables
 datatransfer
@@ -305,6 +306,7 @@ Dfile
 Dforbiddenapis
 Dforce
 Dgpg
+Dgroup
 Dhttp
 Diachenko
 diffplug
@@ -332,8 +334,10 @@ donotignoreexceptions
 Dorg
 DOTALL
 doubletag
+Doutput
 downloader
 doxia
+Dpackaging
 Dpi
 Dpmd
 Dpom
@@ -1012,6 +1016,7 @@ OOL
 oopsla
 OOQ
 opencollective
+opengamma
 openjdk
 openjdkannotationlocation
 openjdkmethodparameteralignment
@@ -1444,6 +1449,7 @@ uber
 ubuntu
 ucc
 UElement
+uf
 ufeff
 ul
 UMD
