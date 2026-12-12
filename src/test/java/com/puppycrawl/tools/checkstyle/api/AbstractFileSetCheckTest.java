@@ -158,6 +158,15 @@ public class AbstractFileSetCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(expectedExtensions);
     }
 
+    @Test
+    public void testGetFileExtensionsWhenNull() {
+        final DummyFileSetCheck check = new DummyFileSetCheck();
+
+        assertWithMessage("Default file extensions should be empty")
+            .that(check.getFileExtensions())
+            .isEmpty();
+    }
+
     /**
      * This javadoc exists only to suppress IntelliJ IDEA inspection.
      */
