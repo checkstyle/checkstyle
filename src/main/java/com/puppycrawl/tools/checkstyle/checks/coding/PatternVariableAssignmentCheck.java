@@ -299,6 +299,8 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
 
             if (type == TokenTypes.LITERAL_IF
                     || type == TokenTypes.LITERAL_ELSE
+                    || type == TokenTypes.LITERAL_WHILE
+                    || type == TokenTypes.LITERAL_FOR
                     || type == TokenTypes.QUESTION) {
                 result = node;
             }
@@ -327,7 +329,18 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
         final List<DetailAST> branches = new ArrayList<>();
 
         addBodyBranch(branches, scopeRoot);
-        branches.addAll(getStatementsInExtendedScope(scopeRoot));
+        if (scopeRoot.getType() == TokenTypes.LITERAL_FOR) {
+            final DetailAST forIterator = scopeRoot.findFirstToken(TokenTypes.FOR_ITERATOR);
+            if (forIterator != null) {
+                branches.add(forIterator);
+            }
+        }
+        // A pattern variable declared in a while/for condition is only in
+        // scope in the loop body (and the for update), not after the loop.
+        if (scopeRoot.getType() != TokenTypes.LITERAL_WHILE
+                && scopeRoot.getType() != TokenTypes.LITERAL_FOR) {
+            branches.addAll(getStatementsInExtendedScope(scopeRoot));
+        }
 
         return branches;
     }
@@ -342,7 +355,9 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
      */
     private static void addBodyBranch(Collection<DetailAST> branches,
             DetailAST scopeRoot) {
-        if (scopeRoot.getType() == TokenTypes.LITERAL_IF) {
+        if (scopeRoot.getType() == TokenTypes.LITERAL_IF
+                || scopeRoot.getType() == TokenTypes.LITERAL_WHILE
+                || scopeRoot.getType() == TokenTypes.LITERAL_FOR) {
             final DetailAST body = TokenUtil.findFirstTokenByPredicate(scopeRoot,
                     node -> node.getType() == TokenTypes.RPAREN)
                     .map(DetailAST::getNextSibling)

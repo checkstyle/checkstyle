@@ -149,6 +149,20 @@ public class PatternVariableAssignmentCheckTest extends AbstractModuleTestSuppor
     }
 
     @Test
+    public void testPatternVariableAssignmentCheck5() throws Exception {
+
+        final String[] expected = {
+            "15:13: " + getCheckMessage(MSG_KEY, "s"),
+            "21:13: " + getCheckMessage(MSG_KEY, "s"),
+            "26:39: " + getCheckMessage(MSG_KEY, "s"),
+            "33:13: " + getCheckMessage(MSG_KEY, "s"),
+        };
+
+        verifyWithInlineXmlConfig(getPath(
+            "InputPatternVariableAssignmentCheck5.java"), expected);
+    }
+
+    @Test
     public void testCompactSourceFile() throws Exception {
         final String[] expected = {
             "18:9: " + getCheckMessage(MSG_KEY, "s"),
