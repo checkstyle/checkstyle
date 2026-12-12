@@ -51,6 +51,7 @@ import com.puppycrawl.tools.checkstyle.api.FileText;
 import com.puppycrawl.tools.checkstyle.api.Filter;
 import com.puppycrawl.tools.checkstyle.api.FilterSet;
 import com.puppycrawl.tools.checkstyle.api.MessageDispatcher;
+import com.puppycrawl.tools.checkstyle.api.ReportingFilter;
 import com.puppycrawl.tools.checkstyle.api.RootModule;
 import com.puppycrawl.tools.checkstyle.api.SeverityLevel;
 import com.puppycrawl.tools.checkstyle.api.SeverityLevelCounter;
@@ -67,6 +68,14 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
 
     /** The extension separator. */
     private static final String EXTENSION_SEPARATOR = ".";
+
+    /**
+     * Keys of the violations that tell that a file could not be processed: by
+     * {@code Checker} itself, or by {@code TreeWalker} when it skips a file that it
+     * could not parse.
+     */
+    private static final Set<String> PROCESSING_FAILURE_KEYS =
+            Set.of(EXCEPTION_MSG, TreeWalker.PARSE_EXCEPTION_MSG);
 
     /** Logger for Checker. */
     private final Log log;
@@ -221,15 +230,21 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
             for (final FileSetCheck fsc : fileSetChecks) {
                 fsc.beginProcessing(charset);
             }
+            beginReportingFilters();
 
             final List<File> targetFiles = files.stream()
                     .filter(file -> CommonUtil.matchesFileExtension(file, fileExtensions))
                     .toList();
-            processFiles(targetFiles);
+            final boolean allFilesProcessed = processFiles(targetFiles);
 
             // Finish up
             // It may also log!!!
             fileSetChecks.forEach(FileSetCheck::finishProcessing);
+
+            // It may also log!!!
+            if (allFilesProcessed) {
+                finishReportingFilters();
+            }
 
             // It may also log!!!
             fileSetChecks.forEach(FileSetCheck::destroy);
@@ -237,6 +252,31 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
             errorCount = counter.getCount();
         }
         return errorCount;
+    }
+
+    /**
+     * Lets the filters that report violations of their own start a new run.
+     */
+    private void beginReportingFilters() {
+        for (final Filter filter : filters.getFilters()) {
+            if (filter instanceof final ReportingFilter reportingFilter) {
+                reportingFilter.beginProcessing();
+            }
+        }
+    }
+
+    /**
+     * Lets the filters that report violations of their own report them,
+     * now that all files are processed. These violations are passed to the
+     * listeners without filtering, so that a filter cannot hide them.
+     */
+    private void finishReportingFilters() {
+        final MessageDispatcher unfilteredDispatcher = new UnfilteredMessageDispatcher();
+        for (final Filter filter : filters.getFilters()) {
+            if (filter instanceof final ReportingFilter reportingFilter) {
+                reportingFilter.finishProcessing(unfilteredDispatcher);
+            }
+        }
     }
 
     /**
@@ -260,6 +300,8 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
      * Processes a list of files with all FileSetChecks.
      *
      * @param files a list of files to process.
+     * @return {@code false} if a file could not be processed, so that the filters did not
+     *      see all its violations.
      * @throws CheckstyleException if error condition within Checkstyle occurs.
      * @throws Error wraps any java.lang.Error happened during execution
      * @noinspection ProhibitedExceptionThrown
@@ -267,7 +309,8 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
      *      the name of the file that was being processed.
      */
     // -@cs[CyclomaticComplexity] no easy way to split this logic of processing the file
-    private void processFiles(List<File> files) throws CheckstyleException {
+    private boolean processFiles(List<File> files) throws CheckstyleException {
+        boolean allFilesProcessed = true;
         for (final File file : files) {
             String fileName = null;
             final String filePath = file.getPath();
@@ -283,6 +326,11 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
                 }
                 try (FileAuditCompletion completion = new FileAuditCompletion(fileName)) {
                     final SortedSet<Violation> fileViolations = processFile(file);
+                    if (fileViolations.stream()
+                            .map(Violation::getKey)
+                            .anyMatch(PROCESSING_FAILURE_KEYS::contains)) {
+                        allFilesProcessed = false;
+                    }
                     fireErrors(fileName, fileViolations);
                 }
             }
@@ -306,6 +354,7 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
                 throw new Error(getLocalizedMessage("Checker.error", filePath), error);
             }
         }
+        return allFilesProcessed;
     }
 
     /**
@@ -693,6 +742,42 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
         @Override
         public void close() {
             fireFileFinished(fileName);
+        }
+
+    }
+
+    /**
+     * Passes the violations reported by filters to the listeners, without
+     * passing them through the filters.
+     */
+    private final class UnfilteredMessageDispatcher implements MessageDispatcher {
+
+        /**
+         * Creates a new {@code UnfilteredMessageDispatcher} instance.
+         */
+        private UnfilteredMessageDispatcher() {
+            // no code by default
+        }
+
+        @Override
+        public void fireFileStarted(String fileName) {
+            Checker.this.fireFileStarted(fileName);
+        }
+
+        @Override
+        public void fireErrors(String fileName, SortedSet<Violation> errors) {
+            final String stripped = relativizePathWithCatch(fileName);
+            for (final Violation element : errors) {
+                final AuditEvent event = new AuditEvent(Checker.this, stripped, element);
+                for (final AuditListener listener : listeners) {
+                    listener.addError(event);
+                }
+            }
+        }
+
+        @Override
+        public void fireFileFinished(String fileName) {
+            Checker.this.fireFileFinished(fileName);
         }
 
     }
