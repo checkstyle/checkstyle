@@ -281,7 +281,8 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
      *
      * <p>
      * The scope is determined by locating the closest enclosing conditional
-     * structure such as {@code if}, {@code else}, or ternary operator.
+     * structure such as {@code if}, {@code else}, ternary operator, or loop
+     * whose condition declares the pattern variable.
      * </p>
      *
      * @param ast the AST node to start searching from
@@ -299,7 +300,9 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
 
             if (type == TokenTypes.LITERAL_IF
                     || type == TokenTypes.LITERAL_ELSE
-                    || type == TokenTypes.QUESTION) {
+                    || type == TokenTypes.QUESTION
+                    || type == TokenTypes.LITERAL_WHILE
+                    || type == TokenTypes.LITERAL_FOR) {
                 result = node;
             }
         }
@@ -316,6 +319,8 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
      * treated as the reassignment scope. For {@code if} / {@code else}
      * statements, the method includes the statement list and any
      * subsequent statements where the pattern variable remains in scope.
+     * For loops, only the loop body is in scope, so no subsequent
+     * statements are added.
      * </p>
      *
      * @param scopeRoot the root AST node of the reassignment scope
@@ -327,22 +332,29 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
         final List<DetailAST> branches = new ArrayList<>();
 
         addBodyBranch(branches, scopeRoot);
-        branches.addAll(getStatementsInExtendedScope(scopeRoot));
+
+        final int type = scopeRoot.getType();
+        if (type == TokenTypes.LITERAL_IF || type == TokenTypes.LITERAL_ELSE) {
+            branches.addAll(getStatementsInExtendedScope(scopeRoot));
+        }
 
         return branches;
     }
 
     /**
-     * Adds the body branch of a conditional (if/else) to the list.
+     * Adds the body branch of a conditional (if/else) or a loop to the list.
      * For braced blocks, adds the SLIST. For unbraced statements,
      * adds the single statement directly.
      *
      * @param branches collection to add the body branch to
-     * @param scopeRoot the if/else AST node
+     * @param scopeRoot the if/else/while/for AST node
      */
     private static void addBodyBranch(Collection<DetailAST> branches,
             DetailAST scopeRoot) {
-        if (scopeRoot.getType() == TokenTypes.LITERAL_IF) {
+        final int type = scopeRoot.getType();
+        if (type == TokenTypes.LITERAL_IF
+                || type == TokenTypes.LITERAL_WHILE
+                || type == TokenTypes.LITERAL_FOR) {
             final DetailAST body = TokenUtil.findFirstTokenByPredicate(scopeRoot,
                     node -> node.getType() == TokenTypes.RPAREN)
                     .map(DetailAST::getNextSibling)
