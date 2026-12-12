@@ -98,6 +98,16 @@ public class FinalPatternVariableCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testIncrementAndDecrement() throws Exception {
+        final String[] expected = {
+            "44:34: " + getCheckMessage(MSG_KEY, "i"),
+        };
+
+        verifyWithInlineConfigParser(getPath(
+            "InputFinalPatternVariableCheck3.java"), expected);
+    }
+
+    @Test
     public void testCompactSourceFile() throws Exception {
         final String[] expected = {
             "12:29: " + getCheckMessage(MSG_KEY, "s"),

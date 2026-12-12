@@ -53,13 +53,15 @@ public class FinalPatternVariableCheck extends AbstractCheck {
     public static final String MSG_KEY = "final.pattern.variable";
 
     /**
-     * The set of all valid types of ASSIGN token for this check.
+     * The set of all token types that change the value of a pattern variable.
      */
-    private static final Set<Integer> ASSIGN_TOKEN_TYPES = Set.of(
+    private static final Set<Integer> MUTATING_TOKEN_TYPES = Set.of(
         TokenTypes.ASSIGN, TokenTypes.PLUS_ASSIGN, TokenTypes.MINUS_ASSIGN,
         TokenTypes.STAR_ASSIGN, TokenTypes.DIV_ASSIGN, TokenTypes.MOD_ASSIGN,
         TokenTypes.SR_ASSIGN, TokenTypes.BSR_ASSIGN, TokenTypes.SL_ASSIGN,
-        TokenTypes.BAND_ASSIGN, TokenTypes.BXOR_ASSIGN, TokenTypes.BOR_ASSIGN);
+        TokenTypes.BAND_ASSIGN, TokenTypes.BXOR_ASSIGN, TokenTypes.BOR_ASSIGN,
+        TokenTypes.POST_INC, TokenTypes.POST_DEC, TokenTypes.INC,
+        TokenTypes.DEC);
 
     /**
      * Creates a new {@code FinalPatternVariableCheck} instance.
@@ -268,16 +270,16 @@ public class FinalPatternVariableCheck extends AbstractCheck {
     }
 
     /**
-     * Gets the type of ASSIGN tokens that matches with what follows the preceding branch.
+     * Gets the token that changes a value and matches what follows the preceding branch.
      *
-     * @param preAssignBranch branch preceding ASSIGN token types.
-     * @return type of ASSIGN token.
+     * @param preAssignBranch branch preceding value changing token types.
+     * @return token that changes a value.
      */
     private static @Nullable DetailAST getMatchedAssignToken(
             final DetailAST preAssignBranch) {
         DetailAST matchedAssignToken = null;
 
-        for (int assignType : ASSIGN_TOKEN_TYPES) {
+        for (int assignType : MUTATING_TOKEN_TYPES) {
             final DetailAST assignToken =
                     preAssignBranch.findFirstToken(assignType);
             if (assignToken != null) {
