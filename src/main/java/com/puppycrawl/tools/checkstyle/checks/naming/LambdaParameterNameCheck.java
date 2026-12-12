@@ -19,8 +19,6 @@
 
 package com.puppycrawl.tools.checkstyle.checks.naming;
 
-import java.util.Objects;
-
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
@@ -63,8 +61,8 @@ public class LambdaParameterNameCheck extends AbstractNameCheck {
 
     @Override
     public void visitToken(DetailAST ast) {
-        if (Objects.nonNull(ast.findFirstToken(TokenTypes.PARAMETERS))) {
-            final DetailAST parametersNode = ast.findFirstToken(TokenTypes.PARAMETERS);
+        final DetailAST parametersNode = ast.findFirstToken(TokenTypes.PARAMETERS);
+        if (parametersNode != null) {
             TokenUtil.forEachChild(parametersNode, TokenTypes.PARAMETER_DEF, super::visitToken);
         }
         else if (!isSwitchRuleLambda(ast)) {
