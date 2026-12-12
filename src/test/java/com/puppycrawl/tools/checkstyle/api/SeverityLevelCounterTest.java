@@ -67,6 +67,15 @@ public class SeverityLevelCounterTest {
         assertWithMessage("Invalid severity level count")
                 .that(counter.getCount())
                 .isEqualTo(1);
+
+        // an exception reported with its violation is counted through addError only
+        final AuditEvent pairedEvent = new AuditEvent(this, "FirstTest.java",
+                new Violation(1, 2, 0, null, null, null, SeverityLevel.ERROR, null, null, null));
+        counter.addError(pairedEvent);
+        counter.addException(pairedEvent, new IllegalStateException("Test IllegalStateException"));
+        assertWithMessage("Invalid severity level count")
+                .that(counter.getCount())
+                .isEqualTo(2);
     }
 
     @Test

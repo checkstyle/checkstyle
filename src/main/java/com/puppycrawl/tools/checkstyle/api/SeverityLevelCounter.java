@@ -57,7 +57,9 @@ public final class SeverityLevelCounter implements AuditListener {
 
     @Override
     public void addException(AuditEvent event, Throwable throwable) {
-        if (level == SeverityLevel.ERROR) {
+        // An exception reported together with its violation is counted through
+        // addError, so only standalone exceptions are counted here.
+        if (level == SeverityLevel.ERROR && event.getViolation() == null) {
             count++;
         }
     }
