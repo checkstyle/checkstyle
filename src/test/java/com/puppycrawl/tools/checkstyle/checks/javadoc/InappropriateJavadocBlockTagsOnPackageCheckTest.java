@@ -71,6 +71,10 @@ public class InappropriateJavadocBlockTagsOnPackageCheckTest extends AbstractMod
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the required Javadoc tokens of the check directly. A verify method is not used, as
+     * an input file cannot show which Javadoc tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredJavadocTokens() {
         final InappropriateJavadocBlockTagsOnPackageCheck check =
