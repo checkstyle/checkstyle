@@ -310,6 +310,7 @@ allprojects {
     }
 }
 EOF
+  warmupGradle -I customConfig.gradle -PcheckstyleVersion="${CS_POM_VERSION}"
   ./gradlew checkstyleMain checkstyleTest \
     -I customConfig.gradle \
     -PcheckstyleVersion="${CS_POM_VERSION}"
@@ -370,6 +371,7 @@ allprojects {
     }
 }
 EOF
+  warmupGradle -I customConfig.gradle -PcheckstyleVersion="${CS_POM_VERSION}"
   ./gradlew --no-daemon --no-parallel --max-workers=1 \
     -Dorg.gradle.parallel=false \
     -Dorg.gradle.workers.max=1 \
@@ -511,6 +513,7 @@ no-error-test-sbe)
   sed -i'' \
     "s/'com.puppycrawl.tools:checkstyle:.*'/'com.puppycrawl.tools:checkstyle:$CS_POM_VERSION'/" \
     build.gradle
+  warmupGradle
   ./gradlew build --stacktrace
   cd ..
   removeFolderWithProtectedFiles simple-binary-encoding
@@ -1097,6 +1100,7 @@ no-error-pgjdbc)
   echo "Checkout target sources ..."
   checkout_from https://github.com/pgjdbc/pgjdbc.git
   cd .ci-temp/pgjdbc
+  warmupGradle -PenableMavenLocal -Pcheckstyle.version="${CS_POM_VERSION}"
   ./gradlew --no-parallel --no-daemon checkstyleAll \
             -PenableMavenLocal -Pcheckstyle.version="${CS_POM_VERSION}" \
             -Dorg.gradle.daemon=false \
@@ -1283,6 +1287,7 @@ no-error-spring-integration)
   cd .ci-temp/spring-integration
   PROP_MAVEN_LOCAL="mavenLocal"
   PROP_CS_VERSION="checkstyleVersion"
+  warmupGradle "-P${PROP_MAVEN_LOCAL}" "-P${PROP_CS_VERSION}=${CS_POM_VERSION}"
   ./gradlew clean check --parallel -x test -P$PROP_MAVEN_LOCAL \
     -P$PROP_CS_VERSION="${CS_POM_VERSION}"
   cd ../
@@ -1321,6 +1326,7 @@ no-error-spotbugs)
   cd .ci-temp/spotbugs
   sed -i'' "s/mavenCentral()/mavenLocal(); mavenCentral()/" build.gradle
   sed -i'' "s/toolVersion.*$/toolVersion '${CS_POM_VERSION}'/" gradle/checkstyle.gradle
+  warmupGradle -Dcheckstyle.version="${CS_POM_VERSION}"
   ./gradlew :eclipsePlugin-junit:checkstyleTest -Dcheckstyle.version="${CS_POM_VERSION}"
   cd ../
   removeFolderWithProtectedFiles spotbugs
