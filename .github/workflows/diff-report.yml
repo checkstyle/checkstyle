@@ -217,6 +217,7 @@ jobs:
       - name: Generate report
         env:
           BRANCH: ${{ needs.parse_body.outputs.branch }}
+          DIFF_PROJECTS_LINK: ${{ needs.parse_body.outputs.projects_link }}
         run: |
           ./.ci/diff-report.sh generate-report
 
