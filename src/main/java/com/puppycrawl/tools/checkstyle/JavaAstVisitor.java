@@ -92,8 +92,6 @@ import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
  * {@code JavaLanguageParser.g4} should be consistent to ease maintenance.
  * </p>
  *
- * @noinspection JavadocReference
- * @noinspectionreason JavadocReference - References are valid in project context
  */
 public final class JavaAstVisitor extends JavaLanguageParserBaseVisitor<DetailAstImpl> {
 
