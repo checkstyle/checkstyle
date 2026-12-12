@@ -7,7 +7,7 @@ VALUE=$2
 
 if [[ "$#" != "2" ]]; then
   echo "not all parameters are set"
-  echo "Usage: $BASH_SCRIPT <variable name> <variable value>"
+  echo "Usage: $0 <variable name> <variable value>"
   exit 1
 fi
 
