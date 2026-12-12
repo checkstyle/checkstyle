@@ -26,8 +26,12 @@ import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Set;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import com.puppycrawl.tools.checkstyle.AbstractAutomaticBean.OutputStreamOptions;
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
@@ -41,6 +45,7 @@ import com.puppycrawl.tools.checkstyle.checks.blocks.LeftCurlyCheck;
 import com.puppycrawl.tools.checkstyle.checks.coding.NestedForDepthCheck;
 import com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocVariableCheck;
 import com.puppycrawl.tools.checkstyle.checks.whitespace.MethodParamPadCheck;
+import com.puppycrawl.tools.checkstyle.filters.SuppressionsLoader;
 import com.puppycrawl.tools.checkstyle.internal.utils.CloseAndFlushTestByteArrayOutputStream;
 import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 
@@ -48,6 +53,17 @@ public class XpathFileGeneratorAuditListenerTest {
 
     /** OS specific line separator. */
     private static final String EOL = System.lineSeparator();
+
+    /** Suppressions file content when no suppressions are generated. */
+    private static final String EMPTY_SUPPRESSIONS =
+            """
+            <?xml version="1.0" encoding="UTF-8"?>
+            <!DOCTYPE suppressions PUBLIC
+                "-//Checkstyle//DTD SuppressionXpathFilter Configuration 1.2//EN"
+                "https://checkstyle.org/dtds/suppressions_1_2_xpath.dtd">
+            <suppressions>
+            </suppressions>
+            """.replace("\n", EOL);
 
     private static final Violation FIRST_MESSAGE = createViolation(3, 51,
             TokenTypes.LCURLY, null, LeftCurlyCheck.class);
@@ -104,9 +120,9 @@ public class XpathFileGeneratorAuditListenerTest {
         listener.auditStarted(null);
         listener.auditFinished(null);
         final String actual = out.toString();
-        assertWithMessage("Output should be empty")
+        assertWithMessage("Output should be an empty suppressions file")
             .that(actual)
-            .isEmpty();
+            .isEqualTo(EMPTY_SUPPRESSIONS);
     }
 
     @Test
@@ -118,9 +134,9 @@ public class XpathFileGeneratorAuditListenerTest {
         listener.fileStarted(ev);
         listener.auditFinished(null);
         final String actual = out.toString();
-        assertWithMessage("Output should be empty")
+        assertWithMessage("Output should be an empty suppressions file")
             .that(actual)
-            .isEmpty();
+            .isEqualTo(EMPTY_SUPPRESSIONS);
     }
 
     @Test
@@ -132,9 +148,9 @@ public class XpathFileGeneratorAuditListenerTest {
         listener.fileFinished(ev);
         listener.auditFinished(null);
         final String actual = out.toString();
-        assertWithMessage("Output should be empty")
+        assertWithMessage("Output should be an empty suppressions file")
             .that(actual)
-            .isEmpty();
+            .isEqualTo(EMPTY_SUPPRESSIONS);
     }
 
     @Test
@@ -240,6 +256,42 @@ public class XpathFileGeneratorAuditListenerTest {
                 """.replace("\n", EOL);
 
         verifyOutput(expected, event1, event2, event3);
+    }
+
+    /**
+     * Verifies that violations without a matching xpath give an empty suppressions file. A verify
+     * method is not used, as it checks the generated file and not the violations.
+     */
+    @Test
+    public void testNoneMatching() {
+        final AuditEvent event1 = createAuditEvent("InputXpathFileGeneratorAuditListener.java",
+                10, 5, MethodParamPadCheck.class);
+
+        final AuditEvent event2 = createAuditEvent("InputXpathFileGeneratorAuditListener.java",
+                5, 5, JavadocVariableCheck.class);
+
+        verifyOutput(EMPTY_SUPPRESSIONS, event1, event2);
+    }
+
+    /**
+     * Verifies that the output of a run without violations is a suppressions file that can be
+     * loaded. A verify method is not used, as it checks the report and not the generated file.
+     */
+    @Test
+    public void testNoViolationsOutputIsLoadable(@TempDir Path tempDir) throws Exception {
+        final Path suppressionsFile = tempDir.resolve("suppressions-xpath.xml");
+        try (OutputStream out = Files.newOutputStream(suppressionsFile)) {
+            final XpathFileGeneratorAuditListener listener =
+                    new XpathFileGeneratorAuditListener(out, OutputStreamOptions.NONE);
+            listener.auditStarted(null);
+            listener.auditFinished(null);
+        }
+
+        final Set<TreeWalkerFilter> filters =
+                SuppressionsLoader.loadXpathSuppressions(suppressionsFile.toString());
+        assertWithMessage("Generated suppressions file should have no suppressions")
+            .that(filters)
+            .isEmpty();
     }
 
     @Test
