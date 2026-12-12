@@ -279,6 +279,8 @@ no-exception-samples-gradle)
     build.gradle
 
    echo "Checking gradle properties..."
+  # shellcheck disable=SC2119 # no extra properties for this project
+  warmupGradle
   ./gradlew properties
   ./gradlew check
 
