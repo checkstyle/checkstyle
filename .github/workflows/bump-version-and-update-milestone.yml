@@ -40,7 +40,9 @@ jobs:
           path: |
             ~/.m2/repository
             ~/.m2/wrapper
-          key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml') }}
+          key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml', '**/maven-wrapper.properties') }}
+          restore-keys: |
+            checkstyle-maven-cache-
 
       - name: Modify File
         run: |

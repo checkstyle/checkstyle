@@ -78,18 +78,23 @@ jobs:
           echo "$HOME/.sdkman/candidates/groovy/current/bin" >> "$GITHUB_PATH"
           groovy --version
 
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
       - name: Setup local maven cache
         uses: actions/cache@v6
         with:
           path: |
             ~/.m2/repository
             ~/.m2/wrapper
-          key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml') }}
+          key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml', '**/maven-wrapper.properties') }}
+          restore-keys: |
+            checkstyle-maven-cache-
 
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh "pitest-${{ matrix.profile }}"
 
       - name: Generate pitest-${{ matrix.profile }} report
         run: |
