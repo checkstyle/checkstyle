@@ -380,6 +380,17 @@ public class CommentsIndentationCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testUnicode() throws Exception {
+        final String[] expected = {
+            "17:13: " + getCheckMessage(MSG_KEY_SINGLE, 18, 12, 8),
+            "21:13: " + getCheckMessage(MSG_KEY_BLOCK, 22, 12, 8),
+        };
+        verifyWithInlineConfigParser(
+            getPath("InputCommentsIndentationUnicode.java"),
+            expected);
+    }
+
+    @Test
     public void testCommentsBlockCommentBeforePackage() throws Exception {
         final String[] expected = {
             "8:1: " + getCheckMessage(MSG_KEY_BLOCK, 11, 0, 1),
