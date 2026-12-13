@@ -51,6 +51,7 @@ import com.puppycrawl.tools.checkstyle.api.FileText;
 import com.puppycrawl.tools.checkstyle.api.Filter;
 import com.puppycrawl.tools.checkstyle.api.FilterSet;
 import com.puppycrawl.tools.checkstyle.api.MessageDispatcher;
+import com.puppycrawl.tools.checkstyle.api.ReportingFilter;
 import com.puppycrawl.tools.checkstyle.api.RootModule;
 import com.puppycrawl.tools.checkstyle.api.SeverityLevel;
 import com.puppycrawl.tools.checkstyle.api.SeverityLevelCounter;
@@ -67,6 +68,14 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
 
     /** The extension separator. */
     private static final String EXTENSION_SEPARATOR = ".";
+
+    /**
+     * Keys of the violations that tell that a file could not be processed: by
+     * {@code Checker} itself, by {@code TreeWalker} when it skips a file that it
+     * could not parse, or by a file set check that could not read a file.
+     */
+    private static final Set<String> PROCESSING_FAILURE_KEYS =
+            Set.of(EXCEPTION_MSG, TreeWalker.PARSE_EXCEPTION_MSG, "general.fileNotFound");
 
     /** Logger for Checker. */
     private final Log log;
@@ -87,6 +96,9 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
 
     /** The audit event filters. */
     private final FilterSet filters = new FilterSet();
+
+    /** Whether a file could not be processed in the current run. */
+    private boolean processingFailed;
 
     /** The basedir to strip off in file names. */
     private String basedir;
@@ -221,6 +233,7 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
             for (final FileSetCheck fsc : fileSetChecks) {
                 fsc.beginProcessing(charset);
             }
+            beginReportingFilters();
 
             final List<File> targetFiles = files.stream()
                     .filter(file -> CommonUtil.matchesFileExtension(file, fileExtensions))
@@ -232,11 +245,41 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
             fileSetChecks.forEach(FileSetCheck::finishProcessing);
 
             // It may also log!!!
+            if (!processingFailed) {
+                finishReportingFilters();
+            }
+
+            // It may also log!!!
             fileSetChecks.forEach(FileSetCheck::destroy);
 
             errorCount = counter.getCount();
         }
         return errorCount;
+    }
+
+    /**
+     * Lets the filters that report violations of their own start a new run.
+     */
+    private void beginReportingFilters() {
+        for (final Filter filter : filters.getFilters()) {
+            if (filter instanceof final ReportingFilter reportingFilter) {
+                reportingFilter.beginProcessing();
+            }
+        }
+    }
+
+    /**
+     * Lets the filters that report violations of their own report them,
+     * now that all files are processed. These violations are passed to the
+     * listeners without filtering, so that a filter cannot hide them.
+     */
+    private void finishReportingFilters() {
+        final MessageDispatcher unfilteredDispatcher = new UnfilteredMessageDispatcher();
+        for (final Filter filter : filters.getFilters()) {
+            if (filter instanceof final ReportingFilter reportingFilter) {
+                reportingFilter.finishProcessing(unfilteredDispatcher);
+            }
+        }
     }
 
     /**
@@ -391,6 +434,9 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
         final String stripped = relativizePathWithCatch(fileName);
         boolean hasNonFilteredViolations = false;
         for (final Violation element : errors) {
+            if (PROCESSING_FAILURE_KEYS.contains(element.getKey())) {
+                processingFailed = true;
+            }
             final AuditEvent event = new AuditEvent(this, stripped, element);
             if (filters.accept(event)) {
                 hasNonFilteredViolations = true;
@@ -662,9 +708,13 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
             }
         }
 
-        /** Completes the audit. */
+        /**
+         * Completes the audit, and lets the next run of this checker start without
+         * the processing failures of this one.
+         */
         @Override
         public void close() {
+            processingFailed = false;
             final AuditEvent event = new AuditEvent(Checker.this);
             for (final AuditListener listener : listeners) {
                 listener.auditFinished(event);
@@ -693,6 +743,68 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
         @Override
         public void close() {
             fireFileFinished(fileName);
+        }
+
+    }
+
+    /**
+     * Passes the violations reported by filters to the listeners, without
+     * passing them through the filters.
+     */
+    private final class UnfilteredMessageDispatcher implements MessageDispatcher {
+
+        /**
+         * Creates a new {@code UnfilteredMessageDispatcher} instance.
+         */
+        private UnfilteredMessageDispatcher() {
+            // no code by default
+        }
+
+        @Override
+        public void fireFileStarted(String fileName) {
+            final AuditEvent event = new AuditEvent(Checker.this, relativize(fileName));
+            for (final AuditListener listener : listeners) {
+                listener.fileStarted(event);
+            }
+        }
+
+        @Override
+        public void fireErrors(String fileName, SortedSet<Violation> errors) {
+            final String stripped = relativize(fileName);
+            for (final Violation element : errors) {
+                final AuditEvent event = new AuditEvent(Checker.this, stripped, element);
+                for (final AuditListener listener : listeners) {
+                    listener.addError(event);
+                }
+            }
+        }
+
+        @Override
+        public void fireFileFinished(String fileName) {
+            final AuditEvent event = new AuditEvent(Checker.this, relativize(fileName));
+            for (final AuditListener listener : listeners) {
+                listener.fileFinished(event);
+            }
+        }
+
+        /**
+         * Relativizes a file name against the base directory. A filter reports on its own
+         * file, such as a suppressions file, which may lie outside the base directory, for
+         * example on another drive, so the file name is kept as it is when it cannot be
+         * relativized.
+         *
+         * @param fileName the name of the file.
+         * @return the file name relative to the base directory, or the file name itself.
+         */
+        private String relativize(String fileName) {
+            String result;
+            try {
+                result = CommonUtil.relativizePath(basedir, fileName);
+            }
+            catch (IllegalArgumentException ignored) {
+                result = fileName;
+            }
+            return result;
         }
 
     }
