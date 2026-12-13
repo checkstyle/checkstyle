@@ -120,6 +120,16 @@ public class NPathComplexityCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testCalculationReturn() throws Exception {
+        final String[] expected = {
+            "12:5: " + getCheckMessage(MSG_KEY, 2, 1),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputNPathComplexityReturn.java"), expected);
+    }
+
+    @Test
     public void testCalculationConditionsAndLoops() throws Exception {
         final String[] expected = {
             "13:5: " + getCheckMessage(MSG_KEY, 11, 0),
