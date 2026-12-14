@@ -38,8 +38,7 @@ import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.slf4j.LoggerFactory;
 
 import com.puppycrawl.tools.checkstyle.AbstractAutomaticBean.OutputStreamOptions;
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
@@ -74,9 +73,6 @@ public final class Main {
      * A key pointing to the create listener exception message in the "messages.properties" file.
      */
     public static final String CREATE_LISTENER_EXCEPTION = "Main.createListener";
-
-    /** Logger for Main. */
-    private static final Log LOG = LogFactory.getLog(Main.class);
 
     /** Exit code returned when user specified invalid command line arguments. */
     private static final int EXIT_WITH_INVALID_USER_INPUT_CODE = -1;
@@ -355,9 +351,7 @@ public final class Main {
                 parentLogger.addHandler(handler);
                 parentLogger.setLevel(Level.FINEST);
             }
-            if (LOG.isDebugEnabled()) {
-                LOG.debug("Checkstyle debug logging enabled");
-            }
+            LoggerFactory.getLogger(Main.class).debug("Checkstyle debug logging enabled");
 
             // run Checker
             result = runCheckstyle(options, filesToProcess);
