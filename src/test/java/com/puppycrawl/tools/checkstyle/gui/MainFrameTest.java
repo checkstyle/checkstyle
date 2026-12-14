@@ -36,6 +36,7 @@ import java.util.Arrays;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFileChooser;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JTextArea;
 import javax.swing.filechooser.FileFilter;
@@ -78,6 +79,43 @@ public class MainFrameTest extends AbstractGuiTestSupport {
         assertWithMessage("Unexpected frame title")
                 .that(mainFrame.getTitle())
                 .isEqualTo("Checkstyle GUI : " + TEST_FILE_NAME);
+    }
+
+    /**
+     * Verifies the line-number gutter and caret position directly on the Swing components.
+     *
+     * @throws Exception if loading the source or locating the caret fails.
+     */
+    @Test
+    public void testSourceCoordinates() throws Exception {
+        mainFrame.openFile(new File(getPath(TEST_FILE_NAME)));
+        final JTextArea source = findComponentByName(mainFrame, "sourceTextArea", JTextArea.class);
+        final JTextArea numbers = findComponentByName(mainFrame, "sourceLineNumbers",
+                JTextArea.class);
+        final JLabel position = findComponentByName(mainFrame, "sourcePosition", JLabel.class);
+
+        assertWithMessage("Every source line, including the trailing blank line, is numbered")
+                .that(numbers.getLineCount())
+                .isEqualTo(source.getLineCount());
+        assertWithMessage("Unexpected source line numbers")
+                .that(numbers.getText().lines().toList())
+                .containsExactly("1", "2", "3", "4", "5", "6")
+                .inOrder();
+
+        source.setCaretPosition(source.getLineStartOffset(2) + 1);
+        assertWithMessage("Caret coordinates must match the tree's zero-based columns")
+                .that(position.getText())
+                .isEqualTo("Line 3, column 1");
+
+        source.setCaretPosition(source.getText().indexOf("class"));
+        assertWithMessage("Caret columns must count a supplementary character once")
+                .that(position.getText())
+                .isEqualTo("Line 3, column 6");
+
+        mainFrame.openFile(new File(getPath(TEST_FILE_NAME)));
+        assertWithMessage("Reload must reset the source coordinates")
+                .that(position.getText())
+                .isEqualTo("Line 1, column 0");
     }
 
     /**
