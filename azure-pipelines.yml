@@ -85,6 +85,12 @@ strategy:
       image: 'ubuntu-24.04'
       cmd: "./.ci/validation.sh test-al"
 
+    # unit tests in randomized order (openjdk21)
+    'test-random-order':
+      image: 'ubuntu-24.04'
+      cmd: "./.ci/validation.sh test-random-order"
+      onCronOnly: true
+
     # OpenJDK21 verify
     'OpenJDK21 verify':
       image: 'ubuntu-24.04'
