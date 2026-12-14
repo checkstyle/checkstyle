@@ -40,6 +40,7 @@ import com.puppycrawl.tools.checkstyle.api.AuditEvent;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.api.Violation;
+import com.puppycrawl.tools.checkstyle.checks.annotation.SuppressWarningsCheck;
 import com.puppycrawl.tools.checkstyle.checks.coding.UnusedLocalVariableCheck;
 import com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck;
 import com.puppycrawl.tools.checkstyle.checks.naming.MemberNameCheck;
@@ -236,29 +237,26 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
     public void testIsSuppressedWithAllArgument() throws Exception {
         populateHolder("all", 100, 100, 350, 350);
 
-        final Checker source = new Checker();
-        final Violation firstViolationForTest =
-            new Violation(100, 10, null, null, null, "id", MemberNameCheck.class, "msg");
-        final AuditEvent firstEventForTest =
-            new AuditEvent(source, "fileName", firstViolationForTest);
-        assertWithMessage("Event is suppressed")
-                .that(SuppressWarningsHolder.isSuppressed(firstEventForTest))
+        assertWithMessage("Events before the annotation remain visible")
+                .that(SuppressWarningsHolder.isSuppressed(createAuditEvent("id", 100, 10)))
                 .isFalse();
-
-        final Violation secondViolationForTest =
-            new Violation(100, 150, null, null, null, "id", MemberNameCheck.class, "msg");
-        final AuditEvent secondEventForTest =
-            new AuditEvent(source, "fileName", secondViolationForTest);
-        assertWithMessage("Event is not suppressed")
-                .that(SuppressWarningsHolder.isSuppressed(secondEventForTest))
+        assertWithMessage("Events on subsequent lines are suppressed")
+                .that(SuppressWarningsHolder.isSuppressed(createAuditEvent("id", 200, 1)))
                 .isTrue();
-
-        final Violation thirdViolationForTest =
-            new Violation(200, 1, null, null, null, "id", MemberNameCheck.class, "msg");
-        final AuditEvent thirdEventForTest =
-            new AuditEvent(source, "fileName", thirdViolationForTest);
-        assertWithMessage("Event is not suppressed")
-                .that(SuppressWarningsHolder.isSuppressed(thirdEventForTest))
+        assertWithMessage("The annotation cannot suppress its own violation")
+                .that(SuppressWarningsHolder.isSuppressed(
+                        createAuditEvent(SuppressWarningsCheck.class, "id", 100, 100)))
+                .isFalse();
+        assertWithMessage("Other checks at the same position remain suppressed")
+                .that(SuppressWarningsHolder.isSuppressed(createAuditEvent("id", 100, 100)))
+                .isTrue();
+        assertWithMessage("A different column remains suppressed")
+                .that(SuppressWarningsHolder.isSuppressed(
+                        createAuditEvent(SuppressWarningsCheck.class, "id", 100, 150)))
+                .isTrue();
+        assertWithMessage("A different line remains suppressed")
+                .that(SuppressWarningsHolder.isSuppressed(
+                        createAuditEvent(SuppressWarningsCheck.class, "id", 200, 100)))
                 .isTrue();
     }
 
@@ -418,7 +416,7 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
                 .forName("com.puppycrawl.tools.checkstyle.checks.SuppressWarningsHolder$Entry");
 
         final Object entryInstance = TestUtil.instantiate(entry, checkName, firstLine,
-                firstColumn, lastLine, lastColumn);
+                firstColumn, lastLine, lastColumn, firstLine, firstColumn);
 
         final ThreadLocal<List<Object>> entries = TestUtil
                 .getInternalStaticStateThreadLocal(SuppressWarningsHolder.class,
@@ -427,9 +425,14 @@ public class SuppressWarningsHolderTest extends AbstractModuleTestSupport {
     }
 
     private static AuditEvent createAuditEvent(String moduleId, int line, int column) {
+        return createAuditEvent(MemberNameCheck.class, moduleId, line, column);
+    }
+
+    private static AuditEvent createAuditEvent(Class<?> sourceClass, String moduleId,
+                                               int line, int column) {
         final Checker source = new Checker();
         final Violation violation = new Violation(line, column, null, null, null,
-                moduleId, MemberNameCheck.class, "violation");
+                moduleId, sourceClass, "violation");
         return new AuditEvent(source, "filename", violation);
     }
 

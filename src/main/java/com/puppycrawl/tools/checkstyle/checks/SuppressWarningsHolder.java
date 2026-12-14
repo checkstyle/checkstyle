@@ -34,6 +34,7 @@ import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.checks.annotation.SuppressWarningsCheck;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 
 /**
@@ -206,7 +207,7 @@ public class SuppressWarningsHolder extends AbstractCheck {
             final boolean beforeEnd = isSuppressedBeforeEventEnd(line, column, entry);
             final String checkName = entry.checkName();
             final boolean nameMatches =
-                ALL_WARNING_MATCHING_ID.equals(checkName)
+                ALL_WARNING_MATCHING_ID.equals(checkName) && !entry.isOwnViolation(event)
                     || checkName.equalsIgnoreCase(checkAlias)
                     || getDefaultAlias(checkName).equalsIgnoreCase(checkAlias)
                     || getDefaultAlias(sourceName).equalsIgnoreCase(checkName);
@@ -280,21 +281,17 @@ public class SuppressWarningsHolder extends AbstractCheck {
             identifier = identifier.substring(JAVA_LANG_PREFIX.length());
         }
         if ("SuppressWarnings".equals(identifier)) {
-            getAnnotationTarget(ast).ifPresent(targetAST -> {
-                addSuppressions(getAllAnnotationValues(ast), targetAST);
-            });
+            getAnnotationTarget(ast).ifPresent(targetAST -> addSuppressions(ast, targetAST));
         }
     }
 
     /**
      * Method to populate list of suppression entries.
      *
-     * @param values
-     *            - list of check names
-     * @param targetAST
-     *            - annotation target
+     * @param annotation the suppression annotation
+     * @param targetAST the annotation target
      */
-    private static void addSuppressions(List<String> values, DetailAST targetAST) {
+    private static void addSuppressions(DetailAST annotation, DetailAST targetAST) {
         // get text range of target
         final int firstLine = targetAST.getLineNo();
         final int firstColumn = targetAST.getColumnNo();
@@ -311,11 +308,11 @@ public class SuppressWarningsHolder extends AbstractCheck {
         }
 
         final List<Entry> entries = ENTRIES.get();
-        for (String value : values) {
+        for (String value : getAllAnnotationValues(annotation)) {
             // strip off the checkstyle-only prefix if present
             final String checkName = removeCheckstylePrefixIfExists(value);
             entries.add(new Entry(checkName, firstLine, firstColumn,
-                    lastLine, lastColumn));
+                    lastLine, lastColumn, annotation.getLineNo(), annotation.getColumnNo()));
         }
     }
 
@@ -514,9 +511,24 @@ public class SuppressWarningsHolder extends AbstractCheck {
      * @param firstColumn the first column of the suppression region
      * @param lastLine    the last line of the suppression region
      * @param lastColumn  the last column of the suppression region
+     * @param annotationLine the line of the suppression annotation
+     * @param annotationColumn the column of the suppression annotation
      */
     private record Entry(String checkName, int firstLine,
-                         int firstColumn, int lastLine, int lastColumn) {
+                         int firstColumn, int lastLine, int lastColumn,
+                         int annotationLine, int annotationColumn) {
+
+        /**
+         * Checks whether the event reports this suppression annotation itself.
+         *
+         * @param event the audit event
+         * @return whether the annotation would suppress its own violation
+         */
+        private boolean isOwnViolation(AuditEvent event) {
+            return SuppressWarningsCheck.class.getName().equals(event.getSourceName())
+                    && annotationLine == event.getLine()
+                    && annotationColumn == event.getViolation().getColumnCharIndex();
+        }
 
     }
 
