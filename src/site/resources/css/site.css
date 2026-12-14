@@ -2399,10 +2399,6 @@ html[data-theme="dark"] .cs-search-no-results {
 /* Table of Contents */
 html[data-theme="dark"] .toc-panel {
   --toc-accent: #58a6ff;
-  background-color: #181b20 !important;
-  border: 1px solid #30363d !important;
-  border-radius: 6px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
 }
 
 html[data-theme="dark"] .toc-heading {
