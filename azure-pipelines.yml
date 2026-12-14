@@ -24,6 +24,11 @@ strategy:
       cmd: "./.ci/validation.sh pr-age"
       skipCache: true
 
+    # dependency use reported from compiled classes
+    'dependency-analysis':
+      image: 'ubuntu-24.04'
+      cmd: "./.ci/validation.sh dependency-analysis"
+
     # spelling
     'spelling':
       image: 'ubuntu-24.04'
