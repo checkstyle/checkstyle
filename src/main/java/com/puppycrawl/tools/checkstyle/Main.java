@@ -427,7 +427,8 @@ public final class Main {
             rootModule.addListener(listener);
 
             // run RootModule
-            errorCounter = rootModule.process(filesToProcess);
+            errorCounter = rootModule.processPaths(filesToProcess.stream().map(File::toPath)
+                    .toList());
         }
         finally {
             rootModule.destroy();
