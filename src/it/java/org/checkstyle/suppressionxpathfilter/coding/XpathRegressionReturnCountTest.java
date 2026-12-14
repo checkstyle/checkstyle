@@ -47,18 +47,26 @@ public class XpathRegressionReturnCountTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountVoid']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='testVoid']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountVoid']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='testVoid']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountVoid']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='testVoid']]/TYPE",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountVoid']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='testVoid']]/TYPE/LITERAL_VOID"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountVoid']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='testVoid']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountVoid']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='testVoid']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountVoid']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='testVoid']]/TYPE\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountVoid']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='testVoid']]/TYPE/LITERAL_VOID\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -75,18 +83,26 @@ public class XpathRegressionReturnCountTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountVoidCustom']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='testVoid']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountVoidCustom']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='testVoid']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountVoidCustom']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='testVoid']]/TYPE",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountVoidCustom']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='testVoid']]/TYPE/LITERAL_VOID"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountVoidCustom']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='testVoid']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountVoidCustom']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='testVoid']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountVoidCustom']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='testVoid']]/TYPE\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountVoidCustom']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='testVoid']]/TYPE/LITERAL_VOID\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -103,18 +119,26 @@ public class XpathRegressionReturnCountTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountNonVoid']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='testNonVoid']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountNonVoid']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='testNonVoid']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountNonVoid']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='testNonVoid']]/TYPE",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountNonVoid']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='testNonVoid']]/TYPE/LITERAL_BOOLEAN"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountNonVoid']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='testNonVoid']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountNonVoid']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='testNonVoid']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountNonVoid']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='testNonVoid']]/TYPE\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountNonVoid']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='testNonVoid']]/TYPE/LITERAL_BOOLEAN\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -131,18 +155,26 @@ public class XpathRegressionReturnCountTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountNonVoidCustom']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='testNonVoid']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountNonVoidCustom']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='testNonVoid']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountNonVoidCustom']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='testNonVoid']]/TYPE",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountNonVoidCustom']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='testNonVoid']]/TYPE/LITERAL_BOOLEAN"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountNonVoidCustom']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='testNonVoid']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountNonVoidCustom']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='testNonVoid']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountNonVoidCustom']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='testNonVoid']]/TYPE\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountNonVoidCustom']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='testNonVoid']]/TYPE/LITERAL_BOOLEAN\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -159,16 +191,22 @@ public class XpathRegressionReturnCountTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountCtor']]"
-                + "/OBJBLOCK/CTOR_DEF[./IDENT[@text='InputXpathReturnCountCtor']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountCtor']]"
-                + "/OBJBLOCK/CTOR_DEF[./IDENT[@text='InputXpathReturnCountCtor']]"
-                + "/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathReturnCountCtor']]"
-                + "/OBJBLOCK/CTOR_DEF/IDENT[@text='InputXpathReturnCountCtor']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountCtor']]\
+            /OBJBLOCK/CTOR_DEF[./IDENT[@text='InputXpathReturnCountCtor']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountCtor']]\
+            /OBJBLOCK/CTOR_DEF[./IDENT[@text='InputXpathReturnCountCtor']]\
+            /MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathReturnCountCtor']]\
+            /OBJBLOCK/CTOR_DEF/IDENT[@text='InputXpathReturnCountCtor']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -185,10 +223,12 @@ public class XpathRegressionReturnCountTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathReturnCountLambda']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='testLambda']]/SLIST"
-                        + "/VARIABLE_DEF[./IDENT[@text='a']]/ASSIGN/LAMBDA[./IDENT[@text='i']]"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathReturnCountLambda']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='testLambda']]/SLIST\
+                /VARIABLE_DEF[./IDENT[@text='a']]/ASSIGN/LAMBDA[./IDENT[@text='i']]\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
