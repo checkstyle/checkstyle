@@ -20,6 +20,8 @@
 package com.puppycrawl.tools.checkstyle.api;
 
 import java.io.File;
+import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -41,6 +43,24 @@ public interface RootModule extends Configurable {
      * @see #destroy()
      */
     int process(List<File> files) throws CheckstyleException;
+
+    /**
+     * Processes files identified by paths from the default file system.
+     *
+     * @param paths the paths to the files to be audited.
+     * @return the total number of audit events with error severity found
+     * @throws CheckstyleException if an error occurs during the audit
+     * @throws UnsupportedOperationException if a path cannot be converted to a file
+     * @see #process(List)
+     * @since 14.6.0
+     */
+    default int processPaths(List<Path> paths) throws CheckstyleException {
+        final List<File> files = new ArrayList<>();
+        for (Path path : paths) {
+            files.add(path.toFile());
+        }
+        return process(files);
+    }
 
     /**
      * Add the listener that will be used to receive events from the audit.
