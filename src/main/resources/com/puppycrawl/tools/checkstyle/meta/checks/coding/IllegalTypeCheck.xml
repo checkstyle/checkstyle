@@ -9,7 +9,14 @@
  &lt;/div&gt;
 
  &lt;p&gt;
- Rationale: Helps reduce coupling on concrete classes.
+ Rationale: Helps reduce coupling on concrete classes. A variable, parameter or return type that
+ is declared with an interface, such as &lt;code&gt;Map&lt;/code&gt; or &lt;code&gt;Set&lt;/code&gt;, accepts any implementation, so
+ the implementation can be replaced without changing the code that uses it, and the declaration
+ shows only the behavior that the code relies on. By default, the &lt;code&gt;Map&lt;/code&gt; and &lt;code&gt;Set&lt;/code&gt;
+ implementations of &lt;code&gt;java.util&lt;/code&gt; are illegal, as code rarely depends on a specific map or set
+ implementation. Other classes, such as the &lt;code&gt;List&lt;/code&gt; implementations, are not illegal by
+ default and can be added to &lt;code&gt;illegalClassNames&lt;/code&gt;, see the list of commonly added classes
+ below.
  &lt;/p&gt;
 
  &lt;p&gt;
