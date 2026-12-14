@@ -35,8 +35,8 @@ import java.util.TreeSet;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
 import com.puppycrawl.tools.checkstyle.api.AuditListener;
@@ -69,7 +69,7 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
     private static final String EXTENSION_SEPARATOR = ".";
 
     /** Logger for Checker. */
-    private final Log log;
+    private final Logger log;
 
     /** Maintains error count. */
     private final SeverityLevelCounter counter = new SeverityLevelCounter(
@@ -140,7 +140,7 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
      */
     public Checker() {
         addListener(counter);
-        log = LogFactory.getLog(Checker.class);
+        log = LoggerFactory.getLogger(Checker.class);
     }
 
     /**

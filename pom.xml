@@ -344,6 +344,7 @@
     </dependencies>
   </dependencyManagement>
   <dependencies>
+    <!-- Commons BeanUtils still uses Commons Logging. -->
     <dependency>
       <groupId>commons-logging</groupId>
       <artifactId>commons-logging</artifactId>
@@ -479,13 +480,11 @@
       <groupId>org.slf4j</groupId>
       <artifactId>slf4j-api</artifactId>
       <version>${slf4j.version}</version>
-      <!-- Compile scope only so that "requires org.slf4j" in module-info.java resolves;
-           no Checkstyle code imports SLF4J, it is needed at runtime by org.reflections. -->
-      <scope>compile</scope>
     </dependency>
     <dependency>
       <groupId>org.slf4j</groupId>
-      <artifactId>slf4j-simple</artifactId>
+      <!-- Preserve the java.util.logging backend, including the CLI debug option. -->
+      <artifactId>slf4j-jdk14</artifactId>
       <version>${slf4j.version}</version>
       <scope>runtime</scope>
     </dependency>
@@ -1094,9 +1093,7 @@
             <configuration>
               <executable>${java.home}/bin/java</executable>
               <workingDirectory>${project.basedir}</workingDirectory>
-              <!-- runtime scope so that slf4j-simple, the only runtime-scoped
-                   project dependency, is on the classpath and SLF4J finds a
-                   provider instead of warning that none was found -->
+              <!-- Include the runtime SLF4J provider on the generator classpath. -->
               <classpathScope>runtime</classpathScope>
               <includeProjectDependencies>true</includeProjectDependencies>
               <includePluginDependencies>true</includePluginDependencies>
