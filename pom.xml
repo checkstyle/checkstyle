@@ -418,6 +418,12 @@
       <scope>test</scope>
     </dependency>
     <dependency>
+      <groupId>org.eclipse.platform</groupId>
+      <artifactId>org.eclipse.osgi</artifactId>
+      <version>3.24.0</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter-api</artifactId>
       <scope>test</scope>
@@ -1812,6 +1818,9 @@
             <include>org/checkstyle/**/*.java</include>
           </includes>
           <systemPropertyVariables>
+            <checkstyle.osgi.bundle>
+              ${project.build.directory}/${project.build.finalName}-osgi.jar
+            </checkstyle.osgi.bundle>
             <header.file.paths.separated.by.coma>
               ${project.basedir}/src/it/resources/com/openjdk/checkstyle/test/chapterformatting/rulecopyrightnotice/openjdk-style.header
             </header.file.paths.separated.by.coma>
@@ -1935,6 +1944,79 @@
             </configuration>
           </execution>
         </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.felix</groupId>
+        <artifactId>maven-bundle-plugin</artifactId>
+        <version>6.2.0</version>
+        <executions>
+          <execution>
+            <id>osgi-bundle</id>
+            <phase>package</phase>
+            <goals>
+              <goal>bundle</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <classifier>osgi</classifier>
+          <manifestLocation>${project.build.directory}/osgi</manifestLocation>
+          <instructions>
+            <Bundle-SymbolicName>${project.groupId}.${project.artifactId}</Bundle-SymbolicName>
+            <Export-Package>
+              com.puppycrawl.tools.checkstyle,
+              com.puppycrawl.tools.checkstyle.ant,
+              com.puppycrawl.tools.checkstyle.api,
+              com.puppycrawl.tools.checkstyle.checks,
+              com.puppycrawl.tools.checkstyle.checks.annotation,
+              com.puppycrawl.tools.checkstyle.checks.blocks,
+              com.puppycrawl.tools.checkstyle.checks.coding,
+              com.puppycrawl.tools.checkstyle.checks.design,
+              com.puppycrawl.tools.checkstyle.checks.header,
+              com.puppycrawl.tools.checkstyle.checks.imports,
+              com.puppycrawl.tools.checkstyle.checks.indentation,
+              com.puppycrawl.tools.checkstyle.checks.javadoc,
+              com.puppycrawl.tools.checkstyle.checks.javadoc.utils,
+              com.puppycrawl.tools.checkstyle.checks.metrics,
+              com.puppycrawl.tools.checkstyle.checks.modifier,
+              com.puppycrawl.tools.checkstyle.checks.modules,
+              com.puppycrawl.tools.checkstyle.checks.naming,
+              com.puppycrawl.tools.checkstyle.checks.regexp,
+              com.puppycrawl.tools.checkstyle.checks.sizes,
+              com.puppycrawl.tools.checkstyle.checks.whitespace,
+              com.puppycrawl.tools.checkstyle.filefilters,
+              com.puppycrawl.tools.checkstyle.filters,
+              com.puppycrawl.tools.checkstyle.meta,
+              com.puppycrawl.tools.checkstyle.utils,
+              com.puppycrawl.tools.checkstyle.xpath,
+              com.puppycrawl.tools.checkstyle.xpath.iterators
+            </Export-Package>
+            <_exportcontents>net.sf.saxon.*,org.antlr.v4.runtime.*</_exportcontents>
+            <Private-Package>com.puppycrawl.tools.checkstyle.*</Private-Package>
+            <Embed-Dependency>*;scope=compile|runtime;type=jar</Embed-Dependency>
+            <Embed-Directory>lib</Embed-Directory>
+            <Embed-Transitive>true</Embed-Transitive>
+            <Import-Package>
+              android.os;resolution:=optional,
+              com.google.appengine.*;resolution:=optional,
+              com.google.apphosting.api;resolution:=optional,
+              com.sun.jdi.*;resolution:=optional,
+              com.sun.tools.attach;resolution:=optional,
+              com.thaiopensource.*;resolution:=optional,
+              groovy.lang;resolution:=optional,
+              javax.annotation;resolution:=optional,
+              jdk.internal.module;resolution:=optional,
+              jline.*;resolution:=optional,
+              org.apache.tools.ant.*;resolution:=optional,
+              org.apache.xerces.*;resolution:=optional,
+              org.fusesource.jansi;resolution:=optional,
+              org.jspecify.annotations;resolution:=optional,
+              *
+            </Import-Package>
+            <_reproducible>${project.build.outputTimestamp}</_reproducible>
+          </instructions>
+        </configuration>
       </plugin>
 
       <!-- Generate test sources as well as main sources. -->
