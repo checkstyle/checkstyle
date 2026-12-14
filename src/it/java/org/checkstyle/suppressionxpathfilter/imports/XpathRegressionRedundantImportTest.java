@@ -84,4 +84,18 @@ public class XpathRegressionRedundantImportTest extends AbstractXpathTestSupport
                 expectedXpathQueries, expectedViolation);
     }
 
+    @Test
+    public void testWildcardOverlap() throws Exception {
+        final String[] expectedViolation = {
+            "10:1: " + getCheckMessage(RedundantImportCheck.class,
+                    RedundantImportCheck.MSG_WILDCARD_OVERLAP, "java.util.Scanner", "java.util.*"),
+        };
+        final List<String> expectedXpathQueries = Collections.singletonList(
+                "/COMPILATION_UNIT/IMPORT[./DOT/IDENT[@text='Scanner']]");
+
+        verifyXpathWithInlineConfigParser(
+                getPath("InputXpathRedundantImportWildcardOverlap.java"),
+                expectedXpathQueries, expectedViolation);
+    }
+
 }
