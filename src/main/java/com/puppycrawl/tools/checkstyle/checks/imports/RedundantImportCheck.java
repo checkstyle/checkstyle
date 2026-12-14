@@ -19,7 +19,9 @@
 
 package com.puppycrawl.tools.checkstyle.checks.imports;
 
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 import com.puppycrawl.tools.checkstyle.FileStatefulCheck;
@@ -40,6 +42,8 @@ import com.puppycrawl.tools.checkstyle.api.TokenTypes;
  *   package, e.g. importing {@code java.lang.String}.</li>
  *   <li>The class non-statically imported is from the same package as the
  *   current package.</li>
+ *   <li>An explicit import overlaps a non-static wildcard import. The diagnostic identifies
+ *   both imports so the user can decide which one to keep.</li>
  * </ul>
  *
  * @since 3.0
@@ -62,8 +66,15 @@ public class RedundantImportCheck extends AbstractCheck {
      */
     public static final String MSG_DUPLICATE = "import.duplicate";
 
+    /** Message key for an explicit import that overlaps a wildcard import. */
+    public static final String MSG_WILDCARD_OVERLAP = "import.wildcard.overlap";
+
     /** Set of the imports. */
     private final Set<FullIdent> imports = new HashSet<>();
+    /** Non-static wildcard imports other than implicit imports. */
+    private final Set<String> wildcardImports = new HashSet<>();
+    /** First occurrence of each non-static explicit import other than implicit imports. */
+    private final Map<String, DetailAST> explicitImports = new HashMap<>();
     /** Set of static and module imports. */
     private final Set<FullIdent> staticAndModuleImports = new HashSet<>();
 
@@ -81,6 +92,8 @@ public class RedundantImportCheck extends AbstractCheck {
     public void beginTree(DetailAST aRootAST) {
         pkgName = null;
         imports.clear();
+        wildcardImports.clear();
+        explicitImports.clear();
         staticAndModuleImports.clear();
     }
 
@@ -121,6 +134,12 @@ public class RedundantImportCheck extends AbstractCheck {
             else if (pkgName != null && isFromPackage(importText, pkgName)) {
                 log(ast, MSG_SAME, importText);
             }
+            else if (importText.endsWith(".*")) {
+                wildcardImports.add(importText);
+            }
+            else {
+                explicitImports.putIfAbsent(importText, ast);
+            }
             // Check for a duplicate import
             imports.stream().filter(full -> importText.equals(full.getText()))
                 .forEach(full -> log(ast, MSG_DUPLICATE, full.getLineNo(), importText));
@@ -142,6 +161,16 @@ public class RedundantImportCheck extends AbstractCheck {
 
             staticAndModuleImports.add(importFullIdent);
         }
+    }
+
+    @Override
+    public void finishTree(DetailAST rootAst) {
+        explicitImports.forEach((name, ast) -> {
+            final String wildcard = name.substring(0, name.lastIndexOf('.') + 1) + '*';
+            if (wildcardImports.contains(wildcard)) {
+                log(ast, MSG_WILDCARD_OVERLAP, name, wildcard);
+            }
+        });
     }
 
     /**
