@@ -1,5 +1,6 @@
 /*
 WhitespaceAround
+allowMultipleWhitespaces = (default)true
 allowEmptyConstructors = true
 allowEmptyMethods = true
 allowEmptyTypes = (default)false
@@ -18,7 +19,6 @@ tokens = (default)ASSIGN, BAND, BAND_ASSIGN, BOR, BOR_ASSIGN, BSR, BSR_ASSIGN, B
          STAR_ASSIGN, LITERAL_ASSERT, TYPE_EXTENSION_AND, LITERAL_WHEN
 
 */
-
 package com.puppycrawl.tools.checkstyle.checks.whitespace.whitespacearound;
 
 class InputWhitespaceAroundBraces2Part1

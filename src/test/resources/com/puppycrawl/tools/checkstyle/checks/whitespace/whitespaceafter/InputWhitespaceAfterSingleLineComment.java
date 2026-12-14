@@ -1,9 +1,9 @@
 /*
 WhitespaceAfter
+allowMultipleWhitespaces = (default)true
 tokens = SINGLE_LINE_COMMENT, SEMI
 
 */
-
 package com.puppycrawl.tools.checkstyle.checks.whitespace.whitespaceafter;
 
 public class InputWhitespaceAfterSingleLineComment {

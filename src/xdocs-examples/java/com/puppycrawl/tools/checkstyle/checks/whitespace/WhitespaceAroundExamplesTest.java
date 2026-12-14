@@ -19,6 +19,7 @@
 
 package com.puppycrawl.tools.checkstyle.checks.whitespace;
 
+import static com.puppycrawl.tools.checkstyle.checks.whitespace.WhitespaceAroundCheck.MSG_SINGLE_SPACE;
 import static com.puppycrawl.tools.checkstyle.checks.whitespace.WhitespaceAroundCheck.MSG_WS_NOT_FOLLOWED;
 import static com.puppycrawl.tools.checkstyle.checks.whitespace.WhitespaceAroundCheck.MSG_WS_NOT_PRECEDED;
 
@@ -193,6 +194,24 @@ public class WhitespaceAroundExamplesTest extends AbstractExamplesModuleTestSupp
         };
 
         verifyWithInlineConfigParser(getPath("Example10.java"), expected);
+    }
+
+    @Test
+    public void testExample11() throws Exception {
+        final String[] expected = {
+            "13:18: " + getCheckMessage(MSG_WS_NOT_PRECEDED, "{"),
+            "15:22: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "{"),
+            "15:23: " + getCheckMessage(MSG_WS_NOT_PRECEDED, "}"),
+            "19:10: " + getCheckMessage(MSG_SINGLE_SPACE),
+            "21:24: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "->"),
+            "21:26: " + getCheckMessage(MSG_WS_NOT_PRECEDED, "{"),
+            "26:24: " + getCheckMessage(MSG_WS_NOT_PRECEDED, "{"),
+            "30:33: " + getCheckMessage(MSG_WS_NOT_PRECEDED, "{"),
+            "33:14: " + getCheckMessage(MSG_WS_NOT_PRECEDED, "{"),
+            "37:20: " + getCheckMessage(MSG_WS_NOT_PRECEDED, "{"),
+        };
+
+        verifyWithInlineConfigParser(getPath("Example11.java"), expected);
     }
 
     @Test
