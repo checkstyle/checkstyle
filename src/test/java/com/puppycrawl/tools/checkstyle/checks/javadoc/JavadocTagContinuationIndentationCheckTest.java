@@ -20,6 +20,7 @@
 package com.puppycrawl.tools.checkstyle.checks.javadoc;
 
 import static com.google.common.truth.Truth.assertWithMessage;
+import static com.puppycrawl.tools.checkstyle.checks.javadoc.AbstractJavadocCheck.MSG_JAVADOC_PARSE_RULE_ERROR;
 import static com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagContinuationIndentationCheck.MSG_KEY;
 
 import org.junit.jupiter.api.Test;
@@ -296,6 +297,50 @@ public class JavadocTagContinuationIndentationCheckTest
             getNonCompilablePath(
                 "compact/InputJavadocTagContinuationIndentationCompactSourceFileProperties.java"),
             expected);
+    }
+
+    @Test
+    public void testTagsWithoutArguments() throws Exception {
+        final String[] expected = {
+            "19: " + getCheckMessage(MSG_JAVADOC_PARSE_RULE_ERROR, 4,
+                    "no viable alternative at input 'see'", "SEE_TAG"),
+            "55: " + getCheckMessage(MSG_JAVADOC_PARSE_RULE_ERROR, 13,
+                    "no viable alternative at input '}'", "REFERENCE"),
+            "64: " + getCheckMessage(MSG_JAVADOC_PARSE_RULE_ERROR, 19,
+                    "no viable alternative at input '}'", "REFERENCE"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocTagContinuationIndentationTagsWithoutArguments.java"),
+                expected);
+    }
+
+    @Test
+    public void testInvalidMemberReference() throws Exception {
+        final String[] expected = {
+            "13: " + getCheckMessage(MSG_JAVADOC_PARSE_RULE_ERROR, 52,
+                    "no viable alternative at input '}'", "REFERENCE"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocTagContinuationIndentationInvalidMemberReference.java"),
+                expected);
+    }
+
+    @Test
+    public void testCustomTag() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocTagContinuationIndentationCustomTag.java"), expected);
+    }
+
+    @Test
+    public void testInvalidInlineMethodReference() throws Exception {
+        final String[] expected = {
+            "16: " + getCheckMessage(MSG_JAVADOC_PARSE_RULE_ERROR, 10,
+                    "no viable alternative at input 'java.util.List.add'", "REFERENCE"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocTagContinuationIndentationInvalidInlineMethodReference.java"),
+                expected);
     }
 
 }
