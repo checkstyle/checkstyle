@@ -41,7 +41,14 @@ import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
  * </div>
  *
  * <p>
- * Rationale: Helps reduce coupling on concrete classes.
+ * Rationale: Helps reduce coupling on concrete classes. A variable, parameter or return type that
+ * is declared with an interface, such as {@code Map} or {@code Set}, accepts any implementation, so
+ * the implementation can be replaced without changing the code that uses it, and the declaration
+ * shows only the behavior that the code relies on. By default, the {@code Map} and {@code Set}
+ * implementations of {@code java.util} are illegal, as code rarely depends on a specific map or set
+ * implementation. Other classes, such as the {@code List} implementations, are not illegal by
+ * default and can be added to {@code illegalClassNames}, see the list of commonly added classes
+ * below.
  * </p>
  *
  * <p>
