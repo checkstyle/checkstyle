@@ -50,7 +50,15 @@
         </div>
 
         <p>
-          Rationale: Helps reduce coupling on concrete classes.
+          Rationale: Helps reduce coupling on concrete classes. A variable, parameter or return type that
+          is declared with an interface, such as <code>Map</code> or <code>Set</code>, accepts any implementation, so
+          the implementation can be replaced without changing the code that uses it, and the declaration
+          shows only the behavior that the code relies on. By default, <code>HashMap</code>,
+          <code>HashSet</code>, <code>LinkedHashMap</code>, <code>LinkedHashSet</code>,
+          <code>TreeMap</code> and <code>TreeSet</code> are illegal, as code rarely depends on a specific map or
+          set implementation. Other classes, such as the <code>List</code> implementations, are not illegal
+          by default and can be added to <code>illegalClassNames</code>, see the list of commonly added
+          classes below.
         </p>
 
         <p>
