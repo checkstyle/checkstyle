@@ -861,6 +861,13 @@
 &lt;/module&gt;
       </code></pre></div>
 
+      <p>
+        The command-line <code>-f</code> option controls normal CLI output. Use
+        <code>-f none</code> to suppress that output while preserving the process exit code.
+        Operational failure diagnostics remain visible. See the
+        <a href="cmdline.html#Specifying_Output_Format">command-line output-format documentation</a>.
+      </p>
+
     </section>
 
     <section name="Custom messages">
