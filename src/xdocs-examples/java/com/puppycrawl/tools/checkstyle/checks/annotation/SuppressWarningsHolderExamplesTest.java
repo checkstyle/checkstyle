@@ -19,18 +19,26 @@
 
 package com.puppycrawl.tools.checkstyle.checks.annotation;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
 import com.puppycrawl.tools.checkstyle.AbstractExamplesModuleTestSupport;
+import com.puppycrawl.tools.checkstyle.checks.SuppressWarningsHolder;
 import com.puppycrawl.tools.checkstyle.checks.naming.MemberNameCheck;
 import com.puppycrawl.tools.checkstyle.checks.sizes.ParameterNumberCheck;
 import com.puppycrawl.tools.checkstyle.checks.whitespace.NoWhitespaceAfterCheck;
+import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 
 public class SuppressWarningsHolderExamplesTest extends AbstractExamplesModuleTestSupport {
 
     @Override
     public String getPackageLocation() {
         return "com/puppycrawl/tools/checkstyle/checks/annotation/suppresswarningsholder";
+    }
+
+    @AfterEach
+    public void clearAliases() {
+        TestUtil.getInternalStaticStateMap(SuppressWarningsHolder.class, "CHECK_ALIAS_MAP").clear();
     }
 
     @Test
