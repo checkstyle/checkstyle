@@ -30,6 +30,7 @@ import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.AnnotationUtil;
+import com.puppycrawl.tools.checkstyle.utils.CheckUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 
 /**
@@ -164,7 +165,7 @@ public class SuppressWarningsCheck extends AbstractCheck {
                 logMatch(warningHolder, "");
             }
             else {
-                processWarnings(warning);
+                processWarnings(warning, annotation);
             }
         }
     }
@@ -173,11 +174,12 @@ public class SuppressWarningsCheck extends AbstractCheck {
      * Processes all warning expressions starting from the given AST node.
      *
      * @param warning the first warning expression node to process
+     * @param annotation the enclosing annotation
      */
-    private void processWarnings(final DetailAST warning) {
+    private void processWarnings(final DetailAST warning, DetailAST annotation) {
         for (DetailAST current = warning; current != null; current = current.getNextSibling()) {
             if (current.getType() == TokenTypes.EXPR) {
-                processWarningExpr(current.getFirstChild(), current);
+                processWarningExpr(current, annotation);
             }
         }
     }
@@ -185,13 +187,16 @@ public class SuppressWarningsCheck extends AbstractCheck {
     /**
      * Processes a single warning expression.
      *
-     * @param firstChild  the first child AST of the expression
-     * @param warning the parent warning AST node
+     * @param warning the warning expression
+     * @param annotation the enclosing annotation
      */
-    private void processWarningExpr(final DetailAST firstChild, final DetailAST warning) {
+    private void processWarningExpr(DetailAST warning, DetailAST annotation) {
+        final DetailAST firstChild = warning.getFirstChild();
         switch (firstChild.getType()) {
-            case TokenTypes.STRING_LITERAL -> logMatch(warning,
-                    removeQuotes(warning.getFirstChild().getText()));
+            case TokenTypes.STRING_LITERAL -> logMatch(warning, removeQuotes(firstChild.getText()));
+
+            case TokenTypes.TEXT_BLOCK_LITERAL_BEGIN ->
+                logMatch(annotation, getTextBlockWarning(firstChild));
 
             case TokenTypes.QUESTION ->
                 // ex: @SuppressWarnings((false) ? (true) ? "unchecked" : "foo" : "unused")
@@ -259,6 +264,17 @@ public class SuppressWarningsCheck extends AbstractCheck {
     }
 
     /**
+     * Extracts the warning from a text block, preserving internal whitespace.
+     *
+     * @param textBlock the text block literal begin token
+     * @return the warning text
+     */
+    private static String getTextBlockWarning(DetailAST textBlock) {
+        return CheckUtil.stripIndentAndInitialNewLineFromTextBlock(
+                textBlock.getFirstChild().getText());
+    }
+
+    /**
      * Strips a single double quote from the front and back of a string.
      *
      * <p>For example:</p>
@@ -294,6 +310,9 @@ public class SuppressWarningsCheck extends AbstractCheck {
             else if (currentCond.getType() == TokenTypes.STRING_LITERAL) {
                 final String warningText = removeQuotes(currentCond.getText());
                 logMatch(currentCond, warningText);
+            }
+            else if (currentCond.getType() == TokenTypes.TEXT_BLOCK_LITERAL_BEGIN) {
+                logMatch(currentCond, getTextBlockWarning(currentCond));
             }
             // else: unsupported forms inside a ternary branch (string concatenation,
             // casts, constant references, etc.) cannot be resolved to a literal value.
