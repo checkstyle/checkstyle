@@ -315,6 +315,7 @@ dirname
 Djacoco
 Djapicmp
 Djdepend
+Djunit
 Dlinkcheck
 Dlychee
 DMail
@@ -1388,6 +1389,8 @@ td
 teamcity
 technotes
 temurin
+testclass
+testmethod
 testmodules
 testname
 textblock

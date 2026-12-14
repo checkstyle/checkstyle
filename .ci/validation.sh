@@ -213,6 +213,15 @@ test-al)
     -Dsurefire.options='-Duser.language=sq -Duser.country=AL -Xms1g -Xmx2g'
   ;;
 
+test-random-order)
+  seed=${2:-$(date +%s)}
+  echo "JUnit test order seed: ${seed}"
+  ./mvnw -e --no-transfer-progress clean test \
+    "-Djunit.jupiter.testclass.order.default=org.junit.jupiter.api.ClassOrderer\$Random" \
+    "-Djunit.jupiter.testmethod.order.default=org.junit.jupiter.api.MethodOrderer\$Random" \
+    "-Djunit.jupiter.execution.order.random.seed=${seed}"
+  ;;
+
 versions)
   ./mvnw -e --no-transfer-progress clean versions:dependency-updates-report \
     versions:plugin-updates-report
