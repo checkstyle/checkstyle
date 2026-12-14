@@ -53,15 +53,18 @@ public class XpathRegressionUnnecessaryParenthesesTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathUnnecessaryParenthesesClassFields']]"
-                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='a']]"
-                + "/ASSIGN/EXPR",
-
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathUnnecessaryParenthesesClassFields']]"
-                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='a']]"
-                + "/ASSIGN/EXPR/LPAREN"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUnnecessaryParenthesesClassFields']]\
+            /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='a']]\
+            /ASSIGN/EXPR\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUnnecessaryParenthesesClassFields']]\
+            /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='a']]\
+            /ASSIGN/EXPR/LPAREN\
+            """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolation);
@@ -78,10 +81,12 @@ public class XpathRegressionUnnecessaryParenthesesTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathUnnecessaryParenthesesLambdas']]"
-                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='predicate']]"
-                + "/ASSIGN/LAMBDA"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUnnecessaryParenthesesLambdas']]\
+            /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='predicate']]\
+            /ASSIGN/LAMBDA\
+            """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolation);
@@ -98,15 +103,18 @@ public class XpathRegressionUnnecessaryParenthesesTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathUnnecessaryParenthesesConditionals']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                + "/SLIST/LITERAL_IF/EXPR",
-
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathUnnecessaryParenthesesConditionals']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                + "/SLIST/LITERAL_IF/EXPR/LPAREN"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUnnecessaryParenthesesConditionals']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+            /SLIST/LITERAL_IF/EXPR\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUnnecessaryParenthesesConditionals']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+            /SLIST/LITERAL_IF/EXPR/LPAREN\
+            """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolation);
@@ -123,11 +131,13 @@ public class XpathRegressionUnnecessaryParenthesesTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathUnnecessaryParenthesesLocalVariables']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                + "/SLIST/VARIABLE_DEF[./IDENT[@text='b']]"
-                + "/ASSIGN/EXPR/PLUS/IDENT[@text='a']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUnnecessaryParenthesesLocalVariables']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='b']]\
+            /ASSIGN/EXPR/PLUS/IDENT[@text='a']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolation);
@@ -144,11 +154,13 @@ public class XpathRegressionUnnecessaryParenthesesTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathUnnecessaryParenthesesStringLiteral']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                + "/SLIST/VARIABLE_DEF[./IDENT[@text='str']]"
-                + "/ASSIGN/EXPR/PLUS/STRING_LITERAL[@text='Checkstyle']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUnnecessaryParenthesesStringLiteral']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='str']]\
+            /ASSIGN/EXPR/PLUS/STRING_LITERAL[@text='Checkstyle']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolation);
@@ -165,11 +177,13 @@ public class XpathRegressionUnnecessaryParenthesesTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathUnnecessaryParenthesesMethodDef']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                + "/SLIST/VARIABLE_DEF[./IDENT[@text='a']]"
-                + "/ASSIGN/EXPR/PLUS/NUM_INT[@text='10']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUnnecessaryParenthesesMethodDef']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='a']]\
+            /ASSIGN/EXPR/PLUS/NUM_INT[@text='10']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolation);
@@ -186,15 +200,18 @@ public class XpathRegressionUnnecessaryParenthesesTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathUnnecessaryParenthesesReturnExpr']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                + "/SLIST/LITERAL_RETURN/EXPR",
-
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathUnnecessaryParenthesesReturnExpr']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                + "/SLIST/LITERAL_RETURN/EXPR/LPAREN"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUnnecessaryParenthesesReturnExpr']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+            /SLIST/LITERAL_RETURN/EXPR\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUnnecessaryParenthesesReturnExpr']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+            /SLIST/LITERAL_RETURN/EXPR/LPAREN\
+            """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolation);
@@ -211,17 +228,20 @@ public class XpathRegressionUnnecessaryParenthesesTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathUnnecessaryParenthesesExprWithMethodParam']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                + "/SLIST/VARIABLE_DEF[./IDENT[@text='c']]"
-                + "/ASSIGN/EXPR",
-
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathUnnecessaryParenthesesExprWithMethodParam']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                + "/SLIST/VARIABLE_DEF[./IDENT[@text='c']]"
-                + "/ASSIGN/EXPR/LPAREN"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUnnecessaryParenthesesExprWithMethodParam']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='c']]\
+            /ASSIGN/EXPR\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUnnecessaryParenthesesExprWithMethodParam']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='c']]\
+            /ASSIGN/EXPR/LPAREN\
+            """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolation);
