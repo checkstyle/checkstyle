@@ -47,6 +47,8 @@ api
 apidocs
 apirefs
 apos
+appengine
+apphosting
 APPLET
 appveyor
 APRV
@@ -408,6 +410,7 @@ exceptionthrowshouldusecontext
 executablestatementcount
 Exif
 explicitinitialization
+exportcontents
 expr
 expressionoverblocklambda
 Externalizable
@@ -500,6 +503,7 @@ fullident
 fullname
 func
 funmodifiablecollection
+fusesource
 Fwhitespace
 Fx
 Fxq
@@ -657,6 +661,7 @@ iws
 Izmailov
 jacoco
 Jakub
+jansi
 jarchitect
 javaastvisitor
 javac
@@ -710,6 +715,7 @@ JDE
 jdee
 jdepend
 jdeprscan
+jdi
 jdk
 jdt
 jedit
@@ -729,6 +735,7 @@ jira
 jitpack
 jkl
 JLabel
+jline
 jls
 JNDI
 JNullness
@@ -1396,6 +1403,7 @@ textblock
 textblockgooglestyleformatting
 tfij
 TFOOT
+thaiopensource
 Thauvin
 thead
 thesummaryfragment
