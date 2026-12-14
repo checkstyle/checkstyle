@@ -1,14 +1,17 @@
 /*
-com.puppycrawl.tools.checkstyle.checks.javadoc.AbstractJavadocCheckTest$ParseJavadocOnlyCheck
+JavadocTagContinuationIndentation
+violateExecutionOnNonTightHtml = (default)false
+offset = (default)4
+
 
 */
 
-package com.puppycrawl.tools.checkstyle.checks.javadoc.abstractjavadoc;
+package com.puppycrawl.tools.checkstyle.checks.javadoc.javadoctagcontinuationindentation;
 
 import java.io.Serializable;
 
 /**@author*/
-public class InputAbstractJavadocJavadocTagsWithoutArgs implements Serializable{
+public class InputJavadocTagContinuationIndentationTagsWithoutArguments implements Serializable{
 
     /**@serial*/
     private static final long serialVersionUID = 7556448691029650757L;
