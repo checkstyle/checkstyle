@@ -1,9 +1,12 @@
 /*
-com.puppycrawl.tools.checkstyle.checks.javadoc.AbstractJavadocCheckTest$ParseJavadocOnlyCheck
+JavadocTagContinuationIndentation
+violateExecutionOnNonTightHtml = (default)false
+offset = (default)4
+
 
 */
 
-package com.puppycrawl.tools.checkstyle.checks.javadoc.abstractjavadoc;
+package com.puppycrawl.tools.checkstyle.checks.javadoc.javadoctagcontinuationindentation;
 
 // Details: no viable alternative at input 'java.util.List.add' while parsing REFERENCE
 // violation 4 lines below 'Javadoc comment at column 10 has parse error.'
@@ -12,5 +15,5 @@ package com.puppycrawl.tools.checkstyle.checks.javadoc.abstractjavadoc;
  * {@link java.util.List#add(Object)}
  * {@link java.util.List.add(Object)}
  */
-class InputAbstractJavadocInvalidInlineMethodReferenceWithoutHash {
+class InputJavadocTagContinuationIndentationInvalidInlineMethodReference {
 }
