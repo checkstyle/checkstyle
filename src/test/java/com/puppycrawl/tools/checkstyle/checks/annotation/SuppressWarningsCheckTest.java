@@ -1143,6 +1143,17 @@ public class SuppressWarningsCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testTextBlocks() throws Exception {
+        final String[] expected = {
+            "26:5: " + getCheckMessage(MSG_KEY_SUPPRESSED_WARNING_NOT_ALLOWED, "all"),
+            "33:44: " + getCheckMessage(MSG_KEY_SUPPRESSED_WARNING_NOT_ALLOWED, "all"),
+            "39:5: " + getCheckMessage(MSG_KEY_SUPPRESSED_WARNING_NOT_ALLOWED, "all"),
+        };
+
+        verifyWithInlineConfigParser(getPath("InputSuppressWarningsTextBlocks.java"), expected);
+    }
+
+    @Test
     public void testWorkingProperlyOnComplexAnnotations() throws Exception {
 
         final String[] expected = {
