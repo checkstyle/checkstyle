@@ -9,6 +9,7 @@ auto_cancel:
     when: "branch != 'master'"
 blocks:
   - name: "Linux openjdk build"
+    dependencies: [ ]
     task:
       prologue:
         commands:
@@ -21,21 +22,7 @@ blocks:
           - export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
           - export PATH=$JAVA_HOME/bin:$PATH
           - java -version
-          - |
-            for i in 1 2 3 4 5; do
-                curl --fail-with-body -s "https://get.sdkman.io?ci=true" | bash && break \
-                    || sleep 15s;
-            done
-          - source "$HOME/.sdkman/bin/sdkman-init.sh"
-          - |
-            for i in 1 2 3 4 5; do
-              if sdk install groovy; then
-                break
-              fi
-              echo "Groovy installation attempt $i failed, retrying in 15 seconds..."
-              sleep 15s
-            done
-          - groovy --version
+          - source .ci/install-groovy.sh
           - export GRADLE_OPTS=-Dorg.gradle.console=plain
       epilogue:
         commands:
@@ -49,11 +36,6 @@ blocks:
         - name: sevntu
           commands:
             - ./.ci/validation.sh sevntu
-
-        - name: codenarc analysis
-          commands:
-            - rm -rf $HOME/.m2
-            - ./.ci/codenarc.sh
 
         - name: Validation (openjdk21, fast pool)
           matrix:
@@ -113,3 +95,18 @@ blocks:
             - echo "eval of CMD is completed";
             - ./.ci/validation.sh git-diff
             - ./.ci/validation.sh ci-temp-check
+
+  - name: "Linux openjdk build (no cache)"
+    dependencies: [ ]
+    task:
+      jobs:
+        - name: codenarc analysis
+          commands:
+            - checkout
+            - sudo apt-get update
+            - sudo apt-get install -y openjdk-21-jdk
+            - export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+            - export PATH=$JAVA_HOME/bin:$PATH
+            - java -version
+            - source .ci/install-groovy.sh
+            - ./.ci/codenarc.sh
