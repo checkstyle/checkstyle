@@ -865,6 +865,7 @@ mixin
 mkdir
 MKo
 mkordas
+mktemp
 MMMMMM
 MMMMMMMMMMMMMMMMMMMMMMMMMMMM
 moby
