@@ -49,30 +49,46 @@ public class XpathRegressionMultipleVariableDeclarationsTest extends AbstractXpa
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathMultipleVariableDeclarationsCommaSeparator']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='i']]",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathMultipleVariableDeclarationsCommaSeparator']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='i']]/MODIFIERS",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathMultipleVariableDeclarationsCommaSeparator']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='i']]/TYPE",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathMultipleVariableDeclarationsCommaSeparator']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='i']]/TYPE/LITERAL_INT",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathMultipleVariableDeclarationsCommaSeparator']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='j']]",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathMultipleVariableDeclarationsCommaSeparator']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='j']]/MODIFIERS",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathMultipleVariableDeclarationsCommaSeparator']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='j']]/TYPE",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathMultipleVariableDeclarationsCommaSeparator']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='j']]/TYPE/LITERAL_INT"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathMultipleVariableDeclarationsCommaSeparator']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='i']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathMultipleVariableDeclarationsCommaSeparator']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='i']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathMultipleVariableDeclarationsCommaSeparator']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='i']]/TYPE\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathMultipleVariableDeclarationsCommaSeparator']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='i']]/TYPE/LITERAL_INT\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathMultipleVariableDeclarationsCommaSeparator']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='j']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathMultipleVariableDeclarationsCommaSeparator']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='j']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathMultipleVariableDeclarationsCommaSeparator']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='j']]/TYPE\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathMultipleVariableDeclarationsCommaSeparator']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='j']]/TYPE/LITERAL_INT\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -89,18 +105,26 @@ public class XpathRegressionMultipleVariableDeclarationsTest extends AbstractXpa
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathMultipleVariableDeclarations']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='i1']]",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathMultipleVariableDeclarations']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='i1']]/MODIFIERS",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathMultipleVariableDeclarations']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='i1']]/TYPE",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathMultipleVariableDeclarations']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='i1']]/TYPE/LITERAL_INT"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathMultipleVariableDeclarations']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='i1']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathMultipleVariableDeclarations']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='i1']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathMultipleVariableDeclarations']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='i1']]/TYPE\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathMultipleVariableDeclarations']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='i1']]/TYPE/LITERAL_INT\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -117,38 +141,54 @@ public class XpathRegressionMultipleVariableDeclarationsTest extends AbstractXpa
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT"
-                + "/CLASS_DEF[./IDENT[@text='InputXpathMultipleVariableDeclarationsInMethod']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                + "/SLIST/VARIABLE_DEF[./IDENT[@text='a']]",
-            "/COMPILATION_UNIT"
-                + "/CLASS_DEF[./IDENT[@text='InputXpathMultipleVariableDeclarationsInMethod']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                + "/SLIST/VARIABLE_DEF[./IDENT[@text='a']]/MODIFIERS",
-            "/COMPILATION_UNIT"
-                + "/CLASS_DEF[./IDENT[@text='InputXpathMultipleVariableDeclarationsInMethod']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                + "/SLIST/VARIABLE_DEF[./IDENT[@text='a']]/TYPE",
-            "/COMPILATION_UNIT"
-                + "/CLASS_DEF[./IDENT[@text='InputXpathMultipleVariableDeclarationsInMethod']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                + "/SLIST/VARIABLE_DEF[./IDENT[@text='a']]/TYPE/LITERAL_INT",
-            "/COMPILATION_UNIT"
-                + "/CLASS_DEF[./IDENT[@text='InputXpathMultipleVariableDeclarationsInMethod']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                + "/SLIST/VARIABLE_DEF[./IDENT[@text='b']]",
-            "/COMPILATION_UNIT"
-                + "/CLASS_DEF[./IDENT[@text='InputXpathMultipleVariableDeclarationsInMethod']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                + "/SLIST/VARIABLE_DEF[./IDENT[@text='b']]/MODIFIERS",
-            "/COMPILATION_UNIT"
-                + "/CLASS_DEF[./IDENT[@text='InputXpathMultipleVariableDeclarationsInMethod']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                + "/SLIST/VARIABLE_DEF[./IDENT[@text='b']]/TYPE",
-            "/COMPILATION_UNIT"
-                + "/CLASS_DEF[./IDENT[@text='InputXpathMultipleVariableDeclarationsInMethod']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                + "/SLIST/VARIABLE_DEF[./IDENT[@text='b']]/TYPE/LITERAL_INT"
+            """
+            /COMPILATION_UNIT\
+            /CLASS_DEF[./IDENT[@text='InputXpathMultipleVariableDeclarationsInMethod']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='a']]\
+            """,
+            """
+            /COMPILATION_UNIT\
+            /CLASS_DEF[./IDENT[@text='InputXpathMultipleVariableDeclarationsInMethod']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='a']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT\
+            /CLASS_DEF[./IDENT[@text='InputXpathMultipleVariableDeclarationsInMethod']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='a']]/TYPE\
+            """,
+            """
+            /COMPILATION_UNIT\
+            /CLASS_DEF[./IDENT[@text='InputXpathMultipleVariableDeclarationsInMethod']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='a']]/TYPE/LITERAL_INT\
+            """,
+            """
+            /COMPILATION_UNIT\
+            /CLASS_DEF[./IDENT[@text='InputXpathMultipleVariableDeclarationsInMethod']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='b']]\
+            """,
+            """
+            /COMPILATION_UNIT\
+            /CLASS_DEF[./IDENT[@text='InputXpathMultipleVariableDeclarationsInMethod']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='b']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT\
+            /CLASS_DEF[./IDENT[@text='InputXpathMultipleVariableDeclarationsInMethod']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='b']]/TYPE\
+            """,
+            """
+            /COMPILATION_UNIT\
+            /CLASS_DEF[./IDENT[@text='InputXpathMultipleVariableDeclarationsInMethod']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='b']]/TYPE/LITERAL_INT\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
