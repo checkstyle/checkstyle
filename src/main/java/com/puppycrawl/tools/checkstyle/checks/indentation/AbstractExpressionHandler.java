@@ -220,19 +220,9 @@ public abstract class AbstractExpressionHandler {
      * @return the start of the line for the given expression
      */
     protected final int getLineStart(int lineNo) {
-        return getLineStart(context.getLine(lineNo - 1));
-    }
-
-    /**
-     * Get the start of the specified line.
-     *
-     * @param line   the specified line number
-     *
-     * @return the start of the specified line
-     */
-    private int getLineStart(String line) {
+        final int[] line = context.getLine(lineNo - 1);
         int index = 0;
-        while (Character.isWhitespace(line.charAt(index))) {
+        while (Character.isWhitespace(line[index])) {
             index++;
         }
         return CommonUtil.lengthExpandedTabs(
@@ -274,7 +264,7 @@ public abstract class AbstractExpressionHandler {
             int startCol = expandedTabsColumnNo(startLineAst);
 
             final int realStartCol =
-                getLineStart(context.getLine(startLineAst.getLineNo() - 1));
+                getLineStart(startLineAst.getLineNo());
 
             if (firstLineMatches && !allowNesting) {
                 startCol = realStartCol;
@@ -347,8 +337,7 @@ public abstract class AbstractExpressionHandler {
      */
     private void checkLineIndent(DetailAST ast,
         IndentLevel indentLevel, boolean mustMatch) {
-        final String line = context.getLine(ast.getLineNo() - 1);
-        final int start = getLineStart(line);
+        final int start = getLineStart(ast.getLineNo());
         final int columnNumber = expandedTabsColumnNo(ast);
         // if must match is set, it is a violation if the line start is not
         // at the correct indention level; otherwise, it is an only a
@@ -496,7 +485,7 @@ public abstract class AbstractExpressionHandler {
      * @return the column number for the start of the expression
      */
     protected final int expandedTabsColumnNo(DetailAST ast) {
-        final String line =
+        final int[] line =
             context.getLine(ast.getLineNo() - 1);
 
         return CommonUtil.lengthExpandedTabs(line, ast.getColumnNo(),
