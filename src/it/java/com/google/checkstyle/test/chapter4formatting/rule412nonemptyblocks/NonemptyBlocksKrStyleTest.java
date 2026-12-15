@@ -121,6 +121,11 @@ public class NonemptyBlocksKrStyleTest extends AbstractGoogleModuleTestSupport {
     }
 
     @Test
+    public void testRightCurlySwitchExpressionField() throws Exception {
+        verifyWithWholeConfig(getPath("InputRightCurlySwitchExpressionField.java"));
+    }
+
+    @Test
     public void testTryCatchIfElse() throws Exception {
         verifyWithWholeConfig(getPath("InputTryCatchIfElse.java"));
     }
