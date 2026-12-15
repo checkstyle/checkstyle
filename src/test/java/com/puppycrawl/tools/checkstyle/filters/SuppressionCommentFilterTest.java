@@ -223,6 +223,21 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testTabExpandedEventColumn() {
+        final Violation violation = new Violation(25, 21, 6, 0, null, null, null,
+                SeverityLevel.ERROR, null, MemberNameCheck.class, null);
+        final TreeWalkerAuditEvent event =
+                new TreeWalkerAuditEvent(null, null, violation, null);
+
+        assertWithMessage("Event column should be the tab-expanded column")
+                .that(event.getColumn())
+                .isEqualTo(21);
+        assertWithMessage("Event column char index should ignore tab expansion")
+                .that(event.getColumnCharIndex())
+                .isEqualTo(6);
+    }
+
+    @Test
     public void testCheckCpp() throws Exception {
         final String[] suppressed = {
             "45:17: "
