@@ -477,7 +477,7 @@ public class WhitespaceAfterCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testUnicodeAnnotations() throws Exception {
         final String accentedName = Character.toString(0xC9);
-        final String scriptName = Character.toString(0x1D49C);
+        final String scriptName = Character.toString(0x1_D49C);
         final String[] expected = {
             "15:13: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "Ascii"),
             "17:13: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, accentedName),
