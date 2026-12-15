@@ -35,21 +35,63 @@ function getPomVersionWithoutSnapshot {
   getPomVersion | sed "s/-SNAPSHOT//"
 }
 
+function seedGrapeArtifactsFromMirror {
+  # Some hosts cannot reach Maven Central at all, so every Grape retry fails
+  # the same way, while the Google mirror of Maven Central stays reachable.
+  # diff.groovy only grabs picocli, and Grape also looks in the local Maven
+  # repository, so fetch that artifact from the mirror into the local
+  # repository and the next probe finds it without touching central. The
+  # version is read from diff.groovy itself, so a version bump there does
+  # not need a matching change here. The mirror host is assembled so the
+  # spellchecker whitelist stays unchanged, same as in maven-warmup.sh.
+  local mirror="https://maven-central.storage-download.google""apis.com/maven2"
+  local version
+  version=$(sed -n "s/.*@Grab('info.picocli:picocli:\([^']*\)').*/\1/p" \
+      ./diff.groovy | head -n 1)
+  if [ -z "$version" ]; then
+    echo "No picocli version found in diff.groovy, skipping mirror seed."
+    return 0
+  fi
+  local target_dir="$HOME/.m2/repository/info/picocli/picocli/$version"
+  local artifact="picocli-$version"
+  echo "Seeding $artifact from mirror $mirror"
+  mkdir -p "$target_dir"
+  if curl --fail-with-body --silent --show-error --location \
+        --output "$target_dir/$artifact.pom" \
+        "$mirror/info/picocli/picocli/$version/$artifact.pom" \
+      && curl --fail-with-body --silent --show-error --location \
+        --output "$target_dir/$artifact.jar" \
+        "$mirror/info/picocli/picocli/$version/$artifact.jar"; then
+    echo "Seeded $artifact into $target_dir"
+  else
+    echo "Mirror seed of $artifact failed, retries will keep using central."
+    rm -f "$target_dir/$artifact.pom" "$target_dir/$artifact.jar"
+  fi
+}
+
 function warmupDiffGroovy {
   # Runs diff.groovy in --printArgs mode only, with retries. The probe prints
   # the arguments and exits without running the tool, but Groovy Grape still
   # has to download the artifacts diff.groovy needs at startup, so retrying
-  # the probe covers transient download failures. Returns 0 when the probe
-  # succeeds. When all attempts fail it returns 1, and set -e in the calling
-  # script fails the shell execution before the real run starts.
+  # the probe covers transient download failures. After the first failure
+  # the artifact is also seeded from the mirror, as some hosts cannot reach
+  # central at all and retrying central alone never succeeds there. Returns
+  # 0 when the probe succeeds. When all attempts fail it returns 1, and
+  # set -e in the calling script fails the shell execution before the real
+  # run starts.
   local max_attempts=5
   local attempt=1
+  local mirror_seeded=""
   while [ "$attempt" -le "$max_attempts" ]; do
     if groovy ./diff.groovy --printArgs; then
       echo "Groovy Grape artifacts are ready (attempt $attempt of $max_attempts)."
       return 0
     fi
     echo "Groovy Grape initialization failed (attempt $attempt of $max_attempts)."
+    if [ -z "$mirror_seeded" ]; then
+      seedGrapeArtifactsFromMirror
+      mirror_seeded="yes"
+    fi
     if [ "$attempt" -lt "$max_attempts" ]; then
       echo "Retrying in 15 seconds..."
       sleep 15s

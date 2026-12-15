@@ -94,7 +94,7 @@ jobs:
             checkstyle-maven-cache-
 
       - name: Warm up Maven cache for pitest-${{ matrix.profile }}
-        run: ./.ci/pitest-warmup.sh "pitest-${{ matrix.profile }}"
+        run: ./.ci/maven-warmup.sh "pitest-${{ matrix.profile }}"
 
       - name: Generate pitest-${{ matrix.profile }} report
         run: |
