@@ -28,6 +28,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
 import com.puppycrawl.tools.checkstyle.api.AuditListener;
@@ -42,6 +43,9 @@ public final class ChecksAndFilesSuppressionFileGeneratorAuditListener
 
     /** The " quote character. */
     private static final String QUOTE_CHAR = "\"";
+
+    /** Matches a single character that has a special meaning in a regular expression. */
+    private static final Pattern REGEX_METACHARACTER = Pattern.compile("[\\\\.\\[\\]{}()*+?^$|]");
 
     /**
      * Helper writer that allows easy encoding and printing.
@@ -181,6 +185,17 @@ public final class ChecksAndFilesSuppressionFileGeneratorAuditListener
     }
 
     /**
+     * Escapes every regular expression metacharacter of a file name, so that the value
+     * written to the {@code files} attribute matches that name literally.
+     *
+     * @param fileName the file name to escape.
+     * @return the file name with a backslash before each regular expression metacharacter.
+     */
+    private static String escapeRegexMetacharacters(String fileName) {
+        return REGEX_METACHARACTER.matcher(fileName).replaceAll("\\\\$0");
+    }
+
+    /**
      * Prints XML suppression with check/id and file name.
      *
      * @param fileName The file path associated with the check or module ID.
@@ -191,7 +206,7 @@ public final class ChecksAndFilesSuppressionFileGeneratorAuditListener
     private void suppressXmlWriter(Path fileName, String checkName, String moduleIdName) {
         writer.println("  <suppress");
         writer.print("      files=\"");
-        writer.print(XMLLogger.encode(fileName.toString()));
+        writer.print(XMLLogger.encode(escapeRegexMetacharacters(fileName.toString())));
         writer.println(QUOTE_CHAR);
 
         if (moduleIdName == null) {
