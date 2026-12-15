@@ -218,7 +218,6 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
 
         final DetailAST receiver = node.getFirstChild();
         boolean found = (node.getType() == TokenTypes.DOT || node.getType() == TokenTypes.INDEX_OP)
-                && receiver.getType() == TokenTypes.IDENT
                 && instanceOfIdent.getText().equals(receiver.getText());
         for (DetailAST child = receiver; child != null && !found; child = child.getNextSibling()) {
             found = containsVariableDereference(child, instanceOfIdent);
