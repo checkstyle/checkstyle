@@ -118,6 +118,12 @@ eclipse-static-analysis)
   ./mvnw -e --no-transfer-progress clean compile exec:exec -Peclipse-compiler
   ;;
 
+dependency-analysis)
+  # Runtime-loaded dependencies can be absent from the compiled bytecode.
+  ./mvnw -e --no-transfer-progress clean test-compile dependency:analyze-only \
+    -Djacoco.skip=true
+  ;;
+
 nondex)
   # Exclude test that fails due to picocli library usage
   SKIPPED_TESTS='!JavadocPropertiesGeneratorTest#testNonExistentArgument,'
