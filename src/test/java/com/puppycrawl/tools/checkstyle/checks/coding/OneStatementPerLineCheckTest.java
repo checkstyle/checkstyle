@@ -41,6 +41,33 @@ public class OneStatementPerLineCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testFlexibleConstructorBodies() throws Exception {
+        final String[] expected = {
+            "17:28: " + getCheckMessage(MSG_KEY),
+            "19:28: " + getCheckMessage(MSG_KEY),
+            "29:22: " + getCheckMessage(MSG_KEY),
+            "40:28: " + getCheckMessage(MSG_KEY),
+        };
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("InputOneStatementPerLineFlexibleConstructorBodies.java"),
+                expected);
+    }
+
+    @Test
+    public void testFlexibleConstructorBodiesCustom() throws Exception {
+        final String[] expected = {
+            "19:51: " + getCheckMessage(MSG_KEY),
+            "22:28: " + getCheckMessage(MSG_KEY),
+            "36:28: " + getCheckMessage(MSG_KEY),
+            "43:28: " + getCheckMessage(MSG_KEY),
+        };
+        verifyWithInlineConfigParser(
+                getNonCompilablePath(
+                        "InputOneStatementPerLineFlexibleConstructorBodiesCustom.java"),
+                expected);
+    }
+
+    @Test
     public void testMultiCaseSmallTalkStyle() throws Exception {
         final String[] expected = {
             "14:30: " + getCheckMessage(MSG_KEY),

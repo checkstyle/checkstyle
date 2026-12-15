@@ -262,7 +262,8 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
         assertWithMessage("Invalid error message")
             .that(exc.getMessage())
             .isEqualTo("Unable to parse " + fn
-                    + " - missing checks or id or message attribute");
+                    + " - missing checks or id or message attribute for <suppress>"
+                    + " with files pattern file0");
     }
 
     @Test
@@ -349,7 +350,8 @@ public class SuppressionsLoaderTest extends AbstractPathTestSupport {
         assertWithMessage("Invalid error message")
             .that(exc.getMessage())
             .isEqualTo("Unable to parse " + fn
-                    + " - missing checks or id or message attribute for suppress-xpath");
+                    + " - missing checks or id or message attribute for <suppress-xpath>"
+                    + " with files pattern file1");
     }
 
     @Test

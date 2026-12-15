@@ -221,6 +221,34 @@ public class IndentationCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testFlexibleConstructorBodies() throws Exception {
+        final String[] expected = {
+            "24:9: " + getCheckMessage(MSG_CHILD_ERROR, "ctor def", 8, 12),
+        };
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("InputIndentationFlexibleConstructorBodies.java"),
+                expected);
+    }
+
+    @Test
+    public void testFlexibleConstructorBodiesCustom() throws Exception {
+        final String[] expected = {
+            "24:21: " + getCheckMessage(MSG_CHILD_ERROR, "ctor def", 20, 24),
+        };
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("InputIndentationFlexibleConstructorBodiesCustom.java"),
+                expected);
+    }
+
+    @Test
+    public void testFlexibleConstructorBodiesStrict() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("InputIndentationFlexibleConstructorBodiesStrict.java"),
+                expected);
+    }
+
+    @Test
     public void testGetRequiredTokens() {
         final IndentationCheck checkObj = new IndentationCheck();
         final int[] requiredTokens = checkObj.getRequiredTokens();

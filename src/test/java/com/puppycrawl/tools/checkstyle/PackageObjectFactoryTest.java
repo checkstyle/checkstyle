@@ -66,6 +66,8 @@ import com.puppycrawl.tools.checkstyle.utils.ModuleReflectionUtil;
  */
 public class PackageObjectFactoryTest {
 
+    private static final String NULL_PACKAGE_MESSAGE_PREFIX =
+            NULL_PACKAGE_MESSAGE + " for class loader ";
     private static Locale defaultLocale;
     private final PackageObjectFactory factory = new PackageObjectFactory(
             BASE_PACKAGE, Thread.currentThread().getContextClassLoader());
@@ -91,7 +93,8 @@ public class PackageObjectFactoryTest {
                 });
         assertWithMessage("Invalid exception message")
             .that(exc.getMessage())
-            .isEqualTo(NULL_LOADER_MESSAGE);
+            .isEqualTo(NULL_LOADER_MESSAGE + " for module load option "
+                        + SEARCH_REGISTERED_PACKAGES);
     }
 
     @Test
@@ -103,7 +106,7 @@ public class PackageObjectFactoryTest {
                 });
         assertWithMessage("Invalid exception message")
             .that(exc.getMessage())
-            .isEqualTo(NULL_LOADER_MESSAGE);
+            .isEqualTo(NULL_LOADER_MESSAGE + " for package test");
     }
 
     @Test
@@ -117,7 +120,7 @@ public class PackageObjectFactoryTest {
                 });
         assertWithMessage("Invalid exception message")
             .that(exc.getMessage())
-            .isEqualTo(NULL_PACKAGE_MESSAGE);
+            .isEqualTo(NULL_PACKAGE_MESSAGE_PREFIX + classLoader.getClass().getName());
     }
 
     @Test
@@ -131,7 +134,7 @@ public class PackageObjectFactoryTest {
                 });
         assertWithMessage("Invalid exception message")
             .that(exc.getMessage())
-            .isEqualTo(NULL_PACKAGE_MESSAGE);
+            .isEqualTo(NULL_PACKAGE_MESSAGE_PREFIX + classLoader.getClass().getName());
     }
 
     @Test
@@ -146,7 +149,7 @@ public class PackageObjectFactoryTest {
                 });
         assertWithMessage("Invalid exception message")
             .that(exc.getMessage())
-            .isEqualTo(NULL_PACKAGE_MESSAGE);
+            .isEqualTo(NULL_PACKAGE_MESSAGE_PREFIX + classLoader.getClass().getName());
     }
 
     @Test

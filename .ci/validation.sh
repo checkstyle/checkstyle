@@ -1265,6 +1265,30 @@ no-error-strata)
   STRATA_CS_POM_VERSION=$(mvn -e --no-transfer-progress -q -Dexec.executable='echo' \
                      -Dexec.args='${checkstyle.version}' \
                      --non-recursive org.codehaus.mojo:exec-maven-plugin:1.3.1:exec)
+  # shellcheck disable=2016 # we do not want to expand properties in this command
+  BUILD_CONFIG_VERSION=$(mvn -e --no-transfer-progress -q -Dexec.executable='echo' \
+                     -Dexec.args='${build-config.version}' \
+                     --non-recursive org.codehaus.mojo:exec-maven-plugin:1.3.1:exec)
+  # Strata inherits build-config 2.8.0 at root but modules/pom.xml overrides to 2.8.1
+  OG_GROUP="com.open"
+  OG_GROUP+="gamma"
+  ART_KEY="artifact"
+  mvn -e --no-transfer-progress dependency:get \
+    "-D${ART_KEY}=${OG_GROUP}:build-config:${BUILD_CONFIG_VERSION}"
+  mvn -e --no-transfer-progress dependency:get \
+    "-D${ART_KEY}=${OG_GROUP}:build-config:2.8.1"
+  # Remove JavadocVariable because scope property was removed in Checkstyle 13.10.0
+  while IFS= read -r jar; do
+    for xml in "checkstyle/checkstyle-main-v${STRATA_CS_POM_VERSION}.xml" \
+               "checkstyle/checkstyle-main.xml"; do
+      jar xf "${jar}" "${xml}" 2>/dev/null || continue
+      sed '/<module name="JavadocVariable">/,/<\/module>/d' "${xml}" > patched.xml
+      mv patched.xml "${xml}"
+      jar --update --file "${jar}" "${xml}"
+      rm -rf checkstyle
+    done
+  done < <(find ~/.m2/repository/com/"open"*"gamma"/build-config -name "build-config-*.jar" \
+           ! -name "*-sources.jar")
   mvn -e --no-transfer-progress install -B -Dstrict -DskipTests \
      -Dforbiddenapis.skip=true -Dcheckstyle.version="${CS_POM_VERSION}" \
      -Dcheckstyle.config.suffix="-v$STRATA_CS_POM_VERSION"
@@ -1354,6 +1378,7 @@ no-exception-struts)
   cd .ci-temp/contribution/checkstyle-tester
   sed -i'' 's/^guava/#guava/' projects-to-test-on.properties
   sed -i'' 's/#apache-struts/apache-struts/' projects-to-test-on.properties
+  warmupDiffGroovy
   groovy ./diff.groovy --listOfProjects projects-to-test-on.properties \
       --patchConfig checks-nonjavadoc-error.xml  -p "$BRANCH" -r ../../..  \
       --useShallowClone \
@@ -1375,6 +1400,7 @@ no-exception-checkstyle-sevntu)
   sed -i'' 's/^guava/#guava/' projects-to-test-on.properties
   sed -i'' 's/#local-checkstyle/local-checkstyle/' projects-to-test-on.properties
   sed -i'' 's/#sevntu-checkstyle/sevntu-checkstyle/' projects-to-test-on.properties
+  warmupDiffGroovy
   groovy ./diff.groovy --listOfProjects projects-to-test-on.properties \
       --patchConfig checks-nonjavadoc-error.xml  -p "$BRANCH" -r ../../..  \
       --useShallowClone \
@@ -1396,6 +1422,7 @@ no-exception-checkstyle-sevntu-javadoc)
   sed -i'' 's/^guava/#guava/' projects-to-test-on.properties
   sed -i'' 's/#local-checkstyle/local-checkstyle/' projects-to-test-on.properties
   sed -i'' 's/#sevntu-checkstyle/sevntu-checkstyle/' projects-to-test-on.properties
+  warmupDiffGroovy
   groovy ./diff.groovy --listOfProjects projects-to-test-on.properties \
       --patchConfig checks-only-javadoc-error.xml  -p "$BRANCH" -r ../../..  \
       --useShallowClone \
@@ -1416,6 +1443,7 @@ no-exception-guava)
   cd .ci-temp/contribution/checkstyle-tester
   sed -i'' 's/^guava/#guava/' projects-to-test-on.properties
   sed -i'' 's/#guava/guava/' projects-to-test-on.properties
+  warmupDiffGroovy
   groovy ./diff.groovy --listOfProjects projects-to-test-on.properties \
       --patchConfig checks-nonjavadoc-error.xml  -p "$BRANCH" -r ../../..  \
       --useShallowClone \
@@ -1435,6 +1463,7 @@ no-exception-hibernate-orm)
   cd .ci-temp/contribution/checkstyle-tester
   sed -i.'' 's/^guava/#guava/' projects-to-test-on.properties
   sed -i.'' 's/#hibernate-orm/hibernate-orm/' projects-to-test-on.properties
+  warmupDiffGroovy
   groovy ./diff.groovy --listOfProjects projects-to-test-on.properties \
       --patchConfig checks-nonjavadoc-error.xml  -p "$BRANCH" -r ../../..  \
       --useShallowClone \
@@ -1454,6 +1483,7 @@ no-exception-spotbugs)
   cd .ci-temp/contribution/checkstyle-tester
   sed -i.'' 's/^guava/#guava/' projects-to-test-on.properties
   sed -i.'' 's/#spotbugs/spotbugs/' projects-to-test-on.properties
+  warmupDiffGroovy
   groovy ./diff.groovy --listOfProjects projects-to-test-on.properties \
       --patchConfig checks-nonjavadoc-error.xml  -p "$BRANCH" -r ../../..  \
       --useShallowClone \
@@ -1473,6 +1503,7 @@ no-exception-spoon)
   cd .ci-temp/contribution/checkstyle-tester
   sed -i.'' 's/^guava/#guava/' projects-to-test-on.properties
   sed -i.'' 's/#spoon/spoon/' projects-to-test-on.properties
+  warmupDiffGroovy
   groovy ./diff.groovy --listOfProjects projects-to-test-on.properties \
       --patchConfig checks-nonjavadoc-error.xml  -p "$BRANCH" -r ../../..  \
       --useShallowClone \
@@ -1492,6 +1523,7 @@ no-exception-spring-framework)
   cd .ci-temp/contribution/checkstyle-tester
   sed -i.'' 's/^guava/#guava/' projects-to-test-on.properties
   sed -i.'' 's/#spring-framework/spring-framework/' projects-to-test-on.properties
+  warmupDiffGroovy
   groovy ./diff.groovy --listOfProjects projects-to-test-on.properties \
       --patchConfig checks-nonjavadoc-error.xml  -p "$BRANCH" -r ../../..  \
       --useShallowClone \
@@ -1511,6 +1543,7 @@ no-exception-hbase)
   cd .ci-temp/contribution/checkstyle-tester
   sed -i.'' 's/^guava/#guava/' projects-to-test-on.properties
   sed -i.'' 's/#Hbase/Hbase/' projects-to-test-on.properties
+  warmupDiffGroovy
   groovy ./diff.groovy --listOfProjects projects-to-test-on.properties \
       --patchConfig checks-nonjavadoc-error.xml  -p "$BRANCH" -r ../../..  \
       --useShallowClone \
@@ -1532,6 +1565,7 @@ no-exception-Pmd-elasticsearch-lombok-ast)
   sed -i.'' 's/#pmd/pmd/' projects-to-test-on.properties
   sed -i.'' 's/#elasticsearch/elasticsearch/' projects-to-test-on.properties
   sed -i.'' 's/#lombok-ast/lombok-ast/' projects-to-test-on.properties
+  warmupDiffGroovy
   groovy ./diff.groovy --listOfProjects projects-to-test-on.properties \
       --patchConfig checks-nonjavadoc-error.xml  -p "$BRANCH" -r ../../..  \
       --useShallowClone \
@@ -1556,6 +1590,7 @@ no-exception-alot-of-projects)
   sed -i.'' 's/#apache-ant/apache-ant/' projects-to-test-on.properties
   sed -i.'' 's/#apache-jsecurity/apache-jsecurity/' projects-to-test-on.properties
   sed -i.'' 's/#android-launcher/android-launcher/' projects-to-test-on.properties
+  warmupDiffGroovy
   groovy ./diff.groovy --listOfProjects projects-to-test-on.properties \
       --patchConfig checks-nonjavadoc-error.xml  -p "$BRANCH" -r ../../.. \
       --useShallowClone \
@@ -1575,6 +1610,7 @@ no-warning-imports-guava)
   echo CS_version: "${CS_POM_VERSION}"
   checkout_from https://github.com/checkstyle/contribution
   cd .ci-temp/contribution/checkstyle-tester
+  warmupDiffGroovy
   groovy ./diff.groovy --listOfProjects $PROJECTS --patchConfig $CONFIG \
       --allowExcludes -p "$BRANCH" -r ../../.. \
       --useShallowClone \
@@ -1607,6 +1643,7 @@ no-warning-imports-java-design-patterns)
   echo CS_version: "${CS_POM_VERSION}"
   checkout_from https://github.com/checkstyle/contribution
   cd .ci-temp/contribution/checkstyle-tester
+  warmupDiffGroovy
   groovy ./diff.groovy --listOfProjects $PROJECTS --patchConfig $CONFIG \
       --allowExcludes -p "$BRANCH" -r ../../..\
       --useShallowClone \

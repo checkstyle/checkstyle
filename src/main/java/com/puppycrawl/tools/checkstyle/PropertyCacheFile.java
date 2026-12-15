@@ -98,10 +98,15 @@ public final class PropertyCacheFile {
      */
     public PropertyCacheFile(Configuration config, String fileName) {
         if (config == null) {
-            throw new IllegalArgumentException("config can not be null");
+            String message = "config can not be null";
+            if (!CommonUtil.isBlank(fileName)) {
+                message += " for cache file " + fileName;
+            }
+            throw new IllegalArgumentException(message);
         }
         if (fileName == null) {
-            throw new IllegalArgumentException("fileName can not be null");
+            throw new IllegalArgumentException(
+                    "fileName can not be null for configuration " + config.getName());
         }
         this.config = config;
         this.fileName = fileName;

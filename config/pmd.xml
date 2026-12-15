@@ -109,6 +109,8 @@
                     //FieldDeclaration//VariableDeclarator[@Name='CHECKSTYLE_CHECKS']
                | //ClassDeclaration[@SimpleName='ImmutabilityTest']
                     //MethodDeclaration[@Name='testUtilClassesImmutability']
+               | //ClassDeclaration[@SimpleName='ArchUnitGetLineTest']
+                    //MethodDeclaration[@Name='testMethodsShouldNotUseAbstractCheckGetLine']
                | //ClassDeclaration[@SimpleName='ArchUnitVerifyMethodTest']
                     //MethodDeclaration[@Name='testTestMethodsShouldUseVerifyMethod'
                         or @Name='useVerifyMethodOrHaveJavadoc'

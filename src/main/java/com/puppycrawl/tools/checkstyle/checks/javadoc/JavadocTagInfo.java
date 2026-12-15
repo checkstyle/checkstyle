@@ -22,6 +22,7 @@ package com.puppycrawl.tools.checkstyle.checks.javadoc;
 import java.util.Arrays;
 import java.util.BitSet;
 import java.util.Map;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -457,15 +458,10 @@ public enum JavadocTagInfo {
      *
      * @param text String representing the tag text
      * @return Returns a JavadocTag type from a String representing the tag
-     * @throws IllegalArgumentException if the text is not a valid tag
-     * @throws NullPointerException if the text is null
+     * @throws IllegalArgumentException if the text is null or is not a valid tag
      */
     public static JavadocTagInfo fromText(final String text) {
-        if (text == null) {
-            throw new IllegalArgumentException("the text is null");
-        }
-
-        final JavadocTagInfo tag = TEXT_TO_TAG.get(text);
+        final JavadocTagInfo tag = TEXT_TO_TAG.get(Objects.requireNonNullElse(text, ""));
 
         if (tag == null) {
             throw new IllegalArgumentException("the text [" + text
@@ -480,15 +476,10 @@ public enum JavadocTagInfo {
      *
      * @param name String name of the tag
      * @return Returns a JavadocTag type from a String representing the tag
-     * @throws IllegalArgumentException if the text is not a valid tag
-     * @throws NullPointerException if the text is null
+     * @throws IllegalArgumentException if the name is null or is not a valid tag
      */
     public static JavadocTagInfo fromName(final String name) {
-        if (name == null) {
-            throw new IllegalArgumentException("the name is null");
-        }
-
-        final JavadocTagInfo tag = NAME_TO_TAG.get(name);
+        final JavadocTagInfo tag = NAME_TO_TAG.get(Objects.requireNonNullElse(name, ""));
 
         if (tag == null) {
             throw new IllegalArgumentException("the name [" + name

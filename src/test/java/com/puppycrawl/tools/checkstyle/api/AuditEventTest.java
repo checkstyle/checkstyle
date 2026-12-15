@@ -54,6 +54,20 @@ public class AuditEventTest {
             .isEqualTo("null source");
     }
 
+    /**
+     * Verifies that a missing audit source reports the associated file.
+     * The constructor validates the source before an audit can process the file.
+     */
+    @Test
+    public void testNoSourceWithFile() {
+        final IllegalArgumentException ex = getExpectedThrowable(IllegalArgumentException.class,
+                () -> new AuditEvent(null, "fileName"),
+                "IllegalArgumentException expected");
+        assertWithMessage("Invalid exception message")
+                .that(ex.getMessage())
+                .isEqualTo("null source for file fileName");
+    }
+
     @Test
     public void testFullConstructor() {
         final Violation violation = new Violation(1, 2, 3, "bundle", "key", null,

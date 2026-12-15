@@ -454,7 +454,7 @@ public class JavadocTagInfoTest {
                     });
         assertWithMessage("Invalid exception message")
             .that(excNull.getMessage())
-            .isEqualTo("the name is null");
+            .isEqualTo("the name [null] is not a valid Javadoc tag name");
 
         final IllegalArgumentException excName =
                 TestUtil.getExpectedThrowable(
@@ -472,7 +472,7 @@ public class JavadocTagInfoTest {
                     });
         assertWithMessage("Invalid exception message")
             .that(excTextNull.getMessage())
-            .isEqualTo("the text is null");
+            .isEqualTo("the text [null] is not a valid Javadoc tag text");
 
         final IllegalArgumentException excText =
                 TestUtil.getExpectedThrowable(

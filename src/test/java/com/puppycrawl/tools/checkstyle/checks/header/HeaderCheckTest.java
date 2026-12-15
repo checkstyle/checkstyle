@@ -204,8 +204,8 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
         assertWithMessage("Invalid exception message")
                 .that(ex)
                 .hasMessageThat()
-                        .isEqualTo("header has already been set - "
-                                + "set either header or headerFile, not both");
+                        .isEqualTo("Cannot set 'header' because the header has already been set. "
+                                + "Configure either 'header' or 'headerFile'.");
     }
 
     @Test
@@ -282,8 +282,8 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
                 .that(ex)
                 .hasCauseThat()
                         .hasMessageThat()
-                                .isEqualTo("header has already been set - "
-                                    + "set either header or headerFile, not both");
+                                .isEqualTo("Cannot set 'headerFile' because the header has already"
+                                     + " been set. Configure either 'header' or 'headerFile'.");
     }
 
     @Test

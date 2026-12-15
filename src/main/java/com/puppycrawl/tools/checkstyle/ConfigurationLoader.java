@@ -308,7 +308,9 @@ public final class ConfigurationLoader {
             throw new CheckstyleException(message, exc);
         }
         catch (final ParserConfigurationException | IOException | SAXException exc) {
-            throw new CheckstyleException(UNABLE_TO_PARSE_EXCEPTION_PREFIX, exc);
+            final String message = UNABLE_TO_PARSE_EXCEPTION_PREFIX
+                    + " (" + exc.getClass().getSimpleName() + ")";
+            throw new CheckstyleException(message, exc);
         }
     }
 

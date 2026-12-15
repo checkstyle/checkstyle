@@ -108,7 +108,7 @@ public class FileLengthCheckTest extends AbstractModuleTestSupport {
                 () -> check.setFileExtensions((String[]) null));
         assertWithMessage("Invalid exception message")
             .that(exc.getMessage())
-            .isEqualTo("Extensions array can not be null");
+            .isEqualTo("Extensions array can not be null for " + check.getClass().getName());
     }
 
 }

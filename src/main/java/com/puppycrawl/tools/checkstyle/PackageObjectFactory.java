@@ -26,6 +26,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
@@ -94,6 +95,9 @@ public class PackageObjectFactory implements ModuleFactory {
     /** Separator to use in strings. */
     public static final String STRING_SEPARATOR = ", ";
 
+    /** Diagnostic label for an unspecified argument. */
+    private static final String UNSPECIFIED = "(unspecified)";
+
     /** Map of Checkstyle module names to their fully qualified names. */
     private static final Map<String, String> NAME_TO_FULL_MODULE_NAME = new HashMap<>();
 
@@ -132,10 +136,11 @@ public class PackageObjectFactory implements ModuleFactory {
      */
     public PackageObjectFactory(String packageName, ClassLoader moduleClassLoader) {
         if (moduleClassLoader == null) {
-            throw new IllegalArgumentException(NULL_LOADER_MESSAGE);
+            throw new IllegalArgumentException(NULL_LOADER_MESSAGE + " for package "
+                    + Objects.toString(packageName, UNSPECIFIED));
         }
         if (packageName == null) {
-            throw new IllegalArgumentException(NULL_PACKAGE_MESSAGE);
+            throw new IllegalArgumentException(getMissingPackageMessage(moduleClassLoader));
         }
 
         packages = Set.of(packageName);
@@ -153,16 +158,27 @@ public class PackageObjectFactory implements ModuleFactory {
     public PackageObjectFactory(Set<String> packageNames, ClassLoader moduleClassLoader,
             ModuleLoadOption moduleLoadOption) {
         if (moduleClassLoader == null) {
-            throw new IllegalArgumentException(NULL_LOADER_MESSAGE);
+            throw new IllegalArgumentException(NULL_LOADER_MESSAGE + " for module load option "
+                    + Objects.toString(moduleLoadOption, UNSPECIFIED));
         }
         if (packageNames.contains(null)) {
-            throw new IllegalArgumentException(NULL_PACKAGE_MESSAGE);
+            throw new IllegalArgumentException(getMissingPackageMessage(moduleClassLoader));
         }
 
         // create a copy of the given set, but retain ordering
         packages = new LinkedHashSet<>(packageNames);
         this.moduleClassLoader = moduleClassLoader;
         this.moduleLoadOption = moduleLoadOption;
+    }
+
+    /**
+     * Describes a missing package name for the supplied module class loader.
+     *
+     * @param classLoader the module class loader
+     * @return the diagnostic message
+     */
+    private static String getMissingPackageMessage(ClassLoader classLoader) {
+        return NULL_PACKAGE_MESSAGE + " for class loader " + classLoader.getClass().getName();
     }
 
     /**

@@ -55,7 +55,12 @@ jobs:
           path: |
             ~/.m2/repository
             ~/.m2/wrapper
-          key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml') }}
+          key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml', '**/maven-wrapper.properties') }}
+          restore-keys: |
+            checkstyle-maven-cache-
+
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
 
       - run: .ci/no-exception-test.sh openjdk17-with-checks-nonjavadoc-error
   # this execution should stay on GitHub Actions due to time/ memory limits in other CI
@@ -100,7 +105,12 @@ jobs:
           path: |
             ~/.m2/repository
             ~/.m2/wrapper
-          key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml') }}
+          key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml', '**/maven-wrapper.properties') }}
+          restore-keys: |
+            checkstyle-maven-cache-
+
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
 
       - run: .ci/no-exception-test.sh openjdk19-with-checks-nonjavadoc-error
   # this execution should stay on GitHub Actions due to time/ memory limits in other CI
@@ -145,7 +155,12 @@ jobs:
           path: |
             ~/.m2/repository
             ~/.m2/wrapper
-          key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml') }}
+          key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml', '**/maven-wrapper.properties') }}
+          restore-keys: |
+            checkstyle-maven-cache-
+
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
 
       - run: .ci/no-exception-test.sh openjdk20-with-checks-nonjavadoc-error
   # this execution should stay on GitHub Actions due to time/ memory limits in other CI
@@ -190,6 +205,11 @@ jobs:
           path: |
             ~/.m2/repository
             ~/.m2/wrapper
-          key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml') }}
+          key: checkstyle-maven-cache-${{ hashFiles('**/pom.xml', '**/maven-wrapper.properties') }}
+          restore-keys: |
+            checkstyle-maven-cache-
+
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
 
       - run: .ci/no-exception-test.sh openjdk25-with-checks-nonjavadoc-error

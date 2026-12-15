@@ -35,7 +35,7 @@ public class SeverityLevelCounterTest {
         assertWithMessage("Invalid exception message")
                 .that(exc)
                 .hasMessageThat()
-                .isEqualTo("'level' cannot be null");
+                .isEqualTo("'level' cannot be null. Valid levels: [ignore, info, warning, error]");
     }
 
     @Test
