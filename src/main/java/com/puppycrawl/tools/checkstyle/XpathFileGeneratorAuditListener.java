@@ -24,6 +24,7 @@ import java.io.OutputStreamWriter;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.util.regex.Pattern;
 
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
 import com.puppycrawl.tools.checkstyle.api.AuditListener;
@@ -38,6 +39,9 @@ public final class XpathFileGeneratorAuditListener
 
     /** The " quote character. */
     private static final String QUOTE_CHAR = "\"";
+
+    /** Matches a single character that has a special meaning in a regular expression. */
+    private static final Pattern REGEX_METACHARACTER = Pattern.compile("[\\\\.\\[\\]{}()*+?^$|]");
 
     /**
      * Helper writer that allows easy encoding and printing.
@@ -106,7 +110,8 @@ public final class XpathFileGeneratorAuditListener
 
             writer.println("  <suppress-xpath");
             writer.print("       files=\"");
-            writer.print(XMLLogger.encode(String.valueOf(path.getFileName())));
+            writer.print(XMLLogger.encode(
+                    escapeRegexMetacharacters(String.valueOf(path.getFileName()))));
             writer.println(QUOTE_CHAR);
 
             if (event.getModuleId() == null) {
@@ -131,6 +136,17 @@ public final class XpathFileGeneratorAuditListener
     @Override
     public void addException(AuditEvent event, Throwable throwable) {
         throw new UnsupportedOperationException("Operation is not supported");
+    }
+
+    /**
+     * Escapes every regular expression metacharacter of a file name, so that the value
+     * written to the {@code files} attribute matches that name literally.
+     *
+     * @param fileName the file name to escape.
+     * @return the file name with a backslash before each regular expression metacharacter.
+     */
+    private static String escapeRegexMetacharacters(String fileName) {
+        return REGEX_METACHARACTER.matcher(fileName).replaceAll("\\\\$0");
     }
 
     /**
