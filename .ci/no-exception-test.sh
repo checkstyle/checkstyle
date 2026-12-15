@@ -279,6 +279,7 @@ no-exception-samples-gradle)
     build.gradle
 
    echo "Checking gradle properties..."
+  warmupGradle
   ./gradlew properties
   ./gradlew check
 
