@@ -94,16 +94,20 @@ public class XpathRegressionArrayTrailingCommaTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathArrayTrailingCommaInsideMethod']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST"
-                + "/VARIABLE_DEF[./IDENT[@text='a']]/ASSIGN/EXPR/LITERAL_NEW"
-                + "/ARRAY_INIT/EXPR[./NUM_INT[@text='3']]",
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathArrayTrailingCommaInsideMethod']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST"
-                + "/VARIABLE_DEF[./IDENT[@text='a']]/ASSIGN/EXPR/LITERAL_NEW"
-                + "/ARRAY_INIT/EXPR/NUM_INT[@text='3']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathArrayTrailingCommaInsideMethod']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST\
+            /VARIABLE_DEF[./IDENT[@text='a']]/ASSIGN/EXPR/LITERAL_NEW\
+            /ARRAY_INIT/EXPR[./NUM_INT[@text='3']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathArrayTrailingCommaInsideMethod']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST\
+            /VARIABLE_DEF[./IDENT[@text='a']]/ASSIGN/EXPR/LITERAL_NEW\
+            /ARRAY_INIT/EXPR/NUM_INT[@text='3']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
