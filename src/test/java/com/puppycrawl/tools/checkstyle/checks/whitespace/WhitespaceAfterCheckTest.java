@@ -508,6 +508,29 @@ public class WhitespaceAfterCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testEmptySingleLineCommentAtEof() throws Exception {
+        verifyWithInlineConfigParser(
+                getPath("InputWhitespaceAfterEmptySingleLineCommentAtEof.java"),
+                CommonUtil.EMPTY_STRING_ARRAY);
+    }
+
+    @Test
+    public void testOrdinarySingleLineCommentAtEof() throws Exception {
+        final String[] expected = {
+            "11:1: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "//"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputWhitespaceAfterCommentAtEof.java"), expected);
+    }
+
+    @Test
+    public void testSlashOnlySingleLineCommentAtEof() throws Exception {
+        verifyWithInlineConfigParser(
+                getPath("InputWhitespaceAfterSlashOnlySingleLineCommentAtEof.java"),
+                CommonUtil.EMPTY_STRING_ARRAY);
+    }
+
+    @Test
     public void testWhitespaceAfterCompactSourceFileDefault() throws Exception {
         final String[] expected = {
             "18:22: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ","),
