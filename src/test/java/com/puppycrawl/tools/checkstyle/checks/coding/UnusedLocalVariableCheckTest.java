@@ -439,6 +439,19 @@ public class UnusedLocalVariableCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testUnusedLocalVariableSwitchCaseGroup() throws Exception {
+        final String[] expected = {
+            "47:17: " + getCheckMessage(MSG_UNUSED_LOCAL_VARIABLE, "d"),
+            "62:17: " + getCheckMessage(MSG_UNUSED_LOCAL_VARIABLE, "e"),
+            "70:17: " + getCheckMessage(MSG_UNUSED_LOCAL_VARIABLE, "f"),
+            "100:17: " + getCheckMessage(MSG_UNUSED_LOCAL_VARIABLE, "i"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnusedLocalVariableSwitchCaseGroup.java"),
+                expected);
+    }
+
+    @Test
     public void testUnusedLocalVariableSwitchExpression() throws Exception {
         final String[] expected = {
             "17:9: " + getCheckMessage(MSG_UNUSED_LOCAL_VARIABLE, "line2"),
