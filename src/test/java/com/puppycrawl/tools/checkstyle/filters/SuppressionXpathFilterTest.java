@@ -159,6 +159,19 @@ public class SuppressionXpathFilterTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * This test should remain as a low level pure unit test.
+     * It checks the external resource locations of a filter without a file directly,
+     * as they are not part of the violations that a verify method compares.
+     */
+    @Test
+    public void testExternalResourceWithoutFile() throws Exception {
+        final SuppressionXpathFilter filter = createSuppressionXpathFilter(null, false);
+        assertWithMessage("Filter without a file should have no external resources")
+            .that(filter.getExternalResourceLocations())
+            .isEmpty();
+    }
+
     private static SuppressionXpathFilter createSuppressionXpathFilter(String fileName,
                                                                        boolean optional)
             throws CheckstyleException {
