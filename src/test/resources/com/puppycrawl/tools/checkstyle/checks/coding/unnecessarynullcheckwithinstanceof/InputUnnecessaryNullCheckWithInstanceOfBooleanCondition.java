@@ -16,7 +16,6 @@ public class InputUnnecessaryNullCheckWithInstanceOfBooleanCondition {
         if (a != null && (b || a) && a instanceof Boolean) {
             System.out.println("ok");
         }
-        // violation below 'Unnecessary nullity check'
         if (a != null && !a && a instanceof Boolean) {
             System.out.println("ok");
         }
