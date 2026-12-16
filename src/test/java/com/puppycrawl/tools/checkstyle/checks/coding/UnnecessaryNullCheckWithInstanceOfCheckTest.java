@@ -241,7 +241,6 @@ public class UnnecessaryNullCheckWithInstanceOfCheckTest extends AbstractModuleT
         final String[] expected = {
             "12:13: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
             "16:13: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
-            "20:13: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
         };
         verifyWithInlineConfigParser(getPath(
                 "InputUnnecessaryNullCheckWithInstanceOfBooleanCondition.java"), expected);
@@ -259,6 +258,19 @@ public class UnnecessaryNullCheckWithInstanceOfCheckTest extends AbstractModuleT
         };
         verifyWithInlineConfigParser(
                 getPath("InputUnnecessaryNullCheckWithInstanceOfArithmeticDereference.java"),
+                expected);
+    }
+
+    @Test
+    public void testUnnecessaryNullCheckWithInstanceOfUnboxingDereference() throws Exception {
+        final String[] expected = {
+            "104:16: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "109:16: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "114:16: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "119:16: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnnecessaryNullCheckWithInstanceOfUnboxingDereference.java"),
                 expected);
     }
 

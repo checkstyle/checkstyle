@@ -206,8 +206,7 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
     }
 
     /**
-     * Checks if the given AST node contains a member access or array access on the
-     * variable of the instanceof operand.
+     * Checks for member access, array access, or implicit unboxing of the instanceof operand.
      *
      * @param node the AST node to check
      * @param instanceOfIdent the identifier from the instanceof expression
@@ -217,12 +216,35 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
         DetailAST instanceOfIdent) {
 
         final DetailAST receiver = node.getFirstChild();
-        boolean found = (node.getType() == TokenTypes.DOT || node.getType() == TokenTypes.INDEX_OP)
-                && instanceOfIdent.getText().equals(receiver.getText());
+        boolean found = switch (node.getType()) {
+            case TokenTypes.DOT, TokenTypes.INDEX_OP ->
+                instanceOfIdent.getText().equals(receiver.getText());
+            case TokenTypes.IDENT -> instanceOfIdent.getText().equals(node.getText())
+                    && isUnboxingOperator(node.getParent().getType());
+            default -> false;
+        };
         for (DetailAST child = receiver; child != null && !found; child = child.getNextSibling()) {
             found = containsVariableDereference(child, instanceOfIdent);
         }
         return found;
+    }
+
+    /**
+     * Checks whether an operator can implicitly unbox its operands.
+     *
+     * @param type the operator token type
+     * @return true if the operator can unbox its operands
+     */
+    private static boolean isUnboxingOperator(int type) {
+        return switch (type) {
+            case TokenTypes.PLUS, TokenTypes.MINUS, TokenTypes.STAR, TokenTypes.DIV,
+                 TokenTypes.MOD, TokenTypes.GT, TokenTypes.LT, TokenTypes.GE, TokenTypes.LE,
+                 TokenTypes.LNOT, TokenTypes.UNARY_MINUS, TokenTypes.UNARY_PLUS, TokenTypes.BNOT,
+                 TokenTypes.BAND, TokenTypes.BOR, TokenTypes.BXOR,
+                 TokenTypes.SL, TokenTypes.SR, TokenTypes.BSR,
+                 TokenTypes.INC, TokenTypes.DEC, TokenTypes.POST_INC, TokenTypes.POST_DEC -> true;
+            default -> false;
+        };
     }
 
     /**
