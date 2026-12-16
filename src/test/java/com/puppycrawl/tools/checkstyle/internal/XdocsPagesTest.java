@@ -227,8 +227,7 @@ public class XdocsPagesTest {
             "TypecastParenPad",
             "TypeName",
             "UnusedImports",
-            "UpperEll",
-            "VisibilityModifier"
+            "UpperEll"
     );
 
     private static final Set<String> GOOGLE_MODULES = Collections.unmodifiableSet(
