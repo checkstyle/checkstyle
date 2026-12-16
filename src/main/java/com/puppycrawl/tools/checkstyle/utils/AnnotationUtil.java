@@ -175,7 +175,8 @@ public final class AnnotationUtil {
 
         if (ast.getType() == TokenTypes.ENUM_CONSTANT_DEF
             || ast.getType() == TokenTypes.PACKAGE_DEF
-            || ast.getType() == TokenTypes.MODULE_DEF) {
+            || ast.getType() == TokenTypes.MODULE_DEF
+            || ast.getType() == TokenTypes.RECORD_COMPONENT_DEF) {
             annotationHolder = ast.findFirstToken(TokenTypes.ANNOTATIONS);
         }
         else {
