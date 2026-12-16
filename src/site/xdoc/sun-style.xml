@@ -1218,8 +1218,31 @@
                     10.4 Variable Assignments
                   </a>
                 </td>
-                <td>???</td>
-                <td/>
+                <td>
+                  <span class="wrapper inline">
+                    <img src="images/ok_blue.png" alt=""/>
+                  </span>
+                  <a href="checks/coding/innerassignment.html#InnerAssignment">
+                    InnerAssignment
+                  </a>
+                  (<a href="https://github.com/search?q=path%3Asrc%2Fmain%2Fresources%20path%3A**%2Fsun_checks.xml+repo%3Acheckstyle%2Fcheckstyle+InnerAssignment">
+                    config
+                  </a>)
+                  <br />
+                  <br />
+                  <span class="wrapper inline">
+                    <img src="images/ban_red.png" alt=""/>
+                  </span>
+                  The check also reports an assignment inside an <code>if</code>
+                  condition, such as <code>if ((count = next()) != 0)</code>, which
+                  Sun shows as the preferred form: Checkstyle's config is stricter
+                  than Sun here.
+                </td>
+                <td>
+                  <a href="https://github.com/checkstyle/checkstyle/tree/master/src/it/resources/com/sun/checkstyle/test/chapter10programmingpractices/rule104variableassignments">
+                    samples
+                  </a>
+                </td>
               </tr>
               <tr>
                 <td>
