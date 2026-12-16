@@ -329,7 +329,8 @@ public class GoogleRightCurlyCheck extends AbstractCheck {
      */
     private static boolean hasContentOnRightSide(DetailAST brace, DetailAST nextToken) {
         final boolean nextIsValid = TokenUtil.isOfType(nextToken.getPreviousSibling(),
-                TokenTypes.EXPR, TokenTypes.VARIABLE_DEF, TokenTypes.ELIST, TokenTypes.LAMBDA)
+                TokenTypes.EXPR, TokenTypes.VARIABLE_DEF, TokenTypes.ELIST, TokenTypes.LAMBDA,
+                TokenTypes.ASSIGN)
                 || TokenUtil.isCommentType(nextToken.getType());
         return !nextIsValid && TokenUtil.areOnSameLine(brace, nextToken);
     }
