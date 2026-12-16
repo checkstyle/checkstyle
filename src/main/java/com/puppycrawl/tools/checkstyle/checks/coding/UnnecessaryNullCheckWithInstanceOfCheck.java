@@ -86,7 +86,8 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
         Optional<DetailAST> result = Optional.empty();
         if (topLevelExpr.getType() == TokenTypes.LAND) {
             result = findRedundantNullCheck(topLevelExpr, instanceOfNode)
-                    .map(DetailAST::getFirstChild);
+                    .map(DetailAST::getFirstChild)
+                    .map(UnnecessaryNullCheckWithInstanceOfCheck::getStartNode);
         }
         return result;
     }
@@ -117,12 +118,12 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
         DetailAST instanceOfNode) {
 
         Optional<DetailAST> nullCheckNode = Optional.empty();
-        final DetailAST instanceOfIdent = instanceOfNode.findFirstToken(TokenTypes.IDENT);
+        final DetailAST instanceOfSubject = getInstanceOfSubject(instanceOfNode);
 
-        if (instanceOfIdent != null
-                && !containsVariableDereference(logicalAndNode, instanceOfIdent)) {
+        if (instanceOfSubject != null
+                && !containsVariableDereference(logicalAndNode, instanceOfSubject)) {
 
-            nullCheckNode = searchForNullCheck(logicalAndNode, instanceOfNode, instanceOfIdent);
+            nullCheckNode = searchForNullCheck(logicalAndNode, instanceOfNode, instanceOfSubject);
         }
         return nullCheckNode;
     }
@@ -238,21 +239,21 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
      * variable of the instanceof operand, evaluated before that operand.
      *
      * @param node the AST node to check
-     * @param instanceOfIdent the identifier from the instanceof expression
+     * @param instanceOfSubject the subject expression from the instanceof expression
      * @return true if the variable is dereferenced before the instanceof, false otherwise
      */
     private static boolean containsVariableDereference(DetailAST node,
-        DetailAST instanceOfIdent) {
+        DetailAST instanceOfSubject) {
 
         boolean found = false;
         DetailAST child = node.getFirstChild();
 
         while (child != null && !found) {
             found = node.getType() == TokenTypes.DOT
-                    && instanceOfIdent.getText().equals(child.getText())
+                    && areExpressionsEqual(instanceOfSubject, child)
                     && child.getNextSibling() != null
-                    && isBefore(child, instanceOfIdent)
-                || containsVariableDereference(child, instanceOfIdent);
+                    && isBefore(getStartNode(child), getStartNode(instanceOfSubject))
+                || containsVariableDereference(child, instanceOfSubject);
             child = child.getNextSibling();
         }
         return found;
@@ -296,18 +297,111 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
     /**
      * Determines if the null check is redundant with the instanceof check.
      *
-     * @param instanceOfIdent the identifier from the instanceof check
+     * @param instanceOfSubject the subject expression from the instanceof check
      * @param nullCheckNode the node representing the null check
      * @return true if the null check is unnecessary, false otherwise
      */
-    private static boolean isNullCheckRedundant(DetailAST instanceOfIdent,
+    private static boolean isNullCheckRedundant(DetailAST instanceOfSubject,
         final DetailAST nullCheckNode) {
 
-        final DetailAST nullCheckIdent = nullCheckNode.findFirstToken(TokenTypes.IDENT);
-        return nullCheckIdent != null
-                && (isNullLiteral(nullCheckNode.getFirstChild().getNextSibling())
-                    || isNullLiteral(nullCheckNode.getFirstChild()))
-                && instanceOfIdent.getText().equals(nullCheckIdent.getText());
+        final DetailAST leftOperand = nullCheckNode.getFirstChild();
+        final DetailAST rightOperand = leftOperand.getNextSibling();
+        final DetailAST checkedExpression;
+        if (isNullLiteral(rightOperand)) {
+            checkedExpression = leftOperand;
+        }
+        else if (isNullLiteral(leftOperand)) {
+            checkedExpression = rightOperand;
+        }
+        else {
+            checkedExpression = null;
+        }
+
+        return checkedExpression != null
+                && areExpressionsEqual(instanceOfSubject, checkedExpression);
+    }
+
+    /**
+     * Extracts the left-hand subject of an {@code instanceof} expression if it is
+     * a simple identifier or a {@code this}-qualified field access chain.
+     *
+     * @param instanceOfNode the instanceof AST node
+     * @return the subject AST node, or {@code null} if unsupported
+     */
+    private static DetailAST getInstanceOfSubject(DetailAST instanceOfNode) {
+        DetailAST subject = instanceOfNode.getFirstChild();
+        while (subject.getType() == TokenTypes.LPAREN) {
+            subject = subject.getNextSibling();
+        }
+        final DetailAST result;
+        if (isSupportedVariableExpression(subject)) {
+            result = subject;
+        }
+        else {
+            result = null;
+        }
+        return result;
+    }
+
+    /**
+     * Checks whether the given AST node is a simple identifier or a
+     * {@code this}-qualified field access chain (e.g. {@code this.field} or {@code this.a.b}).
+     *
+     * @param ast the AST node to check
+     * @return true if supported, false otherwise
+     */
+    private static boolean isSupportedVariableExpression(DetailAST ast) {
+        return ast.getType() == TokenTypes.IDENT || isThisFieldChain(ast);
+    }
+
+    /**
+     * Checks whether the given AST node is a {@code this}-qualified field chain.
+     *
+     * @param ast the AST node to check
+     * @return true if {@code ast} is {@code this.field} or nested {@code this.a.b}
+     */
+    private static boolean isThisFieldChain(DetailAST ast) {
+        boolean result = false;
+        if (ast.getType() == TokenTypes.DOT) {
+            final DetailAST receiver = ast.getFirstChild();
+            final DetailAST member = ast.getLastChild();
+            result = member.getType() == TokenTypes.IDENT
+                    && (receiver.getType() == TokenTypes.LITERAL_THIS
+                        || isThisFieldChain(receiver));
+        }
+        return result;
+    }
+
+    /**
+     * Checks whether two supported variable expressions represent the same reference.
+     *
+     * @param first the first expression AST
+     * @param second the second expression AST
+     * @return true if both ASTs have identical structure and identifier names
+     */
+    private static boolean areExpressionsEqual(DetailAST first, DetailAST second) {
+        boolean result = first.getType() == second.getType()
+                && first.getText().equals(second.getText());
+        if (result && first.getType() == TokenTypes.DOT) {
+            result = areExpressionsEqual(first.getFirstChild(), second.getFirstChild())
+                    && areExpressionsEqual(first.getLastChild(), second.getLastChild());
+        }
+        return result;
+    }
+
+    /**
+     * Returns the leftmost leaf token of a variable or field-access expression
+     * so violations and position comparisons use the start of {@code this.field}.
+     *
+     * @param ast the expression AST node
+     * @return the leftmost start node
+     */
+    private static DetailAST getStartNode(DetailAST ast) {
+        DetailAST current = ast;
+        while (current.getType() == TokenTypes.DOT) {
+            current = current.getFirstChild();
+        }
+        return current;
     }
 
 }
