@@ -3299,6 +3299,8 @@ public class IndentationCheckTest extends AbstractModuleTestSupport {
             "30:13: " + getCheckMessage(MSG_CHILD_ERROR, "block", 12, 16),
             "31:9: " + getCheckMessage(MSG_ERROR, "block rcurly", 8, 12),
             "65:13: " + getCheckMessage(MSG_CHILD_ERROR, "method def", 12, 8),
+            "77:1: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 0, 16),
+            "78:1: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 0, 16),
             "87:13: " + getCheckMessage(MSG_ERROR, "method def rcurly", 12, 8),
         };
         verifyWarns(checkConfig, getPath("InputIndentationLambda3.java"), expected);
@@ -4986,6 +4988,78 @@ public class IndentationCheckTest extends AbstractModuleTestSupport {
             "6:1: " + getCheckMessage(MSG_CHILD_ERROR, "new", 0, 12),
         };
         verifyWarns(checkConfig, getPath("InputIndentationNewMultilineStatement.java"), expected);
+    }
+
+    @Test
+    public void testSubMethodCall() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
+        checkConfig.addProperty("arrayInitIndent", "4");
+        checkConfig.addProperty("basicOffset", "4");
+        checkConfig.addProperty("braceAdjustment", "0");
+        checkConfig.addProperty("caseIndent", "4");
+        checkConfig.addProperty("forceStrictCondition", "false");
+        checkConfig.addProperty("lineWrappingIndentation", "4");
+        checkConfig.addProperty("tabWidth", "4");
+        checkConfig.addProperty("throwsIndent", "4");
+        final String[] expected = {
+            "23:1: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 0, 12),
+            "25:9: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 8, 12),
+            "31:1: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 0, 12),
+            "34:1: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 0, 12),
+            "35:1: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 0, 12),
+            "42:1: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 0, 12),
+            "44:1: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 0, 12),
+            "50:1: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 0, 12),
+            "62:1: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 0, 12),
+            "63:1: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 0, 12),
+        };
+        verifyWarns(checkConfig, getPath("InputIndentationSubMethodCall.java"), expected);
+    }
+
+    @Test
+    public void testSubMethodCallChained() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
+        checkConfig.addProperty("arrayInitIndent", "4");
+        checkConfig.addProperty("basicOffset", "4");
+        checkConfig.addProperty("braceAdjustment", "0");
+        checkConfig.addProperty("caseIndent", "4");
+        checkConfig.addProperty("forceStrictCondition", "false");
+        checkConfig.addProperty("lineWrappingIndentation", "4");
+        checkConfig.addProperty("tabWidth", "4");
+        checkConfig.addProperty("throwsIndent", "4");
+        final String[] expected = {
+            "27:10: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 9, 12),
+            "28:9: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 8, 12),
+            "35:9: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 8, 12),
+            "40:9: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 8, 12),
+            "41:9: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 8, 12),
+            "44:11: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 10, 12),
+            "45:9: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 8, 12),
+            "47:1: " + getCheckMessage(MSG_CHILD_ERROR, "method def", 0, 8),
+            "48:3: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 2, 12),
+            "56:9: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 8, 12),
+        };
+        verifyWarns(checkConfig,
+                getPath("InputIndentationSubMethodCallChained.java"), expected);
+    }
+
+    @Test
+    public void testSubMethodCallForceStrict() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
+        checkConfig.addProperty("arrayInitIndent", "4");
+        checkConfig.addProperty("basicOffset", "4");
+        checkConfig.addProperty("braceAdjustment", "0");
+        checkConfig.addProperty("caseIndent", "4");
+        checkConfig.addProperty("forceStrictCondition", "true");
+        checkConfig.addProperty("lineWrappingIndentation", "4");
+        checkConfig.addProperty("tabWidth", "4");
+        checkConfig.addProperty("throwsIndent", "4");
+        final String[] expected = {
+            "15:11: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 10, 12),
+            "16:11: " + getCheckMessage(MSG_CHILD_ERROR, "method call", 10, 12),
+        };
+        verifyWarns(checkConfig,
+                getPath("InputIndentationSubMethodCallForceStrict.java"), expected);
     }
 
     private static final class IndentAudit implements AuditListener {
