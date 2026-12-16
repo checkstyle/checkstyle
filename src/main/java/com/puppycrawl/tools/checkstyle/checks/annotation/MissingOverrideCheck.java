@@ -32,6 +32,7 @@ import com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo;
 import com.puppycrawl.tools.checkstyle.utils.AnnotationUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 import com.puppycrawl.tools.checkstyle.utils.JavadocUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * <div>
@@ -178,7 +179,8 @@ public final class MissingOverrideCheck extends AbstractCheck {
                 .orElse(modifiers);
         }
         else {
-            startNode = ast.findFirstToken(TokenTypes.TYPE);
+            // The parser always supplies a TYPE child for METHOD_DEF, even for void methods.
+            startNode = NullUtil.notNull(ast.findFirstToken(TokenTypes.TYPE));
         }
         final Optional<String> javadoc =
             Stream.iterate(startNode.getLastChild(), Objects::nonNull,
