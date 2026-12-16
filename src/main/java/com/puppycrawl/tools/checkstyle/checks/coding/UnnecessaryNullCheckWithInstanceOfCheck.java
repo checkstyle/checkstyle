@@ -19,6 +19,7 @@
 
 package com.puppycrawl.tools.checkstyle.checks.coding;
 
+import java.util.BitSet;
 import java.util.Optional;
 
 import com.puppycrawl.tools.checkstyle.StatelessCheck;
@@ -46,6 +47,19 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
      * The error message key for reporting unnecessary null checks.
      */
     public static final String MSG_UNNECESSARY_NULLCHECK = "unnecessary.nullcheck.with.instanceof";
+
+    /**
+     * Operators that can implicitly unbox their operands.
+     */
+    private static final BitSet UNBOXING_OPERATORS = TokenUtil.asBitSet(
+        TokenTypes.PLUS, TokenTypes.MINUS, TokenTypes.STAR, TokenTypes.DIV, TokenTypes.MOD,
+        TokenTypes.GT, TokenTypes.LT, TokenTypes.GE, TokenTypes.LE,
+        TokenTypes.LAND, TokenTypes.LOR, TokenTypes.LNOT,
+        TokenTypes.UNARY_MINUS, TokenTypes.UNARY_PLUS, TokenTypes.BNOT,
+        TokenTypes.BAND, TokenTypes.BOR, TokenTypes.BXOR,
+        TokenTypes.SL, TokenTypes.SR, TokenTypes.BSR,
+        TokenTypes.INC, TokenTypes.DEC, TokenTypes.POST_INC, TokenTypes.POST_DEC
+    );
 
     /**
      * Creates a new {@code UnnecessaryNullCheckWithInstanceOfCheck} instance.
@@ -238,19 +252,13 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
      */
     private static boolean isImplicitlyUnboxed(DetailAST ident) {
         final DetailAST parent = ident.getParent();
-        return switch (parent.getType()) {
+        final int type = parent.getType();
+        return switch (type) {
             case TokenTypes.QUESTION -> ident.equals(TokenUtil.findFirstTokenByPredicate(parent,
                     child -> child.getType() != TokenTypes.LPAREN).orElseThrow());
             case TokenTypes.EXPR -> TokenUtil.isOfType(parent.getParent(),
                     TokenTypes.LITERAL_IF, TokenTypes.LITERAL_WHILE);
-            case TokenTypes.PLUS, TokenTypes.MINUS, TokenTypes.STAR, TokenTypes.DIV,
-                 TokenTypes.MOD, TokenTypes.GT, TokenTypes.LT, TokenTypes.GE, TokenTypes.LE,
-                 TokenTypes.LAND, TokenTypes.LOR,
-                 TokenTypes.LNOT, TokenTypes.UNARY_MINUS, TokenTypes.UNARY_PLUS, TokenTypes.BNOT,
-                 TokenTypes.BAND, TokenTypes.BOR, TokenTypes.BXOR,
-                 TokenTypes.SL, TokenTypes.SR, TokenTypes.BSR,
-                 TokenTypes.INC, TokenTypes.DEC, TokenTypes.POST_INC, TokenTypes.POST_DEC -> true;
-            default -> false;
+            default -> UNBOXING_OPERATORS.get(type);
         };
     }
 

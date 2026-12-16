@@ -266,10 +266,10 @@ public class UnnecessaryNullCheckWithInstanceOfCheckTest extends AbstractModuleT
     @Test
     public void testUnnecessaryNullCheckWithInstanceOfUnboxingDereference() throws Exception {
         final String[] expected = {
-            "104:16: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
-            "109:16: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
-            "114:16: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
-            "119:16: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "103:16: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "108:16: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "113:16: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "118:16: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
         };
         verifyWithInlineConfigParser(
                 getPath("InputUnnecessaryNullCheckWithInstanceOfUnboxingDereference.java"),

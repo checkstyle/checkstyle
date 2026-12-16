@@ -6,7 +6,6 @@ UnnecessaryNullCheckWithInstanceOf
 package com.puppycrawl.tools.checkstyle.checks.coding.unnecessarynullcheckwithinstanceof;
 
 public class InputUnnecessaryNullCheckWithInstanceOfUnboxingDereference {
-
     boolean greaterThan(Integer value) {
         return value != null && value > 0 && value instanceof Integer;
     }
