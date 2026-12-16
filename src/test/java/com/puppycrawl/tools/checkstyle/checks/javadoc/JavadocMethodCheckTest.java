@@ -496,6 +496,15 @@ public class JavadocMethodCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testJavadocMethodTopLevelRecordCompactCtor() throws Exception {
+        final String[] expected = {
+            "32:5: " + getCheckMessage(MSG_EXPECTED_TAG, "@param", "hi"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocMethodTopLevelRecordCompactCtor.java"), expected);
+    }
+
+    @Test
     public void testGetRequiredTokens() {
         final int[] expected = CommonUtil.EMPTY_INT_ARRAY;
         final JavadocMethodCheck check = new JavadocMethodCheck();
@@ -700,6 +709,7 @@ public class JavadocMethodCheckTest extends AbstractModuleTestSupport {
             "41: " + getCheckMessage(MSG_RETURN_EXPECTED),
             "46:9: " + getCheckMessage(MSG_UNUSED_TAG, "@param", "other"),
             "51:16: " + getCheckMessage(MSG_EXPECTED_TAG, "@param", "size"),
+            "62:5: " + getCheckMessage(MSG_EXPECTED_TAG, "@param", "x"),
         };
 
         verifyWithInlineConfigParser(

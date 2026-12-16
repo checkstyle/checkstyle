@@ -6,7 +6,7 @@ package com.google.checkstyle.test.chapter7javadoc.rule711generalform;
  * @param containerPath a path on the container
  * @param options mounting options
  */
-public record InputRecordClassJavadocPosition(String containerPath, String... option) {
+public record InputRecordClassJavadocPosition(String containerPath, String... options) {
 
   /**
    * Creates a mount.
