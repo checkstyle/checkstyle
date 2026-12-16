@@ -123,6 +123,21 @@ public class UnusedCatchParameterShouldBeUnnamedCheckTest extends AbstractModule
     }
 
     @Test
+    public void testUnusedCatchParameterShouldBeUnnamedMethodReference() throws Exception {
+        final String[] expected = {
+            "22:18: " + getCheckMessage(MSG_UNUSED_CATCH_PARAMETER, "e"),
+            "31:18: " + getCheckMessage(MSG_UNUSED_CATCH_PARAMETER, "ex"),
+            "59:18: " + getCheckMessage(MSG_UNUSED_CATCH_PARAMETER, "e"),
+            "80:22: " + getCheckMessage(MSG_UNUSED_CATCH_PARAMETER, "e"),
+            "89:22: " + getCheckMessage(MSG_UNUSED_CATCH_PARAMETER, "e"),
+        };
+        verifyWithInlineConfigParser(
+                getPath(
+                        "InputUnusedCatchParameterShouldBeUnnamedMethodReference.java"),
+                expected);
+    }
+
+    @Test
     public void testClearState() throws Exception {
         final UnusedCatchParameterShouldBeUnnamedCheck check =
                 new UnusedCatchParameterShouldBeUnnamedCheck();
