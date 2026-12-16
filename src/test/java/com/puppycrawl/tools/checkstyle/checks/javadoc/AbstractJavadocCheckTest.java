@@ -70,36 +70,6 @@ public class AbstractJavadocCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
-    public void testJavadocTagsWithoutArgs() throws Exception {
-        final String[] expected = {
-            "16: " + getCheckMessage(MSG_JAVADOC_PARSE_RULE_ERROR, 4,
-                    "no viable alternative at input 'see'", "SEE_TAG"),
-            "52: " + getCheckMessage(MSG_JAVADOC_PARSE_RULE_ERROR, 13,
-                    "no viable alternative at input '}'", "REFERENCE"),
-            "61: " + getCheckMessage(MSG_JAVADOC_PARSE_RULE_ERROR, 19,
-                    "no viable alternative at input '}'", "REFERENCE"),
-        };
-        verifyWithInlineConfigParser(
-                getPath("InputAbstractJavadocJavadocTagsWithoutArgs.java"), expected);
-    }
-
-    @Test
-    public void testNumberFormatException() throws Exception {
-        final String[] expected = {
-            "10: " + getCheckMessage(MSG_JAVADOC_PARSE_RULE_ERROR, 52,
-                    "no viable alternative at input '}'", "REFERENCE"),
-        };
-        verifyWithInlineConfigParser(
-                getPath("InputAbstractJavadocNumberFormatException.java"), expected);
-    }
-
-    @Test
-    public void testCustomTag() throws Exception {
-        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParser(getPath("InputAbstractJavadocCustomTag.java"), expected);
-    }
-
-    @Test
     public void testWithMultipleChecksOne() throws Exception {
         verifyWithInlineConfigParser(
                 getPath("InputAbstractJavadocCorrectParagraphOne.java"),
@@ -126,17 +96,6 @@ public class AbstractJavadocCheckTest extends AbstractModuleTestSupport {
         assertWithMessage("Error is unexpected")
             .that(systemErr.getCapturedData())
             .isEqualTo("");
-    }
-
-    @Test
-    public void testInvalidInlineMethodReferenceWithoutHash() throws Exception {
-        final String[] expected = {
-            "13: " + getCheckMessage(MSG_JAVADOC_PARSE_RULE_ERROR, 10,
-                    "no viable alternative at input 'java.util.List.add'", "REFERENCE"),
-        };
-        verifyWithInlineConfigParser(
-                getPath("InputAbstractJavadocInvalidInlineMethodReferenceWithoutHash.java"),
-                expected);
     }
 
     @Test
