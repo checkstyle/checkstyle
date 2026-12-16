@@ -203,6 +203,46 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testTabs() throws Exception {
+        final String pattern = "^[a-z][a-zA-Z0-9]*$";
+        final String[] messages = {
+            "25:21: " + getCheckMessage(AbstractNameCheck.class, MSG_INVALID_PATTERN, "A", pattern),
+            "26:21: " + getCheckMessage(AbstractNameCheck.class, MSG_INVALID_PATTERN, "B", pattern),
+            "27:21: " + getCheckMessage(AbstractNameCheck.class, MSG_INVALID_PATTERN, "C", pattern),
+            "28:21: " + getCheckMessage(AbstractNameCheck.class, MSG_INVALID_PATTERN, "D", pattern),
+            "29:42: " + getCheckMessage(AbstractNameCheck.class, MSG_INVALID_PATTERN, "E", pattern),
+            "30:41: " + getCheckMessage(AbstractNameCheck.class, MSG_INVALID_PATTERN, "F", pattern),
+            "31:42: " + getCheckMessage(AbstractNameCheck.class, MSG_INVALID_PATTERN, "G", pattern),
+            "32:41: " + getCheckMessage(AbstractNameCheck.class, MSG_INVALID_PATTERN, "H", pattern),
+        };
+        final String[] expected = {
+            messages[0], messages[2], messages[5], messages[7],
+        };
+        verifyFilterWithInlineConfigParser(getPath("InputSuppressionCommentFilterTabs.java"),
+                messages, expected);
+    }
+
+    /**
+     * Checks that the event column is the tab-expanded column while the
+     * column char index ignores tab expansion. No verify method applies
+     * because the event is built directly from a violation.
+     */
+    @Test
+    public void testTabExpandedEventColumn() {
+        final Violation violation = new Violation(25, 21, 6, 0, null, null, null,
+                SeverityLevel.ERROR, null, MemberNameCheck.class, null);
+        final TreeWalkerAuditEvent event =
+                new TreeWalkerAuditEvent(null, null, violation, null);
+
+        assertWithMessage("Event column should be the tab-expanded column")
+                .that(event.getColumn())
+                .isEqualTo(21);
+        assertWithMessage("Event column char index should ignore tab expansion")
+                .that(event.getColumnCharIndex())
+                .isEqualTo(6);
+    }
+
+    @Test
     public void testCheckCpp() throws Exception {
         final String[] suppressed = {
             "45:17: "
