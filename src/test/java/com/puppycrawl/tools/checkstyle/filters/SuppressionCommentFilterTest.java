@@ -222,6 +222,11 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
                 messages, expected);
     }
 
+    /**
+     * Checks that the event column is the tab-expanded column while the
+     * column char index ignores tab expansion. No verify method applies
+     * because the event is built directly from a violation.
+     */
     @Test
     public void testTabExpandedEventColumn() {
         final Violation violation = new Violation(25, 21, 6, 0, null, null, null,
