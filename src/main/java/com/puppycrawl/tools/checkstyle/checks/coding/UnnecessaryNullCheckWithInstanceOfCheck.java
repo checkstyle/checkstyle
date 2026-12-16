@@ -19,8 +19,8 @@
 
 package com.puppycrawl.tools.checkstyle.checks.coding;
 
-import java.util.BitSet;
 import java.util.Optional;
+import java.util.Set;
 
 import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
@@ -51,7 +51,7 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
     /**
      * Operators that can implicitly unbox their operands.
      */
-    private static final BitSet UNBOXING_OPERATORS = TokenUtil.asBitSet(
+    private static final Set<Integer> UNBOXING_OPERATORS = Set.of(
         TokenTypes.PLUS, TokenTypes.MINUS, TokenTypes.STAR, TokenTypes.DIV, TokenTypes.MOD,
         TokenTypes.GT, TokenTypes.LT, TokenTypes.GE, TokenTypes.LE,
         TokenTypes.LAND, TokenTypes.LOR, TokenTypes.LNOT,
@@ -258,7 +258,7 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
                     child -> child.getType() != TokenTypes.LPAREN).orElseThrow());
             case TokenTypes.EXPR -> TokenUtil.isOfType(parent.getParent(),
                     TokenTypes.LITERAL_IF, TokenTypes.LITERAL_WHILE);
-            default -> UNBOXING_OPERATORS.get(type);
+            default -> UNBOXING_OPERATORS.contains(type);
         };
     }
 
