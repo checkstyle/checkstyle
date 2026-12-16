@@ -929,12 +929,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.design.InterfaceIsTypeCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.design.MutableExceptionCheck"/>
         <Or>
           <Method name="isNamedAsException"/>
@@ -945,14 +939,6 @@
         <Class name="com.puppycrawl.tools.checkstyle.checks.design.OneTopLevelClassCheck"/>
         <Or>
           <Method name="isPublic"/>
-          <Method name="visitToken"/>
-        </Or>
-      </And>
-      <And>
-        <Class
-          name=
-          "com.puppycrawl.tools.checkstyle.checks.design.SealedShouldHavePermitsListCheck"/>
-        <Or>
           <Method name="visitToken"/>
         </Or>
       </And>
