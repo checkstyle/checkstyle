@@ -25,6 +25,7 @@ import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
  * <div>
@@ -220,7 +221,7 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
             case TokenTypes.DOT, TokenTypes.INDEX_OP ->
                 instanceOfIdent.getText().equals(receiver.getText());
             case TokenTypes.IDENT -> instanceOfIdent.getText().equals(node.getText())
-                    && isUnboxingOperator(node.getParent().getType());
+                    && isImplicitlyUnboxed(node);
             default -> false;
         };
         for (DetailAST child = receiver; child != null && !found; child = child.getNextSibling()) {
@@ -230,15 +231,21 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
     }
 
     /**
-     * Checks whether an operator can implicitly unbox its operands.
+     * Checks whether the identifier is used in a context that can implicitly unbox it.
      *
-     * @param type the operator token type
-     * @return true if the operator can unbox its operands
+     * @param ident the identifier to check
+     * @return true if the identifier can be implicitly unboxed
      */
-    private static boolean isUnboxingOperator(int type) {
-        return switch (type) {
+    private static boolean isImplicitlyUnboxed(DetailAST ident) {
+        final DetailAST parent = ident.getParent();
+        return switch (parent.getType()) {
+            case TokenTypes.QUESTION -> ident.equals(TokenUtil.findFirstTokenByPredicate(parent,
+                    child -> child.getType() != TokenTypes.LPAREN).orElseThrow());
+            case TokenTypes.EXPR -> TokenUtil.isOfType(parent.getParent(),
+                    TokenTypes.LITERAL_IF, TokenTypes.LITERAL_WHILE);
             case TokenTypes.PLUS, TokenTypes.MINUS, TokenTypes.STAR, TokenTypes.DIV,
                  TokenTypes.MOD, TokenTypes.GT, TokenTypes.LT, TokenTypes.GE, TokenTypes.LE,
+                 TokenTypes.LAND, TokenTypes.LOR,
                  TokenTypes.LNOT, TokenTypes.UNARY_MINUS, TokenTypes.UNARY_PLUS, TokenTypes.BNOT,
                  TokenTypes.BAND, TokenTypes.BOR, TokenTypes.BXOR,
                  TokenTypes.SL, TokenTypes.SR, TokenTypes.BSR,

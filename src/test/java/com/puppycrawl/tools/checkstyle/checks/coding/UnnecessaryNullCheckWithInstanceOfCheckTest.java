@@ -239,8 +239,10 @@ public class UnnecessaryNullCheckWithInstanceOfCheckTest extends AbstractModuleT
     @Test
     public void testUnnecessaryNullCheckWithInstanceOfBooleanCondition() throws Exception {
         final String[] expected = {
-            "12:13: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
-            "16:13: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "57:16: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "62:16: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "67:16: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "72:16: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
         };
         verifyWithInlineConfigParser(getPath(
                 "InputUnnecessaryNullCheckWithInstanceOfBooleanCondition.java"), expected);
