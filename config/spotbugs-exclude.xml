@@ -1030,12 +1030,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.CatchHandler"/>
-        <Or>
-          <Method name="checkCondExpr"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.ClassDefHandler"/>
         <Or>
           <Method name="checkAnnotationDefModifiers"/>
@@ -1051,18 +1045,6 @@
           "com.puppycrawl.tools.checkstyle.checks.indentation.ClassHeaderWrapOpenjdkCheck"/>
         <Or>
           <Method name="visitToken"/>
-        </Or>
-      </And>
-      <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.DoWhileHandler"/>
-        <Or>
-          <Method name="checkWhileExpr"/>
-        </Or>
-      </And>
-      <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.IfHandler"/>
-        <Or>
-          <Method name="checkCondExpr"/>
         </Or>
       </And>
       <And>
@@ -1095,24 +1077,6 @@
           "com.puppycrawl.tools.checkstyle.checks.indentation.OpenjdkMethodThrowsAlignmentCheck"/>
         <Or>
           <Method name="visitToken"/>
-        </Or>
-      </And>
-      <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.SwitchHandler"/>
-        <Or>
-          <Method name="checkSwitchExpr"/>
-        </Or>
-      </And>
-      <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.SynchronizedHandler"/>
-        <Or>
-          <Method name="checkSynchronizedExpr"/>
-        </Or>
-      </And>
-      <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.TryHandler"/>
-        <Or>
-          <Method name="checkTryResources"/>
         </Or>
       </And>
       <And>
