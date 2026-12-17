@@ -21,6 +21,7 @@ package com.puppycrawl.tools.checkstyle.checks.coding;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.BitSet;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -37,6 +38,7 @@ import com.puppycrawl.tools.checkstyle.api.FullIdent;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.AnnotationUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
  * <div>
@@ -54,6 +56,48 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
      * A key is pointing to the warning message text in "messages.properties".
      */
     public static final String MSG_PRIVATE_FIELD = "unused.private.field";
+
+    /**
+     * Token types whose IDENT child is the name of the declared element.
+     */
+    private static final BitSet DECLARATION_TOKENS = TokenUtil.asBitSet(
+            TokenTypes.VARIABLE_DEF,
+            TokenTypes.METHOD_DEF,
+            TokenTypes.CTOR_DEF,
+            TokenTypes.COMPACT_CTOR_DEF,
+            TokenTypes.ANNOTATION_FIELD_DEF,
+            TokenTypes.TYPE_PARAMETER,
+            TokenTypes.CLASS_DEF,
+            TokenTypes.INTERFACE_DEF,
+            TokenTypes.ENUM_DEF,
+            TokenTypes.RECORD_DEF,
+            TokenTypes.ANNOTATION_DEF,
+            TokenTypes.LAMBDA,
+            TokenTypes.PATTERN_VARIABLE_DEF,
+            TokenTypes.RECORD_COMPONENT_DEF,
+            TokenTypes.ENUM_CONSTANT_DEF
+    );
+
+    /**
+     * Token types through which a pattern variable stays in scope when the pattern matches.
+     */
+    private static final BitSet PATTERN_SCOPE_TOKENS = TokenUtil.asBitSet(
+            TokenTypes.LITERAL_INSTANCEOF,
+            TokenTypes.RECORD_PATTERN_DEF,
+            TokenTypes.RECORD_PATTERN_COMPONENTS,
+            TokenTypes.LAND,
+            TokenTypes.QUESTION,
+            TokenTypes.EXPR,
+            TokenTypes.LITERAL_IF,
+            TokenTypes.LITERAL_WHILE,
+            TokenTypes.FOR_CONDITION,
+            TokenTypes.LITERAL_FOR,
+            TokenTypes.LITERAL_WHEN,
+            TokenTypes.PATTERN_DEF,
+            TokenTypes.LITERAL_CASE,
+            TokenTypes.SWITCH_RULE,
+            TokenTypes.CASE_GROUP
+    );
 
     /**
      * Stack of private field maps, one per class nesting level.
@@ -90,6 +134,11 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
      * restored when leaving it.
      */
     private final Deque<Deque<Map<String, String>>> scopeStackSnapshots = new ArrayDeque<>();
+
+    /**
+     * Names of the pattern variables that are in scope inside a node, keyed by that node.
+     */
+    private final Map<DetailAST, Set<String>> patternVariables = new HashMap<>();
 
     /**
      * Recorded field-name accesses on a qualifier.
@@ -189,6 +238,7 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
         pendingFields.clear();
         scopeStack.clear();
         scopeStackSnapshots.clear();
+        patternVariables.clear();
         typedUsages.clear();
         privateFieldsByType.clear();
         ignoreAnnotationShortNames = ignoreAnnotationCanonicalNames.stream()
@@ -203,6 +253,7 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
                 privateFields.push(new HashMap<>());
                 scopeStackSnapshots.push(new ArrayDeque<>(scopeStack));
                 scopeStack.clear();
+                scopeStack.push(collectMemberNames(ast));
                 final DetailAST typeDef = ast.getParent();
                 final DetailAST nameIdent = typeDef.findFirstToken(TokenTypes.IDENT);
                 if (nameIdent == null) {
@@ -218,6 +269,13 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
                 final DetailAST ident = ast.findFirstToken(TokenTypes.IDENT);
                 if (ident != null) {
                     scopeStack.peek().put(ident.getText(), resolveDeclaredTypeName(ast));
+                }
+            }
+            case TokenTypes.LAMBDA -> {
+                if (ast.findFirstToken(TokenTypes.PARAMETERS) == null) {
+                    final Map<String, String> scope = new HashMap<>();
+                    putName(scope, ast);
+                    scopeStack.push(scope);
                 }
             }
             case TokenTypes.VARIABLE_DEF -> handleVariableDef(ast);
@@ -238,15 +296,11 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
                     pendingFields.add(new PendingField(entry));
                 }
                 final Deque<Map<String, String>> snapshot = scopeStackSnapshots.pop();
-                snapshot.forEach(scopeStack::push);
+                scopeStack.clear();
+                scopeStack.addAll(snapshot);
                 enclosingTypeNames.pop();
             }
-            case TokenTypes.LAMBDA -> {
-                if (ast.findFirstToken(TokenTypes.PARAMETERS) != null) {
-                    scopeStack.pop();
-                }
-            }
-            case TokenTypes.METHOD_DEF, TokenTypes.CTOR_DEF,
+            case TokenTypes.METHOD_DEF, TokenTypes.CTOR_DEF, TokenTypes.LAMBDA,
                  TokenTypes.SLIST, TokenTypes.LITERAL_FOR,
                  TokenTypes.LITERAL_CATCH -> scopeStack.pop();
             default -> {
@@ -388,16 +442,95 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
      */
     private void handleIdent(DetailAST ast) {
         final DetailAST parent = ast.getParent();
-        if (!isDeclarationParent(parent)) {
+        if (parent.getType() == TokenTypes.PATTERN_VARIABLE_DEF) {
+            addPatternVariable(parent, ast.getText());
+        }
+        else if (!isDeclarationParent(parent)) {
             final String name = ast.getText();
-            final boolean shadowed =
-                    scopeStack.stream().anyMatch(scope -> scope.containsKey(name));
-            if (parent.getType() == TokenTypes.DOT) {
-                handleDotAccess(parent, name);
+            final boolean isMemberAccess = parent.getType() == TokenTypes.DOT
+                    && ast.getPreviousSibling() != null;
+            if (isMemberAccess || !isShadowed(ast)) {
+                if (parent.getType() == TokenTypes.DOT) {
+                    handleDotAccess(parent, name);
+                }
+                else {
+                    recordUsage(name, null, false);
+                }
             }
-            else if (!shadowed) {
-                recordUsage(name, null, false);
+        }
+    }
+
+    /**
+     * Checks whether a simple name refers to a local variable, a parameter, a record
+     * component or an enum constant instead of a field of an enclosing class.
+     *
+     * @param ident the IDENT node of the name.
+     * @return true if the name is shadowed.
+     */
+    private boolean isShadowed(DetailAST ident) {
+        final String name = ident.getText();
+        boolean result = scopeStack.stream().anyMatch(scope -> scope.containsKey(name));
+        DetailAST node = ident;
+        while (!result && node != null && node.getType() != TokenTypes.OBJBLOCK) {
+            result = patternVariables.getOrDefault(node, Set.of()).contains(name);
+            node = node.getParent();
+        }
+        return result;
+    }
+
+    /**
+     * Records the nodes in which a pattern variable is in scope because the pattern has
+     * matched, such as the right side of {@code &&} or the body of an {@code if}. Other
+     * places, such as the code after a negated {@code if}, are not tracked, so a name that
+     * is read there still counts as a usage of the field.
+     *
+     * @param patternDef the PATTERN_VARIABLE_DEF node.
+     * @param name the name of the pattern variable.
+     */
+    private void addPatternVariable(DetailAST patternDef, String name) {
+        DetailAST node = patternDef;
+        while (node.getType() != TokenTypes.QUESTION
+                && PATTERN_SCOPE_TOKENS.get(node.getParent().getType())) {
+            DetailAST sibling = node.getNextSibling();
+            while (sibling != null && sibling.getType() != TokenTypes.COLON
+                    && sibling.getType() != TokenTypes.LITERAL_ELSE) {
+                patternVariables.computeIfAbsent(sibling, key -> new HashSet<>()).add(name);
+                sibling = sibling.getNextSibling();
             }
+            node = node.getParent();
+        }
+    }
+
+    /**
+     * Collects the names of record components and enum constants, which hide the fields of
+     * enclosing classes in the body of the record or enum.
+     *
+     * @param objBlock the OBJBLOCK node of the type.
+     * @return the names, mapped to null because their types are not tracked.
+     */
+    private static Map<String, String> collectMemberNames(DetailAST objBlock) {
+        final Map<String, String> result = new HashMap<>();
+        TokenUtil.forEachChild(objBlock, TokenTypes.ENUM_CONSTANT_DEF,
+                constant -> putName(result, constant));
+        final DetailAST components =
+                objBlock.getParent().findFirstToken(TokenTypes.RECORD_COMPONENTS);
+        if (components != null) {
+            TokenUtil.forEachChild(components, TokenTypes.RECORD_COMPONENT_DEF,
+                    component -> putName(result, component));
+        }
+        return result;
+    }
+
+    /**
+     * Adds the name of a declaration to a scope, without a type.
+     *
+     * @param scope the scope to add the name to.
+     * @param declaration the node whose IDENT child is the name.
+     */
+    private static void putName(Map<String, String> scope, DetailAST declaration) {
+        final DetailAST ident = declaration.findFirstToken(TokenTypes.IDENT);
+        if (ident != null) {
+            scope.put(ident.getText(), null);
         }
     }
 
@@ -487,21 +620,15 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
 
     /**
      * Checks whether the given parent node is a declaration site whose IDENT child
-     * names the declared element itself (a variable, method, constructor, or type),
-     * rather than referencing some other field.
+     * names the declared element itself (a variable, method, constructor, type,
+     * type parameter, annotation member, single lambda parameter, pattern variable,
+     * record component or enum constant), rather than referencing some other field.
      *
      * @param parent the parent of the IDENT being inspected.
      * @return true if the IDENT is a declaration name, not a usage.
      */
     private static boolean isDeclarationParent(DetailAST parent) {
-        final int type = parent.getType();
-        return type == TokenTypes.VARIABLE_DEF
-                || type == TokenTypes.METHOD_DEF
-                || type == TokenTypes.CLASS_DEF
-                || type == TokenTypes.INTERFACE_DEF
-                || type == TokenTypes.ENUM_DEF
-                || type == TokenTypes.RECORD_DEF
-                || type == TokenTypes.ANNOTATION_DEF;
+        return DECLARATION_TOKENS.get(parent.getType());
     }
 
     /**
