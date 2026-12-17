@@ -109,6 +109,7 @@ beginningcomments
 bestpractices
 bitbucket
 bjrke
+blanklines
 blankspaces
 blockandinlinetags
 blockcomment
@@ -1115,6 +1116,7 @@ printf
 println
 PRINTSTACKTRACE
 PRMC
+programmingpractices
 programpractice
 Proguard
 propert

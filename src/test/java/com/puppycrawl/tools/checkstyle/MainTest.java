@@ -696,19 +696,31 @@ public class MainTest {
     public void testExistingTargetFileWithOneErrorAgainstSunCheck(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut)
                     throws Exception {
-        assertMainReturnCode(1, "-c", "/sun_checks.xml", getPath("InputMain1.java"));
+        assertMainReturnCode(3, "-c", "/sun_checks.xml", getPath("InputMain1.java"));
         final Violation errorCounterTwoMessage = new Violation(1,
                 Definitions.CHECKSTYLE_BUNDLE, Main.ERROR_COUNTER,
-                new String[] {String.valueOf(1)}, null, getClass(), null);
+                new String[] {String.valueOf(3)}, null, getClass(), null);
         final Violation message = new Violation(1,
                 "com.puppycrawl.tools.checkstyle.checks.javadoc.messages",
                 "javadoc.packageInfo", new String[] {},
+                null, getClass(), null);
+        final Violation commentSeparator = new Violation(1,
+                "com.puppycrawl.tools.checkstyle.checks.whitespace.messages",
+                "empty.line.separator", new String[] {"/*"},
+                null, getClass(), null);
+        final Violation classSeparator = new Violation(1,
+                "com.puppycrawl.tools.checkstyle.checks.whitespace.messages",
+                "empty.line.separator", new String[] {"CLASS_DEF"},
                 null, getClass(), null);
         final String expectedPath = getFilePath("InputMain1.java");
         assertWithMessage("Unexpected output log")
             .that(systemOut.getCapturedData())
             .isEqualTo(addEndOfLine(auditStartMessage.getMessage(),
                 "[ERROR] " + expectedPath + ":1: " + message.getViolation() + " [JavadocPackage]",
+                "[ERROR] " + expectedPath + ":2:1: " + commentSeparator.getViolation()
+                    + " [EmptyLineSeparator]",
+                "[ERROR] " + expectedPath + ":3:1: " + classSeparator.getViolation()
+                    + " [EmptyLineSeparator]",
                 auditFinishMessage.getMessage()));
         assertWithMessage("Unexpected system error log")
             .that(systemErr.getCapturedData())
@@ -1452,13 +1464,13 @@ public class MainTest {
                     "https://checkstyle.org/dtds/suppressions_1_2_xpath.dtd">
                 <suppressions>
                   <suppress-xpath
-                       files="InputMainComplexityOverflow.java"
+                       files="InputMainComplexityOverflow\\.java"
                        checks="MissingJavadocMethodCheck"
                        query="/COMPILATION_UNIT/CLASS_DEF[./IDENT\
                 [@text='InputMainComplexityOverflow']]/OBJBLOCK/METHOD_DEF[./IDENT\
                 [@text='provokeNpathIntegerOverflow']]"/>
                   <suppress-xpath
-                       files="InputMainComplexityOverflow.java"
+                       files="InputMainComplexityOverflow\\.java"
                        id="LeftCurlyEol"
                        query="/COMPILATION_UNIT/CLASS_DEF[./IDENT\
                 [@text='InputMainComplexityOverflow']]/OBJBLOCK/METHOD_DEF[./IDENT\
@@ -1487,19 +1499,19 @@ public class MainTest {
                     "https://checkstyle.org/dtds/suppressions_1_2_xpath.dtd">
                 <suppressions>
                   <suppress-xpath
-                       files="InputMainGenerateXpathSuppressions.java"
+                       files="InputMainGenerateXpathSuppressions\\.java"
                        checks="ExplicitInitializationCheck"
                        query="/COMPILATION_UNIT/CLASS_DEF[./IDENT\
                 [@text='InputMainGenerateXpathSuppressions']]/OBJBLOCK/VARIABLE_DEF/IDENT\
                 [@text='low']"/>
                   <suppress-xpath
-                       files="InputMainGenerateXpathSuppressions.java"
+                       files="InputMainGenerateXpathSuppressions\\.java"
                        checks="IllegalThrowsCheck"
                        query="/COMPILATION_UNIT/CLASS_DEF[./IDENT\
                 [@text='InputMainGenerateXpathSuppressions']]/OBJBLOCK/METHOD_DEF[./IDENT\
                 [@text='test']]/LITERAL_THROWS/IDENT[@text='RuntimeException']"/>
                   <suppress-xpath
-                       files="InputMainGenerateXpathSuppressions.java"
+                       files="InputMainGenerateXpathSuppressions\\.java"
                        checks="NestedForDepthCheck"
                        query="/COMPILATION_UNIT/CLASS_DEF[./IDENT\
                 [@text='InputMainGenerateXpathSuppressions']]/OBJBLOCK/METHOD_DEF[./IDENT\
@@ -1544,7 +1556,7 @@ public class MainTest {
                     "https://checkstyle.org/dtds/suppressions_1_2_xpath.dtd">
                 <suppressions>
                   <suppress-xpath
-                       files="InputMainGenerateXpathSuppressionsTabWidth.java"
+                       files="InputMainGenerateXpathSuppressionsTabWidth\\.java"
                        checks="ExplicitInitializationCheck"
                        query="/COMPILATION_UNIT/CLASS_DEF[./IDENT\
                 [@text='InputMainGenerateXpathSuppressionsTabWidth']]\
@@ -1577,7 +1589,7 @@ public class MainTest {
                     "https://checkstyle.org/dtds/suppressions_1_2_xpath.dtd">
                 <suppressions>
                   <suppress-xpath
-                       files="InputMainGenerateXpathSuppressionsTabWidth.java"
+                       files="InputMainGenerateXpathSuppressionsTabWidth\\.java"
                        checks="ExplicitInitializationCheck"
                        query="/COMPILATION_UNIT/CLASS_DEF[./IDENT\
                 [@text='InputMainGenerateXpathSuppressionsTabWidth']]\
@@ -1623,10 +1635,10 @@ public class MainTest {
                     "https://checkstyle.org/dtds/suppressions_1_2.dtd">
                 <suppressions>
                   <suppress
-                      files="InputMainComplexityOverflow.java"
+                      files="InputMainComplexityOverflow\\.java"
                       checks="MissingJavadocMethodCheck"/>
                   <suppress
-                      files="InputMainComplexityOverflow.java"
+                      files="InputMainComplexityOverflow\\.java"
                       id="LeftCurlyEol"/>
                 </suppressions>
                 """.replace("\n", EOL);
@@ -1653,16 +1665,16 @@ public class MainTest {
                     "https://checkstyle.org/dtds/suppressions_1_2.dtd">
                 <suppressions>
                   <suppress
-                      files="InputMainGenerateChecksAndFilesSuppressions.java"
+                      files="InputMainGenerateChecksAndFilesSuppressions\\.java"
                       id="InitializeViolation"/>
                   <suppress
-                      files="InputMainGenerateChecksAndFilesSuppressions.java"
+                      files="InputMainGenerateChecksAndFilesSuppressions\\.java"
                       checks="IllegalThrowsCheck"/>
                   <suppress
-                      files="InputMainGenerateChecksAndFilesSuppressions.java"
+                      files="InputMainGenerateChecksAndFilesSuppressions\\.java"
                       checks="NestedForDepthCheck"/>
                   <suppress
-                      files="InputMainGenerateChecksAndFilesSuppressions.java"
+                      files="InputMainGenerateChecksAndFilesSuppressions\\.java"
                       id="MethodNaming"/>
                 </suppressions>
                 """.replace("\n", EOL);
@@ -1706,7 +1718,7 @@ public class MainTest {
                     "https://checkstyle.org/dtds/suppressions_1_2.dtd">
                 <suppressions>
                   <suppress
-                      files="InputMainGenerateChecksAndFilesSuppressionsTabWidth.java"
+                      files="InputMainGenerateChecksAndFilesSuppressionsTabWidth\\.java"
                       id="InitializeViolation"/>
                 </suppressions>
                 """.replace("\n", EOL);
@@ -1736,7 +1748,7 @@ public class MainTest {
                     "https://checkstyle.org/dtds/suppressions_1_2.dtd">
                 <suppressions>
                   <suppress
-                      files="InputMainGenerateChecksAndFilesSuppressionsTabWidth.java"
+                      files="InputMainGenerateChecksAndFilesSuppressionsTabWidth\\.java"
                       id="InitializeViolation"/>
                 </suppressions>
                 """.replace("\n", EOL);
@@ -1763,7 +1775,7 @@ public class MainTest {
                     "https://checkstyle.org/dtds/suppressions_1_2.dtd">
                 <suppressions>
                   <suppress
-                      files="InputMainGenerateChecksAndFilesSuppressionsTabWidth.java"
+                      files="InputMainGenerateChecksAndFilesSuppressionsTabWidth\\.java"
                       id="InitializeViolation"/>
                 </suppressions>
                 """.replace("\n", EOL);

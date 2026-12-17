@@ -48,11 +48,13 @@ public class XpathRegressionFinalPatternVariableTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputXpathFinalPatternVariableOne']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
-                    + "/SLIST/LITERAL_IF/EXPR/LITERAL_INSTANCEOF[./IDENT[@text='obj']]"
-                    + "/PATTERN_VARIABLE_DEF/IDENT[@text='s']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathFinalPatternVariableOne']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+            /SLIST/LITERAL_IF/EXPR/LITERAL_INSTANCEOF[./IDENT[@text='obj']]\
+            /PATTERN_VARIABLE_DEF/IDENT[@text='s']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -69,11 +71,13 @@ public class XpathRegressionFinalPatternVariableTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputXpathFinalPatternVariableTwo']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
-                    + "/SLIST/LITERAL_IF/EXPR/LITERAL_INSTANCEOF[./IDENT[@text='obj']]"
-                    + "/PATTERN_VARIABLE_DEF/IDENT[@text='i']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathFinalPatternVariableTwo']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+            /SLIST/LITERAL_IF/EXPR/LITERAL_INSTANCEOF[./IDENT[@text='obj']]\
+            /PATTERN_VARIABLE_DEF/IDENT[@text='i']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -90,12 +94,14 @@ public class XpathRegressionFinalPatternVariableTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputXpathFinalPatternVariableThree']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
-                    + "/SLIST/LITERAL_IF/EXPR/LITERAL_INSTANCEOF[./IDENT[@text='obj']]"
-                    + "/RECORD_PATTERN_DEF/RECORD_PATTERN_COMPONENTS"
-                    + "/PATTERN_VARIABLE_DEF/IDENT[@text='x']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathFinalPatternVariableThree']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+            /SLIST/LITERAL_IF/EXPR/LITERAL_INSTANCEOF[./IDENT[@text='obj']]\
+            /RECORD_PATTERN_DEF/RECORD_PATTERN_COMPONENTS\
+            /PATTERN_VARIABLE_DEF/IDENT[@text='x']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
