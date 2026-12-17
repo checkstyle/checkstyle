@@ -12,48 +12,39 @@ package com.puppycrawl.tools.checkstyle.checks.indentation.indentation;
 
 // xdoc section - start
 class Example4 {
-    int a;             // violation 'level 4, expected level should be 2'
-    boolean x, y;      // violation 'level 4, expected level should be 2'
-    String field = "example"; // violation 'level 4, expected level should be 2'
-    int[] values = {   // violation 'level 4, expected level should be 2'
-        1, 2, 3
-    };
-    int[] values2 = {  // violation 'level 4, expected level should be 2'
-  10 // violation 'level 2, expected level should be one of the following: 8, 23, 24'
-    };
+    int a; // violation 'level 4, expected level should be 2'
+  int[] values = {              // ok, basicOffset = 2
+      1, 2, 3                   // ok, 2 + arrayInitIndent(4) = 6
+  };
+  int[] valuesTwoSpace = {
+      10                        // ok, 6 spaces
+  };
+  int[] valuesBad = {
+  20 // violation 'level 2, expected level should be 6'
+  };
 
-    void method2()     // violation 'level 4, expected level should be 2'
-        throws Exception {
-        switch (a) {   // violation 'level 8, expected level should be 4'
-            case 1:    // violation 'level 12, expected level should be 8'
-                break; // violation 'level 16, expected level should be 10'
-            case 2:    // violation 'level 12, expected level should be 8'
-                break; // violation 'level 16, expected level should be 10'
-        }              // violation 'level 8, expected level should be 4'
-    }                  // violation 'level 4, expected level should be 2'
-    void method3(int a,  // violation 'level 4, expected level should be 2'
-                 int b) {
-        if (x            // violation 'level 8, expected level should be 4'
-                && y) {
-            method3(a, b); // violation 'level 12, expected level should be 6'
-        }                  // violation 'level 8, expected level should be 4'
-    }                      // violation 'level 4, expected level should be 2'
-                           // violation below 'level 4, expected level should be 2'
-    void handleValue(String aFooString,
-                     int aFooInt) {
-        // violation below 'level 8, expected level should be 4'
-        boolean cond1,cond2,cond3,cond4,cond5,cond6;
-        // violation below 'level 8, expected level should be 4'
-        cond1=cond2=cond3=cond4=cond5=cond6=false;
-        if (cond1        // violation 'level 8, expected level should be 4'
-                || cond2) { // violation below 'level 12, expected level should be 6'
-            field = field.toUpperCase()
-                    .concat(" TASK");
-        }                // violation 'level 8, expected level should be 4'
-    }                    // violation 'level 4, expected level should be 2'
+  void methodThrows()
+      throws Exception {        // ok, 2 + throwsIndent(4) = 6
+    switch (a) {
+        case 1:                 // ok, 4 + caseIndent(4) = 8
+          break;                // ok, 8 + basicOffset(2) = 10
+        default:
+          break;
+    }
+  }
 
-    void methodBrace()   // violation 'level 4, expected level should be 2'
-    {                    // violation 'level 4, expected level should be 2'
-    }                    // violation 'level 4, expected level should be 2'
+  void methodThrowsEight()
+      throws Exception {
+  }
+
+  void methodWrapped(int p1,
+      int p2,
+                 int p3) {
+    int b = 1; int c = 2;       // ok, 2 + basicOffset(2) = 4
+  }
+
+  void methodBrace()
+  {                             // ok, 2 + braceAdjustment(0) = 2
+  }
 }
 // xdoc section - end
