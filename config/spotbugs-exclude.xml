@@ -923,17 +923,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.design.DesignForExtensionCheck"/>
-        <Or>
-          <Method name="getAnnotationName"/>
-          <Method name="hasDefaultOrExplicitNonPrivateCtor"/>
-          <Method name="hasEmptyImplementation"/>
-          <Method name="hasIgnoredAnnotation"/>
-          <Method name="isNativeMethod"/>
-          <Method name="visitToken"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.design.FinalClassCheck"/>
         <Or>
           <Method name="extractQualifiedTypeName"/>
