@@ -21,20 +21,20 @@
             <label for="toc-sub-Examples" class="toc-sub-toggle"><a href="#Indentation_Examples">Examples</a><span class="toc-sub-arrow"/></label>
             <ul class="toc-sublist">
               <li><a href="#Example1-config" class="toc-sublink">The default check</a></li>
-              <li><a href="#Example2-config" class="toc-sublink">Enforce the indentation style recommended by Oracle</a></li>
-              <li><a href="#Example3-config" class="toc-sublink">Enforce strict condition in line-wrapping validation.</a></li>
-              <li><a href="#Example4-config" class="toc-sublink">With custom basicOffset (2 spaces instead of default 4)</a></li>
-              <li><a href="#Example5-config" class="toc-sublink">With custom lineWrappingIndentation (8 spaces instead of default 4)</a></li>
-              <li><a href="#Example6-config" class="toc-sublink">With custom throwsIndent (8 spaces instead of default 4)</a></li>
-              <li><a href="#Example7-config" class="toc-sublink">With custom arrayInitIndent (2 spaces instead of default 4)</a></li>
-              <li><a href="#Example8-config" class="toc-sublink">With custom braceAdjustment (2 spaces instead of default 0)</a></li>
+              <li><a href="#Example2-config" class="toc-sublink"><code>caseIndent</code> so <code>case</code> labels align with their enclosing <code>switch</code> statement</a></li>
+              <li><a href="#Example3-config" class="toc-sublink">Enforce strict indentation on wrapped lines</a></li>
+              <li><a href="#Example4-config" class="toc-sublink">With custom <code>basicOffset</code> (2 spaces instead of default 4)</a></li>
+              <li><a href="#Example5-config" class="toc-sublink">With custom <code>lineWrappingIndentation</code> (8 spaces instead of default 4)</a></li>
+              <li><a href="#Example6-config" class="toc-sublink">With custom <code>throwsIndent</code> (8 spaces instead of default 4)</a></li>
+              <li><a href="#Example7-config" class="toc-sublink">With custom <code>arrayInitIndent</code> (2 spaces instead of default 4)</a></li>
+              <li><a href="#Example8-config" class="toc-sublink">With custom <code>braceAdjustment</code> (2 spaces instead of default 0)</a></li>
             </ul>
           </li>
           <li>
             <input type="checkbox" id="toc-sub-UseCases" class="toc-sub-toggle-checkbox" checked="checked"/>
             <label for="toc-sub-UseCases" class="toc-sub-toggle"><a href="#Indentation_Use_Cases">Use Cases</a><span class="toc-sub-arrow"/></label>
             <ul class="toc-sublist">
-              <li><a href="#UseCase1-config" class="toc-sublink">But if forceStrictCondition = false, this code is valid</a></li>
+              <li><a href="#UseCase1-config" class="toc-sublink">Demonstrating first-token-on-line checking, comment exclusion, and no forced line splitting or joining under default configuration</a></li>
             </ul>
           </li>
           <li><a href="#Indentation_Example_of_Usage">Example of Usage</a></li>
@@ -60,28 +60,51 @@
 
         <p>
           Basic offset indentation is used for indentation inside code blocks.
-          For any lines that span more than 1, line wrapping indentation is used for those lines
-          after the first. Brace adjustment, case, and throws indentations are all used only if
-          those specific identifiers start the line. If, for example, a brace is used in the
-          middle of the line, its indentation will not take effect. All indentations have an
-          accumulative/recursive effect when they are triggered. If during a line wrapping, another
-          code block is found, and it doesn't end on that same line, then the subsequent lines
-          afterward, in that new code block, are increased on top of the line wrap and any
-          indentations above it.
+          When a declaration, header, or expression spans multiple lines, line-wrapping
+          indentation (<code>lineWrappingIndentation</code>) applies to continuation lines after
+          the first (for example, wrapped package or import declarations, class
+          <code>extends</code>/<code>implements</code>/<code>permits</code> clauses, multi-line field or
+          variable declarations, wrapped method parameters, chained method calls, and wrapped
+          <code>if</code>, <code>for</code>, <code>try</code>, or <code>synchronized</code> headers). Dedicated
+          block and construct handlers control braces, <code>new</code>, <code>yield</code>, array
+          initializers, <code>case</code>, and <code>default</code>, while <code>throws</code> clauses use
+          <code>throwsIndent</code>.
         </p>
 
         <p>
-          Example:
+          Only the code that starts a line is checked: its indentation is validated and
+          at most one violation is reported per line. The check never asks to split a line
+          or join lines, so multiple statements on one line or a wrapped expression that
+          would fit on one line are not reported for line breaking. Every non-comment line
+          of Java code is expected to satisfy an indentation rule (though edge cases in
+          complex syntax may still exist), while comment indentation is validated
+          separately by <code>CommentsIndentation</code>.
+        </p>
+
+        <p>
+          Brace adjustment, case, and throws indentations are applied only when those
+          tokens start the line; if a brace appears mid-line, <code>braceAdjustment</code>
+          does not take effect. When <code>forceStrictCondition</code> is <code>true</code>, both
+          <code>lineWrappingIndentation</code> and <code>throwsIndent</code> require the exact configured
+          offset rather than treating it as a minimum. Indentations accumulate recursively: if a
+          new block starts inside a wrapped expression and does not end on the same line, lines
+          inside that block add <code>basicOffset</code> on top of the active wrapping indentation.
+        </p>
+
+        <p>
+          Example (using default <code>basicOffset = 4</code> and <code>lineWrappingIndentation = 4</code>):
         </p>
         <div class="wrapper"><pre class="prettyprint"><code>
+// Comment indentation is ignored by IndentationCheck.
 if ((condition1 &amp;&amp; condition2)
-        || (condition3 &amp;&amp; condition4)    // line wrap with bigger indentation
-        ||!(condition5 &amp;&amp; condition6)) { // line wrap with bigger indentation
-  field.doSomething()                    // basic offset
-      .doSomething()                     // line wrap
-      .doSomething( c -&gt; {               // line wrap
-        return c.doSome();               // basic offset
-      });
+        || (condition3 &amp;&amp; condition4)   // line wrap (+4 min)
+        || !(condition5 &amp;&amp; condition6)) {
+    int a = 1; int b = 2;               // basicOffset; checks 'int a'
+    field.doSomething()                 // basicOffset
+        .doSomething()                  // line wrap (+4)
+        .doSomething(c -&gt; {             // line wrap
+            return c.doSome();          // basicOffset in lambda block
+        });
 }
         </code></pre></div>
       </subsection>
@@ -161,59 +184,54 @@ if ((condition1 &amp;&amp; condition2)
 &lt;/module&gt;
 </code></pre></div>
         <p id="Example1-code">
-          Example of Compliant code for default configuration
-          (in comment name of property that controls indentations):
+          Example with default configuration (<code>basicOffset = 4</code>,
+          <code>caseIndent = 4</code>, <code>throwsIndent = 4</code>,
+          <code>arrayInitIndent = 4</code>, <code>lineWrappingIndentation = 4</code>,
+          <code>braceAdjustment = 0</code>, <code>forceStrictCondition = false</code>).
+          Both 6-space (<code>valuesTwoSpace</code>) and 2-space (<code>valuesBad</code>)
+          array initializers violate the default 8-space expectation:
         </p>
         <div class="wrapper"><pre class="prettyprint"><code class="language-java">
 class Example1 {
     int a;                      // ok, basicOffset = 4
-    boolean x, y;
-    String field = "example";
     int[] values = {
         1, 2, 3                 // ok, arrayInitIndent = 4
     };
-    int[] values2 = {
-  10 // violation 'level 2, expected level should be 8'
+    int[] valuesTwoSpace = {
+      10 // violation 'level 6, expected level should be 8'
+    };
+    int[] valuesBad = {
+  20 // violation 'level 2, expected level should be 8'
     };
 
-    void method2()
-        throws Exception {
+    void methodThrows()
+        throws Exception {      // ok, throwsIndent = 4
         switch (a) {
             case 1:             // ok, caseIndent = 4
                 break;
-            case 2:
+            default:
                 break;
         }
     }
-    void method3(int a,
-                 int b) {
-        if (x
-                &amp;&amp; y) {
-            method3(a, b);
-        }
+
+    void methodThrowsEight()
+            throws Exception {  // ok, &gt;= throwsIndent (4)
     }
 
-    void handleValue(String aFooString,
-                     int aFooInt) {
-
-        boolean cond1,cond2,cond3,cond4,cond5,cond6;
-
-        cond1=cond2=cond3=cond4=cond5=cond6=false;
-        if (cond1
-                || cond2) {
-            field = field.toUpperCase()
-                    .concat(" TASK");
-        }
+    void methodWrapped(int p1,
+        int p2,                 // ok, lineWrappingIndentation = 4
+                 int p3) {      // ok, forceStrictCondition = false
+        int b = 1; int c = 2;   // ok, only 'int b' start checked
     }
 
     void methodBrace()
-    {
+    {                           // ok, braceAdjustment = 0
     }
 }
 </code></pre></div><hr class="example-separator"/>
         <p id="Example2-config">
-          To configure the check to enforce the indentation style recommended by
-          Oracle:
+          To configure <code>caseIndent</code> so <code>case</code> labels align with
+          their enclosing <code>switch</code> statement:
         </p>
 
         <div class="wrapper"><pre class="prettyprint"><code class="language-xml">
@@ -226,49 +244,41 @@ class Example1 {
 &lt;/module&gt;
 </code></pre></div>
         <p id="Example2-code">
-          Example of Compliant code for default configuration
-          (in comment name of property that controls indentation):
+          Example with <code>caseIndent</code> set to <code>0</code>:
+          <code>case</code> and <code>default</code> labels are expected at column
+          indentation 8, and their body statements at 12:
         </p>
         <div class="wrapper"><pre class="prettyprint"><code class="language-java">
 class Example2 {
     int a;
-    boolean x, y;
-    String field = "example";
     int[] values = {
         1, 2, 3
     };
-    int[] values2 = {
-  10 // violation 'level 2, expected level should be 8'
+    int[] valuesTwoSpace = {
+      10 // violation 'level 6, expected level should be 8'
+    };
+    int[] valuesBad = {
+  20 // violation 'level 2, expected level should be 8'
     };
 
-    void method2()
+    void methodThrows()
         throws Exception {
         switch (a) {
-            case 1:             // violation 'level 12, expected level should be 8'
-                break;          // violation 'level 16, expected level should be 12'
-            case 2:             // violation 'level 12, expected level should be 8'
-                break;          // violation 'level 16, expected level should be 12'
-        }
-    }
-    void method3(int a,
-                 int b) {
-        if (x
-                &amp;&amp; y) {
-            method3(a, b);
+            case 1: // violation 'level 12, expected level should be 8'
+                break; // violation 'level 16, expected level should be 12'
+            default: // violation 'level 12, expected level should be 8'
+                break; // violation 'level 16, expected level should be 12'
         }
     }
 
-    void handleValue(String aFooString,
-                     int aFooInt) {
+    void methodThrowsEight()
+            throws Exception {
+    }
 
-        boolean cond1,cond2,cond3,cond4,cond5,cond6;
-
-        cond1=cond2=cond3=cond4=cond5=cond6=false;
-        if (cond1
-                || cond2) {
-            field = field.toUpperCase()
-                    .concat(" TASK");
-        }
+    void methodWrapped(int p1,
+        int p2,
+                 int p3) {
+        int b = 1; int c = 2;
     }
 
     void methodBrace()
@@ -277,7 +287,7 @@ class Example2 {
 }
 </code></pre></div><hr class="example-separator"/>
         <p id="Example3-config">
-          To configure the Check to enforce strict condition in line-wrapping validation.
+          To configure the check to enforce strict indentation on wrapped lines:
         </p>
         <div class="wrapper"><pre class="prettyprint"><code class="language-xml">
 &lt;module name="Checker"&gt;
@@ -289,49 +299,43 @@ class Example2 {
 &lt;/module&gt;
 </code></pre></div>
         <p id="Example3-code">
-          Such config doesn't allow next cases
-          even code is aligned further to the right for better reading:
+          With <code>forceStrictCondition</code> set to <code>true</code>, wrapped
+          lines such as <code>throws</code> in <code>methodThrowsEight</code> (12 spaces)
+          and parameter <code>p3</code> in <code>methodWrapped</code> (17 spaces)
+          must match the exact expected indentation (8 spaces) rather than using extra
+          alignment:
         </p>
         <div class="wrapper"><pre class="prettyprint"><code class="language-java">
 class Example3 {
     int a;
-    boolean x, y;
-    String field = "example";
     int[] values = {
         1, 2, 3
     };
-    int[] values2 = {
-  10 // violation 'level 2, expected level should be 8'
+    int[] valuesTwoSpace = {
+      10 // violation 'level 6, expected level should be 8'
+    };
+    int[] valuesBad = {
+  20 // violation 'level 2, expected level should be 8'
     };
 
-    void method2()
+    void methodThrows()
         throws Exception {
         switch (a) {
-            case 1:             // ok, caseIndent = 4
+            case 1:
                 break;
-            case 2:
+            default:
                 break;
         }
     }
-    void method3(int a,
-                 int b) {       // violation 'level 17, expected level should be 8'
-        if (x
-                &amp;&amp; y) {         // violation 'level 16, expected level should be 12'
-            method3(a, b);
-        }
+
+    void methodThrowsEight()
+            throws Exception { // violation 'level 12, expected level should be 8'
     }
-    // violation 2 lines below 'level 21, expected level should be 8'
-    void handleValue(String aFooString,
-                     int aFooInt) {
 
-        boolean cond1,cond2,cond3,cond4,cond5,cond6;
-
-        cond1=cond2=cond3=cond4=cond5=cond6=false;
-        if (cond1
-                || cond2) { // violation 'level 16, expected level should be 12'
-            field = field.toUpperCase()
-                    .concat(" TASK");
-        }
+    void methodWrapped(int p1,
+        int p2,                 // ok, exact +4 (8 spaces)
+                 int p3) { // violation 'level 17, expected level should be 8'
+        int b = 1; int c = 2;
     }
 
     void methodBrace()
@@ -340,7 +344,8 @@ class Example3 {
 }
 </code></pre></div><hr class="example-separator"/>
         <p id="Example4-config">
-          To configure the check with custom basicOffset (2 spaces instead of default 4):
+          To configure the check with custom <code>basicOffset</code> (2 spaces instead
+          of default 4):
         </p>
         <div class="wrapper"><pre class="prettyprint"><code class="language-xml">
 &lt;module name="Checker"&gt;
@@ -352,57 +357,51 @@ class Example3 {
 &lt;/module&gt;
 </code></pre></div>
         <p id="Example4-code">
-          Example of code with basicOffset set to 2:
+          Example with <code>basicOffset</code> set to <code>2</code>:
+          2-space member and statement indentation passes, while 4-space field
+          <code>a</code> and 2-space array element <code>20</code> violate the expected
+          levels (2 and 6 spaces):
         </p>
         <div class="wrapper"><pre class="prettyprint"><code class="language-java">
 class Example4 {
-    int a;             // violation 'level 4, expected level should be 2'
-    boolean x, y;      // violation 'level 4, expected level should be 2'
-    String field = "example"; // violation 'level 4, expected level should be 2'
-    int[] values = {   // violation 'level 4, expected level should be 2'
-        1, 2, 3
-    };
-    int[] values2 = {  // violation 'level 4, expected level should be 2'
-  10 // violation 'level 2, expected level should be one of the following: 8, 23, 24'
-    };
+    int a; // violation 'level 4, expected level should be 2'
+  int[] values = {              // ok, basicOffset = 2
+      1, 2, 3                   // ok, 2 + arrayInitIndent(4) = 6
+  };
+  int[] valuesTwoSpace = {
+      10                        // ok, 6 spaces
+  };
+  int[] valuesBad = {
+  20 // violation 'level 2, expected level should be 6'
+  };
 
-    void method2()     // violation 'level 4, expected level should be 2'
-        throws Exception {
-        switch (a) {   // violation 'level 8, expected level should be 4'
-            case 1:    // violation 'level 12, expected level should be 8'
-                break; // violation 'level 16, expected level should be 10'
-            case 2:    // violation 'level 12, expected level should be 8'
-                break; // violation 'level 16, expected level should be 10'
-        }              // violation 'level 8, expected level should be 4'
-    }                  // violation 'level 4, expected level should be 2'
-    void method3(int a,  // violation 'level 4, expected level should be 2'
-                 int b) {
-        if (x            // violation 'level 8, expected level should be 4'
-                &amp;&amp; y) {
-            method3(a, b); // violation 'level 12, expected level should be 6'
-        }                  // violation 'level 8, expected level should be 4'
-    }                      // violation 'level 4, expected level should be 2'
-                           // violation below 'level 4, expected level should be 2'
-    void handleValue(String aFooString,
-                     int aFooInt) {
-        // violation below 'level 8, expected level should be 4'
-        boolean cond1,cond2,cond3,cond4,cond5,cond6;
-        // violation below 'level 8, expected level should be 4'
-        cond1=cond2=cond3=cond4=cond5=cond6=false;
-        if (cond1        // violation 'level 8, expected level should be 4'
-                || cond2) { // violation below 'level 12, expected level should be 6'
-            field = field.toUpperCase()
-                    .concat(" TASK");
-        }                // violation 'level 8, expected level should be 4'
-    }                    // violation 'level 4, expected level should be 2'
+  void methodThrows()
+      throws Exception {        // ok, 2 + throwsIndent(4) = 6
+    switch (a) {
+        case 1:                 // ok, 4 + caseIndent(4) = 8
+          break;                // ok, 8 + basicOffset(2) = 10
+        default:
+          break;
+    }
+  }
 
-    void methodBrace()   // violation 'level 4, expected level should be 2'
-    {                    // violation 'level 4, expected level should be 2'
-    }                    // violation 'level 4, expected level should be 2'
+  void methodThrowsEight()
+      throws Exception {
+  }
+
+  void methodWrapped(int p1,
+      int p2,
+                 int p3) {
+    int b = 1; int c = 2;       // ok, 2 + basicOffset(2) = 4
+  }
+
+  void methodBrace()
+  {                             // ok, 2 + braceAdjustment(0) = 2
+  }
 }
 </code></pre></div><hr class="example-separator"/>
         <p id="Example5-config">
-          To configure the check with custom lineWrappingIndentation
+          To configure the check with custom <code>lineWrappingIndentation</code>
           (8 spaces instead of default 4):
         </p>
         <div class="wrapper"><pre class="prettyprint"><code class="language-xml">
@@ -415,48 +414,41 @@ class Example4 {
 &lt;/module&gt;
 </code></pre></div>
         <p id="Example5-code">
-          Example of code with lineWrappingIndentation set to 8:
+          Example with <code>lineWrappingIndentation</code> set to <code>8</code>:
+          continuation parameter <code>p2</code> (8 spaces) now violates the required
+          12-space indent, while <code>p3</code> (17 spaces) satisfies the minimum:
         </p>
         <div class="wrapper"><pre class="prettyprint"><code class="language-java">
 class Example5 {
     int a;
-    boolean x, y;
-    String field = "example";
     int[] values = {
         1, 2, 3
     };
-    int[] values2 = {
-  10 // violation 'level 2, expected level should be one of the following: 8, 12'
+    int[] valuesTwoSpace = {
+      10 // violation 'level 6, expected level should be one of the following: 8, 12'
+    };
+    int[] valuesBad = {
+  20 // violation 'level 2, expected level should be one of the following: 8, 12'
     };
 
-    void method2()
+    void methodThrows()
         throws Exception {
         switch (a) {
             case 1:
                 break;
-            case 2:
+            default:
                 break;
         }
     }
-    void method3(int a,
-                 int b) {   // ok, lineWrappingIndentation = 8
-        if (x
-                &amp;&amp; y) {
-            method3(a, b);
-        }
+
+    void methodThrowsEight()
+            throws Exception {
     }
 
-    void handleValue(String aFooString,
-                     int aFooInt) {
-
-        boolean cond1,cond2,cond3,cond4,cond5,cond6;
-
-        cond1=cond2=cond3=cond4=cond5=cond6=false;
-        if (cond1
-                || cond2) {
-            field = field.toUpperCase()
-                    .concat(" TASK");
-        }
+    void methodWrapped(int p1,
+        int p2, // violation 'level 8, expected level should be 12'
+                 int p3) {      // ok, 17 &gt;= 4 + 8 (12)
+        int b = 1; int c = 2;
     }
 
     void methodBrace()
@@ -465,7 +457,8 @@ class Example5 {
 }
 </code></pre></div><hr class="example-separator"/>
         <p id="Example6-config">
-          To configure the check with custom throwsIndent (8 spaces instead of default 4):
+          To configure the check with custom <code>throwsIndent</code> (8 spaces instead
+          of default 4):
         </p>
         <div class="wrapper"><pre class="prettyprint"><code class="language-xml">
 &lt;module name="Checker"&gt;
@@ -477,51 +470,42 @@ class Example5 {
 &lt;/module&gt;
 </code></pre></div>
         <p id="Example6-code">
-          Example of code with throwsIndent set to 8.
-          Method 'processValues' has throws on a new line with only 4-space indent,
-          which violates the configured 8-space throwsIndent.
-          Method 'demonstrateSwitch' has throws on a new line with correct 8-space indent:
+          Example with <code>throwsIndent</code> set to <code>8</code>.
+          Method <code>methodThrows</code> places <code>throws</code> at 8 spaces
+          (+4 over the method), violating the configured 12-space requirement, whereas
+          <code>methodThrowsEight</code> uses the expected 12-space indent:
         </p>
         <div class="wrapper"><pre class="prettyprint"><code class="language-java">
 class Example6 {
     int a;
-    boolean x, y;
-    String field = "example";
     int[] values = {
         1, 2, 3
     };
-    int[] values2 = {
-  10 // violation 'level 2, expected level should be 8'
+    int[] valuesTwoSpace = {
+      10 // violation 'level 6, expected level should be 8'
+    };
+    int[] valuesBad = {
+  20 // violation 'level 2, expected level should be 8'
     };
 
-    void method2()
-        throws Exception {   // violation 'level 8, expected level should be 12'
+    void methodThrows()
+        throws Exception { // violation 'level 8, expected level should be 12'
         switch (a) {
             case 1:
                 break;
-            case 2:
+            default:
                 break;
         }
     }
-    void method3(int a,
-                 int b) {
-        if (x
-                &amp;&amp; y) {
-            method3(a, b);
-        }
+
+    void methodThrowsEight()
+            throws Exception {  // ok, 4 + throwsIndent(8) = 12
     }
 
-    void handleValue(String aFooString,
-                     int aFooInt) {
-
-        boolean cond1,cond2,cond3,cond4,cond5,cond6;
-
-        cond1=cond2=cond3=cond4=cond5=cond6=false;
-        if (cond1
-                || cond2) {
-            field = field.toUpperCase()
-                    .concat(" TASK");
-        }
+    void methodWrapped(int p1,
+        int p2,
+                 int p3) {
+        int b = 1; int c = 2;
     }
 
     void methodBrace()
@@ -530,7 +514,8 @@ class Example6 {
 }
 </code></pre></div><hr class="example-separator"/>
         <p id="Example7-config">
-          To configure the check with custom arrayInitIndent (2 spaces instead of default 4):
+          To configure the check with custom <code>arrayInitIndent</code> (2 spaces instead
+          of default 4):
         </p>
         <div class="wrapper"><pre class="prettyprint"><code class="language-xml">
 &lt;module name="Checker"&gt;
@@ -542,48 +527,42 @@ class Example6 {
 &lt;/module&gt;
 </code></pre></div>
         <p id="Example7-code">
-          Example of code with arrayInitIndent set to 2:
+          Example with <code>arrayInitIndent</code> set to <code>2</code>:
+          6-space array element <code>10</code> in <code>valuesTwoSpace</code> now
+          passes (4 + 2), while 2-space <code>20</code> in <code>valuesBad</code>
+          still violates:
         </p>
         <div class="wrapper"><pre class="prettyprint"><code class="language-java">
 class Example7 {
     int a;
-    boolean x, y;
-    String field = "example";
     int[] values = {
         1, 2, 3
     };
-    int[] values2 = {
-  10 // violation 'level 2, expected level should be one of'
+    int[] valuesTwoSpace = {
+      10                        // ok, 4 + arrayInitIndent(2) = 6
+    };
+    int[] valuesBad = {
+  20 // violation 'level 2, expected level should be one of the following: 6, 8'
     };
 
-    void method2()
+    void methodThrows()
         throws Exception {
         switch (a) {
             case 1:
                 break;
-            case 2:
+            default:
                 break;
         }
     }
-    void method3(int a,
-                 int b) {
-        if (x
-                &amp;&amp; y) {
-            method3(a, b);
-        }
+
+    void methodThrowsEight()
+            throws Exception {
     }
 
-    void handleValue(String aFooString,
-                     int aFooInt) {
-
-        boolean cond1,cond2,cond3,cond4,cond5,cond6;
-
-        cond1=cond2=cond3=cond4=cond5=cond6=false;
-        if (cond1
-                || cond2) {
-            field = field.toUpperCase()
-                    .concat(" TASK");
-        }
+    void methodWrapped(int p1,
+        int p2,
+                 int p3) {
+        int b = 1; int c = 2;
     }
 
     void methodBrace()
@@ -592,7 +571,8 @@ class Example7 {
 }
 </code></pre></div><hr class="example-separator"/>
         <p id="Example8-config">
-          To configure the check with custom braceAdjustment (2 spaces instead of default 0):
+          To configure the check with custom <code>braceAdjustment</code> (2 spaces instead
+          of default 0):
         </p>
         <div class="wrapper"><pre class="prettyprint"><code class="language-xml">
 &lt;module name="Checker"&gt;
@@ -604,60 +584,54 @@ class Example7 {
 &lt;/module&gt;
 </code></pre></div>
         <p id="Example8-code">
-          Example of code with braceAdjustment set to 2:
+          Example with <code>braceAdjustment</code> set to <code>2</code>:
+          the opening and closing braces on their own lines in
+          <code>methodBrace</code> are expected at 6 spaces (4 + 2) instead of 4:
         </p>
         <div class="wrapper"><pre class="prettyprint"><code class="language-java">
 class Example8 {
     int a;
-    boolean x, y;
-    String field = "example";
     int[] values = {
         1, 2, 3
     };
-    int[] values2 = {
-  10 // violation 'level 2, expected level should be 8'
+    int[] valuesTwoSpace = {
+      10 // violation 'level 6, expected level should be 8'
+    };
+    int[] valuesBad = {
+  20 // violation 'level 2, expected level should be 8'
     };
 
-    void method2()
+    void methodThrows()
         throws Exception {
         switch (a) {
-            case 1:            // ok, caseIndent = 4
+            case 1:
                 break;
-            case 2:
+            default:
                 break;
         }
     }
-    void method3(int a,
-                 int b) {
-        if (x
-                &amp;&amp; y) {
-            method3(a, b);
-        }
+
+    void methodThrowsEight()
+            throws Exception {
     }
 
-    void handleValue(String aFooString,
-                     int aFooInt) {
-
-        boolean cond1,cond2,cond3,cond4,cond5,cond6;
-
-        cond1=cond2=cond3=cond4=cond5=cond6=false;
-        if (cond1
-                || cond2) {
-            field = field.toUpperCase()
-                    .concat(" TASK");
-        }
+    void methodWrapped(int p1,
+        int p2,
+                 int p3) {
+        int b = 1; int c = 2;
     }
 
     void methodBrace()
-    {                       // violation 'level 4, expected level should be 6'
-    }                       // violation 'level 4, expected level should be 6'
+    { // violation 'level 4, expected level should be 6'
+    } // violation 'level 4, expected level should be 6'
 }
 </code></pre></div>
       </subsection>
 
       <subsection name="Use Cases" id="Indentation_Use_Cases">
         <p id="UseCase1-config">
-          But if forceStrictCondition = false, this code is valid:
+          Demonstrating first-token-on-line checking, comment exclusion, and
+          no forced line splitting or joining under default configuration:
         </p>
         <div class="wrapper"><pre class="prettyprint"><code class="language-xml">
 &lt;module name="Checker"&gt;
@@ -667,15 +641,20 @@ class Example8 {
 &lt;/module&gt;
 </code></pre></div>
         <p id="UseCase1-code">
-          Example:
+          Comment indentation is ignored, multiple statements on one line validate
+          only the leading token, and wrapped expressions are not forced onto a
+          single line; only the misindented statement at line start is reported:
         </p>
         <div class="wrapper"><pre class="prettyprint"><code class="language-java">
 class UseCase1 {
-      int a;               // violation 'level 6, expected level should be 4'
+  // Comment indentation is not checked by Indentation.
+    int a = 1; int b = 2;       // ok, only 'int a' start is checked
 
     void method() {
-        int b = 0;
-          int c = 1;       // violation 'level 10, expected level should be 8'
+        if (a == 1
+                &amp;&amp; b == 2) {    // ok, wrapped expression not forced to join
+          int c = 3; // violation 'level 10, expected level should be 12'
+        }
     }
 }
 </code></pre></div>
