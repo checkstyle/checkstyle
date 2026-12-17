@@ -450,6 +450,49 @@ public class SummaryJavadocCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testPeriodOutsideSummary() throws Exception {
+        final String[] expected = {
+            "18:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "26:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "34:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "40:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "46:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "54:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "62:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "69:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "77:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "84:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputSummaryJavadocPeriodOutsideSummary.java"), expected);
+    }
+
+    @Test
+    public void testPeriodInHtml() throws Exception {
+        final String[] expected = {
+            "52:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "58:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "64:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "70:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputSummaryJavadocPeriodInHtml.java"), expected);
+    }
+
+    @Test
+    public void testForbiddenFragmentFirstSentence() throws Exception {
+        final String[] expected = {
+            "18:8: " + getCheckMessage(MSG_SUMMARY_JAVADOC),
+            "24:8: " + getCheckMessage(MSG_SUMMARY_JAVADOC),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputSummaryJavadocForbiddenFragmentFirstSentence.java"), expected);
+    }
+
+    @Test
     public void testAsteriskBannerJavadoc() throws Exception {
         final String[] expected = {
             "14:9: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
