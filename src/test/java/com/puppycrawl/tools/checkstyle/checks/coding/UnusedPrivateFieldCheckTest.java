@@ -406,6 +406,18 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testUnusedPrivateFieldLocalDeclarationNameCollision() throws Exception {
+        final String[] expected = {
+            "14:17: " + getCheckMessage(MSG_PRIVATE_FIELD, "lambdaParam"),
+            "16:20: " + getCheckMessage(MSG_PRIVATE_FIELD, "patternVar"),
+            "18:17: " + getCheckMessage(MSG_PRIVATE_FIELD, "component"),
+            "20:17: " + getCheckMessage(MSG_PRIVATE_FIELD, "CONSTANT"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnusedPrivateFieldLocalDeclarationNameCollision.java"), expected);
+    }
+
+    @Test
     public void testUnusedPrivateFieldForCatchScope() throws Exception {
         final String[] expected = {
             "38:17: " + getCheckMessage(MSG_PRIVATE_FIELD, "unused"),
