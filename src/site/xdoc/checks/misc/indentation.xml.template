@@ -41,8 +41,12 @@
           <param name="type" value="config"/>
         </macro>
         <p id="Example1-code">
-          Example of Compliant code for default configuration
-          (in comment name of property that controls indentations):
+          Example with default configuration (<code>basicOffset = 4</code>,
+          <code>caseIndent = 4</code>, <code>throwsIndent = 4</code>,
+          <code>arrayInitIndent = 4</code>, <code>lineWrappingIndentation = 4</code>,
+          <code>braceAdjustment = 0</code>, <code>forceStrictCondition = false</code>).
+          Both 6-space (<code>valuesTwoSpace</code>) and 2-space (<code>valuesBad</code>)
+          array initializers violate the default 8-space expectation:
         </p>
         <macro name="example">
           <param name="path"
@@ -50,8 +54,8 @@
           <param name="type" value="code"/>
         </macro><hr class="example-separator"/>
         <p id="Example2-config">
-          To configure the check to enforce the indentation style recommended by
-          Oracle:
+          To configure <code>caseIndent</code> so <code>case</code> labels align with
+          their enclosing <code>switch</code> statement:
         </p>
 
         <macro name="example">
@@ -60,8 +64,9 @@
           <param name="type" value="config"/>
         </macro>
         <p id="Example2-code">
-          Example of Compliant code for default configuration
-          (in comment name of property that controls indentation):
+          Example with <code>caseIndent</code> set to <code>0</code>:
+          <code>case</code> and <code>default</code> labels are expected at column
+          indentation 8, and their body statements at 12:
         </p>
         <macro name="example">
           <param name="path"
@@ -69,7 +74,7 @@
           <param name="type" value="code"/>
         </macro><hr class="example-separator"/>
         <p id="Example3-config">
-          To configure the Check to enforce strict condition in line-wrapping validation.
+          To configure the check to enforce strict indentation on wrapped lines:
         </p>
         <macro name="example">
           <param name="path"
@@ -77,8 +82,11 @@
           <param name="type" value="config"/>
         </macro>
         <p id="Example3-code">
-          Such config doesn't allow next cases
-          even code is aligned further to the right for better reading:
+          With <code>forceStrictCondition</code> set to <code>true</code>, wrapped
+          lines such as <code>throws</code> in <code>methodThrowsEight</code> (12 spaces)
+          and parameter <code>p3</code> in <code>methodWrapped</code> (17 spaces)
+          must match the exact expected indentation (8 spaces) rather than using extra
+          alignment:
         </p>
         <macro name="example">
           <param name="path"
@@ -86,7 +94,8 @@
           <param name="type" value="code"/>
         </macro><hr class="example-separator"/>
         <p id="Example4-config">
-          To configure the check with custom basicOffset (2 spaces instead of default 4):
+          To configure the check with custom <code>basicOffset</code> (2 spaces instead
+          of default 4):
         </p>
         <macro name="example">
           <param name="path"
@@ -94,7 +103,10 @@
           <param name="type" value="config"/>
         </macro>
         <p id="Example4-code">
-          Example of code with basicOffset set to 2:
+          Example with <code>basicOffset</code> set to <code>2</code>:
+          2-space member and statement indentation passes, while 4-space field
+          <code>a</code> and 2-space array element <code>20</code> violate the expected
+          levels (2 and 6 spaces):
         </p>
         <macro name="example">
           <param name="path"
@@ -102,7 +114,7 @@
           <param name="type" value="code"/>
         </macro><hr class="example-separator"/>
         <p id="Example5-config">
-          To configure the check with custom lineWrappingIndentation
+          To configure the check with custom <code>lineWrappingIndentation</code>
           (8 spaces instead of default 4):
         </p>
         <macro name="example">
@@ -111,7 +123,9 @@
           <param name="type" value="config"/>
         </macro>
         <p id="Example5-code">
-          Example of code with lineWrappingIndentation set to 8:
+          Example with <code>lineWrappingIndentation</code> set to <code>8</code>:
+          continuation parameter <code>p2</code> (8 spaces) now violates the required
+          12-space indent, while <code>p3</code> (17 spaces) satisfies the minimum:
         </p>
         <macro name="example">
           <param name="path"
@@ -119,7 +133,8 @@
           <param name="type" value="code"/>
         </macro><hr class="example-separator"/>
         <p id="Example6-config">
-          To configure the check with custom throwsIndent (8 spaces instead of default 4):
+          To configure the check with custom <code>throwsIndent</code> (8 spaces instead
+          of default 4):
         </p>
         <macro name="example">
           <param name="path"
@@ -127,10 +142,10 @@
           <param name="type" value="config"/>
         </macro>
         <p id="Example6-code">
-          Example of code with throwsIndent set to 8.
-          Method 'processValues' has throws on a new line with only 4-space indent,
-          which violates the configured 8-space throwsIndent.
-          Method 'demonstrateSwitch' has throws on a new line with correct 8-space indent:
+          Example with <code>throwsIndent</code> set to <code>8</code>.
+          Method <code>methodThrows</code> places <code>throws</code> at 8 spaces
+          (+4 over the method), violating the configured 12-space requirement, whereas
+          <code>methodThrowsEight</code> uses the expected 12-space indent:
         </p>
         <macro name="example">
           <param name="path"
@@ -138,7 +153,8 @@
           <param name="type" value="code"/>
         </macro><hr class="example-separator"/>
         <p id="Example7-config">
-          To configure the check with custom arrayInitIndent (2 spaces instead of default 4):
+          To configure the check with custom <code>arrayInitIndent</code> (2 spaces instead
+          of default 4):
         </p>
         <macro name="example">
           <param name="path"
@@ -146,7 +162,10 @@
           <param name="type" value="config"/>
         </macro>
         <p id="Example7-code">
-          Example of code with arrayInitIndent set to 2:
+          Example with <code>arrayInitIndent</code> set to <code>2</code>:
+          6-space array element <code>10</code> in <code>valuesTwoSpace</code> now
+          passes (4 + 2), while 2-space <code>20</code> in <code>valuesBad</code>
+          still violates:
         </p>
         <macro name="example">
           <param name="path"
@@ -154,7 +173,8 @@
           <param name="type" value="code"/>
         </macro><hr class="example-separator"/>
         <p id="Example8-config">
-          To configure the check with custom braceAdjustment (2 spaces instead of default 0):
+          To configure the check with custom <code>braceAdjustment</code> (2 spaces instead
+          of default 0):
         </p>
         <macro name="example">
           <param name="path"
@@ -162,7 +182,9 @@
           <param name="type" value="config"/>
         </macro>
         <p id="Example8-code">
-          Example of code with braceAdjustment set to 2:
+          Example with <code>braceAdjustment</code> set to <code>2</code>:
+          the opening and closing braces on their own lines in
+          <code>methodBrace</code> are expected at 6 spaces (4 + 2) instead of 4:
         </p>
         <macro name="example">
           <param name="path"
@@ -173,7 +195,8 @@
 
       <subsection name="Use Cases" id="Indentation_Use_Cases">
         <p id="UseCase1-config">
-          But if forceStrictCondition = false, this code is valid:
+          Demonstrating first-token-on-line checking, comment exclusion, and
+          no forced line splitting or joining under default configuration:
         </p>
         <macro name="example">
           <param name="path"
@@ -181,7 +204,9 @@
           <param name="type" value="config"/>
         </macro>
         <p id="UseCase1-code">
-          Example:
+          Comment indentation is ignored, multiple statements on one line validate
+          only the leading token, and wrapped expressions are not forced onto a
+          single line; only the wrongly indented statement at line start is reported:
         </p>
         <macro name="example">
           <param name="path"
