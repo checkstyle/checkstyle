@@ -22,8 +22,10 @@ package com.puppycrawl.tools.checkstyle;
 import static com.google.common.truth.Truth.assertWithMessage;
 import static com.puppycrawl.tools.checkstyle.internal.utils.TestUtil.getExpectedThrowable;
 import static com.puppycrawl.tools.checkstyle.internal.utils.TestUtil.isUtilsClassHasPrivateConstructor;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 import java.io.FileNotFoundException;
+import java.io.InputStream;
 import java.io.StringReader;
 import java.util.HashMap;
 import java.util.Map;
@@ -39,6 +41,12 @@ import org.xml.sax.XMLReader;
 import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 
 public class XmlLoaderTest {
+
+    private static final String XML_WITH_MAPPED_PUBLIC_ID =
+            """
+            <!DOCTYPE module PUBLIC "predefined" "urn:checkstyle:unreachable">
+            <module name="Checker"/>
+            """;
 
     @Test
     public void testParserConfiguredSuccessfully() throws Exception {
@@ -117,7 +125,8 @@ public class XmlLoaderTest {
      */
     @Test
     public void testResolveEntityAllowsRemoteSystemIdOfPredefinedPublicId() throws Exception {
-        final DummyLoader dummyLoader = new DummyLoader(Map.of("predefined", "/google.xml"));
+        final DummyLoader dummyLoader = new DummyLoader(
+            Map.of("predefined", "com/puppycrawl/tools/checkstyle/configuration_1_3.dtd"));
         assertWithMessage("Predefined public id must be resolved from the classpath")
             .that(dummyLoader.resolveEntity("predefined", "http://127.0.0.1:1/a.dtd"))
             .isNotNull();
@@ -235,12 +244,15 @@ public class XmlLoaderTest {
                 .isTrue();
     }
 
+    /**
+     * Verifies that an unknown public ID is left to the parser.
+     */
     @Test
-    public void testResolveEntityDefault() throws Exception {
+    public void testResolveEntityUnknownPublicId() throws Exception {
         final Map<String, String> map = new HashMap<>();
         map.put("predefined", "/google.xml");
         final DummyLoader dummyLoader = new DummyLoader(map);
-        assertWithMessage("Invalid entity")
+        assertWithMessage("Unknown public IDs should use the existing parser policy")
             .that(dummyLoader.resolveEntity("notPredefined", "BAD"))
             .isNull();
     }
@@ -248,11 +260,69 @@ public class XmlLoaderTest {
     @Test
     public void testResolveEntityMap() throws Exception {
         final Map<String, String> map = new HashMap<>();
-        map.put("predefined", "/google.xml");
+        map.put("predefined", "com/puppycrawl/tools/checkstyle/configuration_1_3.dtd");
         final DummyLoader dummyLoader = new DummyLoader(map);
-        assertWithMessage("Invalid entity")
-            .that(dummyLoader.resolveEntity("predefined", "BAD"))
-            .isNotNull();
+        try (InputStream stream = dummyLoader.resolveEntity("predefined", "BAD").getByteStream()) {
+            assertWithMessage("DTD resource must have readable content")
+                .that(stream.read())
+                .isNotEqualTo(-1);
+        }
+    }
+
+    /**
+     * Verifies that an entity without a public ID is left to the parser.
+     */
+    @Test
+    public void testResolveEntityWithoutPublicId() throws Exception {
+        final DummyLoader dummyLoader = new DummyLoader(Map.of());
+        assertWithMessage("System-only entities should use the existing parser policy")
+            .that(dummyLoader.resolveEntity(null, "BAD"))
+            .isNull();
+    }
+
+    /**
+     * Verifies that a mapped bundled DTD is parsed without a system ID fallback.
+     */
+    @Test
+    public void testParseMappedResource() throws Exception {
+        final DummyLoader dummyLoader = new DummyLoader(Map.of("predefined",
+                "com/puppycrawl/tools/checkstyle/configuration_1_3.dtd"));
+        final InputSource inputSource =
+                new InputSource(new StringReader(XML_WITH_MAPPED_PUBLIC_ID));
+        assertDoesNotThrow(() -> dummyLoader.parseInputSource(inputSource),
+                "Bundled DTD should parse without system identifier fallback");
+    }
+
+    /**
+     * Verifies that a missing mapped DTD resource fails immediately.
+     */
+    @Test
+    public void testResolveEntityMissingResource() throws Exception {
+        final DummyLoader dummyLoader = new DummyLoader(Map.of("predefined", "missing.dtd"));
+        final SAXException exception = getExpectedThrowable(SAXException.class,
+                () -> dummyLoader.resolveEntity("predefined", "BAD"),
+                "Missing catalogued DTD resource should fail immediately");
+        assertWithMessage("Invalid exception message")
+            .that(exception)
+            .hasMessageThat()
+            .isEqualTo("Unable to load DTD resource missing.dtd for public ID predefined");
+    }
+
+    /**
+     * Verifies that parsing fails when a mapped DTD resource is missing.
+     */
+    @Test
+    public void testParseMissingResource() throws Exception {
+        final DummyLoader dummyLoader = new DummyLoader(Map.of("predefined", "missing.dtd"));
+        final InputSource inputSource =
+                new InputSource(new StringReader(XML_WITH_MAPPED_PUBLIC_ID));
+        final SAXException exception = getExpectedThrowable(SAXException.class,
+                () -> dummyLoader.parseInputSource(inputSource),
+                "Missing catalogued DTD resource should fail before system identifier fallback");
+        assertWithMessage("Invalid exception message")
+            .that(exception)
+            .hasMessageThat()
+            .isEqualTo("Unable to load DTD resource missing.dtd for public ID predefined");
     }
 
     private static final class DummyLoader extends XmlLoader {
