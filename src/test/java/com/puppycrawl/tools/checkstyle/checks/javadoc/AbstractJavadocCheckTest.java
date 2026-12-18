@@ -214,6 +214,25 @@ public class AbstractJavadocCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testCacheWithTwoJavadocsAtSameLine() throws Exception {
+        final String[] expected = {
+            "14:41: " + getCheckMessage(SummaryJavadocCheck.class, MSG_SUMMARY_FIRST_SENTENCE),
+            "16:8: " + getCheckMessage(SummaryJavadocCheck.class, MSG_SUMMARY_FIRST_SENTENCE),
+        };
+        verifyWithInlineConfigParser(getPath("InputAbstractJavadocSameLineCache.java"), expected);
+    }
+
+    @Test
+    public void testCacheWithParseErrorAndJavadocAtSameLine() throws Exception {
+        final String[] expected = {
+            "10: " + getCheckMessage(MSG_JAVADOC_PARSE_RULE_ERROR, 4,
+                    "no viable alternative at input 'see'", "SEE_TAG"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputAbstractJavadocSameLineParseErrorCache.java"), expected);
+    }
+
+    @Test
     public void testPositionOne() throws Exception {
         JavadocCatchCheck.clearCounter();
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
