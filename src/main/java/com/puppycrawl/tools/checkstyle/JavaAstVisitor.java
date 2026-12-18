@@ -38,6 +38,7 @@ import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageLexer;
 import com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser;
 import com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParserBaseVisitor;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
@@ -747,10 +748,12 @@ public final class JavaAstVisitor extends JavaLanguageParserBaseVisitor<DetailAs
         final DetailAstImpl parameterDef =
                 createImaginary(TokenTypes.PARAMETER_DEF);
         parameterDef.addChild(visit(ctx.variableDeclaratorId()));
-        final DetailAstImpl ident = (DetailAstImpl) parameterDef.findFirstToken(TokenTypes.IDENT);
+        final DetailAstImpl ident =
+                (DetailAstImpl) NullUtil.notNull(parameterDef.findFirstToken(TokenTypes.IDENT));
         ident.addPreviousSibling(create(ctx.ELLIPSIS()));
         // We attach annotations on ellipses in varargs to the 'TYPE' ast
-        final DetailAstImpl type = (DetailAstImpl) parameterDef.findFirstToken(TokenTypes.TYPE);
+        final DetailAstImpl type =
+                (DetailAstImpl) NullUtil.notNull(parameterDef.findFirstToken(TokenTypes.TYPE));
         type.addChild(visit(ctx.annotations()));
         return parameterDef;
     }
