@@ -27,6 +27,7 @@ import org.junit.jupiter.api.Test;
 
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
 import com.puppycrawl.tools.checkstyle.checks.regexp.RegexpSinglelineCheck;
+import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 import nl.jqno.equalsverifier.EqualsVerifier;
 import nl.jqno.equalsverifier.EqualsVerifierReport;
 
@@ -38,105 +39,220 @@ public class CsvFilterElementTest extends AbstractModuleTestSupport {
     }
 
     @Test
-    public void testDecideSingle() {
-        final IntFilterElement filter = new CsvFilterElement("0");
-        assertWithMessage("less than")
-                .that(filter.accept(-1))
-                .isFalse();
-        assertWithMessage("equal")
-                .that(filter.accept(0))
-                .isTrue();
-        assertWithMessage("greater than")
-                .that(filter.accept(1))
-                .isFalse();
+    public void testDecideSingle() throws Exception {
+        final String[] violationMessages = {
+            "26: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "28: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "30: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "32: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "34: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+        };
+        final String[] suppressedMessages = {
+            "28: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+        };
+
+        verifyFilterWithInlineConfigParser(
+                getPath("InputCsvFilterElementSingle.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
     }
 
     @Test
-    public void testDecidePair() {
-        final IntFilterElement filter = new CsvFilterElement("0, 2");
-        assertWithMessage("less than")
-                .that(filter.accept(-1))
-                .isFalse();
-        assertWithMessage("equal 0")
-                .that(filter.accept(0))
-                .isTrue();
-        assertWithMessage("greater than")
-                .that(filter.accept(1))
-                .isFalse();
-        assertWithMessage("equal 2")
-                .that(filter.accept(2))
-                .isTrue();
+    public void testDecideSingleRange() throws Exception {
+        final String[] violationMessages = {
+            "26: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "28: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "30: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "32: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "34: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+        };
+        final String[] suppressedMessages = {
+            "28: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+        };
+
+        verifyFilterWithInlineConfigParser(
+                getPath("InputCsvFilterElementSingleRange.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
     }
 
     @Test
-    public void testDecideRange() {
-        final IntFilterElement filter = new CsvFilterElement("0-2");
-        assertWithMessage("less than")
-                .that(filter.accept(-1))
-                .isFalse();
-        assertWithMessage("equal 0")
-                .that(filter.accept(0))
-                .isTrue();
-        assertWithMessage("equal 1")
-                .that(filter.accept(1))
-                .isTrue();
-        assertWithMessage("equal 2")
-                .that(filter.accept(2))
-                .isTrue();
-        assertWithMessage("greater than")
-                .that(filter.accept(3))
-                .isFalse();
+    public void testDecidePair() throws Exception {
+        final String[] violationMessages = {
+            "26: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "28: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "30: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "32: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "34: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+        };
+        final String[] suppressedMessages = {
+            "28: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "32: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+        };
+
+        verifyFilterWithInlineConfigParser(
+                getPath("InputCsvFilterElementPair.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
     }
 
     @Test
-    public void testDecideEmptyRange() {
-        final IntFilterElement filter = new CsvFilterElement("2-0");
-        assertWithMessage("less than")
-                .that(filter.accept(-1))
-                .isFalse();
-        assertWithMessage("equal 0")
-                .that(filter.accept(0))
-                .isFalse();
-        assertWithMessage("equal 1")
-                .that(filter.accept(1))
-                .isFalse();
-        assertWithMessage("equal 2")
-                .that(filter.accept(2))
-                .isFalse();
-        assertWithMessage("greater than")
-                .that(filter.accept(3))
-                .isFalse();
+    public void testDecideRange() throws Exception {
+        final String[] violationMessages = {
+            "26: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "28: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "30: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "32: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "34: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+        };
+        final String[] suppressedMessages = {
+            "28: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "30: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "32: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+        };
+
+        verifyFilterWithInlineConfigParser(
+                getPath("InputCsvFilterElementRange.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
     }
 
     @Test
-    public void testDecideRangePlusValue() {
-        final IntFilterElement filter = new CsvFilterElement("0-2, 10");
-        assertWithMessage("less than")
-                .that(filter.accept(-1))
-                .isFalse();
-        assertWithMessage("equal 0")
-                .that(filter.accept(0))
-                .isTrue();
-        assertWithMessage("equal 1")
-                .that(filter.accept(1))
-                .isTrue();
-        assertWithMessage("equal 2")
-                .that(filter.accept(2))
-                .isTrue();
-        assertWithMessage("greater than")
-                .that(filter.accept(3))
-                .isFalse();
-        assertWithMessage("equal 10")
-                .that(filter.accept(10))
-                .isTrue();
+    public void testDecideEmptyRange() throws Exception {
+        final String[] violationMessages = {
+            "26: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "28: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "30: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "32: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "34: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+        };
+        final String[] suppressedMessages = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verifyFilterWithInlineConfigParser(
+                getPath("InputCsvFilterElementEmptyRange.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
     }
 
     @Test
-    public void testEmptyChain() {
-        final CsvFilterElement filter = new CsvFilterElement("");
-        assertWithMessage("0")
-                .that(filter.accept(0))
-                .isFalse();
+    public void testDecideRangePlusValue() throws Exception {
+        final String[] violationMessages = {
+            "26: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "28: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "30: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "32: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "34: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+        };
+        final String[] suppressedMessages = {
+            "26: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "28: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "32: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+        };
+
+        verifyFilterWithInlineConfigParser(
+                getPath("InputCsvFilterElementRangePlusValue.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
+    }
+
+    @Test
+    public void testEmptyChain() throws Exception {
+        final String[] violationMessages = {
+            "26: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "28: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "30: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "32: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "34: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+        };
+        final String[] suppressedMessages = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verifyFilterWithInlineConfigParser(
+                getPath("InputCsvFilterElementEmptyChain.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
     }
 
     @Test
