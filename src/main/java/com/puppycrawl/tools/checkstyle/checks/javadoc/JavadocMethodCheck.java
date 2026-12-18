@@ -39,7 +39,6 @@ import com.puppycrawl.tools.checkstyle.utils.AnnotationUtil;
 import com.puppycrawl.tools.checkstyle.utils.CheckUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 import com.puppycrawl.tools.checkstyle.utils.JavadocUtil;
-import com.puppycrawl.tools.checkstyle.utils.UnmodifiableCollectionUtil;
 
 /**
  * <div>
@@ -235,8 +234,7 @@ public class JavadocMethodCheck extends AbstractJavadocCheck {
      * @since 8.42
      */
     public void setAccessModifiers(AccessModifierOption... accessModifiers) {
-        this.accessModifiers =
-            UnmodifiableCollectionUtil.copyOfArray(accessModifiers, accessModifiers.length);
+        this.accessModifiers = Arrays.copyOf(accessModifiers, accessModifiers.length);
     }
 
     /**
