@@ -30,7 +30,6 @@ import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
-import com.puppycrawl.tools.checkstyle.utils.UnmodifiableCollectionUtil;
 
 /**
  * <div>
@@ -127,7 +126,7 @@ public class ModifierOrderCheck extends AbstractCheck {
         if (!JLS_ORDER.equals(Arrays.asList(modifierOrder))) {
             final Set<String> uniqueOrder = new LinkedHashSet<>(Arrays.asList(modifierOrder));
             uniqueOrder.addAll(JLS_ORDER);
-            modifiersOrder = UnmodifiableCollectionUtil.unmodifiableList(uniqueOrder);
+            modifiersOrder = List.copyOf(uniqueOrder);
         }
     }
 
