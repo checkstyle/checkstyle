@@ -1296,12 +1296,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.JavaAstVisitor"/>
-        <Or>
-          <Method name="visitLastFormalParameter"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.JavadocPropertiesGenerator"/>
         <Or>
           <Method name="isPublicStaticFinalIntField"/>
