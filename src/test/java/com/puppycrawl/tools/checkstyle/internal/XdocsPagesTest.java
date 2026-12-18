@@ -204,7 +204,6 @@ public class XdocsPagesTest {
             "JavadocVariable",
             "LocalFinalVariableName",
             "LocalVariableName",
-            "MagicNumber",
             "MemberName",
             "MethodLength",
             "MethodName",
