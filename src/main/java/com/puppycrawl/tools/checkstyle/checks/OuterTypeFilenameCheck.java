@@ -26,6 +26,7 @@ import com.puppycrawl.tools.checkstyle.FileStatefulCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
@@ -108,7 +109,8 @@ public class OuterTypeFilenameCheck extends AbstractCheck {
     public void visitToken(DetailAST ast) {
         if (!isCompactSourceFile) {
             if (seenFirstToken) {
-                final DetailAST modifiers = ast.findFirstToken(TokenTypes.MODIFIERS);
+                final DetailAST modifiers =
+                    NullUtil.notNull(ast.findFirstToken(TokenTypes.MODIFIERS));
                 if (modifiers.findFirstToken(TokenTypes.LITERAL_PUBLIC) != null
                         && TokenUtil.isRootNode(ast.getParent())) {
                     hasPublic = true;

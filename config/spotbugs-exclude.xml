@@ -1249,12 +1249,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.OuterTypeFilenameCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.sizes.AnonInnerLengthCheck"/>
         <Or>
           <Method name="visitToken"/>
