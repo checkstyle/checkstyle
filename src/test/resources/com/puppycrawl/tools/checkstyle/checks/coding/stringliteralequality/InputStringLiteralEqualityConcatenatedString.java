@@ -45,6 +45,21 @@ public class InputStringLiteralEqualityConcatenatedString {
         String c = ("ab" + s) != null ?
                 (p + "ab" == null ? p : s) : p;
 
+        if ((s + p) + (p + "asd") == s) {
+        } // violation above 'Literal Strings should be compared using equals(), not '=='.'
+
+        if (s == (s + p) + (p + "asd")) {
+        } // violation above 'Literal Strings should be compared using equals(), not '=='.'
+
+        if ((s + p) == (p + "asd")) {
+        } // violation above 'Literal Strings should be compared using equals(), not '=='.'
+
+        if ((s + p) != (p + "asd")) {
+        } // violation above 'Literal Strings should be compared using equals(), not '!='.'
+
+        if ((1 + 2) + (s + "x") == p) {
+        } // violation above 'Literal Strings should be compared using equals(), not '=='.'
+
     }
 
 }
