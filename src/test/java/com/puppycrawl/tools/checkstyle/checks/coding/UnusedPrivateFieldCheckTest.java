@@ -113,6 +113,15 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testSerialPersistentFieldsIgnoredByDefault() throws Exception {
+        final String[] expected = {
+            "22:30: " + getCheckMessage(MSG_PRIVATE_FIELD, "serialPersistentFieldsCount"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnusedPrivateFieldSerialPersistentFields.java"), expected);
+    }
+
+    @Test
     public void testUnusedPrivateFieldNames() throws Exception {
         final String[] expected = {
             "12:17: " + getCheckMessage(MSG_PRIVATE_FIELD, "value"),
