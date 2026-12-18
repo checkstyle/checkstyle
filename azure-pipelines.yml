@@ -108,14 +108,14 @@ strategy:
     # check that the PR does not introduce outdated dependencies when pom.xml changes
     'versions-on-pr':
       image: 'ubuntu-24.04'
-      cmd: "./.ci/validation.sh versions-on-pr"
+      cmd: "./.ci/dependency-versions.sh versions-on-pr"
       skipCache: true
       needXmlstarlet: true
 
     # versions to update
     'versions':
       image: 'ubuntu-24.04'
-      cmd: "./.ci/validation.sh versions"
+      cmd: "./.ci/dependency-versions.sh versions"
       onCronOnly: true
       needXmlstarlet: true
 
