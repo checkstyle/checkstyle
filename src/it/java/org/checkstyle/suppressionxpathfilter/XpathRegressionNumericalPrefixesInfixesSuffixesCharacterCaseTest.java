@@ -51,17 +51,21 @@ public class XpathRegressionNumericalPrefixesInfixesSuffixesCharacterCaseTest
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNumericalPrefixesInfixesSuffixesCharacterCaseOne']]"
-                + "/OBJBLOCK/VARIABLE_DEF"
-                + "[./IDENT[@text='a']]/ASSIGN/EXPR"
-                + "[./NUM_INT[@text='0X1A']]",
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathNumericalPrefixesInfixesSuffixesCharacterCaseOne']]\
+            /OBJBLOCK/VARIABLE_DEF\
+            [./IDENT[@text='a']]/ASSIGN/EXPR\
+            [./NUM_INT[@text='0X1A']]\
+            """,
 
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNumericalPrefixesInfixesSuffixesCharacterCaseOne']]"
-                + "/OBJBLOCK/VARIABLE_DEF"
-                + "[./IDENT[@text='a']]/ASSIGN/EXPR"
-                + "/NUM_INT[@text='0X1A']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathNumericalPrefixesInfixesSuffixesCharacterCaseOne']]\
+            /OBJBLOCK/VARIABLE_DEF\
+            [./IDENT[@text='a']]/ASSIGN/EXPR\
+            /NUM_INT[@text='0X1A']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -79,17 +83,21 @@ public class XpathRegressionNumericalPrefixesInfixesSuffixesCharacterCaseTest
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNumericalPrefixesInfixesSuffixesCharacterCaseTwo']]"
-                + "/OBJBLOCK/VARIABLE_DEF"
-                + "[./IDENT[@text='a']]/ASSIGN/EXPR"
-                + "[./NUM_LONG[@text='0X10L']]",
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathNumericalPrefixesInfixesSuffixesCharacterCaseTwo']]\
+            /OBJBLOCK/VARIABLE_DEF\
+            [./IDENT[@text='a']]/ASSIGN/EXPR\
+            [./NUM_LONG[@text='0X10L']]\
+            """,
 
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNumericalPrefixesInfixesSuffixesCharacterCaseTwo']]"
-                + "/OBJBLOCK/VARIABLE_DEF"
-                + "[./IDENT[@text='a']]/ASSIGN/EXPR"
-                + "/NUM_LONG[@text='0X10L']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathNumericalPrefixesInfixesSuffixesCharacterCaseTwo']]\
+            /OBJBLOCK/VARIABLE_DEF\
+            [./IDENT[@text='a']]/ASSIGN/EXPR\
+            /NUM_LONG[@text='0X10L']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -107,17 +115,21 @@ public class XpathRegressionNumericalPrefixesInfixesSuffixesCharacterCaseTest
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNumericalPrefixesInfixesSuffixesCharacterCaseThree']]"
-                + "/OBJBLOCK/VARIABLE_DEF"
-                + "[./IDENT[@text='a']]/ASSIGN/EXPR"
-                + "[./NUM_FLOAT[@text='1.2E3F']]",
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathNumericalPrefixesInfixesSuffixesCharacterCaseThree']]\
+            /OBJBLOCK/VARIABLE_DEF\
+            [./IDENT[@text='a']]/ASSIGN/EXPR\
+            [./NUM_FLOAT[@text='1.2E3F']]\
+            """,
 
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNumericalPrefixesInfixesSuffixesCharacterCaseThree']]"
-                + "/OBJBLOCK/VARIABLE_DEF"
-                + "[./IDENT[@text='a']]/ASSIGN/EXPR"
-                + "/NUM_FLOAT[@text='1.2E3F']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathNumericalPrefixesInfixesSuffixesCharacterCaseThree']]\
+            /OBJBLOCK/VARIABLE_DEF\
+            [./IDENT[@text='a']]/ASSIGN/EXPR\
+            /NUM_FLOAT[@text='1.2E3F']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -135,17 +147,21 @@ public class XpathRegressionNumericalPrefixesInfixesSuffixesCharacterCaseTest
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNumericalPrefixesInfixesSuffixesCharacterCaseFour']]"
-                + "/OBJBLOCK/VARIABLE_DEF"
-                + "[./IDENT[@text='a']]/ASSIGN/EXPR"
-                + "[./NUM_DOUBLE[@text='10D']]",
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathNumericalPrefixesInfixesSuffixesCharacterCaseFour']]\
+            /OBJBLOCK/VARIABLE_DEF\
+            [./IDENT[@text='a']]/ASSIGN/EXPR\
+            [./NUM_DOUBLE[@text='10D']]\
+            """,
 
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNumericalPrefixesInfixesSuffixesCharacterCaseFour']]"
-                + "/OBJBLOCK/VARIABLE_DEF"
-                + "[./IDENT[@text='a']]/ASSIGN/EXPR"
-                + "/NUM_DOUBLE[@text='10D']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathNumericalPrefixesInfixesSuffixesCharacterCaseFour']]\
+            /OBJBLOCK/VARIABLE_DEF\
+            [./IDENT[@text='a']]/ASSIGN/EXPR\
+            /NUM_DOUBLE[@text='10D']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
