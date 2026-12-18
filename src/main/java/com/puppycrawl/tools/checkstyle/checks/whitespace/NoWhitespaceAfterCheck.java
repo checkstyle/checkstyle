@@ -204,7 +204,11 @@ public class NoWhitespaceAfterCheck extends AbstractCheck {
             after = endOfParams.getColumnNo() + 1;
         }
         else {
-            after = ast.getColumnNo() + ast.getText().length();
+            // Column numbers and getLineCodePoints are in code points, while
+            // String.length() is in UTF-16 code units. A supplementary
+            // character (a surrogate pair) in the token text would shift the
+            // position by one, so count code points instead.
+            after = ast.getColumnNo() + ast.getText().codePointCount(0, ast.getText().length());
         }
         return after;
     }
@@ -222,11 +226,23 @@ public class NoWhitespaceAfterCheck extends AbstractCheck {
      */
     private boolean hasTrailingWhitespace(DetailAST ast,
         int whitespaceColumnNo, int whitespaceLineNo) {
+        final int[] line = getLineCodePoints(whitespaceLineNo - 1);
         final boolean result;
-        final int astLineNo = ast.getLineNo();
-        final int[] line = getLineCodePoints(astLineNo - 1);
-        if (astLineNo == whitespaceLineNo && whitespaceColumnNo < line.length) {
-            result = CommonUtil.isCodePointWhitespace(line, whitespaceColumnNo);
+        if (whitespaceColumnNo < line.length) {
+            // The whitespace belongs to the followed node's line. When the
+            // visited node starts on a later line, the followed node is at
+            // the end of its line and the gap is a line break. A type cast
+            // is the exception: its closing parenthesis is part of the cast,
+            // so whitespace right after it is checked even when the cast
+            // itself started on an earlier line.
+            final boolean hasLineBreak = ast.getLineNo() != whitespaceLineNo
+                    && ast.getType() != TokenTypes.TYPECAST;
+            if (hasLineBreak) {
+                result = !allowLineBreaks;
+            }
+            else {
+                result = CommonUtil.isCodePointWhitespace(line, whitespaceColumnNo);
+            }
         }
         else {
             result = !allowLineBreaks;
