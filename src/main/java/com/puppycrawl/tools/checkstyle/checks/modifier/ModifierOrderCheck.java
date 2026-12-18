@@ -30,6 +30,7 @@ import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.UnmodifiableCollectionUtil;
 
 /**
@@ -251,8 +252,8 @@ public class ModifierOrderCheck extends AbstractCheck {
      */
     private static boolean isAnnotationOnType(DetailAST modifier) {
         boolean annotationOnType = false;
-        final DetailAST modifiers = modifier.getParent();
-        final DetailAST definition = modifiers.getParent();
+        final DetailAST modifiers = NullUtil.notNull(modifier.getParent());
+        final DetailAST definition = NullUtil.notNull(modifiers.getParent());
         final int definitionType = definition.getType();
         if (definitionType == TokenTypes.VARIABLE_DEF
                 || definitionType == TokenTypes.PARAMETER_DEF
@@ -260,8 +261,9 @@ public class ModifierOrderCheck extends AbstractCheck {
             annotationOnType = true;
         }
         else if (definitionType == TokenTypes.METHOD_DEF) {
-            final DetailAST typeToken = definition.findFirstToken(TokenTypes.TYPE);
-            final int methodReturnType = typeToken.getLastChild().getType();
+            final DetailAST typeToken =
+                    NullUtil.notNull(definition.findFirstToken(TokenTypes.TYPE));
+            final int methodReturnType = NullUtil.notNull(typeToken.getLastChild()).getType();
             if (methodReturnType != TokenTypes.LITERAL_VOID) {
                 annotationOnType = true;
             }
