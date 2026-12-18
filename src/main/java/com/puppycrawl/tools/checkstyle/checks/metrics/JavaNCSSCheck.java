@@ -222,6 +222,7 @@ public class JavaNCSSCheck extends AbstractCheck {
             TokenTypes.LITERAL_DEFAULT,
             TokenTypes.RECORD_DEF,
             TokenTypes.COMPACT_CTOR_DEF,
+            TokenTypes.COMPACT_COMPILATION_UNIT,
         };
     }
 
@@ -244,6 +245,7 @@ public class JavaNCSSCheck extends AbstractCheck {
 
         if (tokenType == TokenTypes.CLASS_DEF
             || tokenType == TokenTypes.RECORD_DEF
+            || tokenType == TokenTypes.COMPACT_COMPILATION_UNIT
             || isMethodOrCtorOrInitDefinition(tokenType)) {
             // add a counter for this class/method
             counters.push(new Counter());
@@ -251,8 +253,14 @@ public class JavaNCSSCheck extends AbstractCheck {
 
         // check if token is countable
         if (isCountable(ast)) {
-            // increment the stacked counters
-            counters.forEach(Counter::increment);
+            if (tokenType == TokenTypes.IMPORT) {
+                // import declarations count towards the file counter only
+                counters.peekLast().increment();
+            }
+            else {
+                // increment the stacked counters
+                counters.forEach(Counter::increment);
+            }
         }
     }
 
@@ -269,7 +277,8 @@ public class JavaNCSSCheck extends AbstractCheck {
                 log(ast, MSG_METHOD, count, methodMaximum);
             }
         }
-        else if (tokenType == TokenTypes.CLASS_DEF) {
+        else if (tokenType == TokenTypes.CLASS_DEF
+                || tokenType == TokenTypes.COMPACT_COMPILATION_UNIT) {
             // pop counter from the stack
             final Counter counter = counters.pop();
 
@@ -365,6 +374,10 @@ public class JavaNCSSCheck extends AbstractCheck {
         else if (tokenType == TokenTypes.VARIABLE_DEF) {
             countable = isVariableDefCountable(ast);
         }
+        // the implicit class of a compact source file is not counted itself
+        else if (tokenType == TokenTypes.COMPACT_COMPILATION_UNIT) {
+            countable = false;
+        }
         return countable;
     }
 
@@ -382,7 +395,8 @@ public class JavaNCSSCheck extends AbstractCheck {
         final int parentType = ast.getParent().getType();
 
         if (parentType == TokenTypes.SLIST
-            || parentType == TokenTypes.OBJBLOCK) {
+            || parentType == TokenTypes.OBJBLOCK
+            || parentType == TokenTypes.COMPACT_COMPILATION_UNIT) {
             final DetailAST prevSibling = ast.getPreviousSibling();
 
             // is countable if no previous sibling is found or
