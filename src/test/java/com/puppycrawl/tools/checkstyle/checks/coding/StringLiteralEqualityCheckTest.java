@@ -71,6 +71,12 @@ public class StringLiteralEqualityCheckTest extends AbstractModuleTestSupport {
             "40:33: " + getCheckMessage(MSG_KEY, "!="),
             "45:31: " + getCheckMessage(MSG_KEY, "!="),
             "46:27: " + getCheckMessage(MSG_KEY, "=="),
+            "48:35: " + getCheckMessage(MSG_KEY, "=="),
+            "51:15: " + getCheckMessage(MSG_KEY, "=="),
+            "54:21: " + getCheckMessage(MSG_KEY, "=="),
+            "57:23: " + getCheckMessage(MSG_KEY, "=="),
+            "60:21: " + getCheckMessage(MSG_KEY, "!="),
+            "63:33: " + getCheckMessage(MSG_KEY, "=="),
         };
         verifyWithInlineConfigParser(
                 getPath("InputStringLiteralEqualityConcatenatedString.java"), expected);
@@ -88,6 +94,7 @@ public class StringLiteralEqualityCheckTest extends AbstractModuleTestSupport {
             "46:15: " + getCheckMessage(MSG_KEY, "!="),
             "51:28: " + getCheckMessage(MSG_KEY, "!="),
             "53:31: " + getCheckMessage(MSG_KEY, "=="),
+            "57:21: " + getCheckMessage(MSG_KEY, "=="),
         };
         verifyWithInlineConfigParser(
                 getPath("InputStringLiteralEqualityConcatenatedTextBlocks.java"),
