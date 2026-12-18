@@ -314,4 +314,23 @@ public class JavaAstVisitorTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    @Test
+    public void testVarargsReceiverParameterThrows() {
+        final CharStream codePointCharStream =
+                CharStreams.fromString("class Test { void m(Object... this) { } }");
+        final JavaLanguageLexer lexer = new JavaLanguageLexer(codePointCharStream, true);
+        final CommonTokenStream tokenStream = new CommonTokenStream(lexer);
+        final JavaLanguageParser parser = new JavaLanguageParser(tokenStream);
+        final JavaLanguageParser.CompilationUnitContext compilationUnit = parser.compilationUnit();
+        final JavaAstVisitor visitor = new JavaAstVisitor(tokenStream);
+
+        final IllegalStateException exception = TestUtil.getExpectedThrowable(
+                IllegalStateException.class,
+                () -> visitor.visit(compilationUnit));
+
+        assertWithMessage("Exception message should include varargs parameter context.")
+                .that(exception.getMessage())
+                .isEqualTo("Varargs parameter is missing identifier: Object...this");
+    }
+
 }
