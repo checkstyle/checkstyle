@@ -27,6 +27,7 @@ import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.checks.naming.AccessModifierOption;
 import com.puppycrawl.tools.checkstyle.utils.CheckUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * <div>
@@ -116,7 +117,7 @@ public class RecordComponentNumberCheck extends AbstractCheck {
 
         if (matchAccessModifiers(accessModifier)) {
             final DetailAST recordComponents =
-                ast.findFirstToken(TokenTypes.RECORD_COMPONENTS);
+                NullUtil.notNull(ast.findFirstToken(TokenTypes.RECORD_COMPONENTS));
             final int componentCount = countComponents(recordComponents);
 
             if (componentCount > max) {
