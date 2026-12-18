@@ -19,7 +19,6 @@
 
 package com.puppycrawl.tools.checkstyle.utils;
 
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
@@ -56,26 +55,6 @@ public final class UnmodifiableCollectionUtil {
     }
 
     /**
-     * Creates an unmodifiable list from the provided collection.
-     * If the collection is null, returns an empty unmodifiable list.
-     *
-     * @param <T> the type of elements in the list
-     * @param collection the collection to create an unmodifiable list from
-     * @return an unmodifiable list containing the elements from the provided collection,
-     *         or an empty list if the collection is null
-     */
-    public static <T> List<T> unmodifiableList(Collection<? extends T> collection) {
-        final List<T> result;
-        if (collection == null) {
-            result = List.of();
-        }
-        else {
-            result = List.copyOf(collection);
-        }
-        return result;
-    }
-
-    /**
      * Returns an unmodifiable view of a List containing elements of a specific type.
      *
      * @param <S> The generic type of elements in the input Collection.
@@ -88,18 +67,6 @@ public final class UnmodifiableCollectionUtil {
         return items.stream()
                 .map(elementType::cast)
                 .toList();
-    }
-
-    /**
-     * Creates a copy of array.
-     *
-     * @param <T> The type of array
-     * @param array Array to create a copy of
-     * @param length length of array
-     * @return copy of array
-     */
-    public static <T> T[] copyOfArray(T[] array, int length) {
-        return Arrays.copyOf(array, length);
     }
 
     /**
