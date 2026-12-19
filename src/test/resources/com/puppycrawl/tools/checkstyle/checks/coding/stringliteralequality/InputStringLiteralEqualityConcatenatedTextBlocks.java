@@ -53,6 +53,10 @@ public class InputStringLiteralEqualityConcatenatedTextBlocks {
                         ab""" == null ? p : s) : p;
         // violation 3 lines above 'Literal Strings should be compared using equals(), not '!='.'
         // violation 2 lines above 'Literal Strings should be compared using equals(), not '=='.'
+
+        if ((s + p) == (p + """
+                ab""")) {
+        } // violation 2 lines above 'Literal Strings should be compared using equals(), not '=='.'
     }
 
 }
