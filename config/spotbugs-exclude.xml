@@ -1350,18 +1350,6 @@
           <Method name="lambda$getAnnotation$1"/>
         </Or>
       </And>
-      <And>
-        <Class name="com.puppycrawl.tools.checkstyle.utils.CheckUtil"/>
-        <Or>
-          <Method name="checkIf"/>
-          <Method name="checkLoop"/>
-          <Method name="checkTry"/>
-          <Method name="getTypeParameterNames"/>
-          <Method name="getTypeParameters"/>
-          <Method name="isEqualsMethod"/>
-          <Method name="isNonVoidMethod"/>
-        </Or>
-      </And>
     </Or>
     <Bug pattern="NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE"/>
   </Match>
