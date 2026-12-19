@@ -185,6 +185,7 @@ public class JavaNCSSCheckTest extends AbstractModuleTestSupport {
             TokenTypes.LITERAL_DEFAULT,
             TokenTypes.RECORD_DEF,
             TokenTypes.COMPACT_CTOR_DEF,
+            TokenTypes.COMPACT_COMPILATION_UNIT,
         };
         assertWithMessage("Acceptable tokens should not be null")
             .that(actual)
@@ -233,6 +234,7 @@ public class JavaNCSSCheckTest extends AbstractModuleTestSupport {
             TokenTypes.LITERAL_DEFAULT,
             TokenTypes.RECORD_DEF,
             TokenTypes.COMPACT_CTOR_DEF,
+            TokenTypes.COMPACT_COMPILATION_UNIT,
         };
         assertWithMessage("Required tokens should not be null")
             .that(actual)
@@ -253,12 +255,43 @@ public class JavaNCSSCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testJavaNcssCompactSourceFileProperties() throws Exception {
         final String[] expected = {
-            "14:1: " + getCheckMessage(MSG_FILE, 8, 4),
-            "20:1: " + getCheckMessage(MSG_METHOD, 4, 2),
-            "26:1: " + getCheckMessage(MSG_RECORD, 3, 1),
+            "13:1: " + getCheckMessage(MSG_CLASS, 10, 3),
+            "13:1: " + getCheckMessage(MSG_FILE, 10, 4),
+            "22:1: " + getCheckMessage(MSG_METHOD, 4, 2),
+            "28:1: " + getCheckMessage(MSG_RECORD, 3, 1),
         };
         verifyWithInlineConfigParser(
                 getNonCompilablePath("compact/InputJavaNCSSCompactSourceFileProperties.java"),
+                expected);
+    }
+
+    @Test
+    public void testJavaNcssCompactSourceFileClassMaximum() throws Exception {
+        final String[] expected = {
+            "13:1: " + getCheckMessage(MSG_CLASS, 4, 1),
+            "13:1: " + getCheckMessage(MSG_FILE, 4, 1),
+        };
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("compact/InputJavaNCSSCompactSourceFileClassMaximum.java"),
+                expected);
+    }
+
+    @Test
+    public void testJavaNcssCompactSourceFileEqualToMax() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("compact/InputJavaNCSSCompactSourceFileEqualToMax.java"),
+                expected);
+    }
+
+    @Test
+    public void testJavaNcssCompactSourceFileImports() throws Exception {
+        final String[] expected = {
+            "12:1: " + getCheckMessage(MSG_CLASS, 2, 1),
+            "12:1: " + getCheckMessage(MSG_FILE, 4, 3),
+        };
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("compact/InputJavaNCSSCompactSourceFileImports.java"),
                 expected);
     }
 
