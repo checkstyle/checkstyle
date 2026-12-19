@@ -350,4 +350,14 @@ public class EmptyLineWrappingInBlockCheckTest extends AbstractModuleTestSupport
                 getPath("InputEmptyLineWrappingInBlockTwoEmptyLines.java"), expected);
     }
 
+    @Test
+    public void testUnicode() throws Exception {
+        final String[] expected = {
+            "17:17: " + getCheckMessage(MSG_EMPTY_LINE_WRAPPING_TOP_ONE, "{"),
+            "19:5: " + getCheckMessage(MSG_EMPTY_LINE_WRAPPING_BOTTOM_ONE, "}"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputEmptyLineWrappingInBlockUnicode.java"), expected);
+    }
+
 }
