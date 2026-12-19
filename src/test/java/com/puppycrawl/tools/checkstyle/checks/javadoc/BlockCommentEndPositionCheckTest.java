@@ -130,4 +130,14 @@ public class BlockCommentEndPositionCheckTest extends AbstractModuleTestSupport 
                 expected);
     }
 
+    @Test
+    public void testUnicode() throws Exception {
+        final String[] expected = {
+            "21:41: " + getCheckMessage(MSG_BLOCK_COMMENT_END),
+            "31:20: " + getCheckMessage(MSG_BLOCK_COMMENT_END),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputBlockCommentEndPositionUnicode.java"), expected);
+    }
+
 }
