@@ -214,7 +214,9 @@ public final class XpathUtil {
         final XPathDynamicContext xpathDynamicContext = xpathExpression
                 .createDynamicContext(rootNode);
         final List<Item> items = xpathExpression.evaluate(xpathDynamicContext);
-        return UnmodifiableCollectionUtil.unmodifiableList(items, NodeInfo.class);
+        final List<NodeInfo> nodes = new ArrayList<>();
+        items.forEach(item -> nodes.add((NodeInfo) item));
+        return List.copyOf(nodes);
     }
 
 }
