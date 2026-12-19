@@ -28,7 +28,6 @@ import org.jspecify.annotations.Nullable;
 
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
-import com.puppycrawl.tools.checkstyle.utils.UnmodifiableCollectionUtil;
 
 /**
  * The implementation of {@link DetailAST}. This should only be directly used to
@@ -503,13 +502,12 @@ public final class DetailAstImpl implements DetailAST {
      * current token up to the preceding token on the DEFAULT_TOKEN_CHANNEL.
      *
      * @return list of comment tokens
+     * @noinspection AssignmentOrReturnOfFieldWithMutableType
+     * @noinspectionreason AssignmentOrReturnOfFieldWithMutableType - the field is always
+     *      stored as an unmodifiable list by its setter
      */
     public List<Token> getHiddenBefore() {
-        List<Token> returnList = null;
-        if (hiddenBefore != null) {
-            returnList = UnmodifiableCollectionUtil.unmodifiableList(hiddenBefore);
-        }
-        return returnList;
+        return hiddenBefore;
     }
 
     /**
@@ -517,13 +515,12 @@ public final class DetailAstImpl implements DetailAST {
      * token up to the next token on the DEFAULT_TOKEN_CHANNEL.
      *
      * @return list of comment tokens
+     * @noinspection AssignmentOrReturnOfFieldWithMutableType
+     * @noinspectionreason AssignmentOrReturnOfFieldWithMutableType - the field is always
+     *      stored as an unmodifiable list by its setter
      */
     public List<Token> getHiddenAfter() {
-        List<Token> returnList = null;
-        if (hiddenAfter != null) {
-            returnList = UnmodifiableCollectionUtil.unmodifiableList(hiddenAfter);
-        }
-        return returnList;
+        return hiddenAfter;
     }
 
     /**
