@@ -1245,7 +1245,12 @@ no-error-equalsverifier)
   echo CS_version: "${CS_POM_VERSION}"
   ./mvnw -e --no-transfer-progress clean package -Passembly,no-validations
   echo "Checkout target sources ..."
-  checkout_from https://github.com/jqno/equalsverifier.git
+  # equalsverifier switched to Java 28 value classes and value records
+  # (JEP 401 preview), which checkstyle cannot parse yet, see
+  # https://github.com/checkstyle/checkstyle/issues/23514
+  # Stay on the latest SHA before that switch until #23514 is done.
+  checkout_from https://github.com/jqno/equalsverifier.git \
+    "12352d5f4eeb444b5c703cd856134b3d3""9bd1ce7"
   cd .ci-temp/equalsverifier
   readarray -t files < <(find . \( -path '*/src/main/java/*.java' \
     -o -path '*/src/test/java/*.java' \))
