@@ -145,6 +145,28 @@ public class OpenjdkMethodParameterAlignmentCheckTest extends AbstractModuleTest
     }
 
     @Test
+    public void testTabsUnicode() throws Exception {
+        final String[] expected = {
+            "25:14: " + getCheckMessage(MSG_WRAP),
+            "34:14: " + getCheckMessage(MSG_WRAP),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputOpenjdkMethodParameterAlignmentTabsUnicode.java"), expected);
+    }
+
+    @Test
+    public void testTabsWidthFourUnicode() throws Exception {
+        final String[] expected = {
+            "20:10: " + getCheckMessage(MSG_WRAP),
+            "29:10: " + getCheckMessage(MSG_WRAP),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputOpenjdkMethodParameterAlignmentTabsWidthFourUnicode.java"), expected);
+    }
+
+    @Test
     public void testWrapPositions() throws Exception {
         final String[] expected = {
             "16:10: " + getCheckMessage(MSG_WRAP),
