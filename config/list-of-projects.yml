@@ -286,7 +286,7 @@ projects:
   - name: Hartshorn
     scm: git
     url: https://github.com/Dockbox-OSS/Hartshorn
-    reference: develop/0.7.0
+    reference: release/0.7.0
 
   - name: camunda
     scm: git
