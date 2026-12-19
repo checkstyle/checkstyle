@@ -177,7 +177,7 @@ public class SuppressWarningsCheck extends AbstractCheck {
     private void processWarnings(final DetailAST warning) {
         for (DetailAST current = warning; current != null; current = current.getNextSibling()) {
             if (current.getType() == TokenTypes.EXPR) {
-                processWarningExpr(current.getFirstChild(), current);
+                processWarningExpr(current);
             }
         }
     }
@@ -185,29 +185,42 @@ public class SuppressWarningsCheck extends AbstractCheck {
     /**
      * Processes a single warning expression.
      *
-     * @param firstChild  the first child AST of the expression
-     * @param warning the parent warning AST node
+     * @param warning the warning expression
      */
-    private void processWarningExpr(final DetailAST firstChild, final DetailAST warning) {
-        switch (firstChild.getType()) {
-            case TokenTypes.STRING_LITERAL -> logMatch(warning,
-                    removeQuotes(warning.getFirstChild().getText()));
-
-            case TokenTypes.QUESTION ->
-                // ex: @SuppressWarnings((false) ? (true) ? "unchecked" : "foo" : "unused")
-                walkConditional(firstChild);
-
+    private void processWarningExpr(DetailAST warning) {
+        final DetailAST value = skipParentheses(warning.getFirstChild());
+        switch (value.getType()) {
+            case TokenTypes.STRING_LITERAL, TokenTypes.TEXT_BLOCK_LITERAL_BEGIN -> {
+                // Report standalone text blocks at the annotation, array entries individually.
+                DetailAST location = warning;
+                if (value.getType() == TokenTypes.TEXT_BLOCK_LITERAL_BEGIN
+                        && warning.getParent().getType() == TokenTypes.ANNOTATION) {
+                    location = warning.getParent();
+                }
+                logMatch(location, getWarningText(value));
+            }
+            case TokenTypes.QUESTION -> walkConditional(value);
             default -> {
-            // Known limitation: cases like @SuppressWarnings("un" + "used") or
-            // @SuppressWarnings((String) "unused") are not properly supported,
-            // but they should not cause exceptions.
-            // Also constants as params:
-            // ex: public static final String UNCHECKED = "unchecked";
-            // @SuppressWarnings(UNCHECKED)
-            // or
-            // @SuppressWarnings(SomeClass.UNCHECKED)
+                // Concatenations, casts and constant references cannot be resolved.
             }
         }
+    }
+
+    /**
+     * Skips surrounding parentheses starting from either end of an expression.
+     *
+     * @param ast the first or last token of an expression
+     * @return the expression without parentheses
+     */
+    public static DetailAST skipParentheses(DetailAST ast) {
+        DetailAST result = ast;
+        while (result.getType() == TokenTypes.LPAREN) {
+            result = result.getNextSibling();
+        }
+        while (result.getType() == TokenTypes.RPAREN) {
+            result = result.getPreviousSibling();
+        }
+        return result;
     }
 
     /**
@@ -259,19 +272,31 @@ public class SuppressWarningsCheck extends AbstractCheck {
     }
 
     /**
-     * Strips a single double quote from the front and back of a string.
+     * Gets the warning value shared by this check and the suppression filter.
      *
-     * <p>For example:</p>
-     * {@snippet lang="text" :
-     *     Input String = "unchecked"
-     * }
-     * Output String = unchecked
-     *
-     * @param warning the warning string
-     * @return the string without two quotes
+     * @param literal a string literal or text block
+     * @return the decoded warning
      */
-    private static String removeQuotes(final String warning) {
-        return warning.substring(1, warning.length() - 1);
+    public static String getWarningText(DetailAST literal) {
+        final String text;
+        if (literal.getType() == TokenTypes.STRING_LITERAL) {
+            final String quoted = literal.getText();
+            text = quoted.substring(1, quoted.length() - 1);
+        }
+        else {
+            // stripIndent normalizes the opening line break to a single newline.
+            final String content = literal.getFirstChild().getText().stripIndent();
+            text = content.substring(1);
+        }
+        String result;
+        try {
+            result = text.translateEscapes();
+        }
+        catch (IllegalArgumentException exception) {
+            // Unicode escapes are not handled by String.translateEscapes().
+            result = text;
+        }
+        return result;
     }
 
     /**
@@ -286,14 +311,14 @@ public class SuppressWarningsCheck extends AbstractCheck {
         condStack.push(cond);
 
         while (!condStack.isEmpty()) {
-            final DetailAST currentCond = condStack.pop();
+            final DetailAST currentCond = skipParentheses(condStack.pop());
             if (currentCond.getType() == TokenTypes.QUESTION) {
                 condStack.push(getCondRight(currentCond));
                 condStack.push(getCondLeft(currentCond));
             }
-            else if (currentCond.getType() == TokenTypes.STRING_LITERAL) {
-                final String warningText = removeQuotes(currentCond.getText());
-                logMatch(currentCond, warningText);
+            else if (currentCond.getType() == TokenTypes.STRING_LITERAL
+                    || currentCond.getType() == TokenTypes.TEXT_BLOCK_LITERAL_BEGIN) {
+                logMatch(currentCond, getWarningText(currentCond));
             }
             // else: unsupported forms inside a ternary branch (string concatenation,
             // casts, constant references, etc.) cannot be resolved to a literal value.
