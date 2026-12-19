@@ -26,6 +26,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 
+import org.jspecify.annotations.Nullable;
+
 import com.puppycrawl.tools.checkstyle.FileStatefulCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.DetailNode;
@@ -379,16 +381,49 @@ public class JavadocTypeCheck extends AbstractJavadocCheck {
      */
     private void checkTagFormat(DetailNode ast, String tagName, Pattern format) {
         if (format != null && ScopeUtil.isOuterMostType(currentAst)) {
-            String description = "";
             final DetailNode descriptionNode = JavadocUtil.findFirstToken(
                     ast, JavadocCommentsTokenTypes.DESCRIPTION);
-            if (descriptionNode != null) {
-                description = descriptionNode.getFirstChild().getText().trim();
-            }
+            final String description = getTagDescription(descriptionNode);
             if (!format.matcher(description).find()) {
                 log(currentAst, MSG_TAG_FORMAT, tagName, format.pattern());
             }
         }
+    }
+
+    /**
+     * Extracts the text content from a Javadoc tag description node.
+     *
+     * @param descriptionNode the description node, or {@code null} if absent
+     * @return the text content of the tag description
+     */
+    private static String getTagDescription(@Nullable DetailNode descriptionNode) {
+        final StringBuilder builder = new StringBuilder(128);
+        DetailNode curNode = descriptionNode;
+        while (curNode != null) {
+            if (curNode.getFirstChild() == null && !isLeadingAsterisk(curNode)) {
+                builder.append(curNode.getText());
+            }
+
+            DetailNode toVisit = curNode.getFirstChild();
+            while (curNode != descriptionNode && toVisit == null) {
+                toVisit = curNode.getNextSibling();
+                curNode = curNode.getParent();
+            }
+
+            curNode = toVisit;
+        }
+        return builder.toString().trim();
+    }
+
+    /**
+     * Checks if a node is a leading asterisk node.
+     *
+     * @param node the node to check
+     * @return true if the node is a leading asterisk
+     */
+    private static boolean isLeadingAsterisk(DetailNode node) {
+        return node.getType() == JavadocCommentsTokenTypes.LEADING_ASTERISK
+                || node.getType() == JavadocCommentsTokenTypes.LEADING_ASTERISKS;
     }
 
     /**
