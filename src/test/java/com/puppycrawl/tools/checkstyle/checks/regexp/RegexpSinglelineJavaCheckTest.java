@@ -166,6 +166,7 @@ public class RegexpSinglelineJavaCheckTest extends AbstractModuleTestSupport {
     public void testIgnoreCommentsInlineMiddle() throws Exception {
         final String[] expected = {
             "36: " + getCheckMessage(MSG_REGEXP_EXCEEDED, "int y"),
+            "41: " + getCheckMessage(MSG_REGEXP_EXCEEDED, "int y"),
         };
         verifyWithInlineConfigParser(
                 getPath("InputRegexpSinglelineJavaTrailingComment9.java"), expected);
@@ -218,8 +219,10 @@ public class RegexpSinglelineJavaCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
-    public void testZeroWidthMatchSuppressed() throws Exception {
-        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+    public void testZeroWidthMatchWithIgnoredComments() throws Exception {
+        final String[] expected = {
+            "19: " + getCheckMessage(MSG_REGEXP_EXCEEDED, "(?=TODO)"),
+        };
         verifyWithInlineConfigParser(
                 getPath("InputRegexpSinglelineJavaZeroWidthSuppressed.java"), expected);
     }
