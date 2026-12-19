@@ -340,6 +340,7 @@
     <Or>
       <Class name="com.puppycrawl.tools.checkstyle.DefaultLogger"/>
       <Class name="com.puppycrawl.tools.checkstyle.PackageObjectFactory"/>
+      <Class name="com.puppycrawl.tools.checkstyle.api.AuditEvent"/>
       <Class name="com.puppycrawl.tools.checkstyle.api.Violation"/>
       <Class name="com.puppycrawl.tools.checkstyle.xpath.XpathQueryGenerator"/>
     </Or>
