@@ -28,7 +28,6 @@ import org.jspecify.annotations.Nullable;
 
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
-import com.puppycrawl.tools.checkstyle.utils.UnmodifiableCollectionUtil;
 
 /**
  * The implementation of {@link DetailAST}. This should only be directly used to
@@ -507,7 +506,7 @@ public final class DetailAstImpl implements DetailAST {
     public List<Token> getHiddenBefore() {
         List<Token> returnList = null;
         if (hiddenBefore != null) {
-            returnList = UnmodifiableCollectionUtil.unmodifiableList(hiddenBefore);
+            returnList = List.copyOf(hiddenBefore);
         }
         return returnList;
     }
@@ -521,7 +520,7 @@ public final class DetailAstImpl implements DetailAST {
     public List<Token> getHiddenAfter() {
         List<Token> returnList = null;
         if (hiddenAfter != null) {
-            returnList = UnmodifiableCollectionUtil.unmodifiableList(hiddenAfter);
+            returnList = List.copyOf(hiddenAfter);
         }
         return returnList;
     }
