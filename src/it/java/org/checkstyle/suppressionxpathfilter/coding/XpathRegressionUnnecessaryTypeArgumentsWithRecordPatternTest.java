@@ -51,25 +51,29 @@ public class XpathRegressionUnnecessaryTypeArgumentsWithRecordPatternTest
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT"
-                + "[@text='InputXpathUnnecessaryTypeArgumentsWithRecordPatternInstanceOf']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
-                + "/SLIST/LITERAL_IF/EXPR"
-                + "/LITERAL_INSTANCEOF[./IDENT[@text='box']]"
-                + "/RECORD_PATTERN_DEF"
-                + "/TYPE[./IDENT[@text='Box']]"
-                + "/TYPE_ARGUMENTS",
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT\
+            [@text='InputXpathUnnecessaryTypeArgumentsWithRecordPatternInstanceOf']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+            /SLIST/LITERAL_IF/EXPR\
+            /LITERAL_INSTANCEOF[./IDENT[@text='box']]\
+            /RECORD_PATTERN_DEF\
+            /TYPE[./IDENT[@text='Box']]\
+            /TYPE_ARGUMENTS\
+            """,
 
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT"
-                + "[@text='InputXpathUnnecessaryTypeArgumentsWithRecordPatternInstanceOf']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
-                + "/SLIST/LITERAL_IF/EXPR"
-                + "/LITERAL_INSTANCEOF[./IDENT[@text='box']]"
-                + "/RECORD_PATTERN_DEF"
-                + "/TYPE[./IDENT[@text='Box']]"
-                + "/TYPE_ARGUMENTS/GENERIC_START"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT\
+            [@text='InputXpathUnnecessaryTypeArgumentsWithRecordPatternInstanceOf']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+            /SLIST/LITERAL_IF/EXPR\
+            /LITERAL_INSTANCEOF[./IDENT[@text='box']]\
+            /RECORD_PATTERN_DEF\
+            /TYPE[./IDENT[@text='Box']]\
+            /TYPE_ARGUMENTS/GENERIC_START\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -85,23 +89,27 @@ public class XpathRegressionUnnecessaryTypeArgumentsWithRecordPatternTest
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathUnnecessaryTypeArgumentsWithRecordPatternSwitch']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
-                + "/SLIST/LITERAL_SWITCH"
-                + "/SWITCH_RULE/LITERAL_CASE"
-                + "/RECORD_PATTERN_DEF"
-                + "/TYPE[./IDENT[@text='Box']]"
-                + "/TYPE_ARGUMENTS",
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUnnecessaryTypeArgumentsWithRecordPatternSwitch']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+            /SLIST/LITERAL_SWITCH\
+            /SWITCH_RULE/LITERAL_CASE\
+            /RECORD_PATTERN_DEF\
+            /TYPE[./IDENT[@text='Box']]\
+            /TYPE_ARGUMENTS\
+            """,
 
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathUnnecessaryTypeArgumentsWithRecordPatternSwitch']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
-                + "/SLIST/LITERAL_SWITCH"
-                + "/SWITCH_RULE/LITERAL_CASE"
-                + "/RECORD_PATTERN_DEF"
-                + "/TYPE[./IDENT[@text='Box']]"
-                + "/TYPE_ARGUMENTS/GENERIC_START"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUnnecessaryTypeArgumentsWithRecordPatternSwitch']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+            /SLIST/LITERAL_SWITCH\
+            /SWITCH_RULE/LITERAL_CASE\
+            /RECORD_PATTERN_DEF\
+            /TYPE[./IDENT[@text='Box']]\
+            /TYPE_ARGUMENTS/GENERIC_START\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -118,25 +126,29 @@ public class XpathRegressionUnnecessaryTypeArgumentsWithRecordPatternTest
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT"
-                + "[@text='InputXpathUnnecessaryTypeArgumentsWithRecordPatternCaseGroup']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
-                + "/SLIST/LITERAL_SWITCH"
-                + "/CASE_GROUP/LITERAL_CASE"
-                + "/RECORD_PATTERN_DEF"
-                + "/TYPE[./IDENT[@text='Box']]"
-                + "/TYPE_ARGUMENTS",
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT\
+            [@text='InputXpathUnnecessaryTypeArgumentsWithRecordPatternCaseGroup']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+            /SLIST/LITERAL_SWITCH\
+            /CASE_GROUP/LITERAL_CASE\
+            /RECORD_PATTERN_DEF\
+            /TYPE[./IDENT[@text='Box']]\
+            /TYPE_ARGUMENTS\
+            """,
 
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT"
-                + "[@text='InputXpathUnnecessaryTypeArgumentsWithRecordPatternCaseGroup']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
-                + "/SLIST/LITERAL_SWITCH"
-                + "/CASE_GROUP/LITERAL_CASE"
-                + "/RECORD_PATTERN_DEF"
-                + "/TYPE[./IDENT[@text='Box']]"
-                + "/TYPE_ARGUMENTS/GENERIC_START"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT\
+            [@text='InputXpathUnnecessaryTypeArgumentsWithRecordPatternCaseGroup']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+            /SLIST/LITERAL_SWITCH\
+            /CASE_GROUP/LITERAL_CASE\
+            /RECORD_PATTERN_DEF\
+            /TYPE[./IDENT[@text='Box']]\
+            /TYPE_ARGUMENTS/GENERIC_START\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
