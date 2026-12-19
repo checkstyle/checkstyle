@@ -132,7 +132,7 @@
               </a>
             </td>
             <td>
-              Checks that exception throw statements in catch blocks use context variables.
+              Checks that exception throw statements use context variables.
             </td>
           </tr>
           <tr>
