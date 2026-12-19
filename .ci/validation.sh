@@ -1247,8 +1247,12 @@ no-error-equalsverifier)
   echo "Checkout target sources ..."
   checkout_from https://github.com/jqno/equalsverifier.git
   cd .ci-temp/equalsverifier
+  # equalsverifier-28 uses Java 28 value classes and value records
+  # (JEP 401 preview), which checkstyle cannot parse yet, see
+  # https://github.com/checkstyle/checkstyle/issues/23514
   readarray -t files < <(find . \( -path '*/src/main/java/*.java' \
-    -o -path '*/src/test/java/*.java' \))
+    -o -path '*/src/test/java/*.java' \) \
+    ! -path './equalsverifier-28/*')
   java -jar "../../target/checkstyle-${CS_POM_VERSION}-all.jar" \
     -c build/checkstyle-config.xml \
     "${files[@]}"
