@@ -51,12 +51,16 @@ public class XpathRegressionAnnotationUseStyleTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleOne']]"
-                        + "/MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleOne']]"
-                        + "/MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]/AT"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleOne']]\
+                /MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleOne']]\
+                /MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]/AT\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -73,17 +77,25 @@ public class XpathRegressionAnnotationUseStyleTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleTwo']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleTwo']]"
-                        + "/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleTwo']]"
-                        + "/MODIFIERS/ANNOTATION[./IDENT[@text='Deprecated']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleTwo']]"
-                        + "/MODIFIERS/ANNOTATION[./IDENT[@text='Deprecated']]/AT"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleTwo']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleTwo']]\
+                /MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleTwo']]\
+                /MODIFIERS/ANNOTATION[./IDENT[@text='Deprecated']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleTwo']]\
+                /MODIFIERS/ANNOTATION[./IDENT[@text='Deprecated']]/AT\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -101,20 +113,28 @@ public class XpathRegressionAnnotationUseStyleTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleThree']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleThree']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleThree']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]/MODIFIERS"
-                        + "/ANNOTATION[./IDENT[@text='SuppressWarnings']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleThree']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]/MODIFIERS"
-                        + "/ANNOTATION[./IDENT[@text='SuppressWarnings']]/AT"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleThree']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleThree']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleThree']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]/MODIFIERS\
+                /ANNOTATION[./IDENT[@text='SuppressWarnings']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleThree']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]/MODIFIERS\
+                /ANNOTATION[./IDENT[@text='SuppressWarnings']]/AT\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -131,10 +151,12 @@ public class XpathRegressionAnnotationUseStyleTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleFour']]"
-                        + "/MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]"
-                        + "/ANNOTATION_ARRAY_INIT/RCURLY"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleFour']]\
+                /MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]\
+                /ANNOTATION_ARRAY_INIT/RCURLY\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -152,17 +174,25 @@ public class XpathRegressionAnnotationUseStyleTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleFive']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleFive']]"
-                         + "/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleFive']]"
-                        + "/MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleFive']]"
-                        + "/MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]/AT"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleFive']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleFive']]\
+                /MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleFive']]\
+                /MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleFive']]\
+                /MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]/AT\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -180,17 +210,25 @@ public class XpathRegressionAnnotationUseStyleTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleSix']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleSix']]"
-                        + "/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleSix']]"
-                        + "/MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleSix']]"
-                        + "/MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]/AT"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleSix']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleSix']]\
+                /MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleSix']]\
+                /MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleSix']]\
+                /MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]/AT\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -208,12 +246,16 @@ public class XpathRegressionAnnotationUseStyleTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleSeven']]"
-                        + "/MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleSeven']]"
-                        + "/MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]/AT"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleSeven']]\
+                /MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleSeven']]\
+                /MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]/AT\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -230,10 +272,12 @@ public class XpathRegressionAnnotationUseStyleTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnnotationUseStyleEight']]"
-                        + "/MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]"
-                        + "/ANNOTATION_ARRAY_INIT/COMMA"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnnotationUseStyleEight']]\
+                /MODIFIERS/ANNOTATION[./IDENT[@text='SuppressWarnings']]\
+                /ANNOTATION_ARRAY_INIT/COMMA\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
