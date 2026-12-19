@@ -25,6 +25,7 @@ import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.CodePointUtil;
 import com.puppycrawl.tools.checkstyle.utils.JavadocUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
@@ -143,8 +144,8 @@ public class BlockCommentEndPositionCheck extends AbstractCheck {
      * @return true if block comment end is alone
      */
     private boolean isAlone(DetailAST ast) {
-        final String lineText = getLine(ast.getLineNo() - 1).trim();
-        return lineText.startsWith("*/");
+        return CodePointUtil.hasWhitespaceBefore(
+                ast.getColumnNo(), getLineCodePoints(ast.getLineNo() - 1));
     }
 
 }
