@@ -1178,6 +1178,7 @@ reportyml
 requiredtags
 requireemptylinebeforeblocktaggroup
 requirethis
+rescanning
 resourceleak
 rethrowing
 rethrown
