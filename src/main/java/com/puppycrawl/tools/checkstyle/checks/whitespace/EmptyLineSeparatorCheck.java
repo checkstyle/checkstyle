@@ -29,6 +29,7 @@ import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.CheckUtil;
+import com.puppycrawl.tools.checkstyle.utils.CodePointUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 import com.puppycrawl.tools.checkstyle.utils.JavadocUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
@@ -368,7 +369,7 @@ public class EmptyLineSeparatorCheck extends AbstractCheck {
         final List<Integer> emptyLines = new ArrayList<>();
 
         for (int lineNo = ast.getLineNo(); lineNo <= lastTokenLineNo; lineNo++) {
-            if (CommonUtil.isBlank(getLine(lineNo))) {
+            if (CodePointUtil.isBlank(getLineCodePoints(lineNo))) {
                 emptyLines.add(lineNo);
             }
         }
@@ -569,7 +570,7 @@ public class EmptyLineSeparatorCheck extends AbstractCheck {
         int emptyLines = 0;
         boolean hasConsecutiveEmptyLines = false;
         for (int lineNo = startLine; lineNo <= endLine - 2; lineNo++) {
-            if (CommonUtil.isBlank(getLine(lineNo))) {
+            if (CodePointUtil.isBlank(getLineCodePoints(lineNo))) {
                 emptyLines++;
                 if (emptyLines > 1) {
                     hasConsecutiveEmptyLines = true;
@@ -703,10 +704,11 @@ public class EmptyLineSeparatorCheck extends AbstractCheck {
         // 3 is the number of the pre-previous line because the numbering starts from zero.
         final int number = 3;
         if (lineNo >= number) {
-            final String prePreviousLine = getLine(lineNo - number);
+            final int[] prePreviousLine = getLineCodePoints(lineNo - number);
 
-            result = CommonUtil.isBlank(prePreviousLine);
-            final boolean previousLineIsEmpty = CommonUtil.isBlank(getLine(lineNo - 2));
+            result = CodePointUtil.isBlank(prePreviousLine);
+            final boolean previousLineIsEmpty =
+                CodePointUtil.isBlank(getLineCodePoints(lineNo - 2));
 
             if (previousLineIsEmpty && result) {
                 result = true;
@@ -734,13 +736,13 @@ public class EmptyLineSeparatorCheck extends AbstractCheck {
             if (typeChild.getLineNo() > 2
                 && isTokenNotOnPreviousSiblingLines(typeChild, token)) {
 
-                final String commentBeginningPreviousLine =
-                    getLine(typeChild.getLineNo() - 2);
-                final String commentBeginningPrePreviousLine =
-                    getLine(typeChild.getLineNo() - 3);
+                final int[] commentBeginningPreviousLine =
+                    getLineCodePoints(typeChild.getLineNo() - 2);
+                final int[] commentBeginningPrePreviousLine =
+                    getLineCodePoints(typeChild.getLineNo() - 3);
 
-                if (CommonUtil.isBlank(commentBeginningPreviousLine)
-                    && CommonUtil.isBlank(commentBeginningPrePreviousLine)) {
+                if (CodePointUtil.isBlank(commentBeginningPreviousLine)
+                    && CodePointUtil.isBlank(commentBeginningPrePreviousLine)) {
                     upToPrePreviousLinesEmpty = true;
                     break;
                 }
@@ -820,7 +822,7 @@ public class EmptyLineSeparatorCheck extends AbstractCheck {
         boolean result = false;
         for (int line = startLine; line <= endLine; line++) {
             // Check, if the line is blank. Lines are numbered from 0, so subtract 1
-            if (CommonUtil.isBlank(getLine(line - 1))) {
+            if (CodePointUtil.isBlank(getLineCodePoints(line - 1))) {
                 result = true;
                 break;
             }
@@ -839,9 +841,9 @@ public class EmptyLineSeparatorCheck extends AbstractCheck {
         final int lineNo = token.getLineNo();
         if (lineNo != 1) {
             // [lineNo - 2] is the number of the previous line as the numbering starts from zero.
-            final String lineBefore = getLine(lineNo - 2);
+            final int[] lineBefore = getLineCodePoints(lineNo - 2);
 
-            result = CommonUtil.isBlank(lineBefore);
+            result = CodePointUtil.isBlank(lineBefore);
         }
         return result;
     }
@@ -856,9 +858,10 @@ public class EmptyLineSeparatorCheck extends AbstractCheck {
         // comment.getLineNo() - 1 is the number of the previous line as the numbering starts
         // from zero.
         boolean result = false;
-        if (comment != null) {
-            final String lineWithComment = getLine(comment.getLineNo() - 1).trim();
-            result = lineWithComment.startsWith("//") || lineWithComment.startsWith("/*");
+        if (comment != null && (comment.getType() == TokenTypes.SINGLE_LINE_COMMENT
+                || comment.getType() == TokenTypes.BLOCK_COMMENT_BEGIN)) {
+            result = CodePointUtil.hasWhitespaceBefore(
+                    comment.getColumnNo(), getLineCodePoints(comment.getLineNo() - 1));
         }
         return result;
     }
