@@ -79,6 +79,10 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
                 getPath("InputHeaderRegexp.java"), expected);
     }
 
+    /**
+     * Checks that configuring a nonexistent header file throws {@link CheckstyleException}.
+     * Cannot use {@code verify} because module initialization fails before any file is processed.
+     */
     @Test
     public void testNonExistentHeaderFile() throws Exception {
         final DefaultConfiguration checkConfig = createModuleConfig(HeaderCheck.class);
@@ -104,6 +108,10 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
                         .startsWith("Unable to find: ");
     }
 
+    /**
+     * Checks that configuring an unsupported charset throws {@link CheckstyleException}.
+     * Cannot use {@code verify} because module initialization fails before any file is processed.
+     */
     @Test
     public void testInvalidCharset() throws Exception {
         final DefaultConfiguration checkConfig = createModuleConfig(HeaderCheck.class);
@@ -130,6 +138,10 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
                         .startsWith("unsupported charset: 'UNKNOWN-8859-1'");
     }
 
+    /**
+     * Checks that configuring an empty headerFile throws {@link CheckstyleException}.
+     * Cannot use {@code verify} because module initialization fails before any file is processed.
+     */
     @Test
     public void testEmptyFilename() {
         final DefaultConfiguration checkConfig = createModuleConfig(HeaderCheck.class);
@@ -156,6 +168,10 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
                                 + " com.puppycrawl.tools.checkstyle.checks.header.HeaderCheck");
     }
 
+    /**
+     * Checks that configuring a null headerFile throws {@link CheckstyleException}.
+     * Cannot use {@code verify} because module initialization fails before any file is processed.
+     */
     @Test
     public void testNullFilename() {
         final DefaultConfiguration checkConfig = createModuleConfig(HeaderCheck.class);
@@ -194,6 +210,11 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
                 getPath("InputHeaderJava2.header"), expected);
     }
 
+    /**
+     * Checks that calling {@code setHeader} twice throws {@link IllegalArgumentException}.
+     * Cannot use {@code verify} because this tests direct setter state validation rather than
+     * file-processing violations.
+     */
     @Test
     public void testSetHeaderTwice() {
         final HeaderCheck check = new HeaderCheck();
@@ -208,6 +229,11 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
                                 + "Configure either 'header' or 'headerFile'.");
     }
 
+    /**
+     * Checks that {@code loadHeaderFile} wraps an I/O failure for an invalid URI.
+     * Cannot use {@code verify} because it invokes the private {@code loadHeaderFile} helper
+     * directly via reflection.
+     */
     @Test
     public void testIoExceptionWhenLoadingHeaderFile() throws Exception {
         final HeaderCheck check = new HeaderCheck();
@@ -271,6 +297,11 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
                 getPath("InputHeaderJava3.header"), expected);
     }
 
+    /**
+     * Checks that {@code loadHeaderFile} rejects loading a file after {@code setHeader}.
+     * Cannot use {@code verify} because it invokes the private {@code loadHeaderFile} helper
+     * directly via reflection.
+     */
     @Test
     public void testLoadHeaderFileTwice() {
         final HeaderCheck check = new HeaderCheck();
@@ -300,6 +331,11 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
                 getPath("InputHeaderBlankLines2.java"));
     }
 
+    /**
+     * Checks that {@code getExternalResourceLocations} returns the configured header file URI.
+     * Cannot use {@code verify} because {@code verify} only checks audit violations, not
+     * {@code ExternalResourceHolder} locations.
+     */
     @Test
     public void testExternalResource() throws Exception {
         final HeaderCheck check = new HeaderCheck();
@@ -314,6 +350,11 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
             .isEqualTo(uri.toASCIIString());
     }
 
+    /**
+     * Checks that {@code setHeader} wraps an {@link IOException} thrown while reading lines.
+     * Cannot use {@code verify} because it mocks {@link LineNumberReader} to simulate an I/O
+     * failure during {@code setHeader}.
+     */
     @Test
     public void testIoExceptionWhenLoadingHeader() {
         final HeaderCheck check = new HeaderCheck();

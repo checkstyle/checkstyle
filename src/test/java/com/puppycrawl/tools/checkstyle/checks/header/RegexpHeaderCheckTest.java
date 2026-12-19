@@ -126,6 +126,10 @@ public class RegexpHeaderCheckTest extends AbstractModuleTestSupport {
                 getPath("InputRegexpHeaderDefaultConfig.java"), expected);
     }
 
+    /**
+     * Checks that configuring an empty headerFile throws {@link CheckstyleException}.
+     * Cannot use {@code verify} because module initialization fails before any file is processed.
+     */
     @Test
     public void testEmptyFilename() {
         final DefaultConfiguration checkConfig = createModuleConfig(RegexpHeaderCheck.class);
@@ -191,6 +195,11 @@ public class RegexpHeaderCheckTest extends AbstractModuleTestSupport {
         verify(checkConfig, getPath("InputRegexpHeaderIgnore.java"), expected);
     }
 
+    /**
+     * Checks that configuring a multiline {@code header} property throws
+     * {@link CheckstyleException}. Cannot use {@code verify} because module initialization fails
+     * before any file is processed.
+     */
     @Test
     public void testFailureForMultilineRegexp() {
         final DefaultConfiguration checkConfig =
