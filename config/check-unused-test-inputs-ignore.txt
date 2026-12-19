@@ -6,12 +6,6 @@ InputHiddenField8Enum
 InputHiddenField8NothingHidden
 InputHiddenField8PropertySetter
 
-# Dynamic suppression filter loop inputs
-InputSuppressionXpathFilter1
-InputSuppressionXpathFilter2
-InputSuppressionXpathFilter3
-InputSuppressionXpathFilter4
-
 # Auxiliary / special test inputs
 InputSarifLogger Space
 InputVisibilityModifierGregorianCalendar
