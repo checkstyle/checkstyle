@@ -746,13 +746,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.coding.IllegalTypeCheck"/>
-        <Or>
-          <Method name="isCheckedMethod"/>
-          <Method name="isVerifiable"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
         <Or>
           <Method name="findContainingConstantDef"/>
