@@ -269,4 +269,49 @@ public class OperatorWrapCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    @Test
+    public void testOperatorWrapCompactSourceFileHigherLevel() throws Exception {
+        final String[] expected = {
+            "16:23: " + getCheckMessage(MSG_LINE_NEW, "+"),
+        };
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("compact/InputOperatorWrapCompactSourceFileHigherLevel.java"),
+                expected);
+    }
+
+    @Test
+    public void testHigherLevelWrapping() throws Exception {
+        final String[] expected = {
+            "23:20: " + getCheckMessage(MSG_LINE_NEW, "+"),
+            "31:20: " + getCheckMessage(MSG_LINE_NEW, "/"),
+            "53:20: " + getCheckMessage(MSG_LINE_NEW, "->"),
+            "58:22: " + getCheckMessage(MSG_LINE_NEW, "*"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputOperatorWrapHigherLevel.java"), expected);
+    }
+
+    @Test
+    public void testHigherLevelWrappingEol() throws Exception {
+        final String[] expected = {
+            "19:20: " + getCheckMessage(MSG_LINE_PREVIOUS, "+"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputOperatorWrapHigherLevelEol.java"), expected);
+    }
+
+    @Test
+    public void testHigherLevelWrappingExcludedToken() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithInlineConfigParser(
+                getPath("InputOperatorWrapHigherLevelTokens.java"), expected);
+    }
+
+    @Test
+    public void testHigherLevelWrappingExcludedTokenEol() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithInlineConfigParser(
+                getPath("InputOperatorWrapHigherLevelTokensEol.java"), expected);
+    }
+
 }
