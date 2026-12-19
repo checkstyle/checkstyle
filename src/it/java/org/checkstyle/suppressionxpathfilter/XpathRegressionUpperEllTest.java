@@ -43,13 +43,17 @@ public class XpathRegressionUpperEllTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathUpperEllOne']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='bad']]/ASSIGN/EXPR[./NUM_LONG[@text='0l']]",
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathUpperEllOne']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='bad']]/ASSIGN/EXPR"
-                + "/NUM_LONG[@text='0l']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUpperEllOne']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='bad']]/ASSIGN/EXPR[./NUM_LONG[@text='0l']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUpperEllOne']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='bad']]/ASSIGN/EXPR\
+            /NUM_LONG[@text='0l']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -66,14 +70,18 @@ public class XpathRegressionUpperEllTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/INTERFACE_DEF"
-                + "[./IDENT[@text='InputXpathUpperEllTwo']]/OBJBLOCK/METHOD_DEF"
-                + "[./IDENT[@text='test']]/SLIST/VARIABLE_DEF[./IDENT[@text='var2']]/ASSIGN/EXPR"
-                + "[./NUM_LONG[@text='508987l']]",
-            "/COMPILATION_UNIT/INTERFACE_DEF"
-                + "[./IDENT[@text='InputXpathUpperEllTwo']]/OBJBLOCK/METHOD_DEF"
-                + "[./IDENT[@text='test']]/SLIST/VARIABLE_DEF[./IDENT[@text='var2']]/ASSIGN/EXPR"
-                + "/NUM_LONG[@text='508987l']"
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF\
+            [./IDENT[@text='InputXpathUpperEllTwo']]/OBJBLOCK/METHOD_DEF\
+            [./IDENT[@text='test']]/SLIST/VARIABLE_DEF[./IDENT[@text='var2']]/ASSIGN/EXPR\
+            [./NUM_LONG[@text='508987l']]\
+            """,
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF\
+            [./IDENT[@text='InputXpathUpperEllTwo']]/OBJBLOCK/METHOD_DEF\
+            [./IDENT[@text='test']]/SLIST/VARIABLE_DEF[./IDENT[@text='var2']]/ASSIGN/EXPR\
+            /NUM_LONG[@text='508987l']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -90,14 +98,18 @@ public class XpathRegressionUpperEllTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/ENUM_DEF"
-                + "[./IDENT[@text='InputXpathUpperEllThree']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='field']]/ASSIGN/EXPR"
-                + "[./NUM_LONG[@text='123l']]",
-            "/COMPILATION_UNIT/ENUM_DEF"
-                + "[./IDENT[@text='InputXpathUpperEllThree']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='field']]/ASSIGN/EXPR"
-                + "/NUM_LONG[@text='123l']"
+            """
+            /COMPILATION_UNIT/ENUM_DEF\
+            [./IDENT[@text='InputXpathUpperEllThree']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='field']]/ASSIGN/EXPR\
+            [./NUM_LONG[@text='123l']]\
+            """,
+            """
+            /COMPILATION_UNIT/ENUM_DEF\
+            [./IDENT[@text='InputXpathUpperEllThree']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='field']]/ASSIGN/EXPR\
+            /NUM_LONG[@text='123l']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
