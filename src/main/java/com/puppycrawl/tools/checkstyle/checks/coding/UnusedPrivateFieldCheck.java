@@ -21,6 +21,7 @@ package com.puppycrawl.tools.checkstyle.checks.coding;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.BitSet;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -37,6 +38,7 @@ import com.puppycrawl.tools.checkstyle.api.FullIdent;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.AnnotationUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
  * <div>
@@ -54,6 +56,23 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
      * A key is pointing to the warning message text in "messages.properties".
      */
     public static final String MSG_PRIVATE_FIELD = "unused.private.field";
+
+    /**
+     * Token types whose IDENT child is the name of the declared element.
+     */
+    private static final BitSet DECLARATION_TOKENS = TokenUtil.asBitSet(
+            TokenTypes.VARIABLE_DEF,
+            TokenTypes.METHOD_DEF,
+            TokenTypes.CLASS_DEF,
+            TokenTypes.INTERFACE_DEF,
+            TokenTypes.ENUM_DEF,
+            TokenTypes.RECORD_DEF,
+            TokenTypes.ANNOTATION_DEF,
+            TokenTypes.LAMBDA,
+            TokenTypes.PATTERN_VARIABLE_DEF,
+            TokenTypes.RECORD_COMPONENT_DEF,
+            TokenTypes.ENUM_CONSTANT_DEF
+    );
 
     /**
      * Stack of private field maps, one per class nesting level.
@@ -487,21 +506,15 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
 
     /**
      * Checks whether the given parent node is a declaration site whose IDENT child
-     * names the declared element itself (a variable, method, constructor, or type),
-     * rather than referencing some other field.
+     * names the declared element itself (a variable, method, constructor, type,
+     * single lambda parameter, pattern variable, record component or enum
+     * constant), rather than referencing some other field.
      *
      * @param parent the parent of the IDENT being inspected.
      * @return true if the IDENT is a declaration name, not a usage.
      */
     private static boolean isDeclarationParent(DetailAST parent) {
-        final int type = parent.getType();
-        return type == TokenTypes.VARIABLE_DEF
-                || type == TokenTypes.METHOD_DEF
-                || type == TokenTypes.CLASS_DEF
-                || type == TokenTypes.INTERFACE_DEF
-                || type == TokenTypes.ENUM_DEF
-                || type == TokenTypes.RECORD_DEF
-                || type == TokenTypes.ANNOTATION_DEF;
+        return DECLARATION_TOKENS.get(parent.getType());
     }
 
     /**
