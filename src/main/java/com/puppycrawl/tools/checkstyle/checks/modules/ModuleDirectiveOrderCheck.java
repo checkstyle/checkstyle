@@ -28,7 +28,7 @@ import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.internal.annotation.PreserveOrder;
-import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.CodePointUtil;
 
 /**
  * <div>
@@ -243,7 +243,7 @@ public class ModuleDirectiveOrderCheck extends AbstractCheck {
         final int directiveStart = directive.getLineNo();
         int result = 0;
         for (int lineIndex = previousEnd; lineIndex <= directiveStart - 2; lineIndex++) {
-            if (CommonUtil.isBlank(getLine(lineIndex))) {
+            if (CodePointUtil.isBlank(getLineCodePoints(lineIndex))) {
                 result++;
             }
         }
