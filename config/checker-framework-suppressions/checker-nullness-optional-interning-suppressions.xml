@@ -206,28 +206,6 @@
   </checkerFrameworkError>
 
   <checkerFrameworkError unstable="false">
-    <fileName>src/main/java/com/puppycrawl/tools/checkstyle/DetailAstImpl.java</fileName>
-    <specifier>return</specifier>
-    <message>incompatible types in return.</message>
-    <lineContent>return returnList;</lineContent>
-    <details>
-      type of expression: @Initialized @Nullable List&lt;@Initialized @NonNull Token&gt;
-      method return type: @Initialized @NonNull List&lt;@Initialized @NonNull Token&gt;
-    </details>
-  </checkerFrameworkError>
-
-  <checkerFrameworkError unstable="false">
-    <fileName>src/main/java/com/puppycrawl/tools/checkstyle/DetailAstImpl.java</fileName>
-    <specifier>return</specifier>
-    <message>incompatible types in return.</message>
-    <lineContent>return returnList;</lineContent>
-    <details>
-      type of expression: @Initialized @Nullable List&lt;@Initialized @NonNull Token&gt;
-      method return type: @Initialized @NonNull List&lt;@Initialized @NonNull Token&gt;
-    </details>
-  </checkerFrameworkError>
-
-  <checkerFrameworkError unstable="false">
     <fileName>src/main/java/com/puppycrawl/tools/checkstyle/JavaAstVisitor.java</fileName>
     <specifier>argument</specifier>
     <message>incompatible argument for parameter child of DetailAstImpl.addChild.</message>
@@ -9241,40 +9219,6 @@
     <details>
       found   : null (NullType)
       required: @Initialized @NonNull Object
-    </details>
-  </checkerFrameworkError>
-
-  <checkerFrameworkError unstable="false">
-    <fileName>src/main/java/com/puppycrawl/tools/checkstyle/utils/UnmodifiableCollectionUtil.java</fileName>
-    <specifier>return</specifier>
-    <message>incompatible types in return.</message>
-    <lineContent>.toList();</lineContent>
-    <details>
-      type of expression: @Initialized @NonNull List&lt;T extends @Initialized @PolyNull Object&gt;
-      method return type: @Initialized @NonNull List&lt;T extends @Initialized @Nullable Object&gt;
-    </details>
-  </checkerFrameworkError>
-
-  <checkerFrameworkError unstable="false">
-    <fileName>src/main/java/com/puppycrawl/tools/checkstyle/utils/UnmodifiableCollectionUtil.java</fileName>
-    <specifier>return</specifier>
-    <message>incompatible types in return.</message>
-    <lineContent>return Arrays.copyOf(array, length);</lineContent>
-    <details>
-      type of expression: T[ extends @Initialized @Nullable Object super @Initialized @Nullable Void] @Initialized @NonNull []
-      method return type: T[ extends @Initialized @Nullable Object super @Initialized @NonNull Void] @Initialized @NonNull []
-    </details>
-  </checkerFrameworkError>
-
-  <checkerFrameworkError unstable="false">
-    <fileName>src/main/java/com/puppycrawl/tools/checkstyle/utils/UnmodifiableCollectionUtil.java</fileName>
-    <specifier>type.arguments.not.inferred</specifier>
-    <message>Could not infer type arguments for Stream.map</message>
-    <lineContent>.map(elementType::cast)</lineContent>
-    <details>
-      unsatisfiable constraint: S extends @Initialized @Nullable Object -&gt; @Initialized @PolyNull Object
-      elementType::cast -&gt; inference type: java.util.function.Function&lt;? super S,? extends R&gt;
-      From: Argument constraint
     </details>
   </checkerFrameworkError>
 
