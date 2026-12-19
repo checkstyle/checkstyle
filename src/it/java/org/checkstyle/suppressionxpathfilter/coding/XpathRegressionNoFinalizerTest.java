@@ -80,16 +80,20 @@ public class XpathRegressionNoFinalizerTest extends AbstractXpathTestSupport {
                 + "[./IDENT[@text='InputXpathNoFinalizerInner']]"
                 + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK/"
                 + "METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNoFinalizerInner']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK/"
-                + "METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS/"
-                + "ANNOTATION[./IDENT[@text='Override']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNoFinalizerInner']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK/"
-                + "METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS/"
-                + "ANNOTATION[./IDENT[@text='Override']]/AT"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathNoFinalizerInner']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK/\
+                METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS/\
+                ANNOTATION[./IDENT[@text='Override']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathNoFinalizerInner']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK/\
+                METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS/\
+                ANNOTATION[./IDENT[@text='Override']]/AT\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
