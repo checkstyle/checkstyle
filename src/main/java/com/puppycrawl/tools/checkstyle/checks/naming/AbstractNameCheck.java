@@ -26,6 +26,7 @@ import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * Abstract class for checking that names conform to a specified format.
@@ -71,7 +72,8 @@ public abstract class AbstractNameCheck extends AbstractCheck {
     @Override
     public void visitToken(DetailAST ast) {
         if (mustCheckName(ast)) {
-            final DetailAST nameAST = ast.findFirstToken(TokenTypes.IDENT);
+            final DetailAST nameAST =
+                NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT));
             if (!format.matcher(nameAST.getText()).find()) {
                 log(nameAST,
                     messageKey,

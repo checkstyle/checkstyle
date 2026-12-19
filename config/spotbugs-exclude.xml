@@ -1200,52 +1200,10 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.naming.AbstractAccessControlNameCheck"/>
-        <Or>
-          <Method name="mustCheckName"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.naming.AbstractClassNameCheck"/>
         <Or>
           <Method name="isAbstract"/>
           <Method name="visitClassDef"/>
-        </Or>
-      </And>
-      <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.naming.AbstractNameCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
-      </And>
-      <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck"/>
-        <Or>
-          <Method name="mustCheckName"/>
-        </Or>
-      </And>
-      <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.naming.LambdaParameterNameCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
-      </And>
-      <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.naming.LocalVariableNameCheck"/>
-        <Or>
-          <Method name="mustCheckName"/>
-        </Or>
-      </And>
-      <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.naming.MemberNameCheck"/>
-        <Or>
-          <Method name="mustCheckName"/>
-        </Or>
-      </And>
-      <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.naming.StaticVariableNameCheck"/>
-        <Or>
-          <Method name="mustCheckName"/>
         </Or>
       </And>
       <And>
