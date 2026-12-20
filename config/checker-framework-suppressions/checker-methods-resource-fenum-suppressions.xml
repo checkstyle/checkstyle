@@ -132,18 +132,6 @@
   </checkerFrameworkError>
 
   <checkerFrameworkError unstable="false">
-    <fileName>src/main/java/com/puppycrawl/tools/checkstyle/utils/UnmodifiableCollectionUtil.java</fileName>
-    <specifier>type.arguments.not.inferred</specifier>
-    <message>Could not infer type arguments for Stream.map</message>
-    <lineContent>.map(elementType::cast)</lineContent>
-    <details>
-      unsatisfiable constraint: S extends @FenumTop Object -&gt; @FenumUnqualified Object
-      elementType::cast -&gt; inference type: java.util.function.Function&lt;? super S,? extends R&gt;
-      From: Argument constraint
-    </details>
-  </checkerFrameworkError>
-
-  <checkerFrameworkError unstable="false">
     <fileName>src/main/java/com/puppycrawl/tools/checkstyle/xpath/AbstractElementNode.java</fileName>
     <specifier>required.method.not.called</specifier>
     <message>[required.method.not.called]</message>
