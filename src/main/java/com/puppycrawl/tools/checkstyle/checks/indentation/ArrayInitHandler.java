@@ -133,7 +133,7 @@ public class ArrayInitHandler extends BlockParentHandler {
      */
     private int getNextFirstNonBlankOnLineAfter(int lineNo, int columnNo) {
         int realColumnNo = columnNo + 1;
-        final int[] line = getContext().getLine(lineNo - 1).codePoints().toArray();
+        final int[] line = getContext().getLine(lineNo - 1);
         final int lineLength = line.length;
         while (realColumnNo < lineLength
                && Character.isWhitespace(line[realColumnNo])) {
