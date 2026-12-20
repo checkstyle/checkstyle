@@ -4,6 +4,15 @@
     <sourceFile>Main.java</sourceFile>
     <mutatedClass>com.puppycrawl.tools.checkstyle.Main$OutputFormat</mutatedClass>
     <mutatedMethod>createListener</mutatedMethod>
+    <mutator>org.pitest.mutationtest.engine.gregor.mutators.NonVoidMethodCallMutator</mutator>
+    <description>removed call to java/lang/String::valueOf</description>
+    <lineContent>case NONE -&gt; throw new IllegalStateException(</lineContent>
+  </mutation>
+
+  <mutation unstable="false">
+    <sourceFile>Main.java</sourceFile>
+    <mutatedClass>com.puppycrawl.tools.checkstyle.Main$OutputFormat</mutatedClass>
+    <mutatedMethod>createListener</mutatedMethod>
     <mutator>org.pitest.mutationtest.engine.gregor.mutators.ConstructorCallMutator</mutator>
     <description>removed call to java/lang/MatchException::&lt;init&gt;</description>
     <lineContent>return switch (this) {</lineContent>
