@@ -26,6 +26,26 @@ import org.junit.jupiter.api.Test;
 
 public class CodePointUtilTest {
 
+    /**
+     * This test does not use a verify method because it checks the utility
+     * method directly instead of running a check on an input file.
+     */
+    @Test
+    public void testLengthExpandedTabs() {
+        assertWithMessage("Length with tab expanded to next tab stop")
+                .that(CodePointUtil.lengthExpandedTabs(
+                        "a\tb".codePoints().toArray(), 3, 4))
+                .isEqualTo(5);
+        assertWithMessage("Supplementary character counts as one code point")
+                .that(CodePointUtil.lengthExpandedTabs(
+                        "𝒜\tb".codePoints().toArray(), 3, 4))
+                .isEqualTo(5);
+        assertWithMessage("Prefix length stops at given index")
+                .that(CodePointUtil.lengthExpandedTabs(
+                        "𝒜\tb".codePoints().toArray(), 1, 4))
+                .isEqualTo(1);
+    }
+
     @Test
     public void testIsProperUtilsClass() throws ReflectiveOperationException {
         assertWithMessage("Constructor is not private")
