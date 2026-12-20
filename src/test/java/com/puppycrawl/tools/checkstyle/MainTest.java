@@ -2257,10 +2257,14 @@ public class MainTest {
      */
     @Test
     public void testNoneOutputFormatDoesNotCreateListener() {
-        getExpectedThrowable(IllegalStateException.class, () -> {
-            Main.OutputFormat.NONE.createListener(new ByteArrayOutputStream(),
-                    OutputStreamOptions.CLOSE);
-        }, "Exception was expected");
+        final IllegalStateException exception =
+                getExpectedThrowable(IllegalStateException.class, () -> {
+                    Main.OutputFormat.NONE.createListener(new ByteArrayOutputStream(),
+                            OutputStreamOptions.CLOSE);
+                }, "Exception was expected");
+        assertWithMessage("Invalid exception message")
+                .that(exception.getMessage())
+                .isEqualTo("Output format none does not support a listener.");
     }
 
     @Test
