@@ -31,4 +31,8 @@ public class InputIndentationArrayInitCodePoints {              //indent:0 exp:0
     int[] 𝒵 = { 1,                                              //indent:4 exp:4
                2,                                               //indent:15 exp:8,16,18 warn
     };                                                          //indent:4 exp:4
+
+    int[] 𝒳 =	{ 1,                                    //indent:4 exp:4
+                  2,                                              //indent:18 exp:18
+    };                                                          //indent:4 exp:4
 }                                                               //indent:0 exp:0
