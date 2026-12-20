@@ -359,6 +359,14 @@
     <Bug pattern="OPM_OVERLY_PERMISSIVE_METHOD"/>
   </Match>
   <Match>
+    <!-- Public methods of Checkstyle public API classes.
+         Their visibility cannot be reduced without breaking backward compatibility
+         or subclassing contracts. -->
+    <Class name="com.puppycrawl.tools.checkstyle.api.AbstractCheck"/>
+    <Method name="getLine"/>
+    <Bug pattern="OPM_OVERLY_PERMISSIVE_METHOD"/>
+  </Match>
+  <Match>
     <!-- Public methods of Checkstyle public API classes. -->
     <Class name="com.puppycrawl.tools.checkstyle.ConfigurationLoader"/>
     <Method name="loadConfiguration"/>

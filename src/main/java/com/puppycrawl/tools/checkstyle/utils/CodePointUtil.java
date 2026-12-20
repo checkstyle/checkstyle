@@ -70,6 +70,28 @@ public final class CodePointUtil {
     }
 
     /**
+     * Returns the length of a code point array prefix with tabs expanded.
+     * Each tab is counted as the number of characters it takes to jump to the next tab stop.
+     *
+     * @param codePoints array of unicode code points
+     * @param toIdx index in array (exclusive) where the calculation stops
+     * @param tabWidth the distance between tab stop positions
+     * @return the length of the prefix with tabs expanded
+     */
+    public static int lengthExpandedTabs(int[] codePoints, int toIdx, int tabWidth) {
+        int len = 0;
+        for (int idx = 0; idx < toIdx; idx++) {
+            if (codePoints[idx] == '\t') {
+                len = (len / tabWidth + 1) * tabWidth;
+            }
+            else {
+                len++;
+            }
+        }
+        return len;
+    }
+
+    /**
      * Tests if the unicode code points array ends with the specified suffix.
      *
      * @param codePoints the array of unicode code points to check
