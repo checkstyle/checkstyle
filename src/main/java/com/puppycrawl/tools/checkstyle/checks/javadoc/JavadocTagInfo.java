@@ -29,6 +29,7 @@ import java.util.stream.Collectors;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.Scope;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.ScopeUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
@@ -147,7 +148,7 @@ public enum JavadocTagInfo {
             final int astType = ast.getType();
 
             return astType == TokenTypes.METHOD_DEF
-                && ast.findFirstToken(TokenTypes.MODIFIERS)
+                && NullUtil.notNull(ast.findFirstToken(TokenTypes.MODIFIERS))
                     .findFirstToken(TokenTypes.LITERAL_STATIC) == null
                 && ScopeUtil.getScope(ast) != Scope.PRIVATE;
         }
@@ -264,17 +265,19 @@ public enum JavadocTagInfo {
 
         @Override
         public boolean isValidOn(final DetailAST ast) {
-            final int astType = ast.getType();
-            final DetailAST methodNameAst = ast.findFirstToken(TokenTypes.IDENT);
-            final String methodName = methodNameAst.getText();
-
-            return astType == TokenTypes.METHOD_DEF
-                && ("writeObject".equals(methodName)
+            boolean result = false;
+            if (ast.getType() == TokenTypes.METHOD_DEF) {
+                final DetailAST methodNameAst =
+                        NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT));
+                final String methodName = methodNameAst.getText();
+                result = "writeObject".equals(methodName)
                     || "readObject".equals(methodName)
                     || "writeExternal".equals(methodName)
                     || "readExternal".equals(methodName)
                     || "writeReplace".equals(methodName)
-                    || "readResolve".equals(methodName));
+                    || "readResolve".equals(methodName);
+            }
+            return result;
         }
 
     },
