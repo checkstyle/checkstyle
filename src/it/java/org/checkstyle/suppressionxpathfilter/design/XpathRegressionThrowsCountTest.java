@@ -88,14 +88,15 @@ public class XpathRegressionThrowsCountTest extends AbstractXpathTestSupport {
                         ThrowsCountCheck.MSG_KEY, 5, 4),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                    + "/CLASS_DEF[./IDENT[@text='InputXpathThrowsCountPrivateMethods']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='myFunc']]"
-                    + "/SLIST/VARIABLE_DEF[./IDENT[@text='foo']]"
-                    + "/ASSIGN/EXPR/LITERAL_NEW[./IDENT[@text='myClass']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='privateFunc']]"
-                    + "/LITERAL_THROWS[./IDENT[@text='CloneNotSupportedException']]"
-
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text='InputXpathThrowsCountPrivateMethods']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='myFunc']]\
+                /SLIST/VARIABLE_DEF[./IDENT[@text='foo']]\
+                /ASSIGN/EXPR/LITERAL_NEW[./IDENT[@text='myClass']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='privateFunc']]\
+                /LITERAL_THROWS[./IDENT[@text='CloneNotSupportedException']]\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
