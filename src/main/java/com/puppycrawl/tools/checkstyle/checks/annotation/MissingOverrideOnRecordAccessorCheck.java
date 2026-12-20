@@ -27,6 +27,7 @@ import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.AnnotationUtil;
+import com.puppycrawl.tools.checkstyle.utils.CheckUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
@@ -97,10 +98,30 @@ public class MissingOverrideOnRecordAccessorCheck extends AbstractCheck {
         final DetailAST grandParent = ast.getParent().getParent();
         if (grandParent != null && grandParent.getType() == TokenTypes.RECORD_DEF) {
             final DetailAST parameters = ast.findFirstToken(TokenTypes.PARAMETERS);
-            if (parameters.getChildCount() == 0) {
+            if (hasNoParameters(parameters)) {
                 final String methodName = getMethodName(ast);
                 result = getRecordComponentNames(grandParent).contains(methodName);
             }
+        }
+        return result;
+    }
+
+    /**
+     * Checks if the parameters node contains no parameters other than an optional
+     * receiver parameter.
+     *
+     * @param parameters the PARAMETERS AST node
+     * @return true if there are no parameters other than a receiver parameter
+     */
+    private static boolean hasNoParameters(DetailAST parameters) {
+        boolean result = true;
+        DetailAST child = parameters.getFirstChild();
+        while (child != null) {
+            if (child.getType() == TokenTypes.PARAMETER_DEF
+                    && !CheckUtil.isReceiverParameter(child)) {
+                result = false;
+            }
+            child = child.getNextSibling();
         }
         return result;
     }
