@@ -4,7 +4,6 @@
 com.puppycrawl.tools.checkstyle.checks.blocks.RightCurlyCheck.validate(com.puppycrawl.tools.checkstyle.checks.blocks.RightCurlyCheck$Details)
 com.puppycrawl.tools.checkstyle.checks.indentation.CommentsIndentationCheck.isTrailingBlockComment(com.puppycrawl.tools.checkstyle.api.DetailAST)
 com.puppycrawl.tools.checkstyle.checks.indentation.CommentsIndentationCheck.isTrailingSingleLineComment(com.puppycrawl.tools.checkstyle.api.DetailAST)
-com.puppycrawl.tools.checkstyle.checks.indentation.IndentationCheck.beginTree(com.puppycrawl.tools.checkstyle.api.DetailAST)
 com.puppycrawl.tools.checkstyle.checks.javadoc.BlockCommentEndPositionCheck.isAlone(com.puppycrawl.tools.checkstyle.api.DetailAST)
 com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocUtilizingTrailingSpaceCheck.canPullFromNextLine(int)
 com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocUtilizingTrailingSpaceCheck.getPullLength(com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocUtilizingTrailingSpaceCheck$JavadocLine)
