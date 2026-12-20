@@ -95,12 +95,13 @@ public class XpathRegressionStringLiteralEqualityTest extends AbstractXpathTestS
                     StringLiteralEqualityCheck.MSG_KEY, "=="),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT"
-                + "/CLASS_DEF[./IDENT[@text='InputXpathStringLiteralEqualityExp']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='myFunction']]"
-                + "/SLIST/VARIABLE_DEF[./IDENT[@text='flag']]"
-                + "/ASSIGN/EXPR/EQUAL[./IDENT[@text='foo']]"
-
+            """
+            /COMPILATION_UNIT\
+            /CLASS_DEF[./IDENT[@text='InputXpathStringLiteralEqualityExp']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='myFunction']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='flag']]\
+            /ASSIGN/EXPR/EQUAL[./IDENT[@text='foo']]\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
