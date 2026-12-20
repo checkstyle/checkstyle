@@ -263,6 +263,7 @@ public class XdocsPagesTest {
         "writing-filefilters.xml",
         "eclipse.xml",
         "netbeans.xml",
+        "vscode.xml",
         "idea.xml",
         "beginning-development.xml",
         "writing-checks.xml",
