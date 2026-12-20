@@ -93,11 +93,13 @@ public class XpathRegressionTypeNameTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text"
-                        + "='InputXpathTypeNameAccessModifiers']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='SecondName']]"
-                        + "/OBJBLOCK/CLASS_DEF/IDENT[@text='ThirdName']"
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text\
+                ='InputXpathTypeNameAccessModifiers']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='SecondName']]\
+                /OBJBLOCK/CLASS_DEF/IDENT[@text='ThirdName']\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathTypeNameAccessModifiers.java"),
