@@ -206,9 +206,9 @@ https://checkstyle.semaphoreci.com/projects/checkstyle
 https://checkstyle.semaphoreci.com/badges/checkstyle/branches/master.svg?style=shields
 
 [azure]:
-https://dev.azure.com/romanivanovjr/romanivanovjr/_build/latest?definitionId=1&branchName=master
+https://dev.azure.com/checkstyle/checkstyle/_build/latest?definitionId=1&branchName=master
 [azure img]:
-https://dev.azure.com/romanivanovjr/romanivanovjr/_apis/build/status/checkstyle.checkstyle?branchName=master
+https://dev.azure.com/checkstyle/checkstyle/_apis/build/status/checkstyle.checkstyle?branchName=master
 
 [backers.opencollective]:
 https://opencollective.com/checkstyle/
