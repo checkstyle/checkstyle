@@ -610,7 +610,7 @@ public final class Main {
                 case SARIF -> new SarifLogger(out, options);
                 case PLAIN -> new DefaultLogger(out, options);
                 case NONE -> throw new IllegalStateException(
-                        "Output format" + this + " does not support a listener.");
+                        "Output format " + this + " does not support a listener.");
             };
         }
 
