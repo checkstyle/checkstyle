@@ -23,7 +23,7 @@ env:
   # yamllint disable-line rule:line-length
   DEFAULT_PROJECTS_LINK: "https://raw.githubusercontent.com/checkstyle/test-configs/main/extractor/src/main/resources/list-of-projects.yml"
   BASE_TEST_CONFIGS_URL: "https://raw.githubusercontent.com/checkstyle/test-configs/main"
-  EXTRACTOR_VERSION: 2026-10-20
+  EXTRACTOR_VERSION: 2026-12-20
   DIFF_TOOL_VERSION: "1.0-2026-08-26"
   PATCH_DIFF_TOOL_VERSION: "0.1-SNAPSHOT"
   CACHE_KEY: "regression-report-${{ github.run_id }}"
@@ -413,9 +413,11 @@ jobs:
           ./.ci/append-to-github-output.sh "config_link" "$CONFIG_FILE_PATH"
           ./.ci/append-to-github-output.sh "projects_link" "$PROJECT_FILE_PATH"
 
-          # Print the contents of the files to the logs
           echo "Contents of CONFIG_FILE_PATH:"
           cat "$CONFIG_FILE_PATH"
+
+          echo "Contents of $PROJECT_FILE_PATH:"
+          cat "$PROJECT_FILE_PATH"
 
       - name: Tar generated config and project files
         run: |
