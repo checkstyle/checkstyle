@@ -49,6 +49,9 @@ jobs:
           restore-keys: |
             checkstyle-maven-cache-
 
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
+
       - name: Configure GPG
         env:
           GPG_SECRET_KEY: ${{ secrets.GPG_SECRET_KEY }}

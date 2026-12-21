@@ -53,6 +53,9 @@ jobs:
           restore-keys: |
             checkstyle-maven-cache-
 
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
+
       # Initializes the CodeQL tools for scanning.
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4.39.7

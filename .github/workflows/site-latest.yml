@@ -40,6 +40,9 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
 
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
+
       - name: Generate site
         run: |
           ./.ci/site-latest.sh generate-site

@@ -50,6 +50,9 @@ jobs:
           restore-keys: |
             checkstyle-maven-cache-
 
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
+
       - name: Run Shell Script
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -50,6 +50,9 @@ jobs:
           restore-keys: |
             checkstyle-maven-cache-
 
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
+
       - name: Run Shell Script
         run: |
           ./.ci/generate-website.sh ${{ inputs.version }}
