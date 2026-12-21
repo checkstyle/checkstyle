@@ -77,11 +77,13 @@ public class XpathRegressionArrayTypeStyleTest extends AbstractXpathTestSupport 
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputXpathArrayTypeStyleParameter']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]"
-                    + "/PARAMETERS/PARAMETER_DEF[./IDENT[@text='args']]"
-                    + "/TYPE[./IDENT[@text='String']]/ARRAY_DECLARATOR"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathArrayTypeStyleParameter']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]\
+            /PARAMETERS/PARAMETER_DEF[./IDENT[@text='args']]\
+            /TYPE[./IDENT[@text='String']]/ARRAY_DECLARATOR\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
