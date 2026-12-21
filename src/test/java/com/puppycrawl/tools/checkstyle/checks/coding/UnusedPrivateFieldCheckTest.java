@@ -579,6 +579,15 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testSameNamedTypes() throws Exception {
+        final String[] expected = {
+            "15:25: " + getCheckMessage(MSG_PRIVATE_FIELD, "unused"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnusedPrivateFieldSameNamedTypes.java"), expected);
+    }
+
+    @Test
     public void testClearStateFieldUsages() {
         final UnusedPrivateFieldCheck check = new UnusedPrivateFieldCheck();
         final List<Object> usages = new ArrayList<>();
