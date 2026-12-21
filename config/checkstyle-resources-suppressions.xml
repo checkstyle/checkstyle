@@ -273,6 +273,8 @@
   <suppress checks="FileTabCharacter"
     files="/InputWhitespaceAfterDefaultConfig\.java"/>
   <suppress checks="FileTabCharacter"
+    files="/InputWhitespaceBeforeEmptyBodyTabs\.java"/>
+  <suppress checks="FileTabCharacter"
     files="/InputSingleSpaceSeparatorComments\.java"/>
   <suppress checks="FileTabCharacter"
     files="/InputSingleSpaceSeparatorErrors\.java"/>
