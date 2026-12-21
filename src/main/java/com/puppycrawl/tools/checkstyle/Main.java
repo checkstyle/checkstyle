@@ -609,7 +609,7 @@ public final class Main {
                 case XML -> new XMLLogger(out, options);
                 case SARIF -> new SarifLogger(out, options);
                 case PLAIN -> new DefaultLogger(out, options);
-                case NONE -> throw new IllegalStateException(
+                default -> throw new IllegalStateException(
                         "Output format " + this + " does not support a listener.");
             };
         }
