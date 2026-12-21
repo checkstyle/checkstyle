@@ -45,7 +45,7 @@ public class OpenjdkAnnotationLocationCheckTest extends AbstractModuleTestSuppor
         final OpenjdkAnnotationLocationCheck obj =
             new OpenjdkAnnotationLocationCheck();
         assertWithMessage(
-          "OpenjdkAnnotationLocation#getRequiredTokens should return empty array by default")
+            "OpenjdkAnnotationLocation#getRequiredTokens should return empty array by default")
                 .that(obj.getRequiredTokens())
                 .isEqualTo(CommonUtil.EMPTY_INT_ARRAY);
     }
