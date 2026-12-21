@@ -71,6 +71,9 @@ jobs:
           restore-keys: |
             checkstyle-maven-cache-
 
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
+
       - name: Execute checker framework
         env:
           MAVEN_OPTS: "-Xmx4g"
