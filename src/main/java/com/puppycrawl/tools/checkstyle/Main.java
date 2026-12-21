@@ -605,13 +605,21 @@ public final class Main {
             OutputStream out,
             OutputStreamOptions options)
                     throws IOException {
-            return switch (this) {
-                case XML -> new XMLLogger(out, options);
-                case SARIF -> new SarifLogger(out, options);
-                case PLAIN -> new DefaultLogger(out, options);
-                case NONE -> throw new IllegalStateException(
+            final AuditListener result;
+            if (this == XML) {
+                result = new XMLLogger(out, options);
+            }
+            else if (this == SARIF) {
+                result = new SarifLogger(out, options);
+            }
+            else if (this == PLAIN) {
+                result = new DefaultLogger(out, options);
+            }
+            else {
+                throw new IllegalStateException(
                         "Output format " + this + " does not support a listener.");
-            };
+            }
+            return result;
         }
 
         /**
