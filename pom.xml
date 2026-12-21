@@ -213,9 +213,9 @@
     <saxon.version>13.1</saxon.version>
     <checkstyle.plugin.version>3.6.0</checkstyle.plugin.version>
     <checkstyle-files-generator.version>1.0.4</checkstyle-files-generator.version>
-    <sevntu.checkstyle.plugin.version>1.44.1</sevntu.checkstyle.plugin.version>
+    <sevntu.checkstyle.plugin.version>1.45.0</sevntu.checkstyle.plugin.version>
     <sevntu-checkstyle-check.checkstyle.version>
-      14.0.0
+      14.2.0
     </sevntu-checkstyle-check.checkstyle.version>
     <versions.plugin.version>2.26.0</versions.plugin.version>
     <compiler.plugin.version>3.16.0</compiler.plugin.version>
