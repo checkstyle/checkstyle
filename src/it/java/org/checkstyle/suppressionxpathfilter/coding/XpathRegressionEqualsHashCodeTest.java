@@ -97,19 +97,25 @@ public class XpathRegressionEqualsHashCodeTest extends AbstractXpathTestSupport 
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathEqualsHashCodeNestedCase']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='innerClass']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='equals']]",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathEqualsHashCodeNestedCase']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='innerClass']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='equals']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathEqualsHashCodeNestedCase']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='innerClass']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='equals']]"
-                        + "/MODIFIERS/LITERAL_PUBLIC"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+                [@text='InputXpathEqualsHashCodeNestedCase']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='innerClass']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='equals']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+                [@text='InputXpathEqualsHashCodeNestedCase']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='innerClass']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='equals']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+                [@text='InputXpathEqualsHashCodeNestedCase']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='innerClass']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='equals']]\
+                /MODIFIERS/LITERAL_PUBLIC\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
