@@ -38,11 +38,11 @@
           Javadoc inline tags should be preferred over their HTML equivalents.
           Entities that are flagged by the check are:
         <ul>
-        <li>&amp;lt;</li>
-        <li>&amp;gt;</li>
-        <li>&amp;amp;</li>
-        <li>&amp;quot;</li>
-        <li>&amp;apos;</li>
+        <li><code>&amp;</code><code>lt;</code></li>
+        <li><code>&amp;</code><code>gt;</code></li>
+        <li><code>&amp;</code><code>amp;</code></li>
+        <li><code>&amp;</code><code>quot;</code></li>
+        <li><code>&amp;</code><code>apos;</code></li>
         </ul>
 
         <p>
