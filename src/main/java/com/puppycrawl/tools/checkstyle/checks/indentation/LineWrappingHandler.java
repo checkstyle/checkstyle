@@ -26,7 +26,7 @@ import java.util.TreeMap;
 
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
-import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.CodePointUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
@@ -400,10 +400,10 @@ public class LineWrappingHandler {
      * @return the column number for the start of the expression
      */
     private int expandedTabsColumnNo(DetailAST ast) {
-        final String line =
+        final int[] line =
             context.getLine(ast.getLineNo() - 1);
 
-        return CommonUtil.lengthExpandedTabs(line, ast.getColumnNo(),
+        return CodePointUtil.lengthExpandedTabs(line, ast.getColumnNo(),
             context.getIndentationTabWidth());
     }
 
@@ -415,7 +415,7 @@ public class LineWrappingHandler {
      * @return the start of the line for the given expression
      */
     private int getLineStart(DetailAST ast) {
-        final String line = context.getLine(ast.getLineNo() - 1);
+        final int[] line = context.getLine(ast.getLineNo() - 1);
         return getLineStart(line);
     }
 
@@ -424,13 +424,16 @@ public class LineWrappingHandler {
      *
      * @param line the specified line number
      * @return the start of the specified line
+     * @noinspection MethodCanBeVariableArityMethod
+     * @noinspectionreason MethodCanBeVariableArityMethod - the line is a code point
+     *                     array, not a variable number of arguments
      */
-    private int getLineStart(String line) {
+    private int getLineStart(int[] line) {
         int index = 0;
-        while (Character.isWhitespace(line.charAt(index))) {
+        while (Character.isWhitespace(line[index])) {
             index++;
         }
-        return CommonUtil.lengthExpandedTabs(line, index, context.getIndentationTabWidth());
+        return CodePointUtil.lengthExpandedTabs(line, index, context.getIndentationTabWidth());
     }
 
     /**
