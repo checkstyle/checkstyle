@@ -97,10 +97,12 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
     private final List<TypedUsage> typedUsages = new ArrayList<>();
 
     /**
-     * Each class's private fields, keyed by simple type name, populated once
-     * a class's OBJBLOCK closes. Used to resolve {@link #typedUsages}.
+     * Private fields of each class, grouped by simple type name because several classes
+     * in a file can share it. Populated once a class's OBJBLOCK closes. Used to resolve
+     * {@link #typedUsages}.
      */
-    private final Map<String, Map<String, DetailAST>> privateFieldsByType = new HashMap<>();
+    private final Map<String, List<Map<String, DetailAST>>> privateFieldsByType =
+            new HashMap<>();
 
     /**
      * Specify annotations canonical names which ignore variables in consideration.
@@ -233,7 +235,8 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
         switch (ast.getType()) {
             case TokenTypes.OBJBLOCK -> {
                 final Map<String, DetailAST> classFields = privateFields.pop();
-                privateFieldsByType.put(enclosingTypeNames.peek(), classFields);
+                privateFieldsByType.computeIfAbsent(enclosingTypeNames.peek(),
+                        key -> new ArrayList<>()).add(classFields);
                 for (final Map.Entry<String, DetailAST> entry : classFields.entrySet()) {
                     pendingFields.add(new PendingField(entry));
                 }
@@ -262,12 +265,9 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
                 .map(UnusedPrivateFieldCheck::resolveUsage)
                 .forEach(usedFieldIdents::add);
         for (final TypedUsage typedUsage : typedUsages) {
-            final Map<String, DetailAST> fields = privateFieldsByType.get(typedUsage.typeName());
-            if (fields != null) {
-                final DetailAST ident = fields.get(typedUsage.fieldName());
-                usedFieldIdents.add(ident);
-
-            }
+            privateFieldsByType.getOrDefault(typedUsage.typeName(), List.of()).stream()
+                    .map(fields -> fields.get(typedUsage.fieldName()))
+                    .forEach(usedFieldIdents::add);
         }
         for (final PendingField pending : pendingFields) {
             final Map.Entry<String, DetailAST> entry = pending.entry();
@@ -393,7 +393,10 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
             final boolean shadowed =
                     scopeStack.stream().anyMatch(scope -> scope.containsKey(name));
             if (parent.getType() == TokenTypes.DOT) {
-                handleDotAccess(parent, name);
+                // a local variable or parameter used as the qualifier is not a field read
+                if (parent.getFirstChild() != ast || !shadowed) {
+                    handleDotAccess(parent, name);
+                }
             }
             else if (!shadowed) {
                 recordUsage(name, null, false);
@@ -462,7 +465,8 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
         final DetailAST typeAst = varOrParamDef.findFirstToken(TokenTypes.TYPE);
         String result = null;
         final DetailAST identChild = typeAst.findFirstToken(TokenTypes.IDENT);
-        if (identChild != null) {
+        // 'var' names no type, so a local declared with it stays unresolved
+        if (identChild != null && !"var".equals(identChild.getText())) {
             result = identChild.getText();
         }
         return result;
