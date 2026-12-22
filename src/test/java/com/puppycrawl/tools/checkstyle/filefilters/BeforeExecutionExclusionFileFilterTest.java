@@ -19,10 +19,7 @@
 
 package com.puppycrawl.tools.checkstyle.filefilters;
 
-import static com.google.common.truth.Truth.assertWithMessage;
 import static com.puppycrawl.tools.checkstyle.checks.coding.FinalLocalVariableCheck.MSG_KEY;
-
-import java.util.regex.Pattern;
 
 import org.junit.jupiter.api.Test;
 
@@ -38,36 +35,27 @@ public class BeforeExecutionExclusionFileFilterTest extends AbstractModuleTestSu
     }
 
     @Test
-    public void testAccept() {
-        final String fileName = "BAD";
-        final BeforeExecutionExclusionFileFilter filter =
-                createExclusionBeforeExecutionFileFilter(fileName);
+    public void testAccept() throws Exception {
+        final String[] expected = {
+            "17:13: " + getCheckMessage(FinalLocalVariableCheck.class, MSG_KEY, "i"),
+        };
 
-        assertWithMessage("Should accept if file does not exist")
-                .that(filter.accept("FirstTest.java"))
-                .isTrue();
+        verifyFilterWithInlineConfigParser(
+                getPath("InputBeforeExecutionExclusionFileFilterAccept.java"),
+                expected, expected
+        );
     }
 
     @Test
-    public void testAcceptOnNullFile() {
-        final String fileName = null;
-        final BeforeExecutionExclusionFileFilter filter =
-                createExclusionBeforeExecutionFileFilter(fileName);
+    public void testAcceptOnNullPattern() throws Exception {
+        final String[] expected = {
+            "17:13: " + getCheckMessage(FinalLocalVariableCheck.class, MSG_KEY, "i"),
+        };
 
-        assertWithMessage("Should accept if file is null")
-                .that(filter.accept("AnyJava.java"))
-                .isTrue();
-    }
-
-    @Test
-    public void testReject() {
-        final String fileName = "Test";
-        final BeforeExecutionExclusionFileFilter filter =
-                createExclusionBeforeExecutionFileFilter(fileName);
-
-        assertWithMessage("Should reject file, but did not")
-                .that(filter.accept("FirstTest.java"))
-                .isFalse();
+        verifyFilterWithInlineConfigParser(
+                getPath("InputBeforeExecutionExclusionFileFilterNullPattern.java"),
+                expected, expected
+        );
     }
 
     @Test
@@ -82,16 +70,6 @@ public class BeforeExecutionExclusionFileFilterTest extends AbstractModuleTestSu
                 getPath("InputBeforeExecutionExclusionFileFilter.java"),
                 unfilteredViolations, filteredViolations
         );
-    }
-
-    private static BeforeExecutionExclusionFileFilter
-            createExclusionBeforeExecutionFileFilter(String fileName) {
-        final BeforeExecutionExclusionFileFilter exclusionBeforeExecutionFileFilter =
-                new BeforeExecutionExclusionFileFilter();
-        if (fileName != null) {
-            exclusionBeforeExecutionFileFilter.setFileNamePattern(Pattern.compile(fileName));
-        }
-        return exclusionBeforeExecutionFileFilter;
     }
 
 }
