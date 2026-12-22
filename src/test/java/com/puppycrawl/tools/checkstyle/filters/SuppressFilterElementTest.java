@@ -20,20 +20,30 @@
 package com.puppycrawl.tools.checkstyle.filters;
 
 import static com.google.common.truth.Truth.assertWithMessage;
+import static com.puppycrawl.tools.checkstyle.checks.TodoCommentCheck.MSG_KEY;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
 import com.puppycrawl.tools.checkstyle.TreeWalkerTest;
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
 import com.puppycrawl.tools.checkstyle.api.Violation;
+import com.puppycrawl.tools.checkstyle.checks.TodoCommentCheck;
+import com.puppycrawl.tools.checkstyle.checks.UpperEllCheck;
+import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 import nl.jqno.equalsverifier.EqualsVerifier;
 import nl.jqno.equalsverifier.EqualsVerifierReport;
 import nl.jqno.equalsverifier.Warning;
 
-public class SuppressFilterElementTest {
+public class SuppressFilterElementTest extends AbstractModuleTestSupport {
 
     private SuppressFilterElement filter;
+
+    @Override
+    public String getPackageLocation() {
+        return "com/puppycrawl/tools/checkstyle/filters/suppressfilterelement";
+    }
 
     @BeforeEach
     public void setUp() {
@@ -41,38 +51,132 @@ public class SuppressFilterElementTest {
     }
 
     @Test
+    public void testDecideViolation() throws Exception {
+        final String[] violationMessages = {
+            "24:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+            "26:18: "
+                + getCheckMessage(UpperEllCheck.class, UpperEllCheck.MSG_KEY),
+            "28:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+        };
+        final String[] suppressedMessages = {
+            "24:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+            "28:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+        };
+
+        verifyFilterWithInlineConfigParser(
+                getPath("InputSuppressFilterElementFileAndCheck.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
+    }
+
+    @Test
+    public void testDecideByMessage() throws Exception {
+        final String[] violationMessages = {
+            "24:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+            "26:18: "
+                + getCheckMessage(UpperEllCheck.class, UpperEllCheck.MSG_KEY),
+            "28:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+        };
+        final String[] suppressedMessages = {
+            "24:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+            "28:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+        };
+
+        verifyFilterWithInlineConfigParser(
+                getPath("InputSuppressFilterElementMessage.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
+    }
+
+    @Test
+    public void testDecideByMessageNotMatch() throws Exception {
+        final String[] violationMessages = {
+            "24:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+            "26:18: "
+                + getCheckMessage(UpperEllCheck.class, UpperEllCheck.MSG_KEY),
+            "28:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+        };
+        final String[] suppressedMessages = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verifyFilterWithInlineConfigParser(
+                getPath("InputSuppressFilterElementMessageNotMatch.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
+    }
+
+    @Test
+    public void testDecideByNoCriteriaConfigured() throws Exception {
+        final String[] violationMessages = {
+            "24:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+            "26:18: "
+                + getCheckMessage(UpperEllCheck.class, UpperEllCheck.MSG_KEY),
+            "28:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+        };
+        final String[] suppressedMessages = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verifyFilterWithInlineConfigParser(
+                getPath("InputSuppressFilterElementNoCriteriaConfigured.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
+    }
+
+    @Test
+    public void testDecideByCheckRegExpOnlyConfigured() throws Exception {
+        final String[] violationMessages = {
+            "24:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+            "26:18: "
+                + getCheckMessage(UpperEllCheck.class, UpperEllCheck.MSG_KEY),
+            "28:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+        };
+        final String[] suppressedMessages = {
+            "24:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+            "28:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+        };
+
+        verifyFilterWithInlineConfigParser(
+                getPath("InputSuppressFilterElementCheckOnlyConfigured.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
+    }
+
+    @Test
+    public void testDecideByModuleIdOnlyConfigured() throws Exception {
+        final String[] violationMessages = {
+            "25:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+            "27:18: "
+                + getCheckMessage(UpperEllCheck.class, UpperEllCheck.MSG_KEY),
+            "29:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+        };
+        final String[] suppressedMessages = {
+            "25:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+            "29:7: "
+                + getCheckMessage(TodoCommentCheck.class, MSG_KEY, "T[O]DO"),
+        };
+
+        verifyFilterWithInlineConfigParser(
+                getPath("InputSuppressFilterElementModuleIdOnlyConfigured.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
+    }
+
+    @Test
     public void testDecideDefault() {
         final AuditEvent ev = new AuditEvent(this, "Test.java");
         assertWithMessage(ev.getFileName())
                 .that(filter.accept(ev))
-                .isTrue();
-    }
-
-    @Test
-    public void testDecideViolation() {
-        final Violation violation =
-            new Violation(1, 0, "", "", null, null, getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
-        // deny because there are matches on file and check names
-        assertWithMessage("Names match")
-            .that(filter.accept(ev))
-            .isFalse();
-    }
-
-    @Test
-    public void testDecideByMessage() {
-        final Violation violation =
-            new Violation(1, 0, "", "", null, null, getClass(), "Test");
-        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
-        final SuppressFilterElement filter1 =
-                new SuppressFilterElement(null, null, "Test", null, null, null);
-        final SuppressFilterElement filter2 =
-                new SuppressFilterElement(null, null, "Bad", null, null, null);
-        assertWithMessage("Message match")
-                .that(filter1.accept(ev))
-                .isFalse();
-        assertWithMessage("Message not match")
-                .that(filter2.accept(ev))
                 .isTrue();
     }
 
@@ -116,43 +220,6 @@ public class SuppressFilterElementTest {
         assertWithMessage("Not in 1-9, 1)")
                 .that(filter2.accept(ev))
                 .isTrue();
-    }
-
-    @Test
-    public void testDecideByNoCriteriaConfigured() {
-        final Violation violation =
-                new Violation(1, 0, "", "", null, null, getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
-        final SuppressFilterElement myFilter =
-                new SuppressFilterElement((String) null, null, null, null, null, null);
-        assertWithMessage("filter should accept all events")
-                .that(myFilter.accept(ev))
-                .isTrue();
-    }
-
-    @Test
-    public void testDecideByCheckRegExpOnlyConfigured() {
-        final Violation matchingViolation =
-                new Violation(10, 10, "", "", null, null, getClass(), null);
-        final AuditEvent matchingEvent = new AuditEvent(this, "FirstTest.java", matchingViolation);
-        final SuppressFilterElement myFilter =
-                new SuppressFilterElement(null, getClass().getCanonicalName(),
-                        null, null, null, null);
-        assertWithMessage("Event matching only the check should be suppressed")
-                .that(myFilter.accept(matchingEvent))
-                .isFalse();
-    }
-
-    @Test
-    public void testDecideByModuleIdOnlyConfigured() {
-        final Violation matchingViolation =
-                new Violation(1, 0, "", "", null, "MyModule", getClass(), null);
-        final AuditEvent matchingEvent = new AuditEvent(this, "FirstTest.java", matchingViolation);
-        final SuppressFilterElement myFilter =
-                new SuppressFilterElement((String) null, null, null, "MyModule", null, null);
-        assertWithMessage("Event matching only the module id should be suppressed")
-                .that(myFilter.accept(matchingEvent))
-                .isFalse();
     }
 
     @Test
