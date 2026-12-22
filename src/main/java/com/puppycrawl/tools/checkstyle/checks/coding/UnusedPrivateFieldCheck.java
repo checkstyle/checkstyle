@@ -37,6 +37,7 @@ import com.puppycrawl.tools.checkstyle.api.FullIdent;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.AnnotationUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
  * <div>
@@ -97,10 +98,12 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
     private final List<TypedUsage> typedUsages = new ArrayList<>();
 
     /**
-     * Each class's private fields, keyed by simple type name, populated once
-     * a class's OBJBLOCK closes. Used to resolve {@link #typedUsages}.
+     * Private fields of each class, grouped by simple type name because several classes
+     * in a file can share it. Populated once a class's OBJBLOCK closes. Used to resolve
+     * {@link #typedUsages}.
      */
-    private final Map<String, Map<String, DetailAST>> privateFieldsByType = new HashMap<>();
+    private final Map<String, List<Map<String, DetailAST>>> privateFieldsByType =
+            new HashMap<>();
 
     /**
      * Specify annotations canonical names which ignore variables in consideration.
@@ -166,6 +169,7 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
             TokenTypes.CTOR_DEF,
             TokenTypes.LAMBDA,
             TokenTypes.LITERAL_FOR,
+            TokenTypes.FOR_EACH_CLAUSE,
             TokenTypes.LITERAL_CATCH,
         };
     }
@@ -233,14 +237,18 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
         switch (ast.getType()) {
             case TokenTypes.OBJBLOCK -> {
                 final Map<String, DetailAST> classFields = privateFields.pop();
-                privateFieldsByType.put(enclosingTypeNames.peek(), classFields);
+                privateFieldsByType.computeIfAbsent(enclosingTypeNames.peek(),
+                        key -> new ArrayList<>()).add(classFields);
                 for (final Map.Entry<String, DetailAST> entry : classFields.entrySet()) {
                     pendingFields.add(new PendingField(entry));
                 }
                 final Deque<Map<String, String>> snapshot = scopeStackSnapshots.pop();
-                snapshot.forEach(scopeStack::push);
+                scopeStack.addAll(snapshot);
                 enclosingTypeNames.pop();
             }
+            // the loop variable is in scope only after the iterable expression
+            case TokenTypes.FOR_EACH_CLAUSE ->
+                TokenUtil.forEachChild(ast, TokenTypes.VARIABLE_DEF, this::addLocalVariable);
             case TokenTypes.LAMBDA -> {
                 if (ast.findFirstToken(TokenTypes.PARAMETERS) != null) {
                     scopeStack.pop();
@@ -262,12 +270,9 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
                 .map(UnusedPrivateFieldCheck::resolveUsage)
                 .forEach(usedFieldIdents::add);
         for (final TypedUsage typedUsage : typedUsages) {
-            final Map<String, DetailAST> fields = privateFieldsByType.get(typedUsage.typeName());
-            if (fields != null) {
-                final DetailAST ident = fields.get(typedUsage.fieldName());
-                usedFieldIdents.add(ident);
-
-            }
+            privateFieldsByType.getOrDefault(typedUsage.typeName(), List.of()).stream()
+                    .map(fields -> fields.get(typedUsage.fieldName()))
+                    .forEach(usedFieldIdents::add);
         }
         for (final PendingField pending : pendingFields) {
             final Map.Entry<String, DetailAST> entry = pending.entry();
@@ -324,11 +329,19 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
                 privateFields.peek().put(ident.getText(), ident);
             }
         }
-        else if (!scopeStack.isEmpty()) {
-            final String localName =
-                    ast.findFirstToken(TokenTypes.IDENT).getText();
-            scopeStack.peek().put(localName, resolveDeclaredTypeName(ast));
+        else if (parent.getType() != TokenTypes.FOR_EACH_CLAUSE && !scopeStack.isEmpty()) {
+            addLocalVariable(ast);
         }
+    }
+
+    /**
+     * Adds a local variable to the current scope.
+     *
+     * @param variableDef the VARIABLE_DEF node.
+     */
+    private void addLocalVariable(DetailAST variableDef) {
+        final String localName = variableDef.findFirstToken(TokenTypes.IDENT).getText();
+        scopeStack.peek().put(localName, resolveDeclaredTypeName(variableDef));
     }
 
     /**
@@ -393,7 +406,10 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
             final boolean shadowed =
                     scopeStack.stream().anyMatch(scope -> scope.containsKey(name));
             if (parent.getType() == TokenTypes.DOT) {
-                handleDotAccess(parent, name);
+                // a local variable or parameter used as the qualifier is not a field read
+                if (parent.getFirstChild() != ast || !shadowed) {
+                    handleDotAccess(parent, name);
+                }
             }
             else if (!shadowed) {
                 recordUsage(name, null, false);
@@ -462,7 +478,8 @@ public class UnusedPrivateFieldCheck extends AbstractCheck {
         final DetailAST typeAst = varOrParamDef.findFirstToken(TokenTypes.TYPE);
         String result = null;
         final DetailAST identChild = typeAst.findFirstToken(TokenTypes.IDENT);
-        if (identChild != null) {
+        // 'var' names no type, so a local declared with it stays unresolved
+        if (identChild != null && !"var".equals(identChild.getText())) {
             result = identChild.getText();
         }
         return result;
