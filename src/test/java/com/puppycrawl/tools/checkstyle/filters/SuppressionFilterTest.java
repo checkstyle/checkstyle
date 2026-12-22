@@ -40,8 +40,8 @@ import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
 import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
 import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
-import com.puppycrawl.tools.checkstyle.api.SeverityLevel;
-import com.puppycrawl.tools.checkstyle.api.Violation;
+import com.puppycrawl.tools.checkstyle.checks.TodoCommentCheck;
+import com.puppycrawl.tools.checkstyle.checks.UpperEllCheck;
 import com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 
@@ -57,42 +57,58 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
 
     @Test
     public void testAccept() throws Exception {
-        final String fileName = getPath("InputSuppressionFilterNone.xml");
-        final boolean optional = false;
-        final SuppressionFilter filter = createSuppressionFilter(fileName, optional);
+        final String[] violationMessages = {
+            "18:7: "
+                + getCheckMessage(TodoCommentCheck.class, TodoCommentCheck.MSG_KEY, "T[O]DO"),
+            "20:18: "
+                + getCheckMessage(UpperEllCheck.class, UpperEllCheck.MSG_KEY),
+            "22:7: "
+                + getCheckMessage(TodoCommentCheck.class, TodoCommentCheck.MSG_KEY, "T[O]DO"),
+        };
+        final String[] suppressedMessages = CommonUtil.EMPTY_STRING_ARRAY;
 
-        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", null);
-
-        assertWithMessage("Audit event should be excepted when there are no suppressions")
-                .that(filter.accept(ev))
-                .isTrue();
+        verifyFilterWithInlineConfigParser(
+                getPath("InputSuppressionFilterAccept.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
     }
 
     @Test
     public void testAcceptFalse() throws Exception {
-        final String fileName = getPath("InputSuppressionFilterSuppress.xml");
-        final boolean optional = false;
-        final SuppressionFilter filter = createSuppressionFilter(fileName, optional);
+        final String[] violationMessages = {
+            "18:7: "
+                + getCheckMessage(TodoCommentCheck.class, TodoCommentCheck.MSG_KEY, "T[O]DO"),
+            "20:18: "
+                + getCheckMessage(UpperEllCheck.class, UpperEllCheck.MSG_KEY),
+            "22:7: "
+                + getCheckMessage(TodoCommentCheck.class, TodoCommentCheck.MSG_KEY, "T[O]DO"),
+        };
+        final String[] suppressedMessages = {
+            "18:7: "
+                + getCheckMessage(TodoCommentCheck.class, TodoCommentCheck.MSG_KEY, "T[O]DO"),
+            "22:7: "
+                + getCheckMessage(TodoCommentCheck.class, TodoCommentCheck.MSG_KEY, "T[O]DO"),
+        };
 
-        final Violation violation = new Violation(1, 1, null, "msg", null,
-                SeverityLevel.ERROR, null, getClass(), null);
-        final AuditEvent ev = new AuditEvent(this, "FirstTest.java", violation);
-
-        assertWithMessage("Audit event should be rejected when there is a matching suppression")
-                .that(filter.accept(ev))
-                .isFalse();
+        verifyFilterWithInlineConfigParser(
+                getPath("InputSuppressionFilterAcceptFalse.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
     }
 
     @Test
-    public void testAcceptOnNullFile() throws CheckstyleException {
-        final String fileName = null;
-        final boolean optional = false;
-        final SuppressionFilter filter = createSuppressionFilter(fileName, optional);
+    public void testAcceptOnNullFile() throws Exception {
+        final String[] violationMessages = {
+            "18:7: "
+                + getCheckMessage(TodoCommentCheck.class, TodoCommentCheck.MSG_KEY, "T[O]DO"),
+            "20:18: "
+                + getCheckMessage(UpperEllCheck.class, UpperEllCheck.MSG_KEY),
+            "22:7: "
+                + getCheckMessage(TodoCommentCheck.class, TodoCommentCheck.MSG_KEY, "T[O]DO"),
+        };
+        final String[] suppressedMessages = CommonUtil.EMPTY_STRING_ARRAY;
 
-        final AuditEvent ev = new AuditEvent(this, "AnyJava.java", null);
-        assertWithMessage("Audit event on null file should be excepted, but was not")
-                .that(filter.accept(ev))
-                .isTrue();
+        verifyFilterWithInlineConfigParser(
+                getPath("InputSuppressionFilterAcceptOnNullFile.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
     }
 
     @Test
