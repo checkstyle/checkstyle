@@ -7,7 +7,8 @@
   - regex="true": treats pkg, class, or file name as a regular expression.
   - local-only="true": applies the rule only to the current package/subpackage, not subpackages.
   - exact-match="true": matches the exact package name only, excluding its subpackages.
-  - strategyOnMismatch: action when an import matches no rule (allowed, disallowed, or delegateToParent).
+  - strategyOnMismatch: action when an import matches no rule 
+(allowed, disallowed, or delegateToParent).
 -->
 <import-control pkg="com.puppycrawl.tools.checkstyle">
   <disallow pkg="java.util.concurrent"/>
