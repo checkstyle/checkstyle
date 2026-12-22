@@ -70,25 +70,28 @@ public class XpathRegressionExpressionOverBlockLambdaTest
                     ExpressionOverBlockLambdaCheck.MSG_KEY),
         };
 
-        final List<String> expectedXpathQueries =
-            List.of(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text="
-                    + "'InputXpathExpressionOver"
-                    + "BlockLambdaMethodCall']]"
-                    + "/OBJBLOCK/METHOD_DEF"
-                    + "[./IDENT[@text='testMethod']]"
-                    + "/SLIST/EXPR/METHOD_CALL/ELIST",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text="
-                    + "'InputXpathExpressionOver"
-                    + "BlockLambdaMethodCall']]"
-                    + "/OBJBLOCK/METHOD_DEF"
-                    + "[./IDENT[@text='testMethod']]"
-                    + "/SLIST/EXPR/METHOD_CALL"
-                    + "/ELIST/LAMBDA"
-                    + "[./IDENT[@text='s']]"
-            );
+        final List<String> expectedXpathQueries = List.of(
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text=\
+                'InputXpathExpressionOver\
+                BlockLambdaMethodCall']]\
+                /OBJBLOCK/METHOD_DEF\
+                [./IDENT[@text='testMethod']]\
+                /SLIST/EXPR/METHOD_CALL/ELIST\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text=\
+                'InputXpathExpressionOver\
+                BlockLambdaMethodCall']]\
+                /OBJBLOCK/METHOD_DEF\
+                [./IDENT[@text='testMethod']]\
+                /SLIST/EXPR/METHOD_CALL\
+                /ELIST/LAMBDA\
+                [./IDENT[@text='s']]\
+                """
+        );
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathExpressionOverBlockLambdaMethodCall.java"),
@@ -104,18 +107,19 @@ public class XpathRegressionExpressionOverBlockLambdaTest
                     ExpressionOverBlockLambdaCheck.MSG_KEY),
         };
 
-        final List<String> expectedXpathQueries =
-                Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text="
-                        + "'InputXpathExpressionOver"
-                        + "BlockLambdaLocalVar']]"
-                        + "/OBJBLOCK/METHOD_DEF"
-                        + "[./IDENT[@text='testLocal']]"
-                        + "/SLIST/VARIABLE_DEF"
-                        + "[./IDENT[@text='f']]"
-                        + "/ASSIGN/LAMBDA"
-                        + "[./IDENT[@text='x']]"
+        final List<String> expectedXpathQueries = Collections.singletonList(
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text=\
+                'InputXpathExpressionOver\
+                BlockLambdaLocalVar']]\
+                /OBJBLOCK/METHOD_DEF\
+                [./IDENT[@text='testLocal']]\
+                /SLIST/VARIABLE_DEF\
+                [./IDENT[@text='f']]\
+                /ASSIGN/LAMBDA\
+                [./IDENT[@text='x']]\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
