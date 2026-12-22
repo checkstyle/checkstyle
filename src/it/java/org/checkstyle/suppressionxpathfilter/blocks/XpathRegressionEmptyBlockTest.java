@@ -48,10 +48,12 @@ public class XpathRegressionEmptyBlockTest extends AbstractXpathTestSupport {
                 EmptyBlockCheck.MSG_KEY_BLOCK_EMPTY, "for"),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                    + "/CLASS_DEF[./IDENT[@text='InputXpathEmptyBlockText']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='emptyLoop']]"
-                    + "/SLIST/LITERAL_FOR/SLIST"
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text='InputXpathEmptyBlockText']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='emptyLoop']]\
+                /SLIST/LITERAL_FOR/SLIST\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathEmptyBlockText.java"),
@@ -66,10 +68,12 @@ public class XpathRegressionEmptyBlockTest extends AbstractXpathTestSupport {
                 EmptyBlockCheck.MSG_KEY_BLOCK_NO_STATEMENT),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text='InputXpathEmptyBlockEmpty']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='emptyLoop']]"
-                        + "/SLIST/LITERAL_FOR/SLIST"
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text='InputXpathEmptyBlockEmpty']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='emptyLoop']]\
+                /SLIST/LITERAL_FOR/SLIST\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathEmptyBlockEmpty.java"),
@@ -84,10 +88,12 @@ public class XpathRegressionEmptyBlockTest extends AbstractXpathTestSupport {
                 EmptyBlockCheck.MSG_KEY_BLOCK_NO_STATEMENT),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text='InputXpathEmptyBlockTryCatch']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='emptyTryCatch']]"
-                        + "/SLIST/LITERAL_TRY/SLIST"
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text='InputXpathEmptyBlockTryCatch']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='emptyTryCatch']]\
+                /SLIST/LITERAL_TRY/SLIST\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathEmptyBlockTryCatch.java"),
