@@ -103,11 +103,13 @@ public class XpathRegressionRecordComponentNumberTest extends AbstractXpathTestS
                 + "[./IDENT[@text='InputXpathRecordComponentNumberInnerClass']]"
                 + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
                 + "/OBJBLOCK/RECORD_DEF[./IDENT[@text='MyRecord']]/MODIFIERS",
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathRecordComponentNumberInnerClass']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
-                + "/OBJBLOCK/RECORD_DEF[./IDENT[@text='MyRecord']]/MODIFIERS"
-                + "/LITERAL_PUBLIC"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathRecordComponentNumberInnerClass']]\
+            /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
+            /OBJBLOCK/RECORD_DEF[./IDENT[@text='MyRecord']]/MODIFIERS\
+            /LITERAL_PUBLIC\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
