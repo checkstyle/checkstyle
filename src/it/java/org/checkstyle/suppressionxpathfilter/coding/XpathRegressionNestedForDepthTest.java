@@ -69,13 +69,15 @@ public class XpathRegressionNestedForDepthTest extends AbstractXpathTestSupport 
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNestedForDepthMax']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
-                + "/SLIST/LITERAL_FOR/"
-                + "SLIST/LITERAL_FOR/"
-                + "SLIST/LITERAL_FOR/"
-                + "SLIST/LITERAL_FOR"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathNestedForDepthMax']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+            /SLIST/LITERAL_FOR/\
+            SLIST/LITERAL_FOR/\
+            SLIST/LITERAL_FOR/\
+            SLIST/LITERAL_FOR\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -92,11 +94,13 @@ public class XpathRegressionNestedForDepthTest extends AbstractXpathTestSupport 
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNestedForDepthInnerClass']]/OBJBLOCK"
-                + "/CLASS_DEF[./IDENT[@text='Inner']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_FOR"
-                + "/SLIST/LITERAL_FOR/SLIST/LITERAL_FOR"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathNestedForDepthInnerClass']]/OBJBLOCK\
+            /CLASS_DEF[./IDENT[@text='Inner']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_FOR\
+            /SLIST/LITERAL_FOR/SLIST/LITERAL_FOR\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
