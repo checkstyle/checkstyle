@@ -2,7 +2,14 @@
 <!DOCTYPE import-control PUBLIC
     "-//Checkstyle//DTD ImportControl Configuration 1.4//EN"
     "https://checkstyle.org/dtds/import_control_1_4.dtd">
-
+<!--
+  Attribute reference:
+  - regex="true": treats pkg, class, or file name as a regular expression.
+  - local-only="true": applies the rule only to the current package/subpackage, not subpackages.
+  - exact-match="true": matches the exact package name only, excluding its subpackages.
+  - strategyOnMismatch: action when an import matches no rule 
+(allowed, disallowed, or delegateToParent).
+-->
 <import-control pkg="com.puppycrawl.tools.checkstyle">
   <disallow pkg="java.util.concurrent"/>
   <!-- java.io.FileInputStream and java.io.FileOutputStream are disallowed in favor of
