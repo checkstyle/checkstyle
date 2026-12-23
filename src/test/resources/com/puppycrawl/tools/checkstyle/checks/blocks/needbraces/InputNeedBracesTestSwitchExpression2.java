@@ -14,7 +14,7 @@ public class InputNeedBracesTestSwitchExpression2 {
     int howMany3(NumsTwo k) {
         return switch (k) {
             case ONE: // violation ''case' construct must use '{}'s'
-                MathOperationTwo case5 = (a, b) -> // violation ''->' construct must use '{}'s'
+                MathOperationTwo case5 = (a, b) -> // ok, wrapped single statement lambda
                         (a + b);
                 yield 3;
             case TWO, THREE: // violation ''case' construct must use '{}'s'
@@ -37,7 +37,7 @@ public class InputNeedBracesTestSwitchExpression2 {
                 yield 4;
             }
             case TWO, THREE -> {
-                MathOperationTwo case5 = (a, b) -> // violation ''->' construct must use '{}'s'
+                MathOperationTwo case5 = (a, b) -> // ok, wrapped single statement lambda
                         (a + b);
                 yield 42;
             }

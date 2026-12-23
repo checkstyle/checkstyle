@@ -111,12 +111,7 @@ public class NeedBracesCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testSingleLineLambda() throws Exception {
-        final String[] expected = {
-            "16:29: " + getCheckMessage(MSG_KEY_NEED_BRACES, "->"),
-            "19:22: " + getCheckMessage(MSG_KEY_NEED_BRACES, "->"),
-            "25:60: " + getCheckMessage(MSG_KEY_NEED_BRACES, "->"),
-            "26:27: " + getCheckMessage(MSG_KEY_NEED_BRACES, "->"),
-        };
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
         verifyWithInlineConfigParser(
                 getPath("InputNeedBracesTestSingleLineLambda.java"), expected);
     }
@@ -259,7 +254,6 @@ public class NeedBracesCheckTest extends AbstractModuleTestSupport {
     public void testNeedBracesSwitchExpression1() throws Exception {
         final String[] expected = {
             "16:13: " + getCheckMessage(MSG_KEY_NEED_BRACES, "case"),
-            "18:49: " + getCheckMessage(MSG_KEY_NEED_BRACES, "->"),
             "20:13: " + getCheckMessage(MSG_KEY_NEED_BRACES, "case"),
             "23:13: " + getCheckMessage(MSG_KEY_NEED_BRACES, "case"),
             "26:13: " + getCheckMessage(MSG_KEY_NEED_BRACES, "default"),
@@ -277,11 +271,9 @@ public class NeedBracesCheckTest extends AbstractModuleTestSupport {
     public void testNeedBracesSwitchExpression2() throws Exception {
         final String[] expected = {
             "16:13: " + getCheckMessage(MSG_KEY_NEED_BRACES, "case"),
-            "17:49: " + getCheckMessage(MSG_KEY_NEED_BRACES, "->"),
             "20:13: " + getCheckMessage(MSG_KEY_NEED_BRACES, "case"),
             "23:13: " + getCheckMessage(MSG_KEY_NEED_BRACES, "case"),
             "26:13: " + getCheckMessage(MSG_KEY_NEED_BRACES, "default"),
-            "40:49: " + getCheckMessage(MSG_KEY_NEED_BRACES, "->"),
         };
         verifyWithInlineConfigParser(
                 getPath("InputNeedBracesTestSwitchExpression2.java"),
@@ -368,9 +360,7 @@ public class NeedBracesCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testNeedBracesSwitchRuleLambdaValueAllowSingleLine() throws Exception {
-        final String[] expected = {
-            "28:28: " + getCheckMessage(MSG_KEY_NEED_BRACES, "->"),
-        };
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
         verifyWithInlineConfigParser(
                 getPath("InputNeedBracesSwitchRuleLambdaValueAllowSingleLine.java"),
             expected);
@@ -379,7 +369,6 @@ public class NeedBracesCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testNeedBracesSwitchExpressionAndLambdaAllowSingleLine() throws Exception {
         final String[] expected = {
-            "27:24: " + getCheckMessage(MSG_KEY_NEED_BRACES, "->"),
             "46:13: " + getCheckMessage(MSG_KEY_NEED_BRACES, "case"),
             "54:13: " + getCheckMessage(MSG_KEY_NEED_BRACES, "case"),
         };
