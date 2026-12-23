@@ -87,6 +87,28 @@ public class JavaNCSSCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testSwitch() throws Exception {
+        final String[] expected = {
+            "15:5: " + getCheckMessage(MSG_METHOD, 6, 0),
+            "22:5: " + getCheckMessage(MSG_METHOD, 6, 0),
+            "29:5: " + getCheckMessage(MSG_METHOD, 6, 0),
+            "36:5: " + getCheckMessage(MSG_METHOD, 8, 0),
+            "44:5: " + getCheckMessage(MSG_METHOD, 8, 0),
+            "52:5: " + getCheckMessage(MSG_METHOD, 8, 0),
+            "60:5: " + getCheckMessage(MSG_METHOD, 6, 0),
+            "67:5: " + getCheckMessage(MSG_METHOD, 7, 0),
+            "77:5: " + getCheckMessage(MSG_METHOD, 7, 0),
+            "85:5: " + getCheckMessage(MSG_METHOD, 6, 0),
+            "92:5: " + getCheckMessage(MSG_METHOD, 8, 0),
+            "101:5: " + getCheckMessage(MSG_METHOD, 10, 0),
+            "113:5: " + getCheckMessage(MSG_METHOD, 8, 0),
+            "121:5: " + getCheckMessage(MSG_METHOD, 6, 0),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavaNCSSSwitch.java"), expected);
+    }
+
+    @Test
     public void testEqualToMax() throws Exception {
 
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
@@ -176,6 +198,7 @@ public class JavaNCSSCheckTest extends AbstractModuleTestSupport {
             TokenTypes.LITERAL_CONTINUE,
             TokenTypes.LITERAL_RETURN,
             TokenTypes.LITERAL_THROW,
+            TokenTypes.LITERAL_YIELD,
             TokenTypes.LITERAL_SYNCHRONIZED,
             TokenTypes.LITERAL_CATCH,
             TokenTypes.LITERAL_FINALLY,
@@ -224,6 +247,7 @@ public class JavaNCSSCheckTest extends AbstractModuleTestSupport {
             TokenTypes.LITERAL_CONTINUE,
             TokenTypes.LITERAL_RETURN,
             TokenTypes.LITERAL_THROW,
+            TokenTypes.LITERAL_YIELD,
             TokenTypes.LITERAL_SYNCHRONIZED,
             TokenTypes.LITERAL_CATCH,
             TokenTypes.LITERAL_FINALLY,
