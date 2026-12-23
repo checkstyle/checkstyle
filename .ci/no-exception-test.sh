@@ -261,6 +261,15 @@ no-exception-samples-ant)
     `"s|name=\"checkstyle\" rev=\".*\""`
     `"|name=\"checkstyle\" rev=\"$CS_POM_VERSION\"|g" ivy.xml
 
+  # Ivy chain with returnFirst=true stops at the first resolver that has
+  # the module descriptor. Local .m2 can hold a pom without its jar, for
+  # example a library pom, and then the jar is never searched in the
+  # public repo. Search public first, local .m2 still serves checkstyle snapshot.
+  sed -i -e '/<resolver ref="local-maven-2"\/>/d' \
+    -e 's|ref="public" />|ref="public" />\n\t\t\t<resolver ref="local-maven-2"/>|' \
+    ivysettings.xml
+  grep -A1 '<chain name="default"' ivysettings.xml | grep -q 'ref="public"'
+
   ant checkstyle
 
   cd ../..
