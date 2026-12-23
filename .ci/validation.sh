@@ -357,7 +357,7 @@ no-error-configurate)
   echo "CS_version: ${CS_POM_VERSION}"
   ./mvnw -e --no-transfer-progress clean install -DskipTests -Pno-validations
   echo "Checkout target sources ..."
-  # until https://github.com/SpongePowered/Configurate/pull/631
+  # until https://github.com/SpongePowered/Configurate/pull/613
   checkout_from "https://github.com/muntasir-396/Configurate.git"
   cd .ci-temp/Configurate
   git fetch --depth 1 origin update-checkstyle-14:update-checkstyle-14
