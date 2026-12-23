@@ -99,7 +99,8 @@ import com.puppycrawl.tools.checkstyle.api.TokenTypes;
  * <td>The finally block counts as 1.</td></tr>
  * <tr><td>{@code synchronized}</td><td>1</td>
  * <td>The synchronized statement counts as 1.</td></tr>
- * <tr><td>{@code return}, {@code break}, {@code continue}, {@code throw}</td><td>1</td>
+ * <tr><td>{@code return}, {@code break}, {@code continue}, {@code throw}, {@code yield}</td>
+ * <td>1</td>
  * <td>Each counts as 1.</td></tr>
  * <tr><td>{@code assert}</td><td>1</td>
  * <td>Each assert statement counts as 1, with or without a message expression.</td></tr>
@@ -213,6 +214,7 @@ public class JavaNCSSCheck extends AbstractCheck {
             TokenTypes.LITERAL_CONTINUE,
             TokenTypes.LITERAL_RETURN,
             TokenTypes.LITERAL_THROW,
+            TokenTypes.LITERAL_YIELD,
             TokenTypes.LITERAL_SYNCHRONIZED,
             TokenTypes.LITERAL_CATCH,
             TokenTypes.LITERAL_FINALLY,
@@ -406,12 +408,13 @@ public class JavaNCSSCheck extends AbstractCheck {
 
         // count expressions only if they are direct child to a slist (method
         // body, for loop...)
-        // or direct child of label,if,else,do,while,for
+        // or direct child of label,if,else,do,while,for,switch rule
         final int parentType = ast.getParent().getType();
         return switch (parentType) {
             case TokenTypes.SLIST, TokenTypes.LABELED_STAT, TokenTypes.LITERAL_FOR,
                  TokenTypes.LITERAL_DO,
-                 TokenTypes.LITERAL_WHILE, TokenTypes.LITERAL_IF, TokenTypes.LITERAL_ELSE -> {
+                 TokenTypes.LITERAL_WHILE, TokenTypes.LITERAL_IF, TokenTypes.LITERAL_ELSE,
+                 TokenTypes.SWITCH_RULE -> {
                 // don't count if or loop conditions
                 final DetailAST prevSibling = ast.getPreviousSibling();
                 yield prevSibling == null
