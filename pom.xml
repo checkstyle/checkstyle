@@ -3918,6 +3918,7 @@
               </mutators>
               <targetClasses>
                 <param>com.puppycrawl.tools.checkstyle.checks.coding.RequireThisCheck*</param>
+                <param>com.puppycrawl.tools.checkstyle.checks.coding.RequireThisCheckPatternScope*</param>
               </targetClasses>
               <targetTests>
                 <param>com.puppycrawl.tools.checkstyle.checks.coding.RequireThisCheckTest</param>
