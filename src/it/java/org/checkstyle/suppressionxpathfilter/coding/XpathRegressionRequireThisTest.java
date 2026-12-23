@@ -52,10 +52,12 @@ public class XpathRegressionRequireThisTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathRequireThisSimple']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='changeAge']]/SLIST/EXPR/ASSIGN"
-                + "/IDENT[@text='age']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathRequireThisSimple']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='changeAge']]/SLIST/EXPR/ASSIGN\
+            /IDENT[@text='age']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries,
@@ -73,11 +75,13 @@ public class XpathRegressionRequireThisTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathRequireThisAnonymousClass']]"
-                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='runnable']]/ASSIGN/EXPR/"
-                + "LITERAL_NEW[./IDENT[@text='Runnable']]/OBJBLOCK/METHOD_DEF"
-                + "[./IDENT[@text='run']]/SLIST/EXPR/ASSIGN/IDENT[@text='age']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathRequireThisAnonymousClass']]\
+            /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='runnable']]/ASSIGN/EXPR/\
+            LITERAL_NEW[./IDENT[@text='Runnable']]/OBJBLOCK/METHOD_DEF\
+            [./IDENT[@text='run']]/SLIST/EXPR/ASSIGN/IDENT[@text='age']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries,
@@ -95,11 +99,13 @@ public class XpathRegressionRequireThisTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathRequireThisInnerClass']]/OBJBLOCK"
-                + "/CLASS_DEF[./IDENT[@text='Inner']]/OBJBLOCK/METHOD_DEF"
-                + "[./IDENT[@text='changeAge']]/SLIST/EXPR/ASSIGN"
-                + "/IDENT[@text='age']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathRequireThisInnerClass']]/OBJBLOCK\
+            /CLASS_DEF[./IDENT[@text='Inner']]/OBJBLOCK/METHOD_DEF\
+            [./IDENT[@text='changeAge']]/SLIST/EXPR/ASSIGN\
+            /IDENT[@text='age']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries,
