@@ -216,8 +216,7 @@ public class NeedBracesCheck extends AbstractCheck {
             case TokenTypes.LITERAL_FOR -> isSingleLineFor(statement);
             case TokenTypes.LITERAL_DO -> isSingleLineDoWhile(statement);
             case TokenTypes.LITERAL_WHILE -> isSingleLineWhile(statement);
-            case TokenTypes.LAMBDA -> !isSwitchRuleLambda(statement)
-                    && isSingleLineLambda(statement);
+            case TokenTypes.LAMBDA -> isSingleStatementLambda(statement);
             case TokenTypes.LITERAL_CASE, TokenTypes.LITERAL_DEFAULT ->
                 isSingleLineSwitchMember(statement);
             default -> isSingleLineElse(statement);
@@ -319,7 +318,7 @@ public class NeedBracesCheck extends AbstractCheck {
     }
 
     /**
-     * Checks if current lambda statement is single-line statement. For example:
+     * Checks if current lambda is a single statement lambda. For example:
      *
      * <p>
      * {@code
@@ -327,26 +326,16 @@ public class NeedBracesCheck extends AbstractCheck {
      * }
      * </p>
      *
-     * @param lambda {@link TokenTypes#LAMBDA lambda statement}.
-     * @return true if current lambda statement is single-line statement.
-     */
-    private static boolean isSingleLineLambda(DetailAST lambda) {
-        final DetailAST lastLambdaToken = getLastLambdaToken(lambda);
-        return TokenUtil.areOnSameLine(lambda, lastLambdaToken);
-    }
-
-    /**
-     * Looks for the last token in lambda.
+     * <p>
+     * Expression-bodied lambda is a single statement even when it is wrapped
+     * over several lines. Block-bodied lambda has braces already.
+     * </p>
      *
-     * @param lambda token to check.
-     * @return last token in lambda
+     * @param lambda {@link TokenTypes#LAMBDA lambda statement}.
+     * @return true if current lambda is a single statement lambda.
      */
-    private static DetailAST getLastLambdaToken(DetailAST lambda) {
-        DetailAST node = lambda;
-        do {
-            node = node.getLastChild();
-        } while (node.getLastChild() != null);
-        return node;
+    private static boolean isSingleStatementLambda(DetailAST lambda) {
+        return !isSwitchRuleLambda(lambda);
     }
 
     /**
