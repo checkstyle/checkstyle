@@ -49,11 +49,13 @@ public class XpathRegressionRedundantThisTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathRedundantThisSimple']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='setName']]/SLIST/EXPR/ASSIGN"
-                + "[./IDENT[@text='value']]/DOT[./IDENT[@text='name']]"
-                + "/LITERAL_THIS"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathRedundantThisSimple']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='setName']]/SLIST/EXPR/ASSIGN\
+            [./IDENT[@text='value']]/DOT[./IDENT[@text='name']]\
+            /LITERAL_THIS\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -70,11 +72,13 @@ public class XpathRegressionRedundantThisTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathRedundantThisInner']]/OBJBLOCK"
-                        + "/CLASS_DEF[./IDENT[@text='Inner']]/OBJBLOCK/METHOD_DEF"
-                        + "[./IDENT[@text='getName']]/SLIST/LITERAL_RETURN/EXPR/DOT"
-                        + "[./IDENT[@text='name']]/LITERAL_THIS"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathRedundantThisInner']]/OBJBLOCK\
+            /CLASS_DEF[./IDENT[@text='Inner']]/OBJBLOCK/METHOD_DEF\
+            [./IDENT[@text='getName']]/SLIST/LITERAL_RETURN/EXPR/DOT\
+            [./IDENT[@text='name']]/LITERAL_THIS\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -91,10 +95,12 @@ public class XpathRegressionRedundantThisTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathRedundantThisMethodCall']]/OBJBLOCK"
-                        + "/METHOD_DEF[./IDENT[@text='process']]/SLIST/EXPR/METHOD_CALL"
-                        + "/DOT[./IDENT[@text='validate']]/LITERAL_THIS"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathRedundantThisMethodCall']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='process']]/SLIST/EXPR/METHOD_CALL\
+            /DOT[./IDENT[@text='validate']]/LITERAL_THIS\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
