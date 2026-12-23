@@ -42,9 +42,11 @@ public class XpathRegressionTodoCommentTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
-                        + "'InputXpathTodoCommentSingleLine']]/OBJBLOCK/"
-                        + "SINGLE_LINE_COMMENT/COMMENT_CONTENT[@text=' warn FIXME:\\n']");
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
+                'InputXpathTodoCommentSingleLine']]/OBJBLOCK/\
+                SINGLE_LINE_COMMENT/COMMENT_CONTENT[@text=' warn FIXME:\\n']\
+                """);
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathTodoCommentSingleLine.java"),
@@ -58,10 +60,12 @@ public class XpathRegressionTodoCommentTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
-                        + "'InputXpathTodoCommentBlock']]/"
-                        + "OBJBLOCK/BLOCK_COMMENT_BEGIN/COMMENT_CONTENT"
-                        + "[@text=' // warn\\n     * FIXME:\\n     * TODO\\n     ']"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
+                'InputXpathTodoCommentBlock']]/\
+                OBJBLOCK/BLOCK_COMMENT_BEGIN/COMMENT_CONTENT\
+                [@text=' // warn\\n     * FIXME:\\n     * TODO\\n     ']\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -76,10 +80,12 @@ public class XpathRegressionTodoCommentTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
-                        + "'InputXpathTodoCommentInsideMethod']]/OBJBLOCK/"
-                        + "METHOD_DEF[./IDENT[@text='method']]/SLIST/"
-                        + "SINGLE_LINE_COMMENT/COMMENT_CONTENT[@text=' FIXME: //warn\\n']"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
+                'InputXpathTodoCommentInsideMethod']]/OBJBLOCK/\
+                METHOD_DEF[./IDENT[@text='method']]/SLIST/\
+                SINGLE_LINE_COMMENT/COMMENT_CONTENT[@text=' FIXME: //warn\\n']\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
