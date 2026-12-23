@@ -49,10 +49,12 @@ public class XpathRegressionMissingSwitchDefaultTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathMissingSwitchDefaultSimple']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test1']]"
-                        + "/SLIST/LITERAL_SWITCH"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathMissingSwitchDefaultSimple']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test1']]\
+            /SLIST/LITERAL_SWITCH\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -68,15 +70,19 @@ public class XpathRegressionMissingSwitchDefaultTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathMissingSwitchDefaultNested']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test2']]"
-                        + "/SLIST/LITERAL_SWITCH/CASE_GROUP/SLIST",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathMissingSwitchDefaultNested']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test2']]"
-                        + "/SLIST/LITERAL_SWITCH/CASE_GROUP/SLIST/"
-                        + "LITERAL_SWITCH"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathMissingSwitchDefaultNested']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test2']]\
+            /SLIST/LITERAL_SWITCH/CASE_GROUP/SLIST\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathMissingSwitchDefaultNested']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test2']]\
+            /SLIST/LITERAL_SWITCH/CASE_GROUP/SLIST/\
+            LITERAL_SWITCH\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -92,9 +98,11 @@ public class XpathRegressionMissingSwitchDefaultTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputXpathMissingSwitchDefaultStaticBlock']]"
-                    + "/OBJBLOCK/STATIC_INIT/SLIST/LITERAL_SWITCH"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathMissingSwitchDefaultStaticBlock']]\
+            /OBJBLOCK/STATIC_INIT/SLIST/LITERAL_SWITCH\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
