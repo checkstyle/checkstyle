@@ -476,6 +476,39 @@ public class RequireThisCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testPatternVariables() throws Exception {
+        final String[] expected = {
+            "21:13: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "25:13: " + getCheckMessage(MSG_VARIABLE, "s", ""),
+            "26:13: " + getCheckMessage(MSG_VARIABLE, "n", ""),
+            "41:13: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "53:20: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "54:13: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "57:13: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "63:13: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "78:9: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "93:13: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "98:9: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputRequireThisPatternVariables.java"), expected);
+    }
+
+    @Test
+    public void testPatternVariables2() throws Exception {
+        final String[] expected = {
+            "19:57: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "21:52: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "23:53: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "62:9: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "67:13: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "77:28: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputRequireThisPatternVariables2.java"), expected);
+    }
+
+    @Test
     public void testValidateOnlyOverlappingTrue() throws Exception {
         final String[] expected = {
             "29:9: " + getCheckMessage(MSG_VARIABLE, "field1", ""),

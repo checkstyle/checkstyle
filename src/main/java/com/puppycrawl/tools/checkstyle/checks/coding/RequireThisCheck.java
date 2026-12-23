@@ -101,7 +101,8 @@ public class RequireThisCheck extends AbstractCheck {
         TokenTypes.TYPE_ARGUMENT,
         TokenTypes.RECORD_DEF,
         TokenTypes.RECORD_COMPONENT_DEF,
-        TokenTypes.RESOURCE
+        TokenTypes.RESOURCE,
+        TokenTypes.PATTERN_VARIABLE_DEF
     );
     /** Set of all assign tokens. */
     private static final BitSet ASSIGN_TOKENS = TokenUtil.asBitSet(
@@ -390,11 +391,30 @@ public class RequireThisCheck extends AbstractCheck {
 
             if (fieldFrame != null
                     && ((ClassFrame) fieldFrame).hasInstanceMember(ast)
-                    && !isInheritedByAnonymousClass(ast, fieldFrame)) {
+                    && !isInheritedByAnonymousClass(ast, fieldFrame)
+                    && !RequireThisCheckPatternScope.isPatternVariableInScope(ast,
+                            getClassBoundary((ClassFrame) fieldFrame))) {
                 frame = getClassFrameWhereViolationIsFound(ast);
             }
         }
         return frame;
+    }
+
+    /**
+     * Returns the type declaration that bounds the class declaring a field.
+     *
+     * @param fieldFrame frame that declares the field.
+     * @return bounding type declaration or literal new token.
+     */
+    private static DetailAST getClassBoundary(ClassFrame fieldFrame) {
+        final DetailAST result;
+        if (fieldFrame instanceof final AnonymousClassFrame anonymousFrame) {
+            result = anonymousFrame.getLiteralNew();
+        }
+        else {
+            result = fieldFrame.getFrameNameIdent().getParent();
+        }
+        return result;
     }
 
     /**
