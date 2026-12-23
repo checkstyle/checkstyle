@@ -106,13 +106,15 @@ public class XpathRegressionParameterNumberTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathParameterNumberIgnoreAnnotatedBy']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]"
-                + "/OBJBLOCK/STATIC_INIT/SLIST/EXPR/LITERAL_NEW[./IDENT[@text='Object']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]"
-                + "/SLIST/LITERAL_IF/SLIST/EXPR/LITERAL_NEW[./IDENT[@text='Object']]"
-                + "/OBJBLOCK/METHOD_DEF/IDENT[@text='checkedMethod']"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathParameterNumberIgnoreAnnotatedBy']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]\
+                /OBJBLOCK/STATIC_INIT/SLIST/EXPR/LITERAL_NEW[./IDENT[@text='Object']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]\
+                /SLIST/LITERAL_IF/SLIST/EXPR/LITERAL_NEW[./IDENT[@text='Object']]\
+                /OBJBLOCK/METHOD_DEF/IDENT[@text='checkedMethod']\
+                """
         );
 
         verifyXpathWithInlineConfigParser(filePath, expectedXpathQueries, expectedViolations);
