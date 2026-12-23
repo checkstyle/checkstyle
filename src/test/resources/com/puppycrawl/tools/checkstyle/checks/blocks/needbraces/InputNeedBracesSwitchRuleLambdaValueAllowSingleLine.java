@@ -24,7 +24,7 @@ public class InputNeedBracesSwitchRuleLambdaValueAllowSingleLine {
 
     static Function<String, String> multiLineRuleValue(int x) {
         return switch (x) {
-            // violation 1 lines below ''->' construct must use '{}'s'
+            // ok below, single statement lambda wrapped over two lines
             case 1 -> Word -> Word
                     .trim();
             default -> throw new IllegalStateException();
