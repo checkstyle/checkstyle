@@ -51,12 +51,16 @@ public class XpathRegressionRecordTypeParameterNameTest extends AbstractXpathTes
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/RECORD_DEF[./IDENT[@text='"
-                    + "InputXpathRecordTypeParameterNameTypeDeclared']]/"
-                    + "TYPE_PARAMETERS/TYPE_PARAMETER[./IDENT[@text='foo']]",
-            "/COMPILATION_UNIT/RECORD_DEF[./IDENT[@text='"
-                    + "InputXpathRecordTypeParameterNameTypeDeclared']]/TYPE_PARAMETERS/"
-                    + "TYPE_PARAMETER/IDENT[@text='foo']"
+            """
+            /COMPILATION_UNIT/RECORD_DEF[./IDENT[@text='\
+            InputXpathRecordTypeParameterNameTypeDeclared']]/\
+            TYPE_PARAMETERS/TYPE_PARAMETER[./IDENT[@text='foo']]\
+            """,
+            """
+            /COMPILATION_UNIT/RECORD_DEF[./IDENT[@text='\
+            InputXpathRecordTypeParameterNameTypeDeclared']]/TYPE_PARAMETERS/\
+            TYPE_PARAMETER/IDENT[@text='foo']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -75,12 +79,16 @@ public class XpathRegressionRecordTypeParameterNameTest extends AbstractXpathTes
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/RECORD_DEF[./IDENT"
-                    + "[@text='InputXpathRecordTypeParameterNameTypeDefault']]"
-                    + "/TYPE_PARAMETERS/TYPE_PARAMETER[./IDENT[@text='t']]",
-            "/COMPILATION_UNIT/RECORD_DEF[./IDENT"
-                    + "[@text='InputXpathRecordTypeParameterNameTypeDefault']]"
-                    + "/TYPE_PARAMETERS/TYPE_PARAMETER/IDENT[@text='t']"
+            """
+            /COMPILATION_UNIT/RECORD_DEF[./IDENT\
+            [@text='InputXpathRecordTypeParameterNameTypeDefault']]\
+            /TYPE_PARAMETERS/TYPE_PARAMETER[./IDENT[@text='t']]\
+            """,
+            """
+            /COMPILATION_UNIT/RECORD_DEF[./IDENT\
+            [@text='InputXpathRecordTypeParameterNameTypeDefault']]\
+            /TYPE_PARAMETERS/TYPE_PARAMETER/IDENT[@text='t']\
+            """
                 );
 
         verifyXpathWithInlineConfigParser(
@@ -99,16 +107,20 @@ public class XpathRegressionRecordTypeParameterNameTest extends AbstractXpathTes
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                + "[@text='InputXpathRecordTypeParameterNameNested']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
-                + "/OBJBLOCK/RECORD_DEF[./IDENT[@text='MyRecord']]"
-                + "/TYPE_PARAMETERS/TYPE_PARAMETER[./IDENT[@text='abc']]",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                + "[@text='InputXpathRecordTypeParameterNameNested']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
-                + "/OBJBLOCK/RECORD_DEF[./IDENT[@text='MyRecord']]"
-                + "/TYPE_PARAMETERS/TYPE_PARAMETER/IDENT[@text='abc']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+            [@text='InputXpathRecordTypeParameterNameNested']]\
+            /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
+            /OBJBLOCK/RECORD_DEF[./IDENT[@text='MyRecord']]\
+            /TYPE_PARAMETERS/TYPE_PARAMETER[./IDENT[@text='abc']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+            [@text='InputXpathRecordTypeParameterNameNested']]\
+            /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
+            /OBJBLOCK/RECORD_DEF[./IDENT[@text='MyRecord']]\
+            /TYPE_PARAMETERS/TYPE_PARAMETER/IDENT[@text='abc']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
