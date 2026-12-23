@@ -74,6 +74,9 @@ for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
       --non-recursive \
       "${GOALS[@]}"; then
     echo "Warm-up succeeded."
+    # The mirror settings file is only needed for the warm-up itself.
+    # Remove it so .ci-temp is left empty for the ci-temp-check step.
+    rm -f .ci-temp/maven-mirror-settings.xml
     if [ -n "${!WRAPPER_REPO_URL_VAR:-}" ] && [ -n "${GITHUB_ENV:-}" ]; then
       echo "${WRAPPER_REPO_URL_VAR}=${!WRAPPER_REPO_URL_VAR}" >> "${GITHUB_ENV}"
     fi
