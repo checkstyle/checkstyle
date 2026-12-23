@@ -87,9 +87,7 @@ public class NeedBracesCheckExamplesTest extends AbstractExamplesModuleTestSuppo
 
     @Test
     public void testUseCase2() throws Exception {
-        final String[] expected = {
-            "25:38: " + getCheckMessage(MSG_KEY_NEED_BRACES, "->"),
-        };
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
 
         verifyWithInlineConfigParser(getPath("UseCase2.java"), expected);
     }

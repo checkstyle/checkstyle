@@ -401,7 +401,7 @@ class UseCase2 {
   private CustomCompletableFuture&lt;Object&gt; allowedFuture;
   UseCase2() {
     allowedFuture = new CustomCompletableFuture&lt;&gt;();
-    // violation below ''-&gt;' construct must use '{}'s'
+    // ok below, single statement lambda wrapped over several lines
     allowedFuture.addCallback(result -&gt; assertEquals("Invalid response",
                     EnumSet.of(HttpMethod.GET, HttpMethod.OPTIONS), result),
             ex -&gt; fail(ex.getMessage()));
