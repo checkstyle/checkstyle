@@ -72,11 +72,12 @@ public class XpathRegressionMemberNameTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text"
-                        + "='InputXpathMemberNameIgnoreProtected']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
-                        + "/OBJBLOCK/VARIABLE_DEF/IDENT[@text='NUM1']"
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text='InputXpathMemberNameIgnoreProtected']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
+                /OBJBLOCK/VARIABLE_DEF/IDENT[@text='NUM1']\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathMemberNameIgnoreProtected.java"),
