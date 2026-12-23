@@ -666,9 +666,29 @@ jobs:
           if [ -n "$DIFF_CONFIG_LINK" ]; then
             FIXED_LINK="${DIFF_CONFIG_LINK//\/refs\/heads/}"
             CONFIG_FOLDER_URL="${FIXED_LINK%/*}"
-            # Download directly to .ci-temp
-            curl --fail-with-body -SLo ".ci-temp/java.header" \
-              "${CONFIG_FOLDER_URL}/java.header" || true
+            # Default configs of header Checks (Example1) missing file
+            # by design, we skip download for Example1. java.header
+            # exists only for the header Checks, so skip fetching it
+            # completely if the Check is not about headers. For other
+            # header configs a missing file must not print an error or
+            # be packed into the artifact, while any other failure must
+            # fail the step, we follow fail fast strategy. One GET is
+            # used instead of a HEAD probe, it follows redirects and
+            # also works on servers that do not support HEAD.
+            CONFIG_FILE_NAME="${FIXED_LINK##*/}"
+            CONFIG_FOLDER_NAME="${CONFIG_FOLDER_URL##*/}"
+            if [[ "$CONFIG_FOLDER_URL" == *"Header"* \
+                && "$CONFIG_FOLDER_NAME" != "Example1" \
+                && "$CONFIG_FILE_NAME" != "Example1.xml" ]]; then
+              HEADER_STATUS=$(curl --fail-with-body -sL -o ".ci-temp/java.header" \
+                -w "%{http_code}" "${CONFIG_FOLDER_URL}/java.header" || true)
+              if [ "$HEADER_STATUS" = "404" ]; then
+                rm -f ".ci-temp/java.header"
+              elif [ "$HEADER_STATUS" != "200" ]; then
+                echo "Failed to download java.header, HTTP status: $HEADER_STATUS"
+                exit 1
+              fi
+            fi
           fi
 
       - name: Process local-repo based config files
