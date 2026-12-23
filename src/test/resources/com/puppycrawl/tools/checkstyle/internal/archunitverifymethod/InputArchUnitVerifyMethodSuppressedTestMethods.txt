@@ -678,7 +678,6 @@ com.puppycrawl.tools.checkstyle.checks.coding.OverloadMethodsDeclarationOrderChe
 com.puppycrawl.tools.checkstyle.checks.coding.PackageDeclarationCheckTest.testTokensNotNull()
 com.puppycrawl.tools.checkstyle.checks.coding.ParameterAssignmentCheckTest.testTokensNotNull()
 com.puppycrawl.tools.checkstyle.checks.coding.RedundantThisCheckTest.testTokensNotNull()
-com.puppycrawl.tools.checkstyle.checks.coding.RequireThisCheckTest.testDefaultSwitch()
 com.puppycrawl.tools.checkstyle.checks.coding.RequireThisCheckTest.testTokensNotNull()
 com.puppycrawl.tools.checkstyle.checks.coding.ReturnCountCheckTest.testImproperToken()
 com.puppycrawl.tools.checkstyle.checks.coding.SimplifyBooleanExpressionCheckTest.testTokensNotNull()
