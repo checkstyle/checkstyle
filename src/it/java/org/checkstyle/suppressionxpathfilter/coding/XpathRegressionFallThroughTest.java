@@ -96,18 +96,22 @@ public class XpathRegressionFallThroughTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                + "[@text='InputXpathFallThroughCharSwitch']]"
-                + "/OBJBLOCK/METHOD_DEF["
-                + "./IDENT[@text='test']]/SLIST/LITERAL_FOR/SLIST"
-                + "/LITERAL_SWITCH/CASE_GROUP["
-                + "./LITERAL_CASE/EXPR/CHAR_LITERAL"
-                + "[@text='&apos;&apos;c&apos;&apos;']]",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                + "[@text='InputXpathFallThroughCharSwitch']]"
-                + "/OBJBLOCK/METHOD_DEF["
-                + "./IDENT[@text='test']]/SLIST/LITERAL_FOR/SLIST"
-                + "/LITERAL_SWITCH/CASE_GROUP/LITERAL_CASE"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+            [@text='InputXpathFallThroughCharSwitch']]\
+            /OBJBLOCK/METHOD_DEF[\
+            ./IDENT[@text='test']]/SLIST/LITERAL_FOR/SLIST\
+            /LITERAL_SWITCH/CASE_GROUP[\
+            ./LITERAL_CASE/EXPR/CHAR_LITERAL\
+            [@text='&apos;&apos;c&apos;&apos;']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+            [@text='InputXpathFallThroughCharSwitch']]\
+            /OBJBLOCK/METHOD_DEF[\
+            ./IDENT[@text='test']]/SLIST/LITERAL_FOR/SLIST\
+            /LITERAL_SWITCH/CASE_GROUP/LITERAL_CASE\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
