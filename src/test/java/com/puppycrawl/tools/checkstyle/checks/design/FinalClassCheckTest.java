@@ -297,6 +297,15 @@ public class FinalClassCheckTest extends AbstractModuleTestSupport {
                                      expected);
     }
 
+    @Test
+    public void testFinalClassAnonymousInnerClassInExpression() throws Exception {
+        final String[] expected = {
+            "87:5: " + getCheckMessage(MSG_KEY, "NotExtended"),
+        };
+        verifyWithInlineConfigParser(
+            getPath("InputFinalClassAnonymousInnerClassInExpression.java"), expected);
+    }
+
     /**
      * We cannot reproduce situation when visitToken is called and leaveToken is not.
      * So, we have to use reflection to be sure that even in such situation
