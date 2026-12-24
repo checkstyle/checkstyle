@@ -50,14 +50,20 @@ public class XpathRegressionAbstractClassNameTest extends AbstractXpathTestSuppo
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAbstractClassNameTop']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAbstractClassNameTop']]"
-                        + "/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAbstractClassNameTop']]"
-                        + "/MODIFIERS/LITERAL_PUBLIC"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAbstractClassNameTop']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAbstractClassNameTop']]\
+                /MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAbstractClassNameTop']]\
+                /MODIFIERS/LITERAL_PUBLIC\
+                """
         );
 
         verifyXpathWithInlineConfigParser(getPath("InputXpathAbstractClassNameTop.java"),
@@ -74,15 +80,21 @@ public class XpathRegressionAbstractClassNameTest extends AbstractXpathTestSuppo
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAbstractClassNameInner']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='MyClass']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAbstractClassNameInner']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='MyClass']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAbstractClassNameInner']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='MyClass']]/MODIFIERS/ABSTRACT"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAbstractClassNameInner']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='MyClass']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAbstractClassNameInner']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='MyClass']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAbstractClassNameInner']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='MyClass']]/MODIFIERS/ABSTRACT\
+                """
         );
 
         verifyXpathWithInlineConfigParser(getPath("InputXpathAbstractClassNameInner.java"),
@@ -99,15 +111,21 @@ public class XpathRegressionAbstractClassNameTest extends AbstractXpathTestSuppo
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='"
-                        + "InputXpathAbstractClassNameNoModifier']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='AbstractMyClass']]",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='"
-                        + "InputXpathAbstractClassNameNoModifier']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='AbstractMyClass']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='"
-                        + "InputXpathAbstractClassNameNoModifier']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='AbstractMyClass']]/LITERAL_CLASS"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='\
+                InputXpathAbstractClassNameNoModifier']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='AbstractMyClass']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='\
+                InputXpathAbstractClassNameNoModifier']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='AbstractMyClass']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='\
+                InputXpathAbstractClassNameNoModifier']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='AbstractMyClass']]/LITERAL_CLASS\
+                """
         );
 
         verifyXpathWithInlineConfigParser(getPath("InputXpathAbstractClassNameNoModifier.java"),
