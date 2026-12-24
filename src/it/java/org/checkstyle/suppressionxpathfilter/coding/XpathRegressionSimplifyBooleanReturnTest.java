@@ -51,9 +51,11 @@ public class XpathRegressionSimplifyBooleanReturnTest extends AbstractXpathTestS
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
-                + "'InputXpathSimplifyBooleanReturnIfBooleanEqualsBoolean']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='toTest']]/SLIST/LITERAL_IF"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
+            'InputXpathSimplifyBooleanReturnIfBooleanEqualsBoolean']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='toTest']]/SLIST/LITERAL_IF\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -68,10 +70,12 @@ public class XpathRegressionSimplifyBooleanReturnTest extends AbstractXpathTestS
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
-                + "'InputXpathSimplifyBooleanReturnIfBooleanReturnBoolean']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='toTest']]/SLIST/EXPR/METHOD_CALL/ELIST"
-                + "/LAMBDA[./IDENT[@text='statement']]/SLIST/LITERAL_IF"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
+            'InputXpathSimplifyBooleanReturnIfBooleanReturnBoolean']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='toTest']]/SLIST/EXPR/METHOD_CALL/ELIST\
+            /LAMBDA[./IDENT[@text='statement']]/SLIST/LITERAL_IF\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -86,11 +90,13 @@ public class XpathRegressionSimplifyBooleanReturnTest extends AbstractXpathTestS
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
-                + "'InputXpathSimplifyBooleanReturnAnonymousInnerClass']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='getChecker']]"
-                + "/SLIST/LITERAL_RETURN/EXPR/LITERAL_NEW[./IDENT[@text='Checker']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='check']]/SLIST/LITERAL_IF"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
+            'InputXpathSimplifyBooleanReturnAnonymousInnerClass']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='getChecker']]\
+            /SLIST/LITERAL_RETURN/EXPR/LITERAL_NEW[./IDENT[@text='Checker']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='check']]/SLIST/LITERAL_IF\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
