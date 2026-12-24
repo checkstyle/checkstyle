@@ -707,6 +707,18 @@ public class UnusedLocalVariableCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testUnusedLocalVarInAnonInnerClassInExpression() throws Exception {
+        final String[] expected = {
+            "21:9: " + getCheckMessage(MSG_UNUSED_LOCAL_VARIABLE, "value"),
+            "31:9: " + getCheckMessage(MSG_UNUSED_LOCAL_VARIABLE, "value"),
+            "41:9: " + getCheckMessage(MSG_UNUSED_LOCAL_VARIABLE, "value"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnusedLocalVariableAnonInnerClassInExpression.java"),
+                expected);
+    }
+
+    @Test
     public void testUnusedLocalVariablePatternVariables() throws Exception {
         final String[] expected = {
             "19:25: " + getCheckMessage(MSG_UNUSED_LOCAL_VARIABLE, "c"),
