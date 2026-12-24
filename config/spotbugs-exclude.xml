@@ -1096,12 +1096,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocSeeTagOrderCheck"/>
-        <Or>
-          <Method name="findEnclosingTypeName"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$14"/>
         <Or>
           <Method name="isValidOn"/>
