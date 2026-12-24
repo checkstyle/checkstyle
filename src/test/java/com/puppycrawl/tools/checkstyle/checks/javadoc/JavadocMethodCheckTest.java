@@ -500,6 +500,16 @@ public class JavadocMethodCheckTest extends AbstractModuleTestSupport {
                 getPath("InputJavadocMethodRecordsAndCompactCtors.java"), expected);
     }
 
+    @Test
+    public void testJavadocMethodTopLevelRecordCompactCtor() throws Exception {
+        final String[] expected = {
+            "24:5: " + getCheckMessage(MSG_EXPECTED_TAG, "@param", "hi"),
+            "31:33: " + getCheckMessage(MSG_EXPECTED_TAG, "@param", "name"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocMethodTopLevelRecordCompactCtor.java"), expected);
+    }
+
     /**
      * Verifies the required tokens of the check directly. A verify method is not used, as an input
      * file cannot show which tokens are required rather than configured.
@@ -709,6 +719,7 @@ public class JavadocMethodCheckTest extends AbstractModuleTestSupport {
             "41: " + getCheckMessage(MSG_RETURN_EXPECTED),
             "46:9: " + getCheckMessage(MSG_UNUSED_TAG, "@param", "other"),
             "51:16: " + getCheckMessage(MSG_EXPECTED_TAG, "@param", "size"),
+            "62:5: " + getCheckMessage(MSG_EXPECTED_TAG, "@param", "x"),
         };
 
         verifyWithInlineConfigParser(
