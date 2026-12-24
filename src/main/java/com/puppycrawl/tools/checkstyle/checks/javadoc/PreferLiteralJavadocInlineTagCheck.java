@@ -36,11 +36,11 @@ import com.puppycrawl.tools.checkstyle.utils.JavadocUtil;
  * Javadoc inline tags should be preferred over their HTML equivalents.
  * Entities that are flagged by the check are:
  * <ul>
- * <li>{@literal &lt;}</li>
- * <li>{@literal &gt;}</li>
- * <li>{@literal &amp;}</li>
- * <li>{@literal &quot;}</li>
- * <li>{@literal &apos;}</li>
+ * <li>&amp;lt;</li>
+ * <li>&amp;gt;</li>
+ * <li>&amp;amp;</li>
+ * <li>&amp;quot;</li>
+ * <li>&amp;apos;</li>
  * </ul>
  *
  * <p>
