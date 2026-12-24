@@ -532,9 +532,7 @@ public class NoWhitespaceAfterCheckTest extends AbstractModuleTestSupport {
      * @return AST node for the token
      */
     private static DetailAstImpl mockAST(final int tokenType, final String tokenText) {
-        final DetailAstImpl astSemi = new DetailAstImpl();
-        astSemi.initialize(new CommonToken(tokenType, tokenText));
-        return astSemi;
+        return new DetailAstImpl(new CommonToken(tokenType, tokenText));
     }
 
 }

@@ -189,8 +189,8 @@ public class MutableExceptionCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testWrongTokenType() {
         final MutableExceptionCheck obj = new MutableExceptionCheck();
-        final DetailAstImpl ast = new DetailAstImpl();
-        ast.initialize(new CommonToken(TokenTypes.INTERFACE_DEF, "interface"));
+        final DetailAstImpl ast = new DetailAstImpl(
+            new CommonToken(TokenTypes.INTERFACE_DEF, "interface"));
         final IllegalStateException exc =
             TestUtil.getExpectedThrowable(
                 IllegalStateException.class, () -> {
