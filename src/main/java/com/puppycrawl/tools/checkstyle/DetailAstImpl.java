@@ -93,11 +93,11 @@ public final class DetailAstImpl implements DetailAST {
     }
 
     /**
-     * Initializes this DetailAstImpl.
+     * Creates a new {@code DetailAstImpl} instance.
      *
      * @param token the token to generate this DetailAstImpl from
      */
-    public void initialize(Token token) {
+    public DetailAstImpl(Token token) {
         text = token.getText();
         type = token.getType();
         lineNo = token.getLine();
@@ -105,12 +105,12 @@ public final class DetailAstImpl implements DetailAST {
     }
 
     /**
-     * Initializes this DetailAstImpl.
+     * Creates a new {@code DetailAstImpl} instance.
      *
      * @param tokenType the type of this DetailAstImpl
      * @param tokenText the text of this DetailAstImpl
      */
-    public void initialize(int tokenType, String tokenText) {
+    public DetailAstImpl(int tokenType, String tokenText) {
         type = tokenType;
         text = tokenText;
     }
@@ -261,8 +261,8 @@ public final class DetailAstImpl implements DetailAST {
         int resultNo = -1;
 
         if (lineNo == NOT_INITIALIZED) {
-            // an inner AST that has been initialized
-            // with initialize(String text)
+            // an inner AST that has been created
+            // with DetailAstImpl(int, String)
             resultNo = findLineNo(firstChild);
 
             if (resultNo == -1) {
@@ -290,8 +290,8 @@ public final class DetailAstImpl implements DetailAST {
         int resultNo = -1;
 
         if (columnNo == NOT_INITIALIZED) {
-            // an inner AST that has been initialized
-            // with initialize(String text)
+            // an inner AST that has been created
+            // with DetailAstImpl(int, String)
             resultNo = findColumnNo(firstChild);
 
             if (resultNo == -1) {

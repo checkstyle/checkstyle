@@ -106,15 +106,17 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
             .isEqualTo(3);
     }
 
+    /**
+     * Test for constructor with token.
+     */
     @Test
-    public void testInitializeToken() {
+    public void testConstructorToken() {
         final CommonToken token = new CommonToken(1);
         token.setText("test");
         token.setLine(2);
         token.setCharPositionInLine(3);
 
-        final DetailAstImpl ast = new DetailAstImpl();
-        ast.initialize(token);
+        final DetailAstImpl ast = new DetailAstImpl(token);
 
         assertWithMessage("Invalid text")
             .that(ast.getText())
@@ -128,6 +130,21 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
         assertWithMessage("Invalid column number")
             .that(ast.getColumnNo())
             .isEqualTo(3);
+    }
+
+    /**
+     * Test for constructor with type and text.
+     */
+    @Test
+    public void testConstructorTypeAndText() {
+        final DetailAstImpl ast = new DetailAstImpl(1, "test");
+
+        assertWithMessage("Invalid text")
+            .that(ast.getText())
+            .isEqualTo("test");
+        assertWithMessage("Invalid type")
+            .that(ast.getType())
+            .isEqualTo(1);
     }
 
     @Test
