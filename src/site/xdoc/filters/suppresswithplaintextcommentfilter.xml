@@ -130,6 +130,14 @@
         </div>
       </subsection>
       <subsection name="Examples" id="SuppressWithPlainTextCommentFilter_Examples">
+
+      <p>Default configuration:</p>
+      <div class="wrapper"><pre class="prettyprint"><code>
+/*xml
+&lt;module name="Checker"&gt;
+    &lt;module name="SuppressWithPlainTextCommentFilter"/&gt;
+&lt;/module&gt;
+</code></pre></div>
         <p id="Example1-config">
           To configure a filter to suppress audit events between a comment
           containing <code>// CHECKSTYLE:OFF</code> and a comment containing

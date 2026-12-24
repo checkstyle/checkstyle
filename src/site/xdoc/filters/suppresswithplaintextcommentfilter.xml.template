@@ -36,6 +36,13 @@
         </div>
       </subsection>
       <subsection name="Examples" id="SuppressWithPlainTextCommentFilter_Examples">
+
+        <p>Default configuration:</p>
+        <macro name="example">
+          <param name="path"
+                 value="resources/com/puppycrawl/tools/checkstyle/filters/suppresswithplaintextcommentfilter/Example9.properties"/>
+          <param name="type" value="config"/>
+        </macro>
         <p id="Example1-config">
           To configure a filter to suppress audit events between a comment
           containing <code>// CHECKSTYLE:OFF</code> and a comment containing
