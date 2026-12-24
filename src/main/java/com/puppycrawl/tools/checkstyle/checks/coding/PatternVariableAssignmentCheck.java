@@ -30,6 +30,7 @@ import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
@@ -281,7 +282,8 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
      *
      * <p>
      * The scope is determined by locating the closest enclosing conditional
-     * structure such as {@code if}, {@code else}, or ternary operator.
+     * structure such as {@code if}, {@code else}, ternary operator, or loop
+     * whose condition declares the pattern variable.
      * </p>
      *
      * @param ast the AST node to start searching from
@@ -297,14 +299,65 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
 
             final int type = node.getType();
 
-            if (type == TokenTypes.LITERAL_IF
+            if (type == TokenTypes.LITERAL_FOR && !isInForCondition(ast, node)) {
+                // Pattern variables introduced in FOR_INIT or FOR_ITERATOR are
+                // not governed by the loop condition's flow scope.
+                break;
+            }
+            else if (type == TokenTypes.LITERAL_IF
                     || type == TokenTypes.LITERAL_ELSE
-                    || type == TokenTypes.QUESTION) {
+                    || type == TokenTypes.QUESTION
+                    || type == TokenTypes.LITERAL_WHILE
+                    || type == TokenTypes.LITERAL_FOR) {
                 result = node;
             }
         }
 
         return result;
+    }
+
+    /**
+     * Checks whether the instanceof expression is inside the condition of a
+     * for loop, rather than its initializer or iterator.
+     *
+     * @param ast the AST node of the instanceof expression
+     * @param forNode the enclosing for loop AST node
+     * @return {@code true} if the instanceof expression is in FOR_CONDITION
+     */
+    private static boolean isInForCondition(DetailAST ast, DetailAST forNode) {
+        DetailAST child = ast;
+        while (child.getParent() != null && child.getParent() != forNode) {
+            child = child.getParent();
+        }
+        return child.getParent() == forNode
+                && child.getType() == TokenTypes.FOR_CONDITION;
+    }
+
+    /**
+     * Checks whether the condition of a while or for statement is a negation
+     * of an expression that may declare a pattern variable.
+     *
+     * <p>
+     * For a negated condition, e.g. {@code while (!(obj instanceof String s))}
+     * or {@code for (; !(obj instanceof String s); )}, the loop can only
+     * terminate normally if the pattern matched, so the pattern variable is in
+     * scope in the statements after the loop, but not inside the loop body.
+     * </p>
+     *
+     * @param loopNode the while or for AST node
+     * @return {@code true} if the condition is a negation
+     */
+    private static boolean isNegatedCondition(DetailAST loopNode) {
+        final DetailAST condition;
+        if (loopNode.getType() == TokenTypes.LITERAL_WHILE) {
+            condition = NullUtil.notNull(loopNode.findFirstToken(TokenTypes.EXPR));
+        }
+        else {
+            final DetailAST forCondition =
+                    NullUtil.notNull(loopNode.findFirstToken(TokenTypes.FOR_CONDITION));
+            condition = NullUtil.notNull(forCondition.findFirstToken(TokenTypes.EXPR));
+        }
+        return NullUtil.notNull(condition.getFirstChild()).getType() == TokenTypes.LNOT;
     }
 
     /**
@@ -316,6 +369,11 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
      * treated as the reassignment scope. For {@code if} / {@code else}
      * statements, the method includes the statement list and any
      * subsequent statements where the pattern variable remains in scope.
+     * For loops, only the loop body is in scope, and no statement after the
+     * loop is added because the pattern variable is not in scope there,
+     * unless the while or for condition is a negation of an instanceof
+     * expression, in which case the statements after the loop are in scope
+     * but the loop body is not.
      * </p>
      *
      * @param scopeRoot the root AST node of the reassignment scope
@@ -327,31 +385,48 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
         final List<DetailAST> branches = new ArrayList<>();
 
         addBodyBranch(branches, scopeRoot);
-        branches.addAll(getStatementsInExtendedScope(scopeRoot));
+
+        final int type = scopeRoot.getType();
+        final boolean negatedLoop = (type == TokenTypes.LITERAL_WHILE
+                || type == TokenTypes.LITERAL_FOR)
+                && isNegatedCondition(scopeRoot);
+        if (type == TokenTypes.LITERAL_IF || type == TokenTypes.LITERAL_ELSE
+                || negatedLoop) {
+            branches.addAll(getStatementsInExtendedScope(scopeRoot));
+        }
 
         return branches;
     }
 
     /**
-     * Adds the body branch of a conditional (if/else) to the list.
+     * Adds the body branch of a conditional (if/else) or a loop to the list.
      * For braced blocks, adds the SLIST. For unbraced statements,
      * adds the single statement directly.
      *
      * @param branches collection to add the body branch to
-     * @param scopeRoot the if/else AST node
+     * @param scopeRoot the if/else/while/for AST node
      */
     private static void addBodyBranch(Collection<DetailAST> branches,
             DetailAST scopeRoot) {
-        if (scopeRoot.getType() == TokenTypes.LITERAL_IF) {
+        final int type = scopeRoot.getType();
+        final boolean negatedLoop = (type == TokenTypes.LITERAL_WHILE
+                || type == TokenTypes.LITERAL_FOR)
+                && isNegatedCondition(scopeRoot);
+        if (type == TokenTypes.LITERAL_IF
+                || type == TokenTypes.LITERAL_WHILE && !negatedLoop
+                || type == TokenTypes.LITERAL_FOR && !negatedLoop) {
             final DetailAST body = TokenUtil.findFirstTokenByPredicate(scopeRoot,
                     node -> node.getType() == TokenTypes.RPAREN)
                     .map(DetailAST::getNextSibling)
                     .orElse(scopeRoot);
             branches.add(body);
         }
-        else {
+        else if (type != TokenTypes.LITERAL_WHILE && type != TokenTypes.LITERAL_FOR) {
             branches.add(scopeRoot);
         }
+        // For negated while/for loops, nothing is added here: the loop body is
+        // not in the pattern variable's scope, so scanning it would cause
+        // false positives on same-named fields.
     }
 
 }
