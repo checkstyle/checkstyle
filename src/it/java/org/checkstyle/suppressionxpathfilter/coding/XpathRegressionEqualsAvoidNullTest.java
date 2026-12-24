@@ -49,12 +49,17 @@ public class XpathRegressionEqualsAvoidNullTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathEqualsAvoidNull']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/EXPR",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathEqualsAvoidNull']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/EXPR/METHOD_CALL");
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathEqualsAvoidNull']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/EXPR\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathEqualsAvoidNull']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/EXPR/METHOD_CALL\
+            """
+        );
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathEqualsAvoidNull.java"),
@@ -70,12 +75,17 @@ public class XpathRegressionEqualsAvoidNullTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathEqualsAvoidNullIgnoreCase']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/EXPR",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathEqualsAvoidNullIgnoreCase']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/EXPR/METHOD_CALL");
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathEqualsAvoidNullIgnoreCase']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/EXPR\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathEqualsAvoidNullIgnoreCase']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/EXPR/METHOD_CALL\
+            """
+        );
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathEqualsAvoidNullIgnoreCase.java"),
@@ -91,12 +101,17 @@ public class XpathRegressionEqualsAvoidNullTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathEqualsAvoidNullField']]"
-                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='b']]/ASSIGN/EXPR",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathEqualsAvoidNullField']]"
-                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='b']]/ASSIGN/EXPR/METHOD_CALL");
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathEqualsAvoidNullField']]\
+            /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='b']]/ASSIGN/EXPR\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathEqualsAvoidNullField']]\
+            /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='b']]/ASSIGN/EXPR/METHOD_CALL\
+            """
+        );
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathEqualsAvoidNullField.java"),
