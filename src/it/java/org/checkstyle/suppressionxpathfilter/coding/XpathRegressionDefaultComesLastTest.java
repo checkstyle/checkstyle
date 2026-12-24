@@ -50,14 +50,18 @@ public class XpathRegressionDefaultComesLastTest extends AbstractXpathTestSuppor
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                + "[@text='InputXpathDefaultComesLastNonEmptyCase']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_SWITCH/CASE_GROUP["
-                + "./SLIST/EXPR/ASSIGN/IDENT[@text='id']]",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                + "[@text='InputXpathDefaultComesLastNonEmptyCase']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_SWITCH/CASE_GROUP"
-                + "/LITERAL_DEFAULT"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+            [@text='InputXpathDefaultComesLastNonEmptyCase']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_SWITCH/CASE_GROUP[\
+            ./SLIST/EXPR/ASSIGN/IDENT[@text='id']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+            [@text='InputXpathDefaultComesLastNonEmptyCase']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_SWITCH/CASE_GROUP\
+            /LITERAL_DEFAULT\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -73,10 +77,12 @@ public class XpathRegressionDefaultComesLastTest extends AbstractXpathTestSuppor
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                + "[@text='InputXpathDefaultComesLastEmptyCase']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_SWITCH/CASE_GROUP"
-                + "/LITERAL_DEFAULT"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+            [@text='InputXpathDefaultComesLastEmptyCase']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_SWITCH/CASE_GROUP\
+            /LITERAL_DEFAULT\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -92,16 +98,20 @@ public class XpathRegressionDefaultComesLastTest extends AbstractXpathTestSuppor
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT"
-                + "[@text='InputXpathDefaultComesLastSwitchInInterface']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_SWITCH/CASE_GROUP"
-                + "[./SLIST/SINGLE_LINE_COMMENT/COMMENT_CONTENT"
-                + "[@text=' violation &apos;&apos;Default should be last label in the switch."
-                + "&apos;&apos;\\n']]",
-            "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT"
-                + "[@text='InputXpathDefaultComesLastSwitchInInterface']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_SWITCH/CASE_GROUP"
-                + "/LITERAL_DEFAULT"
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF[./IDENT\
+            [@text='InputXpathDefaultComesLastSwitchInInterface']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_SWITCH/CASE_GROUP\
+            [./SLIST/SINGLE_LINE_COMMENT/COMMENT_CONTENT\
+            [@text=' violation &apos;&apos;Default should be last label in the switch.\
+            &apos;&apos;\\n']]\
+            """,
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF[./IDENT\
+            [@text='InputXpathDefaultComesLastSwitchInInterface']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_SWITCH/CASE_GROUP\
+            /LITERAL_DEFAULT\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
