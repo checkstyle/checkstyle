@@ -123,6 +123,21 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
             .isEqualTo("the ast is null. Pass a parsed DetailAST node.");
     }
 
+    /**
+     * Test getAnnotationHolder for a record component.
+     */
+    @Test
+    public void testAnnotationHolderRecordComponent() {
+        final DetailAstImpl ast = new DetailAstImpl();
+        ast.setType(TokenTypes.RECORD_COMPONENT_DEF);
+        final DetailAstImpl annotations = new DetailAstImpl();
+        annotations.setType(TokenTypes.ANNOTATIONS);
+        ast.addChild(annotations);
+        assertWithMessage("Annotation holder of record component")
+                .that(AnnotationUtil.getAnnotationHolder(ast))
+                .isSameInstanceAs(annotations);
+    }
+
     @Test
     public void testAnnotationNull() {
         final IllegalArgumentException exc =
