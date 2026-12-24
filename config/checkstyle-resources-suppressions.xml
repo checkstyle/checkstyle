@@ -160,6 +160,8 @@
     files="src[\\/]test[\\/]resources[\\/].*[\\/]Input.*\.java"/>
 
   <suppress checks="FileTabCharacter"
+    files="[\\/]InputAuditEventDefaultFormatterNoCheckSuffix\.java$"/>
+  <suppress checks="FileTabCharacter"
     files="[\\/]InputJavadocMethodTabColumns\.java$"/>
   <suppress checks="FileTabCharacter"
     files="[\\/]InputFileTabCharacterExtensionsCase\.java$"/>
