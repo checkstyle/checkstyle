@@ -334,8 +334,8 @@ public class GenericWhitespaceCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testWrongTokenType() {
         final GenericWhitespaceCheck genericWhitespaceCheckObj = new GenericWhitespaceCheck();
-        final DetailAstImpl ast = new DetailAstImpl();
-        ast.initialize(new CommonToken(TokenTypes.INTERFACE_DEF, "interface"));
+        final DetailAstImpl ast = new DetailAstImpl(
+            new CommonToken(TokenTypes.INTERFACE_DEF, "interface"));
         final IllegalArgumentException exc =
             getExpectedThrowable(IllegalArgumentException.class, () -> {
                 genericWhitespaceCheckObj.visitToken(ast);
