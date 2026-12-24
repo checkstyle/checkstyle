@@ -557,12 +557,23 @@ public final class CheckUtil {
      * @return short name of base class of anonymous inner class
      */
     public static String getShortNameOfAnonInnerClass(DetailAST literalNewAst) {
-        DetailAST parentAst = literalNewAst;
-        while (TokenUtil.isOfType(parentAst, TokenTypes.LITERAL_NEW, TokenTypes.DOT)) {
-            parentAst = parentAst.getParent();
+        DetailAST nameAst = literalNewAst.getFirstChild();
+        // type arguments and annotations can precede the class name
+        while (TokenUtil.isOfType(nameAst, TokenTypes.TYPE_ARGUMENTS, TokenTypes.ANNOTATIONS)) {
+            nameAst = nameAst.getNextSibling();
         }
-        final DetailAST firstChild = parentAst.getFirstChild();
-        return extractQualifiedName(firstChild);
+        String shortName = extractQualifiedName(nameAst);
+        if (literalNewAst.getParent().getType() == TokenTypes.DOT) {
+            DetailAST outerObjectAst = literalNewAst.getPreviousSibling();
+            if (TokenUtil.isOfType(outerObjectAst, TokenTypes.DOT)) {
+                outerObjectAst = outerObjectAst.getLastChild();
+            }
+            // class of the outer object is known only if the object is created here too
+            if (TokenUtil.isOfType(outerObjectAst, TokenTypes.LITERAL_NEW)) {
+                shortName = getShortNameOfAnonInnerClass(outerObjectAst) + "." + shortName;
+            }
+        }
+        return shortName;
     }
 
     /**
