@@ -10,6 +10,8 @@ package com.puppycrawl.tools.checkstyle.checks.coding.patternvariableassignment;
 
 public class InputPatternVariableAssignmentLoopScope {
 
+    private String s;
+
     public void testWhile(Object obj) {
         while (obj instanceof String s) {
             s = s.trim(); // violation 'Assignment of pattern variable 's' is not allowed.'
@@ -73,5 +75,18 @@ public class InputPatternVariableAssignmentLoopScope {
             s = 1;
         }
         s = s.trim(); // violation 'Assignment of pattern variable 's' is not allowed.'
+    }
+
+    public void testForInitPatternVariable(Object obj) {
+        for (boolean b = obj instanceof String s;;) {
+            break;
+        }
+    }
+
+    public void testForInitPatternVariableWithCondition(Object obj) {
+        for (boolean b = obj instanceof String s; true;) {
+            s = "x";
+            break;
+        }
     }
 }
