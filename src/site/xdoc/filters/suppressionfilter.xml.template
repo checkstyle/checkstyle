@@ -94,6 +94,61 @@
                  value="resources/com/puppycrawl/tools/checkstyle/filters/suppressionfilter/Example3.java"/>
           <param name="type" value="code"/>
         </macro><hr class="example-separator"/>
+        <p id="Example4-config">
+          To report the suppressions that did not suppress any violation:
+        </p>
+        <macro name="example">
+          <param name="path"
+                 value="resources/com/puppycrawl/tools/checkstyle/filters/suppressionfilter/Example4.java"/>
+          <param name="type" value="config"/>
+        </macro>
+        <p id="suppressionexample2-raw">
+          The suppressions XML document suppresses <code>MemberNameCheck</code>,
+          <code>MagicNumberCheck</code> and <code>MissingSwitchDefaultCheck</code>
+          violations in file <code>Example4.java</code>:
+        </p>
+        <macro name="example">
+          <param name="path"
+                 value="resources/com/puppycrawl/tools/checkstyle/filters/suppressionfilter/suppressionexample2.xml"/>
+          <param name="type" value="raw"/>
+        </macro>
+        <p id="Example4-code">
+          Example, where the <code>MissingSwitchDefaultCheck</code> suppression is reported
+          at its line in the suppressions file, because it does not suppress any violation:
+        </p>
+        <macro name="example">
+          <param name="path"
+                 value="resources/com/puppycrawl/tools/checkstyle/filters/suppressionfilter/Example4.java"/>
+          <param name="type" value="code"/>
+        </macro><hr class="example-separator"/>
+        <p id="Example5-config">
+          To report the suppressions that did not suppress any violation as warnings,
+          so that they do not fail the build:
+        </p>
+        <macro name="example">
+          <param name="path"
+                 value="resources/com/puppycrawl/tools/checkstyle/filters/suppressionfilter/Example5.java"/>
+          <param name="type" value="config"/>
+        </macro>
+        <p id="suppressionexample3-raw">
+          The suppressions XML document suppresses <code>MemberNameCheck</code>,
+          <code>MagicNumberCheck</code> and <code>MissingSwitchDefaultCheck</code>
+          violations in file <code>Example5.java</code>:
+        </p>
+        <macro name="example">
+          <param name="path"
+                 value="resources/com/puppycrawl/tools/checkstyle/filters/suppressionfilter/suppressionexample3.xml"/>
+          <param name="type" value="raw"/>
+        </macro>
+        <p id="Example5-code">
+          Example, where the <code>MissingSwitchDefaultCheck</code> suppression is reported
+          as a warning:
+        </p>
+        <macro name="example">
+          <param name="path"
+                 value="resources/com/puppycrawl/tools/checkstyle/filters/suppressionfilter/Example5.java"/>
+          <param name="type" value="code"/>
+        </macro><hr class="example-separator"/>
         </subsection>
         <subsection name="Use Cases" id="SuppressionFilter_Use_Cases">
           <p>
@@ -247,6 +302,17 @@ files="com[\\/]mycompany[\\/]app[\\/].*IT.java"/&gt;
           </li>
         </ul>
       </subsection>
+      <subsection name="Violation Messages" id="SuppressionFilter_Violation_Messages">
+        <macro name="violation-messages">
+          <param name="checkName" value="SuppressionFilter"/>
+        </macro>
+        <p>
+          All messages can be customized if the default message doesn't suit you.
+          Please <a href="../config.html#Custom_messages">see the documentation</a>
+          to learn how to.
+        </p>
+      </subsection>
+
       <subsection name="Fully Qualified Name" id="SuppressionFilter_Fully_Qualified_Name">
         <p> com.puppycrawl.tools.checkstyle.filters.SuppressionFilter </p>
         <p>
