@@ -299,7 +299,12 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
 
             final int type = node.getType();
 
-            if (type == TokenTypes.LITERAL_IF
+            if (type == TokenTypes.LITERAL_FOR && !isInForCondition(ast, node)) {
+                // Pattern variables introduced in FOR_INIT or FOR_ITERATOR are
+                // not governed by the loop condition's flow scope.
+                break;
+            }
+            else if (type == TokenTypes.LITERAL_IF
                     || type == TokenTypes.LITERAL_ELSE
                     || type == TokenTypes.QUESTION
                     || type == TokenTypes.LITERAL_WHILE
@@ -309,6 +314,22 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
         }
 
         return result;
+    }
+
+    /**
+     * Checks whether the instanceof expression is inside the condition of a
+     * for loop, rather than its initializer or iterator.
+     *
+     * @param ast the AST node of the instanceof expression
+     * @param forNode the enclosing for loop AST node
+     * @return {@code true} if the instanceof expression is in FOR_CONDITION
+     */
+    private static boolean isInForCondition(DetailAST ast, DetailAST forNode) {
+        DetailAST child = ast;
+        while (child.getParent() != forNode) {
+            child = child.getParent();
+        }
+        return child.getType() == TokenTypes.FOR_CONDITION;
     }
 
     /**
