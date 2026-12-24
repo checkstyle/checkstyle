@@ -1,4 +1,4 @@
-<!--xml
+/*xml
 <module name="Checker">
   <property name="fileExtensions" value="xml"/>
 
@@ -23,7 +23,7 @@
         value="^Type code is not allowed. Use type raw instead.$"/>
   </module>
 </module>
--->
+*/
 <!--xdoc section - start-->
 <project>
   <p>Examples:</p>
