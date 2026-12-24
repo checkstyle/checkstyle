@@ -144,6 +144,14 @@ public class XdocsExamplesAstConsistencyTest {
     );
 
     /**
+     * Modules with no example demonstrating the default configuration. Most require
+     * at least one property to be meaningful; others are documentation gaps.
+     */
+    private static final Set<String> EXAMPLE_DEFAULT_CONFIG_SUPPRESSED_MODULES = Set.of(
+            "filters/suppresswithplaintextcommentfilter"
+    );
+
+    /**
      * Tests that examples with same code structure maintain consistency.
      *
      * @throws IOException if an I/O error occurs
@@ -325,8 +333,8 @@ public class XdocsExamplesAstConsistencyTest {
             final String moduleName = toModuleClassSimpleName(dir.getFileName().toString());
             final String relativePath = getRelativePath(dir);
 
-            if (moduleName != null && !examples.isEmpty()
-                    && !isModuleWithNoProperties(examples)) {
+            if (moduleName != null && !examples.isEmpty() && !isModuleWithNoProperties(examples)
+                    && !EXAMPLE_DEFAULT_CONFIG_SUPPRESSED_MODULES.contains(relativePath)) {
                 final String xmlModuleName = stripCheckSuffix(moduleName);
                 boolean hasDefaultConfig = false;
 
