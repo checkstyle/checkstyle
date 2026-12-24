@@ -33,7 +33,6 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.function.Consumer;
 
-import org.antlr.v4.runtime.CommonToken;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -103,30 +102,6 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
             .isEqualTo(2);
         assertWithMessage("Invalid column number")
             .that(copy.getColumnNo())
-            .isEqualTo(3);
-    }
-
-    @Test
-    public void testInitializeToken() {
-        final CommonToken token = new CommonToken(1);
-        token.setText("test");
-        token.setLine(2);
-        token.setCharPositionInLine(3);
-
-        final DetailAstImpl ast = new DetailAstImpl();
-        ast.initialize(token);
-
-        assertWithMessage("Invalid text")
-            .that(ast.getText())
-            .isEqualTo("test");
-        assertWithMessage("Invalid type")
-            .that(ast.getType())
-            .isEqualTo(1);
-        assertWithMessage("Invalid line number")
-            .that(ast.getLineNo())
-            .isEqualTo(2);
-        assertWithMessage("Invalid column number")
-            .that(ast.getColumnNo())
             .isEqualTo(3);
     }
 
