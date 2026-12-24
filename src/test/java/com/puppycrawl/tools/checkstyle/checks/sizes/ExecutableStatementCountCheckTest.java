@@ -43,6 +43,10 @@ public class ExecutableStatementCountCheckTest
         return "com/puppycrawl/tools/checkstyle/checks/sizes/executablestatementcount";
     }
 
+    /**
+     * Verifies that the private {@code contextStack} field is cleared in {@code beginTree}.
+     * A verify method cannot inspect internal field state directly.
+     */
     @SuppressWarnings("unchecked")
     @Test
     public void testStatefulFieldsClearedOnBeginTree() {
@@ -126,6 +130,10 @@ public class ExecutableStatementCountCheckTest
                 getPath("InputExecutableStatementCountInstanceInit.java"), expected);
     }
 
+    /**
+     * Verifies that {@code visitToken} rejects an unsupported {@code ENUM} token with
+     * {@link IllegalStateException}. A verify method only dispatches acceptable tokens.
+     */
     @Test
     public void testVisitTokenWithWrongTokenType() {
         final ExecutableStatementCountCheck checkObj =
@@ -141,6 +149,10 @@ public class ExecutableStatementCountCheckTest
             .isEqualTo("ENUM[0x-1]");
     }
 
+    /**
+     * Verifies that {@code leaveToken} rejects an unsupported {@code ENUM} token with
+     * {@link IllegalStateException}. A verify method only dispatches acceptable tokens.
+     */
     @Test
     public void testLeaveTokenWithWrongTokenType() {
         final ExecutableStatementCountCheck checkObj =
