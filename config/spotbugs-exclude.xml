@@ -1102,18 +1102,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$14"/>
-        <Or>
-          <Method name="isValidOn"/>
-        </Or>
-      </And>
-      <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$6"/>
-        <Or>
-          <Method name="isValidOn"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.javadoc.MissingJavadocMethodCheck"/>
         <Or>
           <Method name="isGetterMethod"/>
