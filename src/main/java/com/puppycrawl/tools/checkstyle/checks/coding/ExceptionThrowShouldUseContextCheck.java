@@ -512,7 +512,8 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
             collectLocals(methodScope, contextVars);
         }
         final DetailAST enclosingClass = findEnclosingClassLike(catchAst);
-        final boolean isStaticMethod = isStaticScope(methodScopes);
+        final boolean isStaticMethod =
+                isInStaticInit(catchAst) || isStaticScope(methodScopes);
         collectFields(enclosingClass, contextVars, isStaticMethod);
         if (!isStaticMethod && isInnerClass(enclosingClass)) {
             final DetailAST outerClass = findEnclosingClassLike(enclosingClass);
@@ -577,7 +578,7 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
      */
     private static void collectParameters(DetailAST methodAst, Set<String> contextVars) {
         if (methodAst.getType() == TokenTypes.COMPACT_CTOR_DEF) {
-            collectRecordComponents(methodAst, contextVars);
+            collectRecordComponents(methodAst.getParent().getParent(), contextVars);
         }
         else {
             final DetailAST parameters = methodAst.findFirstToken(TokenTypes.PARAMETERS);
@@ -601,14 +602,13 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
     }
 
     /**
-     * Collects the record components of a record as the parameters of its compact constructor.
+     * Collects the record components of a record definition.
      *
-     * @param methodAst compact constructor AST node
-     * @param contextVars set to add parameter names to
+     * @param recordDef record definition AST node
+     * @param contextVars set to add component names to
      */
-    private static void collectRecordComponents(DetailAST methodAst,
+    private static void collectRecordComponents(DetailAST recordDef,
                                                 Set<String> contextVars) {
-        final DetailAST recordDef = methodAst.getParent().getParent();
         final DetailAST recordComponents =
                 NullUtil.notNull(recordDef.findFirstToken(TokenTypes.RECORD_COMPONENTS));
         for (DetailAST comp = recordComponents.getFirstChild();
@@ -704,6 +704,9 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
      */
     private static void collectFields(DetailAST classDef, Set<String> contextVars,
                                       boolean isStaticMethod) {
+        if (!isStaticMethod && classDef.getType() == TokenTypes.RECORD_DEF) {
+            collectRecordComponents(classDef, contextVars);
+        }
         final DetailAST container;
         if (classDef.getType() == TokenTypes.COMPACT_COMPILATION_UNIT) {
             container = classDef;
