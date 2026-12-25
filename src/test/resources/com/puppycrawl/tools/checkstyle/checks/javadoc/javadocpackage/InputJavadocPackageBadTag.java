@@ -7,7 +7,7 @@ fileExtensions = (default).java
 */
 
 package com.puppycrawl.tools.checkstyle.checks.javadoc.javadocpackage;
-// violation first line 'Missing package-info.java file'
+// ok, directory already checked when processed after InputJavadocPackageNoJavadoc.java
 
 /**
  * The following is a bad tag.

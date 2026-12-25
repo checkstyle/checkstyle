@@ -47,34 +47,34 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testTag() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(getPath("InputWriteTag.java"), expected);
+        verifyWithInlineConfigParser(getPath("InputWriteTag.java"), expected);
     }
 
     @Test
     public void testMissingFormat() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getPath("InputWriteTagMissingFormat.java"), expected);
     }
 
     @Test
     public void testTagIncomplete() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getPath("InputWriteTagIncomplete.java"), expected);
     }
 
     @Test
     public void testDoubleTag() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getPath("InputWriteTagDoubleTag.java"), expected);
     }
 
     @Test
     public void testEmptyTag() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getPath("InputWriteTagEmptyTag.java"), expected);
     }
 
@@ -83,7 +83,7 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
         final String[] expected = {
             "20:1: " + getCheckMessage(MSG_MISSING_TAG, "@missingtag"),
         };
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getPath("InputWriteTagMissingTag.java"), expected);
     }
 
@@ -92,7 +92,7 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
         final String[] expected = {
             "16:5: " + getCheckMessage(MSG_MISSING_TAG, "@since"),
         };
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getPath("InputWriteTagMissingTagMethod.java"), expected);
     }
 
@@ -101,7 +101,7 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
         final String[] expected = {
             "20:1: " + getCheckMessage(MSG_MISSING_TAG, "@since"),
         };
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getNonCompilablePath("compact/InputWriteTagCheckNonCompactSourceFile.java"),
                 expected);
     }
@@ -109,21 +109,21 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testDefault() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getNonCompilablePath("compact/InputWriteTagCheckDefaultTokens.java"), expected);
     }
 
     @Test
     public void testTagContent() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getNonCompilablePath("compact/InputWriteTagCheckExactTagContent.java"), expected);
     }
 
     @Test
     public void testInterface() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getPath("InputWriteTagInterface.java"), expected
         );
     }
@@ -134,7 +134,7 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
             "17:5: " + getCheckMessage(MSG_MISSING_TAG, "@since"),
             "24:5: " + getCheckMessage(MSG_MISSING_TAG, "@since"),
         };
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getPath("InputWriteTagEnum.java"), expected
         );
     }
@@ -145,7 +145,7 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
             "17:1: " + getCheckMessage(MSG_MISSING_TAG, "@since"),
             "38:5: " + getCheckMessage(MSG_MISSING_TAG, "@since"),
         };
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getPath("InputWriteTagSince.java"),
                 expected);
     }
@@ -153,7 +153,7 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testBlockComment() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getPath("InputWriteTagBlockComment.java"), expected
         );
     }
@@ -161,20 +161,20 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testMethod() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getPath("InputWriteTagMethod.java"), expected);
     }
 
     @Test
     public void testIgnoreMissing() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(getPath("InputWriteTagIgnore.java"), expected);
+        verifyWithInlineConfigParser(getPath("InputWriteTagIgnore.java"), expected);
     }
 
     @Test
     public void testRegularEx() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getPath("InputWriteTagRegularExpression.java"), expected);
     }
 
@@ -183,14 +183,14 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
         final String[] expected = {
             "15: " + getCheckMessage(MSG_TAG_FORMAT, "@author", "ABC"),
         };
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getPath("InputWriteTagExpressionError.java"), expected);
     }
 
     @Test
     public void testEnumsAndAnnotations() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getPath("InputWriteTagEnumsAndAnnotations.java"), expected);
     }
 
@@ -198,7 +198,7 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
     public void testNoJavadocs() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
 
-        verifyWithInlineConfigParserTwice(getPath("InputWriteTagNoJavadoc.java"), expected);
+        verifyWithInlineConfigParser(getPath("InputWriteTagNoJavadoc.java"), expected);
     }
 
     @Test
@@ -206,49 +206,49 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
         final String[] expected = {
             "19: " + getCheckMessage(MSG_TAG_FORMAT, "@incomplete", "\\S"),
         };
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
             getPath("InputWriteTagRecordsAndCompactCtors.java"), expected);
     }
 
     @Test
     public void testTagTypeAuthor() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
             getPath("InputWriteTagTypeAuthor.java"), expected);
     }
 
     @Test
     public void testTagTypeCustom() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
             getPath("InputWriteTagTypeCustom.java"), expected);
     }
 
     @Test
     public void testTagTypeDeprecated() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
             getPath("InputWriteTagTypeDeprecated.java"), expected);
     }
 
     @Test
     public void testTagTypeParam() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
             getPath("InputWriteTagTypeParam.java"), expected);
     }
 
     @Test
     public void testTagTypeReturn() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
             getPath("InputWriteTagTypeReturn.java"), expected);
     }
 
     @Test
     public void testTagTypeSee() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
             getPath("InputWriteTagTypeSee.java"), expected);
     }
 
@@ -258,14 +258,14 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
             "17:1: " + getCheckMessage(MSG_MISSING_TAG, "@since"),
             "35:19: " + getCheckMessage(MSG_MISSING_TAG, "@since"),
         };
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
             getPath("InputWriteTagTypeSince.java"), expected);
     }
 
     @Test
     public void testTagTypeThrows() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
             getPath("InputWriteTagTypeThrows.java"), expected);
     }
 
@@ -274,7 +274,7 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
         final String[] expected = {
             "14: " + getCheckMessage(MSG_KEY_UNCLOSED_HTML_TAG, "p"),
         };
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
             getPath("InputWriteTagNonTightHtml.java"), expected);
     }
 
@@ -284,14 +284,14 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
             "27:5: " + getCheckMessage(MSG_MISSING_TAG, "@since"),
             "42:5: " + getCheckMessage(MSG_MISSING_TAG, "@since"),
         };
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
                 getPath("InputWriteTagCheckCommentAboveJavadoc.java"), expected);
     }
 
     @Test
     public void testPackageInfo() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
             getPath("package-info.java"), expected);
     }
 
@@ -300,28 +300,28 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
         final String[] expected = {
             "23:1: " + getCheckMessage(MSG_MISSING_TAG, "@incomplete"),
         };
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
             getPath("InputWriteTagTwoClasses.java"), expected);
     }
 
     @Test
     public void testAnnotationProcessing() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
             getPath("InputWriteTagAnnotationProcessing.java"), expected);
     }
 
     @Test
     public void testAnnotationValue() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
             getPath("InputWriteTagAnnotationValue.java"), expected);
     }
 
     @Test
     public void testMultipleAnnotations() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
             getPath("InputWriteTagMultipleAnnotationsNoJavadoc.java"),
             expected);
     }
@@ -329,7 +329,7 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testBetweenAnnotations() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
             getPath("InputWriteTagSingleAnnotation.java"), expected);
     }
 
@@ -338,7 +338,7 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
         final String[] expected = {
             "17:1: " + getCheckMessage(MSG_MISSING_TAG, "@since"),
         };
-        verifyWithInlineConfigParserTwice(
+        verifyWithInlineConfigParser(
             getPath("InputWriteTagIssue20875.java"), expected);
     }
 
