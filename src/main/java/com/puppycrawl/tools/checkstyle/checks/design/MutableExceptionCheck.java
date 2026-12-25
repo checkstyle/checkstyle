@@ -27,6 +27,7 @@ import com.puppycrawl.tools.checkstyle.FileStatefulCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * <div>
@@ -158,10 +159,10 @@ public final class MutableExceptionCheck extends AbstractCheck {
     private void visitVariableDef(DetailAST ast) {
         if (checking && ast.getParent().getType() == TokenTypes.OBJBLOCK) {
             final DetailAST modifiersAST =
-                ast.findFirstToken(TokenTypes.MODIFIERS);
+                    NullUtil.notNull(ast.findFirstToken(TokenTypes.MODIFIERS));
 
             if (modifiersAST.findFirstToken(TokenTypes.FINAL) == null) {
-                log(ast, MSG_KEY, ast.findFirstToken(TokenTypes.IDENT).getText());
+                log(ast, MSG_KEY, NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT)).getText());
             }
         }
     }
@@ -173,7 +174,7 @@ public final class MutableExceptionCheck extends AbstractCheck {
      * @return true if a class name conforms to specified format
      */
     private boolean isNamedAsException(DetailAST ast) {
-        final String className = ast.findFirstToken(TokenTypes.IDENT).getText();
+        final String className = NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT)).getText();
         return format.matcher(className).find();
     }
 

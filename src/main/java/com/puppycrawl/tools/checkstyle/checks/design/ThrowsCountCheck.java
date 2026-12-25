@@ -25,6 +25,7 @@ import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * <div>
@@ -148,7 +149,8 @@ public final class ThrowsCountCheck extends AbstractCheck {
      * @return true, if a method has annotation @Override.
      */
     private static boolean isOverriding(DetailAST ast) {
-        final DetailAST modifiers = ast.getParent().findFirstToken(TokenTypes.MODIFIERS);
+        final DetailAST modifiers =
+                NullUtil.notNull(ast.getParent().findFirstToken(TokenTypes.MODIFIERS));
         boolean isOverriding = false;
         DetailAST child = modifiers.getFirstChild();
         while (child != null) {
@@ -171,7 +173,7 @@ public final class ThrowsCountCheck extends AbstractCheck {
     private static String getAnnotationName(DetailAST annotation) {
         final DetailAST dotAst = annotation.findFirstToken(TokenTypes.DOT);
         final DetailAST parent = Objects.requireNonNullElse(dotAst, annotation);
-        return parent.findFirstToken(TokenTypes.IDENT).getText();
+        return NullUtil.notNull(parent.findFirstToken(TokenTypes.IDENT)).getText();
     }
 
     /**
@@ -181,7 +183,8 @@ public final class ThrowsCountCheck extends AbstractCheck {
      * @return true, if method, which throws an exception is private.
      */
     private static boolean isInPrivateMethod(DetailAST ast) {
-        final DetailAST methodModifiers = ast.getParent().findFirstToken(TokenTypes.MODIFIERS);
+        final DetailAST methodModifiers =
+                NullUtil.notNull(ast.getParent().findFirstToken(TokenTypes.MODIFIERS));
         return methodModifiers.findFirstToken(TokenTypes.LITERAL_PRIVATE) != null;
     }
 
