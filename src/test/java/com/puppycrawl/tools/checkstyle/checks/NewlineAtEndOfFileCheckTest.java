@@ -162,12 +162,11 @@ public class NewlineAtEndOfFileCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testSetLineSeparatorFailure() {
-        final DefaultConfiguration checkConfig =
-            createModuleConfig(NewlineAtEndOfFileCheck.class);
-        checkConfig.addProperty("lineSeparator", "ct");
         final CheckstyleException exc = getExpectedThrowable(
                 CheckstyleException.class,
-                () -> createChecker(checkConfig));
+                () -> verifyWithInlineConfigParser(
+                        getPath("InputNewlineAtEndOfFileInvalidLineSeparator.java"),
+                        CommonUtil.EMPTY_STRING_ARRAY));
         assertWithMessage("Error message is unexpected")
                 .that(exc.getMessage())
                 .isEqualTo("cannot initialize module com.puppycrawl.tools.checkstyle."
@@ -204,6 +203,10 @@ public class NewlineAtEndOfFileCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Passes a file that does not exist to the check. A verify method is not used, as it needs an
+     * existing input file and so cannot reach this branch.
+     */
     @Test
     public void testWrongFile() throws Exception {
         final DefaultConfiguration checkConfig = createModuleConfig(NewlineAtEndOfFileCheck.class);
@@ -223,6 +226,10 @@ public class NewlineAtEndOfFileCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(getCheckMessage(MSG_KEY_UNABLE_OPEN, ""));
     }
 
+    /**
+     * Reads from a {@code RandomAccessFile} test double that returns no bytes. A verify method is
+     * not used, as a real input file cannot produce a short read.
+     */
     @Test
     public void testWrongSeparatorLength() throws Exception {
         try (RandomAccessFile file =

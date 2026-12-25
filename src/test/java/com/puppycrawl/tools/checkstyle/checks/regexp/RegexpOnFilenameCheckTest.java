@@ -184,6 +184,10 @@ public class RegexpOnFilenameCheckTest extends AbstractModuleTestSupport {
                 CommonUtil.EMPTY_STRING_ARRAY);
     }
 
+    /**
+     * Uses a path that contains a NUL character so that the canonical path cannot be created. A
+     * verify method is not used, as such a file cannot exist as an input file.
+     */
     @Test
     public void testException() throws Exception {
         // escape character needed for testing IOException from File.getCanonicalPath on all OSes
