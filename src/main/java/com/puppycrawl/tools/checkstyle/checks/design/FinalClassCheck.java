@@ -35,6 +35,7 @@ import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.CheckUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.ScopeUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
@@ -187,7 +188,8 @@ public class FinalClassCheck extends AbstractCheck {
      */
     private void visitCtor(DetailAST ast) {
         if (!ScopeUtil.isInEnumBlock(ast) && !ScopeUtil.isInRecordBlock(ast)) {
-            final DetailAST modifiers = ast.findFirstToken(TokenTypes.MODIFIERS);
+            final DetailAST modifiers =
+                    NullUtil.notNull(ast.findFirstToken(TokenTypes.MODIFIERS));
             if (modifiers.findFirstToken(TokenTypes.LITERAL_PRIVATE) == null) {
                 // Can be only of type ClassDesc, preceding if statements guarantee it.
                 final ClassDesc desc = (ClassDesc) typeDeclarations.getFirst();
@@ -336,7 +338,8 @@ public class FinalClassCheck extends AbstractCheck {
      * @return qualified name of a type declaration
      */
     private String extractQualifiedTypeName(DetailAST typeDeclarationAst) {
-        final String className = typeDeclarationAst.findFirstToken(TokenTypes.IDENT).getText();
+        final String className =
+                NullUtil.notNull(typeDeclarationAst.findFirstToken(TokenTypes.IDENT)).getText();
         String outerTypeDeclarationQualifiedName = null;
         if (!typeDeclarations.isEmpty()) {
             outerTypeDeclarationQualifiedName = typeDeclarations.peek().getQualifiedName();
@@ -510,7 +513,8 @@ public class FinalClassCheck extends AbstractCheck {
          */
         private ClassDesc(String qualifiedName, int depth, DetailAST classAst) {
             super(qualifiedName, depth, classAst);
-            final DetailAST modifiers = classAst.findFirstToken(TokenTypes.MODIFIERS);
+            final DetailAST modifiers =
+                    NullUtil.notNull(classAst.findFirstToken(TokenTypes.MODIFIERS));
             declaredAsFinal = modifiers.findFirstToken(TokenTypes.FINAL) != null;
             declaredAsAbstract = modifiers.findFirstToken(TokenTypes.ABSTRACT) != null;
             declaredAsPrivate = modifiers.findFirstToken(TokenTypes.LITERAL_PRIVATE) != null;
