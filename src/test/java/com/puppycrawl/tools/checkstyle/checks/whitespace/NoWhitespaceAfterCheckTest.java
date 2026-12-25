@@ -275,6 +275,11 @@ public class NoWhitespaceAfterCheckTest extends AbstractModuleTestSupport {
                 getPath("InputNoWhitespaceAfterTestArrayDeclarator.java"), expected);
     }
 
+    /**
+     * Verifies that {@code visitToken} throws an exception for an unexpected AST parent of
+     * {@code ARRAY_DECLARATOR}. A verify method cannot be used because valid Java parsing never
+     * produces an {@code ARRAY_DECLARATOR} directly under {@code IMPORT}.
+     */
     @Test
     public void testVisitTokenSwitchReflection() {
         // unexpected parent for ARRAY_DECLARATOR token

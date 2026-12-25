@@ -77,6 +77,11 @@ public class BooleanExpressionComplexityCheckTest extends AbstractModuleTestSupp
                 getPath("InputBooleanExpressionComplexityNPE.java"), expected);
     }
 
+    /**
+     * Verifies that {@code visitToken} throws an exception for an unsupported token type. A verify
+     * method cannot be used because {@code TreeWalker} only dispatches acceptable tokens to the
+     * check.
+     */
     @Test
     public void testWrongToken() {
         final BooleanExpressionComplexityCheck booleanExpressionComplexityCheckObj =
