@@ -1,0 +1,64 @@
+/*
+EqualsAvoidNull
+ignoreEqualsIgnoreCase = (default)false
+
+
+*/
+
+package com.puppycrawl.tools.checkstyle.checks.coding.equalsavoidnull;
+
+public class InputEqualsAvoidNullNestedInterface {
+    static Object outerObjInnerStr = new Object();
+    static String outerStrInnerObj = "x";
+
+    interface Nested {
+        String S = "x";
+        String outerObjInnerStr = "x";
+        Object outerStrInnerObj = new Object();
+
+        default boolean methodEquals() {
+            return this.S.equals("x"); // violation 'left .* of .* equals'
+        }
+
+        default boolean methodEqualsIgnoreCase() {
+            return this.S.equalsIgnoreCase("x"); // violation 'left .* of .* equalsIgnoreCase'
+        }
+
+        default boolean methodInnerStringWins() {
+            return this.outerObjInnerStr.equals("x"); // violation 'left .* of .* equals'
+        }
+
+        default boolean methodInnerObjectWins() {
+            return this.outerStrInnerObj.equals("x");
+        }
+
+        default boolean methodQualified() {
+            return Nested.S.equals("x");
+        }
+
+        default boolean methodQualifiedInnerString() {
+            return Nested.outerObjInnerStr.equals("x");
+        }
+
+        default boolean methodQualifiedInnerObject() {
+            return Nested.outerStrInnerObj.equals("x");
+        }
+
+        default boolean methodQualifiedOuter() {
+            return InputEqualsAvoidNullNestedInterface.outerStrInnerObj
+                    .equals("x"); // violation 'left .* of .* equals'
+        }
+    }
+
+    void methodAnonymousClassKnownGap() {
+        new Object() {
+            Object outerStrInnerObj = new Object();
+
+            void method() {
+                // Known gap: anonymous class OBJBLOCK is not treated as an object frame,
+                // so this resolves to the outer class's String field.
+                this.outerStrInnerObj.equals("x"); // violation 'left .* of .* equals'
+            }
+        };
+    }
+}
