@@ -218,7 +218,7 @@ public class EqualsAvoidNullCheck extends AbstractCheck {
 
     /**
      * Process CLASS_DEF, METHOD_DEF, LITERAL_IF, LITERAL_FOR, LITERAL_WHILE, LITERAL_DO,
-     * LITERAL_CATCH, LITERAL_TRY, CTOR_DEF, ENUM_DEF, ENUM_CONSTANT_DEF.
+     * LITERAL_CATCH, LITERAL_TRY, CTOR_DEF, ENUM_DEF, ENUM_CONSTANT_DEF, OBJBLOCK.
      *
      * @param ast processed ast.
      */
@@ -228,6 +228,9 @@ public class EqualsAvoidNullCheck extends AbstractCheck {
         if (astTypeIsClassOrEnumOrRecordDef(astType)) {
             frame.setClassOrEnumOrRecordDef(true);
             frame.setFrameName(TokenUtil.getIdent(ast).getText());
+        }
+        else if (ast.getParent().getType() == TokenTypes.INTERFACE_DEF) {
+            frame.setClassOrEnumOrRecordDef(true);
         }
         currentFrame.addChild(frame);
         currentFrame = frame;
@@ -454,10 +457,12 @@ public class EqualsAvoidNullCheck extends AbstractCheck {
     }
 
     /**
-     * Get the nearest parent frame which is CLASS_DEF, ENUM_DEF or ENUM_CONST_DEF.
+     * Get the nearest parent frame which is CLASS_DEF, ENUM_DEF, ENUM_CONST_DEF,
+     * RECORD_DEF, or INTERFACE_DEF OBJBLOCK.
      *
      * @param frame to start the search from.
-     * @return the nearest parent frame which is CLASS_DEF, ENUM_DEF or ENUM_CONST_DEF.
+     * @return the nearest parent frame which is CLASS_DEF, ENUM_DEF, ENUM_CONST_DEF,
+     *     RECORD_DEF, or INTERFACE_DEF OBJBLOCK.
      */
     private static FieldFrame getObjectFrame(FieldFrame frame) {
         FieldFrame objectFrame = frame;
@@ -515,7 +520,10 @@ public class EqualsAvoidNullCheck extends AbstractCheck {
         /** Name of the class, enum or enum constant declaration. */
         private String frameName;
 
-        /** Whether the frame is CLASS_DEF, ENUM_DEF, ENUM_CONST_DEF, or RECORD_DEF. */
+        /**
+         * Whether the frame is CLASS_DEF, ENUM_DEF, ENUM_CONST_DEF, RECORD_DEF,
+         * or INTERFACE_DEF OBJBLOCK.
+         */
         private boolean classOrEnumOrRecordDef;
 
         /**
