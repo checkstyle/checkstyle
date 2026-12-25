@@ -752,12 +752,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.coding.NoCloneCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.NoEnumTrailingCommaCheck"/>
         <Or>
           <Method name="visitToken"/>
