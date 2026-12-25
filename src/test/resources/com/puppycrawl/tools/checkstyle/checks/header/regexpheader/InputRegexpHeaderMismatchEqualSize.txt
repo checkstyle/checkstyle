@@ -1,0 +1,2 @@
+// First line
+// Different second line // violation 'Header mismatch'
