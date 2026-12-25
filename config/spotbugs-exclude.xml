@@ -965,15 +965,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.design.VisibilityModifierCheck"/>
-        <Or>
-          <Method name="getTypeArgsClassNames"/>
-          <Method name="isFinalField"/>
-          <Method name="isImmutableField"/>
-          <Method name="visitVariableDef"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.FinalParametersCheck"/>
         <Or>
           <Method name="checkParam"/>
