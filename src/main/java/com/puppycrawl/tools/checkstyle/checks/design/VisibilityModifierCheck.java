@@ -34,6 +34,7 @@ import com.puppycrawl.tools.checkstyle.api.FullIdent;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.AnnotationUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.ScopeUtil;
 
 /**
@@ -348,8 +349,8 @@ public class VisibilityModifierCheck extends AbstractCheck {
                 ScopeUtil.isInInterfaceOrAnnotationBlock(variableDef);
 
         if (!inInterfaceOrAnnotationBlock && !hasIgnoreAnnotation(variableDef)) {
-            final DetailAST varNameAST = variableDef.findFirstToken(TokenTypes.TYPE)
-                .getNextSibling();
+            final DetailAST varNameAST =
+                    NullUtil.notNull(variableDef.findFirstToken(TokenTypes.IDENT));
             final String varName = varNameAST.getText();
             if (!hasProperAccessModifier(variableDef, varName)) {
                 log(varNameAST, MSG_KEY, varName);
@@ -540,7 +541,8 @@ public class VisibilityModifierCheck extends AbstractCheck {
     private boolean isImmutableField(DetailAST variableDef) {
         boolean result = false;
         if (isFinalField(variableDef)) {
-            final DetailAST type = variableDef.findFirstToken(TokenTypes.TYPE);
+            final DetailAST type =
+                    NullUtil.notNull(variableDef.findFirstToken(TokenTypes.TYPE));
             final boolean isCanonicalName = isCanonicalName(type);
             final String typeName = getCanonicalName(type);
             if (immutableClassShortNames.contains(typeName)
@@ -599,7 +601,8 @@ public class VisibilityModifierCheck extends AbstractCheck {
      */
     private static List<String> getTypeArgsClassNames(DetailAST typeArgs) {
         final List<String> typeClassNames = new ArrayList<>();
-        DetailAST type = typeArgs.findFirstToken(TokenTypes.TYPE_ARGUMENT);
+        DetailAST type =
+                NullUtil.notNull(typeArgs.findFirstToken(TokenTypes.TYPE_ARGUMENT));
         DetailAST sibling;
         do {
             final String typeName = getCanonicalName(type);
@@ -633,7 +636,8 @@ public class VisibilityModifierCheck extends AbstractCheck {
      * @return true if current field is final.
      */
     private static boolean isFinalField(DetailAST variableDef) {
-        final DetailAST modifiers = variableDef.findFirstToken(TokenTypes.MODIFIERS);
+        final DetailAST modifiers =
+                NullUtil.notNull(variableDef.findFirstToken(TokenTypes.MODIFIERS));
         return modifiers.findFirstToken(TokenTypes.FINAL) != null;
     }
 
