@@ -22,6 +22,7 @@ package com.puppycrawl.tools.checkstyle.checks.javadoc;
 import static com.google.common.truth.Truth.assertWithMessage;
 import static com.puppycrawl.tools.checkstyle.JavadocDetailNodeParser.MSG_JAVADOC_PARSE_RULE_ERROR;
 import static com.puppycrawl.tools.checkstyle.JavadocDetailNodeParser.MSG_UNCLOSED_HTML_TAG;
+import static com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocMethodCheck.MSG_EXPECTED_TAG;
 import static com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTypeCheck.MSG_TAG_FORMAT;
 import static com.puppycrawl.tools.checkstyle.checks.javadoc.SummaryJavadocCheck.MSG_SUMMARY_FIRST_SENTENCE;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
@@ -211,6 +212,27 @@ public class AbstractJavadocCheckTest extends AbstractModuleTestSupport {
             "13:20: " + getCheckMessage(SummaryJavadocCheck.class, MSG_SUMMARY_FIRST_SENTENCE),
         };
         verifyWithInlineConfigParser(getPath("InputAbstractJavadocCache4.java"), expected);
+    }
+
+    @Test
+    public void testCacheWithTwoJavadocsAtSameLine() throws Exception {
+        final String[] expected = {
+            "14:41: " + getCheckMessage(SummaryJavadocCheck.class, MSG_SUMMARY_FIRST_SENTENCE),
+            "16:8: " + getCheckMessage(SummaryJavadocCheck.class, MSG_SUMMARY_FIRST_SENTENCE),
+        };
+        verifyWithInlineConfigParser(getPath("InputAbstractJavadocSameLineCache.java"), expected);
+    }
+
+    @Test
+    public void testCacheWithParseErrorAndJavadocAtSameLine() throws Exception {
+        final String[] expected = {
+            "20: " + getCheckMessage(MSG_JAVADOC_PARSE_RULE_ERROR, 4,
+                    "no viable alternative at input 'see'", "SEE_TAG"),
+            "20:68: " + getCheckMessage(JavadocMethodCheck.class, MSG_EXPECTED_TAG,
+                    "@param", "value"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputAbstractJavadocSameLineParseErrorCache.java"), expected);
     }
 
     @Test
