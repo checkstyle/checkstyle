@@ -48,12 +48,18 @@ public class XpathRegressionClassFanOutComplexityTest extends AbstractXpathTestS
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF"
-            + "[./IDENT[@text='InputXpathClassFanOutComplexityClass']]",
-            "/COMPILATION_UNIT/CLASS_DEF"
-            + "[./IDENT[@text='InputXpathClassFanOutComplexityClass']]/MODIFIERS",
-            "/COMPILATION_UNIT/CLASS_DEF"
-            + "[./IDENT[@text='InputXpathClassFanOutComplexityClass']]/MODIFIERS/LITERAL_PUBLIC"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathClassFanOutComplexityClass']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathClassFanOutComplexityClass']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathClassFanOutComplexityClass']]/MODIFIERS/LITERAL_PUBLIC\
+            """
 
         );
         verifyXpathWithInlineConfigParser(
@@ -70,12 +76,18 @@ public class XpathRegressionClassFanOutComplexityTest extends AbstractXpathTestS
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/INTERFACE_DEF"
-            + "[./IDENT[@text='BadInterface']]",
-            "/COMPILATION_UNIT/INTERFACE_DEF"
-            + "[./IDENT[@text='BadInterface']]/MODIFIERS",
-            "/COMPILATION_UNIT/INTERFACE_DEF"
-            + "[./IDENT[@text='BadInterface']]/LITERAL_INTERFACE"
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF\
+            [./IDENT[@text='BadInterface']]\
+            """,
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF\
+            [./IDENT[@text='BadInterface']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF\
+            [./IDENT[@text='BadInterface']]/LITERAL_INTERFACE\
+            """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathClassFanOutComplexityInterface.java"),
@@ -91,12 +103,18 @@ public class XpathRegressionClassFanOutComplexityTest extends AbstractXpathTestS
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/ENUM_DEF"
-            + "[./IDENT[@text='MyEnum']]",
-            "/COMPILATION_UNIT/ENUM_DEF"
-            + "[./IDENT[@text='MyEnum']]/MODIFIERS",
-            "/COMPILATION_UNIT/ENUM_DEF"
-            + "[./IDENT[@text='MyEnum']]/ENUM"
+            """
+            /COMPILATION_UNIT/ENUM_DEF\
+            [./IDENT[@text='MyEnum']]\
+            """,
+            """
+            /COMPILATION_UNIT/ENUM_DEF\
+            [./IDENT[@text='MyEnum']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/ENUM_DEF\
+            [./IDENT[@text='MyEnum']]/ENUM\
+            """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathClassFanOutComplexityEnum.java"),
