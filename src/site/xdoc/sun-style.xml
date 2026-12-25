@@ -1201,8 +1201,32 @@
                     10.3 Constants
                   </a>
                 </td>
-                <td>???</td>
-                <td/>
+                <td>
+                  <span class="wrapper inline">
+                    <img src="images/ok_blue.png" alt=""/>
+                  </span>
+                  <a href="checks/coding/magicnumber.html#MagicNumber">
+                    MagicNumber
+                  </a>
+                  (<a href="https://github.com/search?q=path%3Asrc%2Fmain%2Fresources%20path%3A**%2Fsun_checks.xml+repo%3Acheckstyle%2Fcheckstyle+MagicNumber">
+                    config
+                  </a>)
+                  <br />
+                  <br />
+                  <span class="wrapper inline">
+                    <img src="images/ban_red.png" alt=""/>
+                  </span>
+                  The check allows <code>2</code> in addition to
+                  <code>-1</code>, <code>0</code>, and <code>1</code>, and it
+                  does not restrict these values to loop counters, while Sun
+                  allows only <code>-1</code>, <code>0</code>, and
+                  <code>1</code> as <code>for</code> loop counter values.
+                </td>
+                <td>
+                  <a href="https://github.com/checkstyle/checkstyle/tree/master/src/it/resources/com/sun/checkstyle/test/chapter10programmingpractices/rule103constants">
+                    samples
+                  </a>
+                </td>
               </tr>
               <tr>
                 <td>
