@@ -482,8 +482,7 @@ public class RequireThisCheck extends AbstractCheck {
             }
 
             case TokenTypes.LITERAL_NEW -> {
-                final DetailAST lastChild = ast.getLastChild();
-                if (lastChild != null && lastChild.getType() == TokenTypes.OBJBLOCK) {
+                if (CheckUtil.isAnonymousClassDef(ast)) {
                     frameStack.addFirst(new AnonymousClassFrame(frame, ast));
                 }
             }
@@ -578,8 +577,7 @@ public class RequireThisCheck extends AbstractCheck {
                 frames.put(ast, frameStack.poll());
 
             case TokenTypes.LITERAL_NEW -> {
-                final DetailAST lastChild = ast.getLastChild();
-                if (lastChild != null && lastChild.getType() == TokenTypes.OBJBLOCK) {
+                if (CheckUtil.isAnonymousClassDef(ast)) {
                     frameStack.remove();
                 }
             }
