@@ -1109,6 +1109,8 @@ com.puppycrawl.tools.checkstyle.utils.AnnotationUtilTest.testContainsAnnotationL
 com.puppycrawl.tools.checkstyle.utils.AnnotationUtilTest.testContainsAnnotationListWithNullList()
 com.puppycrawl.tools.checkstyle.utils.AnnotationUtilTest.testContainsAnnotationNull()
 com.puppycrawl.tools.checkstyle.utils.AnnotationUtilTest.testContainsAnnotationNull2()
+com.puppycrawl.tools.checkstyle.utils.AnnotationUtilTest.testContainsAnnotationOnRecordComponent()
+com.puppycrawl.tools.checkstyle.utils.AnnotationUtilTest.testContainsAnnotationOnRecordComponentFalse()
 com.puppycrawl.tools.checkstyle.utils.AnnotationUtilTest.testContainsAnnotationTrue()
 com.puppycrawl.tools.checkstyle.utils.AnnotationUtilTest.testContainsAnnotationWithComment()
 com.puppycrawl.tools.checkstyle.utils.AnnotationUtilTest.testContainsAnnotationWithNull()
