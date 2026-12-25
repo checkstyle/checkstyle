@@ -10,8 +10,10 @@ recordMaximum = 1
 
 // non-compiled with javac: Compilable with Java25
 
-// until #22537: the top-level fields are not counted and classMaximum is not checked
-int a = 1; // violation 'NCSS for this file is 8'
+int a = 1;
+// 2 violations above:
+//  'NCSS for this class is 10 (max allowed is 3).'
+//  'NCSS for this file is 10 (max allowed is 4).'
 int b = 2;
 
 void main() {
