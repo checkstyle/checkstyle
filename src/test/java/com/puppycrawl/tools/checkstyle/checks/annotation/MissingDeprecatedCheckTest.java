@@ -135,6 +135,39 @@ public class MissingDeprecatedCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testRecordComponentJavadoc() throws Exception {
+
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+
+        verifyWithInlineConfigParser(
+                getPath("InputMissingDeprecatedRecordComponent.java"), expected);
+    }
+
+    @Test
+    public void testRecordComponentAnnotation() throws Exception {
+
+        final String[] expected = {
+            "22: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "28: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+        };
+
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("InputMissingDeprecatedRecordComponentAnnotation.java"),
+                expected);
+    }
+
+    @Test
+    public void testEnumConstantJavadoc() throws Exception {
+
+        final String[] expected = {
+            "19: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputMissingDeprecatedEnumConstant.java"), expected);
+    }
+
+    @Test
     public void testTwoInJavadocWithoutAnnotation() throws Exception {
 
         final String[] expected = {
