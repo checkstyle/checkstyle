@@ -25,6 +25,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Optional;
 import java.util.Queue;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.antlr.v4.runtime.BufferedTokenStream;
@@ -96,6 +97,29 @@ import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
  * @noinspectionreason JavadocReference - References are valid in project context
  */
 public final class JavaAstVisitor extends JavaLanguageParserBaseVisitor<DetailAstImpl> {
+
+    /** Number of hexadecimal digits in a unicode escape. */
+    private static final int HEX_DIGITS_IN_ESCAPE = 4;
+
+    /** Radix of the hexadecimal digits in a unicode escape. */
+    private static final int HEX_RADIX = 16;
+
+    /** Start of the message for an invalid unicode escape in an identifier. */
+    private static final String INVALID_ESCAPE_MESSAGE = "unicode escape in identifier '";
+
+    /**
+     * Reserved keywords and literals that an identifier may not decode to.
+     * Contextual keywords like {@code var} and {@code record} stay valid.
+     */
+    private static final Set<String> RESERVED_WORDS = Set.of(
+            "abstract", "assert", "boolean", "break", "byte", "case", "catch", "char",
+            "class", "const", "continue", "default", "do", "double", "else", "enum",
+            "extends", "false", "final", "finally", "float", "for", "goto", "if",
+            "implements", "import", "instanceof", "int", "interface", "long", "native",
+            "new", "null", "package", "private", "protected", "public", "return",
+            "short", "static", "strictfp", "super", "switch", "synchronized", "this",
+            "throw", "throws", "transient", "true", "try", "void", "volatile", "while",
+            "_");
 
     /** String representation of the left shift operator. */
     private static final String LEFT_SHIFT = "<<";
@@ -2190,6 +2214,10 @@ public final class JavaAstVisitor extends JavaLanguageParserBaseVisitor<DetailAs
                 tokens.getHiddenTokensToRight(tokenIndex, JavaLanguageLexer.COMMENTS);
 
         final DetailAstImpl detailAst = new DetailAstImpl(token);
+        if (token.getType() == TokenTypes.IDENT) {
+            detailAst.setText(decodeUnicodeEscapes(token.getText(), token.getLine(),
+                    token.getCharPositionInLine()));
+        }
         if (tokensToLeft != null) {
             detailAst.setHiddenBefore(tokensToLeft);
         }
@@ -2222,6 +2250,171 @@ public final class JavaAstVisitor extends JavaLanguageParserBaseVisitor<DetailAs
         final DetailAstImpl ast = create(startToken);
         ast.setType(tokenType);
         return ast;
+    }
+
+    /**
+     * Decodes unicode escapes in the text of an identifier. The lexer accepts
+     * unicode escapes as part of an identifier, so the token text still holds the
+     * raw escaped form, while the AST should carry the decoded name that the code
+     * is compiled with, in the same way as javac translates the escapes before
+     * compilation. The grammar only accepts well formed escapes in identifiers,
+     * but an escape can still decode to a character that may not appear in an
+     * identifier, like a digit or a dot, so each decoded character is checked
+     * against the identifier start and part rules, surrogate pairs included, and the
+     * decoded name may not be a reserved keyword or literal either.
+     *
+     * @param text the raw token text of an identifier
+     * @param line line of the identifier token
+     * @param column column of the identifier token
+     * @return the identifier text with all unicode escapes decoded
+     * @throws IllegalStateException if an escape decodes to a character that
+     *         may not appear in an identifier, or the whole identifier decodes
+     *         to a reserved keyword or literal
+     */
+    private static String decodeUnicodeEscapes(String text, int line, int column) {
+        final String position = " at " + line + ":" + column;
+        final char[] decoded = new char[text.length()];
+        int decodedLength = 0;
+        int index = 0;
+        while (index < text.length()) {
+            final char current = text.charAt(index);
+            if (current == '\\') {
+                final int codeUnit = unicodeEscapeCodeUnit(text, index);
+                index = unicodeEscapeEnd(text, index);
+                if (Character.isHighSurrogate((char) codeUnit)) {
+                    final int lowSurrogate = lowSurrogateAfter(text, index, position);
+                    validateDecodedEscape(text,
+                            Character.toCodePoint((char) codeUnit, (char) lowSurrogate),
+                            decodedLength == 0, position);
+                    decoded[decodedLength] = (char) codeUnit;
+                    decoded[decodedLength + 1] = (char) lowSurrogate;
+                    decodedLength += 2;
+                    index = lowSurrogateEnd(text, index);
+                }
+                else {
+                    validateDecodedEscape(text, codeUnit, decodedLength == 0, position);
+                    decoded[decodedLength] = (char) codeUnit;
+                    decodedLength++;
+                }
+            }
+            else {
+                decoded[decodedLength] = current;
+                decodedLength++;
+                index++;
+            }
+        }
+        final String result = new String(decoded, 0, decodedLength);
+        if (text.indexOf('\\') >= 0 && RESERVED_WORDS.contains(result)) {
+            throw new IllegalStateException(
+                    INVALID_ESCAPE_MESSAGE + text
+                            + "' decodes to the reserved word '" + result + "'" + position);
+        }
+        return result;
+    }
+
+    /**
+     * Reads the code unit of the unicode escape starting at the given index.
+     *
+     * @param text the raw token text of an identifier
+     * @param index index of the backslash starting the escape
+     * @return the decoded code unit
+     */
+    private static int unicodeEscapeCodeUnit(String text, int index) {
+        int hexIndex = index + 1;
+        while (text.charAt(hexIndex) == 'u') {
+            hexIndex++;
+        }
+        return Integer.parseInt(
+                text.substring(hexIndex, hexIndex + HEX_DIGITS_IN_ESCAPE), HEX_RADIX);
+    }
+
+    /**
+     * Finds the index right after the unicode escape starting at the given index.
+     *
+     * @param text the raw token text of an identifier
+     * @param index index of the backslash starting the escape
+     * @return index of the first character after the escape
+     */
+    private static int unicodeEscapeEnd(String text, int index) {
+        int hexIndex = index + 1;
+        while (text.charAt(hexIndex) == 'u') {
+            hexIndex++;
+        }
+        return hexIndex + HEX_DIGITS_IN_ESCAPE;
+    }
+
+    /**
+     * Reads the low surrogate that must follow a high surrogate escape, either
+     * as another unicode escape or as a raw character.
+     *
+     * @param text the raw token text of an identifier
+     * @param index index right after the high surrogate escape
+     * @param position line and column of the identifier, for the message
+     * @return the low surrogate code unit
+     * @throws IllegalStateException if no low surrogate follows
+     */
+    private static int lowSurrogateAfter(String text, int index, String position) {
+        final int lowSurrogate;
+        if (index < text.length() && text.charAt(index) == '\\') {
+            lowSurrogate = unicodeEscapeCodeUnit(text, index);
+        }
+        else if (index < text.length()) {
+            lowSurrogate = text.charAt(index);
+        }
+        else {
+            lowSurrogate = 0;
+        }
+        if (!Character.isLowSurrogate((char) lowSurrogate)) {
+            throw new IllegalStateException(
+                    INVALID_ESCAPE_MESSAGE + text
+                            + "' decodes to a lone surrogate" + position);
+        }
+        return lowSurrogate;
+    }
+
+    /**
+     * Finds the index right after a low surrogate read by
+     * {@link #lowSurrogateAfter(String, int)}.
+     *
+     * @param text the raw token text of an identifier
+     * @param index index of the low surrogate, raw or escaped
+     * @return index of the first character after the low surrogate
+     */
+    private static int lowSurrogateEnd(String text, int index) {
+        final int end;
+        if (text.charAt(index) == '\\') {
+            end = unicodeEscapeEnd(text, index);
+        }
+        else {
+            end = index + 1;
+        }
+        return end;
+    }
+
+    /**
+     * Checks that a character decoded from a unicode escape may appear in an
+     * identifier at the given position.
+     *
+     * @param text the raw token text of an identifier
+     * @param codePoint the decoded character
+     * @param first whether the character starts the identifier
+     * @param position line and column of the identifier, for the message
+     * @throws IllegalStateException if the character is not valid there
+     */
+    private static void validateDecodedEscape(String text, int codePoint, boolean first,
+            String position) {
+        final boolean valid;
+        if (first) {
+            valid = Character.isJavaIdentifierStart(codePoint);
+        }
+        else {
+            valid = Character.isJavaIdentifierPart(codePoint);
+        }
+        if (!valid) {
+            throw new IllegalStateException(
+                    INVALID_ESCAPE_MESSAGE + text
+                            + "' decodes to a character that is not valid there" + position);
+        }
     }
 
     /**
