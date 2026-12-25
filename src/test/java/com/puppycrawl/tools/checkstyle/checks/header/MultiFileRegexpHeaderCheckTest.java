@@ -459,6 +459,18 @@ public class MultiFileRegexpHeaderCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testMismatchWhenFileSizeEqualsHeaderPatternSize() throws Exception {
+        final String headerPath = getPath("InputRegexpHeaderMismatchEqualSize.header");
+        final String[] expected = {
+            "2: " + getCheckMessage(MSG_HEADER_MISMATCH, "// Second line", headerPath),
+        };
+        verifyWithInlineConfigParserSeparateConfigAndTarget(
+                getPath("InputRegexpHeaderMismatchEqualSizeConfig.java"),
+                getPath("InputRegexpHeaderMismatchEqualSize.txt"),
+                expected);
+    }
+
+    @Test
     public void testFindFirstMismatch() throws Exception {
         final String headerPath = getPath("InputRegexpHeaderFindFirstMismatch.header");
         final String[] expected = {
