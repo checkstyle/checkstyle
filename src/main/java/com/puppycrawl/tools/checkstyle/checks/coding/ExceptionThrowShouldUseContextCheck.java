@@ -405,7 +405,7 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
         final DetailAST enclosingClass = findEnclosingClassLike(throwAst);
         final List<DetailAST> methodScopes = findEnclosingMethodScopes(throwAst);
         final boolean isStaticMethod =
-                isInStaticInit(throwAst) || isStaticScope(methodScopes);
+                isStaticScope(throwAst, enclosingClass, methodScopes);
         collectFields(enclosingClass, contextVars, isStaticMethod);
         if (!isStaticMethod && isInnerClass(enclosingClass)) {
             final DetailAST outerClass = findEnclosingClassLike(enclosingClass);
@@ -512,7 +512,8 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
             collectLocals(methodScope, contextVars);
         }
         final DetailAST enclosingClass = findEnclosingClassLike(catchAst);
-        final boolean isStaticMethod = isStaticScope(methodScopes);
+        final boolean isStaticMethod =
+                isStaticScope(catchAst, enclosingClass, methodScopes);
         collectFields(enclosingClass, contextVars, isStaticMethod);
         if (!isStaticMethod && isInnerClass(enclosingClass)) {
             final DetailAST outerClass = findEnclosingClassLike(enclosingClass);
@@ -551,35 +552,54 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
     }
 
     /**
-     * Checks if any of the enclosing method scopes is declared static.
+     * Checks whether instance fields are unavailable at a throw or catch statement.
+     * For records, walks up to the enclosing record declaration so anonymous classes
+     * inside static factory methods and local records inside static initializers are
+     * scoped to their own record declaration.
      *
-     * @param methodScopes method-like scopes
-     * @return true if any enclosing scope is static
+     * @param node the throw or catch statement
+     * @param enclosingClass the nearest enclosing type or compact compilation unit
+     * @param methodScopes enclosing method-like scopes
+     * @return true if instance fields of the enclosing type are unavailable
      */
-    private static boolean isStaticScope(Iterable<DetailAST> methodScopes) {
+    private static boolean isStaticScope(DetailAST node, DetailAST enclosingClass,
+            Iterable<DetailAST> methodScopes) {
         boolean result = false;
-        for (DetailAST scope : methodScopes) {
-            final DetailAST modifiers = scope.findFirstToken(TokenTypes.MODIFIERS);
-            if (modifiers != null && modifiers.findFirstToken(TokenTypes.LITERAL_STATIC) != null) {
-                result = true;
-                break;
+        if (enclosingClass.getType() == TokenTypes.RECORD_DEF) {
+            for (DetailAST current = node; current != enclosingClass;
+                    current = current.getParent()) {
+                final DetailAST modifiers = current.findFirstToken(TokenTypes.MODIFIERS);
+                if (current.getType() == TokenTypes.STATIC_INIT
+                        || modifiers != null
+                            && modifiers.findFirstToken(TokenTypes.LITERAL_STATIC) != null) {
+                    result = true;
+                    break;
+                }
+            }
+        }
+        else {
+            result = isInStaticInit(node);
+            for (DetailAST scope : methodScopes) {
+                final DetailAST modifiers = scope.findFirstToken(TokenTypes.MODIFIERS);
+                if (modifiers != null
+                        && modifiers.findFirstToken(TokenTypes.LITERAL_STATIC) != null) {
+                    result = true;
+                    break;
+                }
             }
         }
         return result;
     }
 
     /**
-     * Collects parameters from a method, constructor, or lambda. A compact constructor
-     * of a record takes the record components as its parameters.
+     * Collects parameters from a method, constructor, or lambda. Compact constructor
+     * parameters are record components, which are collected with the enclosing record's fields.
      *
      * @param methodAst method-like AST node
      * @param contextVars set to add parameter names to
      */
     private static void collectParameters(DetailAST methodAst, Set<String> contextVars) {
-        if (methodAst.getType() == TokenTypes.COMPACT_CTOR_DEF) {
-            collectRecordComponents(methodAst, contextVars);
-        }
-        else {
+        if (methodAst.getType() != TokenTypes.COMPACT_CTOR_DEF) {
             final DetailAST parameters = methodAst.findFirstToken(TokenTypes.PARAMETERS);
             if (parameters != null) {
                 for (DetailAST param = parameters.getFirstChild();
@@ -601,14 +621,13 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
     }
 
     /**
-     * Collects the record components of a record as the parameters of its compact constructor.
+     * Collects the record components of a record definition.
      *
-     * @param methodAst compact constructor AST node
-     * @param contextVars set to add parameter names to
+     * @param recordDef record definition AST node
+     * @param contextVars set to add component names to
      */
-    private static void collectRecordComponents(DetailAST methodAst,
+    private static void collectRecordComponents(DetailAST recordDef,
                                                 Set<String> contextVars) {
-        final DetailAST recordDef = methodAst.getParent().getParent();
         final DetailAST recordComponents =
                 NullUtil.notNull(recordDef.findFirstToken(TokenTypes.RECORD_COMPONENTS));
         for (DetailAST comp = recordComponents.getFirstChild();
@@ -704,6 +723,9 @@ public class ExceptionThrowShouldUseContextCheck extends AbstractCheck {
      */
     private static void collectFields(DetailAST classDef, Set<String> contextVars,
                                       boolean isStaticMethod) {
+        if (!isStaticMethod && classDef.getType() == TokenTypes.RECORD_DEF) {
+            collectRecordComponents(classDef, contextVars);
+        }
         final DetailAST container;
         if (classDef.getType() == TokenTypes.COMPACT_COMPILATION_UNIT) {
             container = classDef;
