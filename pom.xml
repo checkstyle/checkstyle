@@ -5540,6 +5540,10 @@
                 <param>
                   com.puppycrawl.tools.checkstyle.checks.annotation.MissingOverrideCheckTest
                 </param>
+                <!-- AnnotationUtil#getAnnotationHolder record component -->
+                <param>
+                  com.puppycrawl.tools.checkstyle.checks.annotation.MissingDeprecatedCheckTest
+                </param>
                 <param>
                   com.puppycrawl.tools.checkstyle.checks.whitespace.NoLineWrapCheckTest
                 </param>
