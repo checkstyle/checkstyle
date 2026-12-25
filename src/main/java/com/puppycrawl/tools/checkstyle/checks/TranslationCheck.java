@@ -39,8 +39,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-import org.apache.commons.logging.Log;
-import org.apache.commons.logging.LogFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import com.puppycrawl.tools.checkstyle.Definitions;
 import com.puppycrawl.tools.checkstyle.GlobalStatefulCheck;
@@ -159,7 +159,7 @@ public final class TranslationCheck extends AbstractFileSetCheck {
     private static final Pattern ALL_NEW_LINES = Pattern.compile("\\R");
 
     /** Logger for TranslationCheck. */
-    private final Log log;
+    private final Logger log;
 
     /** The files to process. */
     private final Set<File> filesToProcess = new HashSet<>();
@@ -183,7 +183,7 @@ public final class TranslationCheck extends AbstractFileSetCheck {
     public TranslationCheck() {
         setFileExtensions("properties");
         baseName = CommonUtil.createPattern("^messages.*$");
-        log = LogFactory.getLog(TranslationCheck.class);
+        log = LoggerFactory.getLogger(TranslationCheck.class);
     }
 
     /**
