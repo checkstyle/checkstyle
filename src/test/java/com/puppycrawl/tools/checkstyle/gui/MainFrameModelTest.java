@@ -22,14 +22,16 @@ package com.puppycrawl.tools.checkstyle.gui;
 import static com.google.common.truth.Truth.assertWithMessage;
 import static com.puppycrawl.tools.checkstyle.internal.utils.TestUtil.getExpectedThrowable;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Locale;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
 import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
@@ -44,6 +46,8 @@ public class MainFrameModelTest extends AbstractModuleTestSupport {
 
     private MainFrameModel model;
     private File testData;
+    @TempDir
+    private Path tempDir;
 
     @Override
     public String getPackageLocation() {
@@ -189,9 +193,8 @@ public class MainFrameModelTest extends AbstractModuleTestSupport {
     }
 
     @Test
-    public void testShouldAcceptDirectory() {
-        final File directory = mock();
-        when(directory.isDirectory()).thenReturn(true);
+    public void testShouldAcceptDirectory() throws IOException {
+        final File directory = new File(getPath(""));
         assertWithMessage("MainFrame should accept directory")
                 .that(MainFrameModel.shouldAcceptFile(directory))
                 .isTrue();
@@ -206,10 +209,8 @@ public class MainFrameModelTest extends AbstractModuleTestSupport {
     }
 
     @Test
-    public void testShouldNotAcceptNonJavaFile() {
-        final File nonJavaFile = mock();
-        when(nonJavaFile.isDirectory()).thenReturn(false);
-        when(nonJavaFile.getName()).thenReturn(FILE_NAME_NON_JAVA);
+    public void testShouldNotAcceptNonJavaFile() throws IOException {
+        final File nonJavaFile = Files.createFile(tempDir.resolve(FILE_NAME_NON_JAVA)).toFile();
         assertWithMessage("MainFrame should not accept non-Java file")
                 .that(MainFrameModel.shouldAcceptFile(nonJavaFile))
                 .isFalse();
@@ -223,6 +224,14 @@ public class MainFrameModelTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Test for opening a file with an unknown parse mode.
+     * {@code ParseMode} is mocked because Java enums cannot be instantiated outside their
+     * declared constants, so an unknown enum value is required to cover the fallback branch
+     * in {@link MainFrameModel#openFile(File)}.
+     *
+     * @throws IOException if I/O exception occurs while forming the path.
+     */
     @Test
     public void testOpenFileForUnknownParseMode() throws IOException {
         final File javaFile = new File(getPath(FILE_NAME_TEST_DATA));
