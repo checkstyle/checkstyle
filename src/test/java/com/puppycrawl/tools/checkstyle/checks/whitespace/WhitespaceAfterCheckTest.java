@@ -30,6 +30,16 @@ import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 
 public class WhitespaceAfterCheckTest extends AbstractModuleTestSupport {
 
+    @Test
+    public void testSingleSeparator() throws Exception {
+        final String[] expected = {
+            "15:17: " + getCheckMessage(WhitespaceAfterCheck.MSG_SINGLE_SPACE),
+            "19:23: " + getCheckMessage(WhitespaceAfterCheck.MSG_SINGLE_SPACE),
+            "21:9: " + getCheckMessage(WhitespaceAfterCheck.MSG_SINGLE_SPACE),
+        };
+        verifyWithInlineConfigParser(getPath("InputWhitespaceAfterSingleSeparator.java"), expected);
+    }
+
     @Override
     public String getPackageLocation() {
         return "com/puppycrawl/tools/checkstyle/checks/whitespace/whitespaceafter";
@@ -95,8 +105,8 @@ public class WhitespaceAfterCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testDefaultConfig() throws Exception {
         final String[] expected = {
-            "45:39: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ","),
-            "74:29: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ","),
+            "46:39: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ","),
+            "75:29: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ","),
         };
         verifyWithInlineConfigParser(
                 getPath("InputWhitespaceAfterDefaultConfig.java"),
@@ -320,8 +330,8 @@ public class WhitespaceAfterCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testEmptyForIterator() throws Exception {
         final String[] expected = {
-            "18:30: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ";"),
-            "21:30: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ";"),
+            "19:30: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ";"),
+            "22:30: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ";"),
         };
         verifyWithInlineConfigParser(
                 getPath("InputWhitespaceAfterFor.java"),
@@ -331,9 +341,9 @@ public class WhitespaceAfterCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testTypeArgumentAndParameterCommas() throws Exception {
         final String[] expected = {
-            "20:20: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ","),
-            "20:22: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ","),
-            "20:40: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ","),
+            "21:20: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ","),
+            "21:22: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ","),
+            "21:40: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ","),
         };
         verifyWithInlineConfigParser(
                 getPath("InputWhitespaceAfterGenerics.java"),
@@ -351,7 +361,7 @@ public class WhitespaceAfterCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testCountUnicodeCorrectly() throws Exception {
         final String[] expected = {
-            "14:20: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ";"),
+            "15:20: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ";"),
         };
         verifyWithInlineConfigParser(
                 getPath("InputWhitespaceAfterCountUnicodeCorrectly.java"), expected);
@@ -401,12 +411,12 @@ public class WhitespaceAfterCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testWhitespaceAfterWithEmoji() throws Exception {
         final String[] expected = {
-            "14:48: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ","),
-            "14:52: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ","),
-            "31:32: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ";"),
-            "40:23: " + getCheckMessage(MSG_WS_TYPECAST, ";"),
-            "51:23: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ";"),
-            "51:53: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ";"),
+            "15:48: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ","),
+            "15:52: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ","),
+            "32:32: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ";"),
+            "41:23: " + getCheckMessage(MSG_WS_TYPECAST, ";"),
+            "52:23: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ";"),
+            "52:53: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ";"),
         };
         verifyWithInlineConfigParser(
             getPath("InputWhitespaceAfterWithEmoji.java"), expected);
@@ -529,6 +539,7 @@ public class WhitespaceAfterCheckTest extends AbstractModuleTestSupport {
         final String[] expected = {
             "15:22: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ","),
             "16:21: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ";"),
+            "21:10: " + getCheckMessage(WhitespaceAfterCheck.MSG_SINGLE_SPACE),
         };
         verifyWithInlineConfigParser(
                 getNonCompilablePath(

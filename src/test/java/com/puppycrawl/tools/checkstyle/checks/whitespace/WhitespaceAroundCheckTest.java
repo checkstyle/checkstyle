@@ -31,6 +31,17 @@ import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 
 public class WhitespaceAroundCheckTest extends AbstractModuleTestSupport {
 
+    @Test
+    public void testSingleSeparator() throws Exception {
+        final String[] expected = {
+            "20:16: " + getCheckMessage(WhitespaceAroundCheck.MSG_SINGLE_SPACE),
+            "21:15: " + getCheckMessage(WhitespaceAroundCheck.MSG_SINGLE_SPACE),
+            "23:9: " + getCheckMessage(WhitespaceAroundCheck.MSG_SINGLE_SPACE),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputWhitespaceAroundSingleSeparator.java"), expected);
+    }
+
     @Override
     public String getPackageLocation() {
         return "com/puppycrawl/tools/checkstyle/checks/whitespace/whitespacearound";
@@ -778,6 +789,7 @@ public class WhitespaceAroundCheckTest extends AbstractModuleTestSupport {
             "33:14: " + getCheckMessage(MSG_WS_NOT_PRECEDED, "="),
             "49:21: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ":"),
             "49:21: " + getCheckMessage(MSG_WS_NOT_PRECEDED, ":"),
+            "58:15: " + getCheckMessage(WhitespaceAroundCheck.MSG_SINGLE_SPACE),
         };
         verifyWithInlineConfigParser(
                 getNonCompilablePath(

@@ -1,5 +1,6 @@
 /*
 WhitespaceAround
+allowMultipleWhitespaces = false
 allowEmptyConstructors = true
 allowEmptyMethods = true
 allowEmptyTypes = true
@@ -18,7 +19,6 @@ tokens = (default)ASSIGN, BAND, BAND_ASSIGN, BOR, BOR_ASSIGN, BSR, BSR_ASSIGN, B
          STAR_ASSIGN, LITERAL_ASSERT, TYPE_EXTENSION_AND, LITERAL_WHEN
 
 */
-
 // non-compiled with javac: Compilable with Java25
 
 class EmptyType {}
@@ -55,4 +55,5 @@ void checkOthers(boolean flag, String[] items) {
 }
 
 void main() {
+    int value =  0; // violation 'Use a single space'
 }

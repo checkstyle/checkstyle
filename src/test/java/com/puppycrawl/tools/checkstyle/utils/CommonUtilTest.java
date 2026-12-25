@@ -619,6 +619,31 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /** Verifies that only runs of multiple whitespace characters between tokens match. */
+    @Test
+    public void testHasMultipleSeparatingWhitespaces() {
+        final int[] twoSpaces = "x  y".codePoints().toArray();
+        final int[] oneSpace = "x y".codePoints().toArray();
+        final int[] leading = "  y".codePoints().toArray();
+        final int[] trailing = "x  ".codePoints().toArray();
+
+        assertWithMessage("Expected multiple spaces after the first token")
+                .that(CommonUtil.hasMultipleSeparatingWhitespaces(twoSpaces, 1, true))
+                .isTrue();
+        assertWithMessage("Expected multiple spaces before the last token")
+                .that(CommonUtil.hasMultipleSeparatingWhitespaces(twoSpaces, 2, false))
+                .isTrue();
+        assertWithMessage("A single space should pass")
+                .that(CommonUtil.hasMultipleSeparatingWhitespaces(oneSpace, 1, true))
+                .isFalse();
+        assertWithMessage("Leading spaces should pass")
+                .that(CommonUtil.hasMultipleSeparatingWhitespaces(leading, 1, false))
+                .isFalse();
+        assertWithMessage("Trailing spaces should pass")
+                .that(CommonUtil.hasMultipleSeparatingWhitespaces(trailing, 1, true))
+                .isFalse();
+    }
+
     @Test
     public void testLoadSuppressionsUriSyntaxException() throws Exception {
         final URL configUrl = mock();

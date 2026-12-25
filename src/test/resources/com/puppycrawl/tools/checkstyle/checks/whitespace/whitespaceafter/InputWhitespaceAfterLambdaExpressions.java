@@ -1,9 +1,9 @@
 /*
 WhitespaceAfter
+allowMultipleWhitespaces = (default)true
 tokens = LAMBDA
 
 */
-
 package com.puppycrawl.tools.checkstyle.checks.whitespace.whitespaceafter;
 
 import java.util.function.Function;
