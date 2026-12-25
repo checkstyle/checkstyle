@@ -294,6 +294,10 @@ public class LineEndingCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Passes a path that does not exist on disk to the check. A verify method is not used, as it
+     * needs an existing input file and so cannot reach this branch.
+     */
     @Test
     public void testWrongFileWithPath() throws Exception {
         final DefaultConfiguration checkConfig =

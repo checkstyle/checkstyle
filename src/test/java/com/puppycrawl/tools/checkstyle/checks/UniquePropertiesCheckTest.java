@@ -169,6 +169,11 @@ public class UniquePropertiesCheckTest extends AbstractModuleTestSupport {
             .isEqualTo(violation.getViolation());
     }
 
+    /**
+     * Calls the internal {@code put} method with a key that is not a {@code String} through
+     * reflection. A verify method is not used, as properties loaded from an input file always
+     * have {@code String} keys.
+     */
     @Test
     public void testWrongKeyTypeInProperties() throws Exception {
         final Class<?> uniquePropertiesClass = Class

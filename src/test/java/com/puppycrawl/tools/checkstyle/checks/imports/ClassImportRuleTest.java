@@ -32,6 +32,10 @@ public class ClassImportRuleTest {
             .isEqualTo(expected);
     }
 
+    /**
+     * Tests a single rule object directly with import names. A verify method is not used, as an
+     * input file cannot show one rule in isolation, rules are only evaluated through the check.
+     */
     @Test
     public void testClassImportRule() {
         final ClassImportRule rule = new ClassImportRule(true, false, "pkg.a", false);
@@ -46,6 +50,10 @@ public class ClassImportRuleTest {
         assertAccess(rule, "pkg", AccessResult.UNKNOWN);
     }
 
+    /**
+     * Tests a single rule object directly with import names. A verify method is not used, as an
+     * input file cannot show one rule in isolation, rules are only evaluated through the check.
+     */
     @Test
     public void testClassImportRuleRegexpSimple() {
         final ClassImportRule rule = new ClassImportRule(true, false, "pkg.a", true);
@@ -60,6 +68,10 @@ public class ClassImportRuleTest {
         assertAccess(rule, "pkg", AccessResult.UNKNOWN);
     }
 
+    /**
+     * Tests a single rule object directly with import names. A verify method is not used, as an
+     * input file cannot show one rule in isolation, rules are only evaluated through the check.
+     */
     @Test
     public void testClassImportRuleRegexp() {
         final ClassImportRule rule = new ClassImportRule(true, false, "pk[gG]\\.a", true);
