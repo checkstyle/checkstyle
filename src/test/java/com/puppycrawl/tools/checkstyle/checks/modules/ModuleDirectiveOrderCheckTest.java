@@ -182,6 +182,15 @@ public class ModuleDirectiveOrderCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testUnicodeCommentBetweenBlocks() throws Exception {
+        final String[] expected = {
+            "14:5: " + getCheckMessage(MSG_SEPARATION, "exports"),
+        };
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("module-info/unicode/module-info.java"), expected);
+    }
+
+    @Test
     public void testMultiLineDirective() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
         verifyWithInlineConfigParser(
