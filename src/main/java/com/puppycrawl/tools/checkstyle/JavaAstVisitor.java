@@ -97,6 +97,15 @@ import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
  */
 public final class JavaAstVisitor extends JavaLanguageParserBaseVisitor<DetailAstImpl> {
 
+    /** Number of hexadecimal digits in a unicode escape. */
+    private static final int HEX_DIGITS_IN_ESCAPE = 4;
+
+    /** Radix of the hexadecimal digits in a unicode escape. */
+    private static final int HEX_RADIX = 16;
+
+    /** Start of the message for an invalid unicode escape in an identifier. */
+    private static final String INVALID_ESCAPE_MESSAGE = "unicode escape in identifier '";
+
     /** String representation of the left shift operator. */
     private static final String LEFT_SHIFT = "<<";
 
@@ -2190,6 +2199,9 @@ public final class JavaAstVisitor extends JavaLanguageParserBaseVisitor<DetailAs
                 tokens.getHiddenTokensToRight(tokenIndex, JavaLanguageLexer.COMMENTS);
 
         final DetailAstImpl detailAst = new DetailAstImpl(token);
+        if (token.getType() == TokenTypes.IDENT) {
+            detailAst.setText(decodeUnicodeEscapes(token.getText()));
+        }
         if (tokensToLeft != null) {
             detailAst.setHiddenBefore(tokensToLeft);
         }
@@ -2222,6 +2234,155 @@ public final class JavaAstVisitor extends JavaLanguageParserBaseVisitor<DetailAs
         final DetailAstImpl ast = create(startToken);
         ast.setType(tokenType);
         return ast;
+    }
+
+    /**
+     * Decodes unicode escapes in the text of an identifier. The lexer accepts
+     * unicode escapes as part of an identifier, so the token text still holds the
+     * raw escaped form, while the AST should carry the decoded name that the code
+     * is compiled with, in the same way as javac translates the escapes before
+     * compilation. The grammar only accepts well formed escapes in identifiers,
+     * but an escape can still decode to a character that may not appear in an
+     * identifier, like a digit or a dot, so each decoded character is checked
+     * against the identifier start and part rules, surrogate pairs included.
+     *
+     * @param text the raw token text of an identifier
+     * @return the identifier text with all unicode escapes decoded
+     */
+    private static String decodeUnicodeEscapes(String text) {
+        final char[] decoded = new char[text.length()];
+        int decodedLength = 0;
+        int index = 0;
+        while (index < text.length()) {
+            final char current = text.charAt(index);
+            if (current == '\\') {
+                final int codeUnit = unicodeEscapeCodeUnit(text, index);
+                index = unicodeEscapeEnd(text, index);
+                if (Character.isHighSurrogate((char) codeUnit)) {
+                    final int lowSurrogate = lowSurrogateAfter(text, index);
+                    validateDecodedEscape(text,
+                            Character.toCodePoint((char) codeUnit, (char) lowSurrogate),
+                            decodedLength == 0);
+                    decoded[decodedLength] = (char) codeUnit;
+                    decoded[decodedLength + 1] = (char) lowSurrogate;
+                    decodedLength += 2;
+                    index = lowSurrogateEnd(text, index);
+                }
+                else {
+                    validateDecodedEscape(text, codeUnit, decodedLength == 0);
+                    decoded[decodedLength] = (char) codeUnit;
+                    decodedLength++;
+                }
+            }
+            else {
+                decoded[decodedLength] = current;
+                decodedLength++;
+                index++;
+            }
+        }
+        return new String(decoded, 0, decodedLength);
+    }
+
+    /**
+     * Reads the code unit of the unicode escape starting at the given index.
+     *
+     * @param text the raw token text of an identifier
+     * @param index index of the backslash starting the escape
+     * @return the decoded code unit
+     */
+    private static int unicodeEscapeCodeUnit(String text, int index) {
+        int hexIndex = index + 1;
+        while (text.charAt(hexIndex) == 'u') {
+            hexIndex++;
+        }
+        return Integer.parseInt(
+                text.substring(hexIndex, hexIndex + HEX_DIGITS_IN_ESCAPE), HEX_RADIX);
+    }
+
+    /**
+     * Finds the index right after the unicode escape starting at the given index.
+     *
+     * @param text the raw token text of an identifier
+     * @param index index of the backslash starting the escape
+     * @return index of the first character after the escape
+     */
+    private static int unicodeEscapeEnd(String text, int index) {
+        int hexIndex = index + 1;
+        while (text.charAt(hexIndex) == 'u') {
+            hexIndex++;
+        }
+        return hexIndex + HEX_DIGITS_IN_ESCAPE;
+    }
+
+    /**
+     * Reads the low surrogate that must follow a high surrogate escape, either
+     * as another unicode escape or as a raw character.
+     *
+     * @param text the raw token text of an identifier
+     * @param index index right after the high surrogate escape
+     * @return the low surrogate code unit
+     * @throws IllegalStateException if no low surrogate follows
+     */
+    private static int lowSurrogateAfter(String text, int index) {
+        final int lowSurrogate;
+        if (index < text.length() && text.charAt(index) == '\\') {
+            lowSurrogate = unicodeEscapeCodeUnit(text, index);
+        }
+        else if (index < text.length()) {
+            lowSurrogate = text.charAt(index);
+        }
+        else {
+            lowSurrogate = 0;
+        }
+        if (!Character.isLowSurrogate((char) lowSurrogate)) {
+            throw new IllegalStateException(
+                    INVALID_ESCAPE_MESSAGE + text
+                            + "' decodes to a lone surrogate");
+        }
+        return lowSurrogate;
+    }
+
+    /**
+     * Finds the index right after a low surrogate read by
+     * {@link #lowSurrogateAfter(String, int)}.
+     *
+     * @param text the raw token text of an identifier
+     * @param index index of the low surrogate, raw or escaped
+     * @return index of the first character after the low surrogate
+     */
+    private static int lowSurrogateEnd(String text, int index) {
+        final int end;
+        if (text.charAt(index) == '\\') {
+            end = unicodeEscapeEnd(text, index);
+        }
+        else {
+            end = index + 1;
+        }
+        return end;
+    }
+
+    /**
+     * Checks that a character decoded from a unicode escape may appear in an
+     * identifier at the given position.
+     *
+     * @param text the raw token text of an identifier
+     * @param codePoint the decoded character
+     * @param first whether the character starts the identifier
+     * @throws IllegalStateException if the character is not valid there
+     */
+    private static void validateDecodedEscape(String text, int codePoint, boolean first) {
+        final boolean valid;
+        if (first) {
+            valid = Character.isJavaIdentifierStart(codePoint);
+        }
+        else {
+            valid = Character.isJavaIdentifierPart(codePoint);
+        }
+        if (!valid) {
+            throw new IllegalStateException(
+                    INVALID_ESCAPE_MESSAGE + text
+                            + "' decodes to a character that is not valid there");
+        }
     }
 
     /**
