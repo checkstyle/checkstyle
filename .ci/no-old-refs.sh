@@ -26,12 +26,12 @@ fi
 UNTIL_LINK_PATTERN="\b(until|till|til|after)\b:?\s+(<a href=\")?"
 UNTIL_LINK_PATTERN+="$GITHUB_HOST/[\w.-]+/[\w.-]+/(issues|pull)/"
 grep -i -IPonr "${UNTIL_LINK_PATTERN}\d+" . \
-  | sed -e 's/:[a-zA-Z].*github.com\//:/I' -e 's|/pull/|/issues/|' \
+  | sed -e 's/:[a-zA-Z].*[Gg][Ii][Tt][Hh][Uu][Bb]\.[Cc][Oo][Mm]\//:/' -e 's|/pull/|/issues/|' \
   >> $MENTIONED_ISSUES_GREP_OUTPUT
 
 # collect checkstyle issues where only hash sign is used
 grep -i -IPonr "\b(until|till|til|after)\b:?\s+#\d+" . \
-  | sed -e 's/:[a-zA-Z].*#/:checkstyle\/checkstyle\/issues\//' >> $MENTIONED_ISSUES_GREP_OUTPUT
+  | sed 's/:[a-zA-Z].*#/:checkstyle\/checkstyle\/issues\//' >> $MENTIONED_ISSUES_GREP_OUTPUT
 
 # collect malformed references, where the link has no issue number
 grep -i -IPonr "${UNTIL_LINK_PATTERN}(?!\d)" . \
