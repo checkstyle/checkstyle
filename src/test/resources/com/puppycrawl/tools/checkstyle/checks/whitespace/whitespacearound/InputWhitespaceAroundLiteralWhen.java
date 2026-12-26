@@ -1,5 +1,6 @@
 /*
 WhitespaceAround
+allowMultipleWhitespaces = (default)true
 allowEmptyConstructors = (default)false
 allowEmptyMethods = (default)false
 allowEmptyTypes = (default)false
@@ -11,7 +12,6 @@ ignoreEnhancedForColon = (default)true
 tokens = LITERAL_WHEN
 
 */
-
 
 package com.puppycrawl.tools.checkstyle.checks.whitespace.whitespacearound;
 

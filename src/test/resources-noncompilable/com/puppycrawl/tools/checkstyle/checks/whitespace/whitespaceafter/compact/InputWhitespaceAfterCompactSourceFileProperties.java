@@ -1,7 +1,7 @@
 /*
 WhitespaceAfter
+allowMultipleWhitespaces = false
 tokens = COMMA, SEMI
-
 
 */
 
@@ -18,4 +18,5 @@ void main() {
         System.out.println(total);
     }
     System.out.println(again);
+    add(1,  2); // violation 'Use a single space'
 }
