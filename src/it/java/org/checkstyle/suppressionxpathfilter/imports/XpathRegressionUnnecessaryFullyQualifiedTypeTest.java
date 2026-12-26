@@ -50,13 +50,17 @@ public class XpathRegressionUnnecessaryFullyQualifiedTypeTest extends AbstractXp
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathUnnecessaryFullyQualifiedType']]"
-                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='list']]/TYPE",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathUnnecessaryFullyQualifiedType']]"
-                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='list']]/TYPE"
-                        + "/DOT[./IDENT[@text='List']]"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+                [@text='InputXpathUnnecessaryFullyQualifiedType']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='list']]/TYPE\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+                [@text='InputXpathUnnecessaryFullyQualifiedType']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='list']]/TYPE\
+                /DOT[./IDENT[@text='List']]\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -72,11 +76,13 @@ public class XpathRegressionUnnecessaryFullyQualifiedTypeTest extends AbstractXp
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathUnnecessaryFullyQualifiedTypeNew']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST"
-                        + "/VARIABLE_DEF[./IDENT[@text='list']]/ASSIGN/EXPR/LITERAL_NEW"
-                        + "/DOT[./IDENT[@text='ArrayList']]"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+                [@text='InputXpathUnnecessaryFullyQualifiedTypeNew']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST\
+                /VARIABLE_DEF[./IDENT[@text='list']]/ASSIGN/EXPR/LITERAL_NEW\
+                /DOT[./IDENT[@text='ArrayList']]\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -92,9 +98,11 @@ public class XpathRegressionUnnecessaryFullyQualifiedTypeTest extends AbstractXp
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathUnnecessaryFullyQualifiedTypeImplements']]"
-                        + "/IMPLEMENTS_CLAUSE/DOT[./IDENT[@text='Serializable']]"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+                [@text='InputXpathUnnecessaryFullyQualifiedTypeImplements']]\
+                /IMPLEMENTS_CLAUSE/DOT[./IDENT[@text='Serializable']]\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
