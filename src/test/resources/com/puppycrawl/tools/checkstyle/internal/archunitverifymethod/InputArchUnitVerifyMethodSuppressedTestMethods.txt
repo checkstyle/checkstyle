@@ -979,7 +979,6 @@ com.puppycrawl.tools.checkstyle.gui.CodeSelectorPresentationTest.testDetailASTLe
 com.puppycrawl.tools.checkstyle.gui.CodeSelectorPresentationTest.testDetailASTSelection()
 com.puppycrawl.tools.checkstyle.gui.CodeSelectorPresentationTest.testDetailNodeLeafSelection()
 com.puppycrawl.tools.checkstyle.gui.CodeSelectorPresentationTest.testDetailNodeSelection()
-com.puppycrawl.tools.checkstyle.gui.MainFrameModelTest.testOpenFileForUnknownParseMode()
 com.puppycrawl.tools.checkstyle.gui.MainFrameModelTest.testOpenFileNonCompilableFile()
 com.puppycrawl.tools.checkstyle.gui.MainFrameModelTest.testOpenFileNonExistentFile()
 com.puppycrawl.tools.checkstyle.gui.MainFrameModelTest.testOpenFileNullParameter2()
