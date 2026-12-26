@@ -462,6 +462,10 @@ public class IllegalSymbolCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Calls the setter directly to assert its exact exception message. A verify method is not used,
+     * as a configuration wraps the setter exception into an initialization error.
+     */
     @Test
     public void testInvalidShortPrefix() {
         final IllegalSymbolCheck check = new IllegalSymbolCheck();
@@ -481,6 +485,10 @@ public class IllegalSymbolCheckTest extends AbstractModuleTestSupport {
                 .contains("Invalid");
     }
 
+    /**
+     * Calls the setter directly to assert its exact exception message. A verify method is not used,
+     * as a configuration wraps the setter exception into an initialization error.
+     */
     @Test
     public void testInvalidRangeFormats() {
         final IllegalSymbolCheck check = new IllegalSymbolCheck();
@@ -511,6 +519,10 @@ public class IllegalSymbolCheckTest extends AbstractModuleTestSupport {
             expected);
     }
 
+    /**
+     * Calls the setter directly to assert its exact exception message. A verify method is not used,
+     * as a configuration wraps the setter exception into an initialization error.
+     */
     @Test
     public void testInvalidRangeOrder() {
         final IllegalSymbolCheck check = new IllegalSymbolCheck();
