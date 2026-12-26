@@ -168,6 +168,11 @@ public class SuppressionXpathSingleFilterTest
             removeSuppressed(expected, suppressed));
     }
 
+    /**
+     * Verifies that an invalid XPath query causes an {@link IllegalArgumentException}.
+     * The filter setup helper is called directly because an invalid XPath query fails during
+     * filter initialization before any input file can be processed by a {@code verify*} method.
+     */
     @Test
     public void testIncorrectQuery() {
         final String xpath = "1@#";
@@ -232,6 +237,12 @@ public class SuppressionXpathSingleFilterTest
             removeSuppressed(expected, suppressed));
     }
 
+    /**
+     * Verifies that calling {@code setFiles} with an invalid pattern throws a
+     * {@link PatternSyntaxException} directly.
+     * Configuration through the {@code verify*} methods wraps the exception in a
+     * {@code CheckstyleException} during module setup.
+     */
     @Test
     public void testInvalidFileRegexp() {
         final SuppressionXpathSingleFilter filter = new SuppressionXpathSingleFilter();
@@ -245,6 +256,12 @@ public class SuppressionXpathSingleFilterTest
                 .contains("Unclosed character class");
     }
 
+    /**
+     * Verifies that calling {@code setChecks} with an invalid pattern throws a
+     * {@link PatternSyntaxException} directly.
+     * Configuration through the {@code verify*} methods wraps the exception in a
+     * {@code CheckstyleException} during module setup.
+     */
     @Test
     public void testInvalidCheckRegexp() {
         final SuppressionXpathSingleFilter filter = new SuppressionXpathSingleFilter();
@@ -367,6 +384,15 @@ public class SuppressionXpathSingleFilterTest
             expected, removeSuppressed(expected, suppressed));
     }
 
+    /**
+     * Verifies that {@code accept} throws an {@link IllegalStateException} when evaluating an
+     * XPath query against a {@link TreeWalkerAuditEvent} whose root AST is null.
+     * The event is constructed manually with a {@code CLASS_DEF} violation and a null root AST,
+     * a synthetic combination that cannot be produced by running a {@code verify*} method on an
+     * input file.
+     *
+     * @throws Exception if reading the input file fails
+     */
     @Test
     public void testThrowException() throws Exception {
         final String xpath = "//CLASS_DEF[@text='InputSuppressionXpathSingleFilterComplexQuery']";
