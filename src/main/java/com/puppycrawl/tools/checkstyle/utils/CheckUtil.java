@@ -546,6 +546,17 @@ public final class CheckUtil {
     }
 
     /**
+     * Checks whether the given {@code LITERAL_NEW} node defines an anonymous class.
+     *
+     * @param literalNewAst ast node of type {@link TokenTypes#LITERAL_NEW}
+     * @return true if the node defines an anonymous class
+     */
+    public static boolean isAnonymousClassDef(DetailAST literalNewAst) {
+        final DetailAST lastChild = literalNewAst.getLastChild();
+        return lastChild != null && lastChild.getType() == TokenTypes.OBJBLOCK;
+    }
+
+    /**
      * Get the short name of super class of anonymous inner class.
      * Example:
      * {@snippet lang="text" :

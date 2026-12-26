@@ -72,6 +72,8 @@
   <suppress checks="RedundantModifier" files="/RequireThisCheck\.java$"/>
   <!-- Apart from complex logic, there is a nested class which contains many methods.  -->
   <suppress checks="MethodCount" files="/UnusedLocalVariableCheck.java"/>
+  <!-- CheckUtil is an aggregator of utility methods shared by many checks. -->
+  <suppress checks="MethodCount" files="/CheckUtil.java$"/>
   <!-- parse method needs catching Exceptions to print context of execution -->
   <suppress checks="IllegalCatch" files="/src/test/.*/InlineConfigParser\.java"/>
   <!-- exception maybe thrown while executing the static block -->

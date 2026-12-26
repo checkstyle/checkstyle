@@ -419,7 +419,8 @@
                 value="//ClassDeclaration[@SimpleName='JavaAstVisitor'
                     or @SimpleName='JavadocCommentsAstVisitor'
                     or @SimpleName='RequireThisCheck'
-                    or @SimpleName='UnusedLocalVariableCheck']"/>
+                    or @SimpleName='UnusedLocalVariableCheck'
+                    or @SimpleName='CheckUtil']"/>
 
     </properties>
   </rule>
