@@ -1,15 +1,15 @@
 # Checkstyle repository itself, used by the no-exception job
 # all-checks-on-all-checkstyle-inputs to run all checks over all inputs of this repository.
 # Format is the same as config/list-of-projects.yml of the regression report.
+# Url is this repository, relative to the folder the job runs diff-java-tool in, so its
+# current commit is cloned and tested. There is no reference, to not reset it to master.
 # Excludes are folders and files that are not compilable at all.
 projects:
   - name: checkstyle
     scm: git
-    url: https://github.com/checkstyle/checkstyle.git
-    reference: master
+    url: ../..
     excludes:
       - '**/.ci-temp/**/*'
-      - '**/target/**/*'
       - '**/resources-noncompilable/**/asttreestringprinter/**/*'
       - '**/resources-noncompilable/**/filefilters/**/*'
       - '**/resources-noncompilable/**/main/**/*'

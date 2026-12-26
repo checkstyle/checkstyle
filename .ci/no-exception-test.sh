@@ -160,23 +160,31 @@ all-checks-on-all-checkstyle-inputs | all-checks-on-all-checkstyle-inputs-javado
   LOCAL_GIT_REPO=$(pwd)
   BRANCH=$(git rev-parse --abbrev-ref HEAD) \
     || { echo "Failed to get git branch."; exit 1; }
-  checkout_from https://github.com/checkstyle/contribution
-  cd .ci-temp/contribution/checkstyle-tester
-  # convert project from yml to diff.groovy format: name|local|path|commit|excludes
-  yq -r '.projects[0] | .name + "|local|../../../|" + .reference + "|"
-      + (.excludes | join(","))' \
-      ../../../config/projects-to-test/all-checks-on-all-checkstyle-inputs.yml \
-      > all-checks-on-all-checkstyle-inputs.properties
+  checkForVariable "DIFF_TOOL_VERSION"
+  checkForVariable "PATCH_DIFF_TOOL_VERSION"
+  # jars are downloaded to .ci-temp by no-exception-workflow.yml
+  DIFF_TOOL_JAR="$LOCAL_GIT_REPO/.ci-temp/diff-java-tool-$DIFF_TOOL_VERSION-all.jar"
+  PATCH_DIFF_TOOL_JAR="$LOCAL_GIT_REPO/.ci-temp/\
+patch-diff-report-tool-$PATCH_DIFF_TOOL_VERSION-jar-with-dependencies.jar"
+  # url of project in yml file is relative to this folder
+  WORK_DIR=.ci-temp/all-checks-on-all-checkstyle-inputs
+  mkdir -p "$WORK_DIR"
+  cd "$WORK_DIR"
+  curl --fail-with-body -sSL --retry 5 -o "$CHECKS_CONFIG" \
+    "https://raw.githubusercontent.com/checkstyle/contribution/master/checkstyle-tester/$CHECKS_CONFIG"
   export MAVEN_OPTS="-Xmx2g"
-  warmupDiffGroovy
-  groovy ./diff.groovy --listOfProjects all-checks-on-all-checkstyle-inputs.properties \
-      --mode single --allowExcludes \
-      --patchConfig "$CHECKS_CONFIG" \
-      --localGitRepo "$LOCAL_GIT_REPO" \
-      --patchBranch "$BRANCH" -xm "-Dcheckstyle.failsOnError=false"
+  java -jar "$DIFF_TOOL_JAR" \
+    -r "$LOCAL_GIT_REPO" \
+    -p "$BRANCH" \
+    -pc "$CHECKS_CONFIG" \
+    -m single \
+    -l "$LOCAL_GIT_REPO/config/projects-to-test/all-checks-on-all-checkstyle-inputs.yml" \
+    -xm "-Dcheckstyle.failsOnError=false" \
+    --allowExcludes \
+    --diffToolJarPath "$PATCH_DIFF_TOOL_JAR"
 
-  cd ../../
-  removeFolderWithProtectedFiles contribution
+  cd ../..
+  removeFolderWithProtectedFiles "$WORK_DIR"
   ;;
 
 no-exception-lucene-and-others-javadoc)
