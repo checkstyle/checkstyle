@@ -82,6 +82,11 @@ public class XmlMetaReaderTest extends AbstractPathTestSupport {
                 .containsAtLeastElementsIn(expected);
     }
 
+    /**
+     * Verifies that scanning the same package again does not duplicate modules.
+     * The {@code verify*} methods require a Checkstyle module that processes input files,
+     * while {@link XmlMetaReader} is a utility that scans the class path for metadata.
+     */
     @Test
     public void testDuplicatePackage() {
         final List<ModuleDetails> actual = XmlMetaReader
@@ -95,6 +100,11 @@ public class XmlMetaReaderTest extends AbstractPathTestSupport {
                 .containsExactlyElementsIn(fullNames(ALL_MODULES));
     }
 
+    /**
+     * Verifies that scanning a package that does not exist leaves the module list unchanged.
+     * The {@code verify*} methods cannot test this case because {@link XmlMetaReader} is a
+     * utility for finding metadata on the class path and does not process Java source files.
+     */
     @Test
     public void testBadPackage() {
         final List<ModuleDetails> actual =
@@ -108,6 +118,13 @@ public class XmlMetaReaderTest extends AbstractPathTestSupport {
                 .containsExactlyElementsIn(fullNames(ALL_MODULES));
     }
 
+    /**
+     * Verifies that check metadata is read with its properties and violation message key.
+     * The {@code verify*} methods cannot test this case because {@link XmlMetaReader} is a
+     * utility that reads XML metadata and does not run checks on Java source files.
+     *
+     * @throws Exception if reading the XML metadata file fails
+     */
     @Test
     public void testReadXmlMetaCheckWithProperties() throws Exception {
         final String path = getPath("InputXmlMetaReaderCheckWithProps.xml");
@@ -135,6 +152,13 @@ public class XmlMetaReaderTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies that check metadata has two message keys and an empty property list.
+     * The {@code verify*} methods require a Checkstyle module, but {@link XmlMetaReader} is a
+     * utility that reads module details from XML metadata files.
+     *
+     * @throws Exception if reading the XML metadata file fails
+     */
     @Test
     public void testReadXmlMetaCheckNoProperties() throws Exception {
         final String path = getPath("InputXmlMetaReaderCheckNoProps.xml");
@@ -153,6 +177,13 @@ public class XmlMetaReaderTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies that filter metadata is read with its property and no violation message keys.
+     * The {@code verify*} methods cannot exercise XML metadata parsing by the utility
+     * {@link XmlMetaReader}, which does not filter violations from Java source files.
+     *
+     * @throws Exception if reading the XML metadata file fails
+     */
     @Test
     public void testReadXmlMetaFilter() throws Exception {
         final String path = getPath("InputXmlMetaReaderFilter.xml");
@@ -172,6 +203,13 @@ public class XmlMetaReaderTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies that file filter metadata includes a property without a default value.
+     * The {@code verify*} methods cannot test this case because {@link XmlMetaReader} is a
+     * utility that reads XML metadata and does not filter Java source files.
+     *
+     * @throws Exception if reading the XML metadata file fails
+     */
     @Test
     public void testReadXmlMetaFileFilter() throws Exception {
         final String path = getPath("InputXmlMetaReaderFileFilter.xml");
@@ -195,6 +233,13 @@ public class XmlMetaReaderTest extends AbstractPathTestSupport {
         }
     }
 
+    /**
+     * Verifies that reading metadata with a null module type returns null.
+     * The {@code verify*} methods require a Checkstyle module that processes source files,
+     * while {@link XmlMetaReader} is a utility that reads metadata for a given module type.
+     *
+     * @throws Exception if closing the input stream fails
+     */
     @Test
     public void testReadXmlMetaModuleTypeNull() throws Exception {
         try (InputStream is = IOUtils.toInputStream("", StandardCharsets.UTF_8)) {
