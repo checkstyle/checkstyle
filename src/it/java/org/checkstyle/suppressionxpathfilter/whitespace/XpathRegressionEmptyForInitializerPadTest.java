@@ -47,16 +47,18 @@ public class XpathRegressionEmptyForInitializerPadTest extends AbstractXpathTest
             "12:15: " + getCheckMessage(EmptyForInitializerPadCheck.class,
                     EmptyForInitializerPadCheck.MSG_PRECEDED, ";"),
         };
-
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputXpathEmptyForInitializerPadPreceded']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_FOR/FOR_INIT",
-            "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputXpathEmptyForInitializerPadPreceded']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_FOR/SEMI[1]"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathEmptyForInitializerPadPreceded']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_FOR/FOR_INIT\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathEmptyForInitializerPadPreceded']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_FOR/SEMI[1]\
+            """
         );
-
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathEmptyForInitializerPadPreceded.java"),
                 expectedXpathQueries,
@@ -69,16 +71,18 @@ public class XpathRegressionEmptyForInitializerPadTest extends AbstractXpathTest
             "12:14: " + getCheckMessage(EmptyForInitializerPadCheck.class,
                     EmptyForInitializerPadCheck.MSG_NOT_PRECEDED, ";"),
         };
-
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathEmptyForInitializerPadNotPreceded']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_FOR/FOR_INIT",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathEmptyForInitializerPadNotPreceded']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_FOR/SEMI[1]"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathEmptyForInitializerPadNotPreceded']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_FOR/FOR_INIT\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathEmptyForInitializerPadNotPreceded']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_FOR/SEMI[1]\
+            """
         );
-
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathEmptyForInitializerPadNotPreceded.java"),
                 expectedXpathQueries,
@@ -91,16 +95,18 @@ public class XpathRegressionEmptyForInitializerPadTest extends AbstractXpathTest
             "13:15: " + getCheckMessage(EmptyForInitializerPadCheck.class,
                     EmptyForInitializerPadCheck.MSG_PRECEDED, ";"),
         };
-
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                    + "@text='InputXpathEmptyForInitializerPadPrecededStaticInit']]"
-                    + "/OBJBLOCK/STATIC_INIT/SLIST/LITERAL_FOR/FOR_INIT",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                    + "@text='InputXpathEmptyForInitializerPadPrecededStaticInit']]"
-                    + "/OBJBLOCK/STATIC_INIT/SLIST/LITERAL_FOR/SEMI[1]"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathEmptyForInitializerPadPrecededStaticInit']]\
+            /OBJBLOCK/STATIC_INIT/SLIST/LITERAL_FOR/FOR_INIT\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathEmptyForInitializerPadPrecededStaticInit']]\
+            /OBJBLOCK/STATIC_INIT/SLIST/LITERAL_FOR/SEMI[1]\
+            """
         );
-
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathEmptyForInitializerPadPrecededStaticInit.java"),
                 expectedXpathQueries,
