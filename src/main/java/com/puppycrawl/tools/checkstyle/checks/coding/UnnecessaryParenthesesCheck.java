@@ -539,13 +539,31 @@ public class UnnecessaryParenthesesCheck extends AbstractCheck {
             hasUnnecessaryParentheses = checkBitwiseBinaryOperator(ast);
         }
         else if (TokenUtil.isOfType(type, ARRAY_AND_FIELD_ACCESS)) {
-            hasUnnecessaryParentheses = isNotFirstArgOfTernary(getSelfOrParentMethodCall(ast));
+            final DetailAST selfOrParentMethodCall = getSelfOrParentMethodCall(ast);
+            hasUnnecessaryParentheses = isNotFirstArgOfTernary(selfOrParentMethodCall)
+                    && !isReportedAsExpressionOrAssignment(selfOrParentMethodCall);
         }
         else {
             hasUnnecessaryParentheses = TokenUtil.isOfType(type, UNARY_AND_POSTFIX)
                     && isBitWiseBinaryOrConditionalOrRelationalOperator(ast.getParent().getType());
         }
         return hasUnnecessaryParentheses;
+    }
+
+    /**
+     * Checks whether the parentheses around the given node are the outermost parentheses
+     * of an expression or of an assignment right-hand side. Those parentheses are already
+     * reported by {@code checkExpression} or by the assignment check in {@code visitToken}.
+     *
+     * @param ast node surrounded by parentheses
+     * @return whether the parentheses around the node are reported by another rule
+     */
+    private static boolean isReportedAsExpressionOrAssignment(DetailAST ast) {
+        final int parentType = ast.getParent().getType();
+        final DetailAST beforeParentheses = ast.getPreviousSibling().getPreviousSibling();
+        return (parentType == TokenTypes.EXPR || TokenUtil.isOfType(parentType, ASSIGNMENTS))
+                && (beforeParentheses == null
+                    || beforeParentheses.getType() != TokenTypes.LPAREN);
     }
 
     /**
