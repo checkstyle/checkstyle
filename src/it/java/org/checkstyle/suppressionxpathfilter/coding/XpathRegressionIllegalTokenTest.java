@@ -49,10 +49,12 @@ public class XpathRegressionIllegalTokenTest extends AbstractXpathTestSupport {
                         IllegalTokenCheck.MSG_KEY, "outer:"),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                    + "/CLASS_DEF[./IDENT[@text='InputXpathIllegalTokenLabel']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='myTest']]"
-                    + "/SLIST/LABELED_STAT[./IDENT[@text='outer']]"
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text='InputXpathIllegalTokenLabel']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='myTest']]\
+                /SLIST/LABELED_STAT[./IDENT[@text='outer']]\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -67,10 +69,12 @@ public class XpathRegressionIllegalTokenTest extends AbstractXpathTestSupport {
                         IllegalTokenCheck.MSG_KEY, "native"),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text='InputXpathIllegalTokenNative']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='myTest']]"
-                        + "/MODIFIERS/LITERAL_NATIVE"
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text='InputXpathIllegalTokenNative']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='myTest']]\
+                /MODIFIERS/LITERAL_NATIVE\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -85,14 +89,18 @@ public class XpathRegressionIllegalTokenTest extends AbstractXpathTestSupport {
                         IllegalTokenCheck.MSG_KEY, "++"),
         };
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT"
-                        + "/ENUM_DEF[./IDENT[@text='InputXpathIllegalTokenPostIncrement']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]"
-                        + "/SLIST/EXPR",
-                "/COMPILATION_UNIT"
-                        + "/ENUM_DEF[./IDENT[@text='InputXpathIllegalTokenPostIncrement']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]"
-                        + "/SLIST/EXPR/POST_INC[./IDENT[@text='i']]"
+                """
+                /COMPILATION_UNIT\
+                /ENUM_DEF[./IDENT[@text='InputXpathIllegalTokenPostIncrement']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]\
+                /SLIST/EXPR\
+                """,
+                """
+                /COMPILATION_UNIT\
+                /ENUM_DEF[./IDENT[@text='InputXpathIllegalTokenPostIncrement']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]\
+                /SLIST/EXPR/POST_INC[./IDENT[@text='i']]\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
