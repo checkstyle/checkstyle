@@ -31,25 +31,23 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.Collections;
 import java.util.List;
-import java.util.Set;
-import java.util.SortedSet;
-import java.util.TreeSet;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.w3c.dom.Node;
 
+import com.google.common.base.Throwables;
 import com.google.common.collect.ImmutableMap;
 import com.puppycrawl.tools.checkstyle.AbstractAutomaticBean.OutputStreamOptions;
 import com.puppycrawl.tools.checkstyle.AbstractXmlTestSupport;
 import com.puppycrawl.tools.checkstyle.Checker;
 import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
-import com.puppycrawl.tools.checkstyle.Definitions;
 import com.puppycrawl.tools.checkstyle.XMLLogger;
+import com.puppycrawl.tools.checkstyle.api.AbstractFileSetCheck;
+import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
 import com.puppycrawl.tools.checkstyle.api.Configuration;
 import com.puppycrawl.tools.checkstyle.api.FileText;
-import com.puppycrawl.tools.checkstyle.api.MessageDispatcher;
-import com.puppycrawl.tools.checkstyle.api.Violation;
+import com.puppycrawl.tools.checkstyle.filters.SuppressionSingleFilter;
 import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 import com.puppycrawl.tools.checkstyle.internal.utils.XmlUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
@@ -204,56 +202,52 @@ public class TranslationCheckTest extends AbstractXmlTestSupport {
 
     @Test
     public void testLogIoExceptionFileNotFound() throws Exception {
-        // I can't put wrong file here. Checkstyle fails before check started.
-        // I saw some usage of file or handling of wrong file in Checker, or somewhere
-        // in checks running part. So I had to do it with reflection to improve coverage.
-        final TranslationCheck check = new TranslationCheck();
+        final File defaultFile = new File(temporaryFolder, "messages.properties");
+        final File germanFile = new File(temporaryFolder, "messages_de.properties");
+        Files.writeString(defaultFile.toPath(), "hello=Hello");
+        Files.writeString(germanFile.toPath(), "hello=Hallo");
+
         final DefaultConfiguration checkConfig = createModuleConfig(TranslationCheck.class);
-        final TestMessageDispatcher dispatcher = new TestMessageDispatcher();
-        check.configure(checkConfig);
-        check.setMessageDispatcher(dispatcher);
+        final Checker checker = createChecker(checkConfig);
+        // the check reads the files only after all of them were visited by Checker
+        checker.addFileSetCheck(new FileDeletingCheck(defaultFile));
 
-        final Set<String> keys = TestUtil.invokeMethodSet(check, "getTranslationKeys",
-                new File(".no.such.file"));
-        assertWithMessage("Translation keys should be empty when File is not found")
-                .that(keys)
-                .isEmpty();
-
-        assertWithMessage("expected number of errors to fire")
-            .that(dispatcher.savedErrors)
-            .hasSize(1);
-        final Violation violation = new Violation(0,
-                Definitions.CHECKSTYLE_BUNDLE, "general.fileNotFound",
-                null, null, TranslationCheck.class, null);
-        assertWithMessage("Invalid violation")
-            .that(dispatcher.savedErrors.iterator().next())
-            .isEqualTo(violation);
+        final String[] expected = {
+            "0: " + getCheckMessage(Checker.class, "general.fileNotFound"),
+            "1: " + getCheckMessage(MSG_KEY, "hello"),
+        };
+        final File[] propertyFiles = {
+            defaultFile,
+            germanFile,
+        };
+        verify(checker, propertyFiles, defaultFile.getPath(), expected);
     }
 
     @Test
-    public void testLogIoException() throws Exception {
-        // I can't put wrong file here. Checkstyle fails before check started.
-        // I saw some usage of file or handling of wrong file in Checker, or somewhere
-        // in checks running part. So I had to do it with reflection to improve coverage.
-        final TranslationCheck check = new TranslationCheck();
+    public void testLogExceptionWithModuleId() throws Exception {
         final DefaultConfiguration checkConfig = createModuleConfig(TranslationCheck.class);
-        final TestMessageDispatcher dispatcher = new TestMessageDispatcher();
-        check.configure(checkConfig);
-        check.setMessageDispatcher(dispatcher);
-        check.setId("ID1");
+        checkConfig.addProperty("id", "ID1");
+        checkConfig.addProperty("baseName", "^bad.*$");
 
-        final Exception exception = new IOException("test exception");
-        TestUtil.invokeVoidMethod(check, "logException", exception, new File(""));
+        final DefaultConfiguration filterConfig =
+            createModuleConfig(SuppressionSingleFilter.class);
+        filterConfig.addProperty("checks", "TranslationCheck");
+        filterConfig.addProperty("id", "ID1");
+        filterConfig.addProperty("message", "Malformed");
 
-        assertWithMessage("expected number of errors to fire")
-            .that(dispatcher.savedErrors.size())
-            .isEqualTo(1);
-        final Violation violation = new Violation(0,
-                Definitions.CHECKSTYLE_BUNDLE, "general.exception",
-                new String[] {exception.getMessage()}, "ID1", TranslationCheck.class, null);
-        assertWithMessage("Invalid violation")
-            .that(dispatcher.savedErrors.iterator().next())
-            .isEqualTo(violation);
+        final DefaultConfiguration rootConfig = createRootConfig(checkConfig);
+        rootConfig.addChild(filterConfig);
+
+        // the exception violation is suppressed by module id,
+        // see testLogIllegalArgumentException for the same files without the filter
+        final String[] expected = {
+            "1: " + getCheckMessage(MSG_KEY, "test"),
+        };
+        final File[] propertyFiles = {
+            new File(getPath("bad.properties")),
+            new File(getPath("bad_es.properties")),
+        };
+        verify(createChecker(rootConfig), propertyFiles, getPath("bad.properties"), expected);
     }
 
     @Test
@@ -577,19 +571,19 @@ public class TranslationCheckTest extends AbstractXmlTestSupport {
     }
 
     @Test
-    public void testWrongUserSpecifiedLanguageCodes() {
-        final TranslationCheck check = new TranslationCheck();
+    public void testWrongUserSpecifiedLanguageCodes() throws Exception {
         try {
-            check.setRequiredTranslations("11");
+            verifyWithInlineConfigParser(
+                    getPath("InputTranslationCheckWrongLanguageCode.properties"));
             assertWithMessage(
-                    "IllegalArgumentException is expected. Specified language code is incorrect.")
+                    "CheckstyleException is expected. Specified language code is incorrect.")
                             .fail();
         }
-        catch (IllegalArgumentException exc) {
-            final String exceptionMessage = exc.getMessage();
+        catch (CheckstyleException exc) {
             assertWithMessage("Error message is unexpected")
-                    .that(exceptionMessage)
-                    .contains("11");
+                    .that(Throwables.getRootCause(exc))
+                    .hasMessageThat()
+                    .isEqualTo(getCheckMessage("translation.wrongLanguageCode", "11"));
         }
     }
 
@@ -612,23 +606,27 @@ public class TranslationCheckTest extends AbstractXmlTestSupport {
             .getChildrenElements(actual).size();
     }
 
-    private static final class TestMessageDispatcher implements MessageDispatcher {
+    /**
+     * Check that deletes the given file once Checker visits it.
+     */
+    private static final class FileDeletingCheck extends AbstractFileSetCheck {
 
-        private Set<Violation> savedErrors;
+        private final File fileToDelete;
 
-        @Override
-        public void fireFileStarted(String fileName) {
-            throw new IllegalStateException(fileName);
+        private FileDeletingCheck(File fileToDelete) {
+            this.fileToDelete = fileToDelete;
         }
 
         @Override
-        public void fireFileFinished(String fileName) {
-            throw new IllegalStateException(fileName);
-        }
-
-        @Override
-        public void fireErrors(String fileName, SortedSet<Violation> errors) {
-            savedErrors = new TreeSet<>(errors);
+        protected void processFiltered(File file, FileText fileText) throws CheckstyleException {
+            if (file.equals(fileToDelete)) {
+                try {
+                    Files.delete(file.toPath());
+                }
+                catch (IOException exc) {
+                    throw new CheckstyleException("Unable to delete " + file, exc);
+                }
+            }
         }
 
     }
