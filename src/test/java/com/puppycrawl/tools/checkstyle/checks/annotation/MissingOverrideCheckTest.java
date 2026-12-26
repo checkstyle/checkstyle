@@ -281,4 +281,16 @@ public class MissingOverrideCheckTest extends AbstractModuleTestSupport {
             .isEqualTo(expectedTokens);
     }
 
+    @Test
+    public void testGenericMethodWithoutModifiers() throws Exception {
+        final String[] expected = {
+            "17:5: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_OVERRIDE),
+            "20:5: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_OVERRIDE),
+            "23:5: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_OVERRIDE),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputMissingOverrideGenericMethod.java"), expected);
+    }
+
 }
