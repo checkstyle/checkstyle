@@ -13,7 +13,6 @@ InputSuppressionXpathFilter3
 InputSuppressionXpathFilter4
 
 # Auxiliary / special test inputs
-InputSarifLogger Space
 InputVisibilityModifierGregorianCalendar
 InputVisibilityModifierLocalAnnotations
 
