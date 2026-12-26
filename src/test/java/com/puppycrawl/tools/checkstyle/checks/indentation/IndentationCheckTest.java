@@ -1924,6 +1924,19 @@ public class IndentationCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testAnnotationArrayInitWithSupplementaryCharactersBeforeLeftCurly()
+            throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
+        checkConfig.addProperty("tabWidth", "4");
+        final String[] expected = {
+            "21:14: " + getCheckMessage(MSG_CHILD_ERROR_MULTI,
+                    "annotation array initialization", 13, "8, 14, 15"),
+        };
+        verifyWarns(checkConfig,
+                getPath("InputIndentationAnnotationArrayInitCodePoints.java"), expected);
+    }
+
+    @Test
     public void testArrayInitWithEmoji() throws Exception {
         final DefaultConfiguration checkConfig = createModuleConfig(IndentationCheck.class);
 
