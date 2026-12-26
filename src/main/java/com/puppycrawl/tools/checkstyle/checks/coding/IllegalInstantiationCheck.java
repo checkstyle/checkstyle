@@ -224,6 +224,10 @@ public class IllegalInstantiationCheck extends AbstractCheck {
             if (importResult.isPresent()) {
                 fullClassName = importResult.get();
             }
+            else if (isImported(className)) {
+                // the import refers to a class that is not illegal
+                fullClassName = null;
+            }
             else {
                 final int pkgNameLen;
 
@@ -244,6 +248,18 @@ public class IllegalInstantiationCheck extends AbstractCheck {
             }
         }
         return fullClassName;
+    }
+
+    /**
+     * Checks whether the class is imported by its name. Such import takes precedence over
+     * classes from the same package and from {@code java.lang}.
+     *
+     * @param className name of the class
+     * @return true if there is an import of a class with the given name
+     */
+    private boolean isImported(String className) {
+        return imports.stream()
+                .anyMatch(ident -> CommonUtil.baseClassName(ident.getText()).equals(className));
     }
 
     /**

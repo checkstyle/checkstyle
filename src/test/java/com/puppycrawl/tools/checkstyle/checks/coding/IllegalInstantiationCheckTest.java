@@ -345,4 +345,14 @@ public class IllegalInstantiationCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    @Test
+    public void testImportedClassName() throws Exception {
+        final String[] expected = {
+            "22:18: " + getCheckMessage(MSG_KEY, "java.util.HashMap"),
+            "24:21: " + getCheckMessage(MSG_KEY, "java.lang.Integer"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputIllegalInstantiationImportedClassName.java"), expected);
+    }
+
 }
