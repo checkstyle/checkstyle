@@ -5795,6 +5795,7 @@
                 <param>com.puppycrawl.tools.checkstyle.checks.javadoc.*</param>
                 <param>com.puppycrawl.tools.checkstyle.grammar.*</param>
                 <param>com.puppycrawl.tools.checkstyle.JavaAstVisitorTest</param>
+                <param>com.puppycrawl.tools.checkstyle.JavaParserTest</param>
               </targetTests>
               <excludedTestClasses>
                 <param>*.Input*</param>
