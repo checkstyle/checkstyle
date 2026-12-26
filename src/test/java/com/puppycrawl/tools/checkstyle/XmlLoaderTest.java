@@ -42,10 +42,25 @@ public class XmlLoaderTest {
 
     @Test
     public void testParserConfiguredSuccessfully() throws Exception {
-        final DummyLoader dummyLoader = new DummyLoader(new HashMap<>(1));
+        final Map<String, String> map = new HashMap<>(1);
+        map.put("-//Checkstyle//DTD Package Names Configuration 1.0//EN",
+                "com/puppycrawl/tools/checkstyle/packages_1_0.dtd");
+        final DummyLoader dummyLoader = new DummyLoader(map);
+        final InputSource inputSource = new InputSource(new StringReader(
+                "<!DOCTYPE checkstyle-packages PUBLIC"
+                + " \"-//Checkstyle//DTD Package Names Configuration 1.0//EN\""
+                + " \"https://checkstyle.org/dtds/packages_1_0.dtd\">"
+                + "<checkstyle-packages/>"));
+        dummyLoader.parseInputSource(inputSource);
         final XMLReader parser = TestUtil.getInternalState(dummyLoader, "parser", XMLReader.class);
+        assertWithMessage("Invalid content handler")
+            .that(parser.getContentHandler())
+            .isEqualTo(dummyLoader);
         assertWithMessage("Invalid entity resolver")
             .that(parser.getEntityResolver())
+            .isEqualTo(dummyLoader);
+        assertWithMessage("Invalid error handler")
+            .that(parser.getErrorHandler())
             .isEqualTo(dummyLoader);
     }
 
