@@ -356,6 +356,7 @@ public class JavaNCSSCheck extends AbstractCheck {
         boolean countable = true;
 
         final int tokenType = ast.getType();
+        final int parentType = ast.getParent().getType();
 
         // check if an expression is countable
         if (tokenType == TokenTypes.EXPR) {
@@ -364,6 +365,14 @@ public class JavaNCSSCheck extends AbstractCheck {
         // check if a variable definition is countable
         else if (tokenType == TokenTypes.VARIABLE_DEF) {
             countable = isVariableDefCountable(ast);
+        }
+        // check if a modifier or annotation member default is countable
+        else if (tokenType == TokenTypes.LITERAL_DEFAULT
+                && (parentType == TokenTypes.MODIFIERS
+                    || parentType == TokenTypes.ANNOTATION_FIELD_DEF)
+                || tokenType == TokenTypes.LITERAL_SYNCHRONIZED
+                    && parentType == TokenTypes.MODIFIERS) {
+            countable = false;
         }
         return countable;
     }
