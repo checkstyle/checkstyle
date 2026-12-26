@@ -93,6 +93,7 @@ public class InputSpecialEscapeSequencesInTextBlockForOctalValues {
   }
 
   private void specialCharsWithWarn2() {
+    // 9 known false-positives below: "\\" is not an escape start
     String r1 = // violation below 'Consider using special escape sequence'
         """
         \\010
@@ -132,6 +133,7 @@ public class InputSpecialEscapeSequencesInTextBlockForOctalValues {
   }
 
   private static void specialCharsWithWarn3() {
+    // 9 known false-positives below: "\\" is not an escape start
     String r1 = // violation below 'Consider using special escape sequence'
         """
         \\010
@@ -167,6 +169,73 @@ public class InputSpecialEscapeSequencesInTextBlockForOctalValues {
     String r9 = // violation below 'Consider using special escape sequence'
         """
         \\134
+        """;
+  }
+
+  private void twoDigitOctal() {
+    // 8 false-negatives below, two digit octal escapes are not detected, ok until #19548
+    String r1 =
+        """
+        \10
+        """;
+    String r2 =
+        """
+        \11
+        """;
+    String r3 =
+        """
+        \12
+        """;
+    String r4 =
+        """
+        \14
+        """;
+    String r5 =
+        """
+        \15
+        """;
+    String r6 =
+        """
+        \40
+        """;
+    String r7 =
+        """
+        \42
+        """;
+    String r8 =
+        """
+        \47
+        """;
+  }
+
+  private void octalEscapeOfOrdinaryCharWithoutWarn() {
+    String r1 =
+        """
+        \101
+        """;
+    String r2 =
+        """
+        \127
+        """;
+    String r3 =
+        """
+        \157
+        """;
+    String r4 =
+        """
+        \1234
+        """;
+  }
+
+  private void escapedBackslashFollowedByOctalDigitsWithoutWarn() {
+    // "\\" is a complete escape, the digits after it are ordinary characters
+    String r1 =
+        """
+        \\11
+        """;
+    String r2 =
+        """
+        \\47
         """;
   }
 
@@ -212,6 +281,7 @@ public class InputSpecialEscapeSequencesInTextBlockForOctalValues {
         }
 
         public void specialCharsWithWarn2() {
+          // 9 known false-positives below: "\\" is not an escape start
           String r1 = // violation below 'Consider using special escape sequence'
               """
               \\010
