@@ -21,6 +21,7 @@ package com.puppycrawl.tools.checkstyle.checks.indentation;
 
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * Handler for do...while blocks.
@@ -47,7 +48,8 @@ public class DoWhileHandler extends BlockParentHandler {
     private void checkWhileExpr() {
         // check while statement alone
 
-        final DetailAST whileAst = getMainAst().findFirstToken(TokenTypes.DO_WHILE);
+        final DetailAST whileAst =
+                NullUtil.notNull(getMainAst().findFirstToken(TokenTypes.DO_WHILE));
 
         if (isOnStartOfLine(whileAst)
                 && !getIndent().isAcceptable(expandedTabsColumnNo(whileAst))) {
@@ -56,7 +58,8 @@ public class DoWhileHandler extends BlockParentHandler {
 
         // check condition alone
 
-        final DetailAST condAst = getMainAst().findFirstToken(TokenTypes.LPAREN).getNextSibling();
+        final DetailAST condAst =
+                NullUtil.notNull(getMainAst().findFirstToken(TokenTypes.LPAREN)).getNextSibling();
 
         checkExpressionSubtree(condAst, getIndent(), false, false);
     }
