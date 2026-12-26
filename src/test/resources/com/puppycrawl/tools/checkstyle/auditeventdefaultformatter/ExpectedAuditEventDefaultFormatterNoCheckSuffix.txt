@@ -1,0 +1,3 @@
+Starting audit...
+[WARN] src/test/resources/com/puppycrawl/tools/checkstyle/auditeventdefaultformatter/InputAuditEventDefaultFormatterNoCheckSuffix.java:14:9: Mocked violation. [VerifyPositionAfterLastTabFileSet]
+Audit done.
