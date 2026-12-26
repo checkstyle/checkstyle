@@ -16,11 +16,11 @@ import java.lang.annotation.Target;
 
 @Repeatable(PackageAnnotationOne.class)
 @Target(ElementType.PACKAGE)
-@interface InputOpenjdkAnnotationLocationPackage {
+@interface OpenjdkAnnotationLocationPackage {
     String value() default  "";
 }
 
 @Target(ElementType.PACKAGE)
 @interface PackageAnnotationOne {
-    InputOpenjdkAnnotationLocationPackage[] value();
+    OpenjdkAnnotationLocationPackage[] value();
 }
