@@ -178,7 +178,9 @@ public final class MissingOverrideCheck extends AbstractCheck {
                 .orElse(modifiers);
         }
         else {
-            startNode = ast.findFirstToken(TokenTypes.TYPE);
+            startNode = Optional.ofNullable(
+                    ast.findFirstToken(TokenTypes.TYPE_PARAMETERS))
+                .orElse(ast.findFirstToken(TokenTypes.TYPE));
         }
         final Optional<String> javadoc =
             Stream.iterate(startNode.getLastChild(), Objects::nonNull,
