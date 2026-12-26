@@ -27,7 +27,6 @@ import org.antlr.v4.runtime.CommonToken;
 import org.junit.jupiter.api.Test;
 
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
-import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
 import com.puppycrawl.tools.checkstyle.DetailAstImpl;
 import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
@@ -98,16 +97,13 @@ public class ClassDataAbstractionCouplingCheckTest extends AbstractModuleTestSup
 
     @Test
     public void testExcludedPackageWithEndingDot() {
-        final DefaultConfiguration checkConfig =
-            createModuleConfig(ClassDataAbstractionCouplingCheck.class);
-
-        checkConfig.addProperty("max", "0");
-        checkConfig.addProperty("excludedPackages",
-            "com.puppycrawl.tools.checkstyle.checks.metrics.inputs.a.");
-
         final CheckstyleException exc =
                 getExpectedThrowable(CheckstyleException.class,
-                        () -> createChecker(checkConfig));
+                        () -> {
+                            verifyWithInlineConfigParser(
+                                    getPath("InputClassDataAbstractionCouplingEndingDot.java"),
+                                    CommonUtil.EMPTY_STRING_ARRAY);
+                        });
         assertWithMessage("Invalid exception message")
             .that(exc.getMessage())
             .isEqualTo("cannot initialize module com.puppycrawl.tools.checkstyle.TreeWalker");
