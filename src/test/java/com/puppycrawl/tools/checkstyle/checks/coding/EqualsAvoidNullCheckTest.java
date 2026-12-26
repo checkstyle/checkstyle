@@ -410,4 +410,35 @@ public class EqualsAvoidNullCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    @Test
+    public void testInterface() throws Exception {
+        final String[] expected = {
+            "15:29: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
+            "19:39: " + getCheckMessage(MSG_EQUALS_IGNORE_CASE_AVOID_NULL),
+            "23:24: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
+            "31:54: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
+            "35:54: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
+            "39:28: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
+            "43:33: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputEqualsAvoidNullInterface.java"), expected);
+    }
+
+    @Test
+    public void testNestedInterface() throws Exception {
+        final String[] expected = {
+            "20:33: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
+            "24:43: " + getCheckMessage(MSG_EQUALS_IGNORE_CASE_AVOID_NULL),
+            "28:48: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
+            "36:35: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
+            "40:50: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
+            "49:28: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputEqualsAvoidNullNestedInterface.java"), expected);
+    }
+
 }
