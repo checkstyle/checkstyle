@@ -469,4 +469,17 @@ public class VisibilityModifierCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    @Test
+    public void testPublicImmutableFieldsAllowedWithArrays() throws Exception {
+        final String[] expected = {
+            "22:24: " + getCheckMessage(MSG_KEY, "numbers"),
+            "24:27: " + getCheckMessage(MSG_KEY, "names"),
+            "26:37: " + getCheckMessage(MSG_KEY, "qualifiedNames"),
+            "28:25: " + getCheckMessage(MSG_KEY, "cStyle"),
+            "30:27: " + getCheckMessage(MSG_KEY, "matrix"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputVisibilityModifierImmutableArrays.java"), expected);
+    }
+
 }
