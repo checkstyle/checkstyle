@@ -10,15 +10,15 @@ public class InputWhenShouldBeUsedSwitchRule {
 
     void test(Object j, int x) {
         switch (j) {
-            case String s -> { // violation ''when' expression should be used*.'
+            case String s -> { // ok, a following case has non-empty body
                 if (s.isEmpty()) {
                     System.out.println("empty String");
                 }
             }
-            case Integer i -> { // violation ''when' expression should be used*.'
+            case Integer i -> { // ok, the default branch has non-empty body
                 if (x == 0) System.out.println("Integer");
             }
-            default -> {}
+            default -> System.out.println("default");
         }
         switch (j) {
             case String s when s.isEmpty() -> {
