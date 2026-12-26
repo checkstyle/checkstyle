@@ -74,6 +74,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies {@code getAcceptableTokens()} on an anonymous {@link AbstractCheck}. A verify
+     * method is not used because this tests the base class API directly without an input file.
+     */
     @Test
     public void testGetAcceptable() {
         final AbstractCheck check = new AbstractCheck() {
@@ -98,6 +102,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies {@code isCommentNodesRequired()} on an anonymous {@link AbstractCheck}. A verify
+     * method is not used because this tests the base class default return value directly.
+     */
     @Test
     public void testCommentNodes() {
         final AbstractCheck check = new AbstractCheck() {
@@ -122,6 +130,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies {@code getTokenNames()} on an anonymous {@link AbstractCheck}. A verify method is
+     * not used because this tests the base class token-name mapping directly.
+     */
     @Test
     public void testTokenNames() {
         final AbstractCheck check = new AbstractCheck() {
@@ -147,6 +159,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .containsExactly("IDENT, EXPR, ELIST");
     }
 
+    /**
+     * Verifies default {@code visitToken(DetailAST)} no-op behavior. A verify method is not used
+     * because no check violations or input files are involved.
+     */
     @Test
     public void testVisitToken() {
         final VisitCounterCheck check = new VisitCounterCheck();
@@ -158,6 +174,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(1);
     }
 
+    /**
+     * Verifies {@code getLine(int)} returns the expected line text. A verify method is not used
+     * because this tests the protected helper method directly rather than audit events.
+     */
     @Test
     public void testGetLine() throws Exception {
         final AbstractCheck check = new AbstractCheck() {
@@ -185,6 +205,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(" * I'm a javadoc");
     }
 
+    /**
+     * Verifies {@code getLineCodePoints(int)} returns the expected code points. A verify method is
+     * not used because this tests the protected helper method directly rather than audit events.
+     */
     @Test
     public void testGetLineCodePoints() throws Exception {
         final AbstractCheck check = new AbstractCheck() {
@@ -214,6 +238,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(expectedCodePoints);
     }
 
+    /**
+     * Verifies {@code getTabWidth()} and {@code setTabWidth(int)} directly. A verify method is not
+     * used because this tests property getter/setter behavior rather than audit events.
+     */
     @Test
     public void testGetTabWidth() {
         final AbstractCheck check = new AbstractCheck() {
@@ -240,6 +268,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(tabWidth);
     }
 
+    /**
+     * Verifies {@code getFileContents()} and {@code setFileContents(FileContents)} directly. A
+     * verify method is not used because this tests base class state without running a check.
+     */
     @Test
     public void testFileContents() {
         final AbstractCheck check = new AbstractCheck() {
@@ -309,6 +341,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(requiredTokens);
     }
 
+    /**
+     * Verifies {@code clearViolations()} clears recorded violations. A verify method is not used
+     * because this tests internal violation-list clearing directly.
+     */
     @Test
     public void testClearViolations() {
         final AbstractCheck check = new DummyAbstractCheck();
@@ -323,6 +359,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEmpty();
     }
 
+    /**
+     * Verifies {@code log(int, int, String, Object...)} records a violation. A verify method is
+     * not used because this tests the protected logging helper directly.
+     */
     @Test
     public void testLineColumnLog() throws Exception {
         final ViolationCheck check = new ViolationCheck();
@@ -365,6 +405,10 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(SeverityLevel.ERROR);
     }
 
+    /**
+     * Verifies {@code log(DetailAST, String, Object...)} records a violation. A verify method is
+     * not used because this tests the protected AST logging helper directly.
+     */
     @Test
     public void testAstLog() throws Exception {
         final ViolationAstCheck check = new ViolationAstCheck();
