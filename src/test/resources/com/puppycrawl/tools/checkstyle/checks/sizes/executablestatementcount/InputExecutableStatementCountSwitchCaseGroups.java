@@ -1,0 +1,52 @@
+/*
+ExecutableStatementCount
+max = 0
+tokens = (default)CTOR_DEF,METHOD_DEF,INSTANCE_INIT,STATIC_INIT,SLIST,COMPACT_CTOR_DEF,LAMBDA
+
+
+*/
+
+package com.puppycrawl.tools.checkstyle.checks.sizes.executablestatementcount;
+
+public class InputExecutableStatementCountSwitchCaseGroups {
+
+    // violation below 'Executable statement count is 4 (max allowed is 0).'
+    int b(int k) {
+        switch (k) {
+            case 1:
+                return 1;
+            case 2:
+                return 2;
+            default:
+                return 3;
+        }
+    }
+
+    // violation below 'Executable statement count is 4 (max allowed is 0).'
+    int c(int k) {
+        switch (k) {
+            case 1: {
+                return 1;
+            }
+            case 2: {
+                return 2;
+            }
+            default: {
+                return 3;
+            }
+        }
+    }
+
+    // violation below 'Executable statement count is 6 (max allowed is 0).'
+    void d(int k) {
+        switch (k) {
+            case 1:
+                k++;
+                break;
+            case 2:
+                k--;
+                k--;
+                break;
+        }
+    }
+}
