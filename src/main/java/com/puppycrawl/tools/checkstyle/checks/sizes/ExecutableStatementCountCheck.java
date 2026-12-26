@@ -165,8 +165,42 @@ public final class ExecutableStatementCountCheck extends AbstractCheck {
             parent = parent.getParent();
         }
         if (parent == contextAST) {
-            context.addCount(ast.getChildCount() / 2);
+            context.addCount(getSlistStatementCount(ast));
         }
+    }
+
+    /**
+     * Count the executable statements in a statement list.
+     *
+     * @param ast the token representing the statement list.
+     * @return the number of executable statements.
+     */
+    private static int getSlistStatementCount(DetailAST ast) {
+        final int count;
+        if (ast.getParent().getType() == TokenTypes.CASE_GROUP) {
+            count = getCaseGroupStatementCount(ast);
+        }
+        else {
+            count = ast.getChildCount() / 2;
+        }
+        return count;
+    }
+
+    /**
+     * Count the executable statements directly owned by a switch case group.
+     * Braced blocks are skipped here and counted when their inner statement list is visited.
+     *
+     * @param ast the token representing the case group statement list.
+     * @return the number of executable statements.
+     */
+    private static int getCaseGroupStatementCount(DetailAST ast) {
+        int count = 0;
+        for (DetailAST child = ast.getFirstChild(); child != null; child = child.getNextSibling()) {
+            if (!TokenUtil.isOfType(child, TokenTypes.SEMI, TokenTypes.SLIST)) {
+                count++;
+            }
+        }
+        return count;
     }
 
     /**
