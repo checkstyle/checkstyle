@@ -56,8 +56,8 @@ while IFS= read -r MENTIONED_ISSUES_GREP_OUTPUT_LINE \
     echo "$LINK" >> $CLOSED_ISSUES
   fi
   if [ -f "$LINKED_ISSUES" ]; then
-    while IFS= read -r LINKED_ISSUE || [ -n "$LINKED_ISSUE" ]; do
-      if [ "$LINKED_ISSUE" = "$GITHUB_HOST/$ISSUE" ]; then
+    while IFS= read -r ISSUE_LINE || [ -n "$ISSUE_LINE" ]; do
+      if [ "$ISSUE_LINE" = "$GITHUB_HOST/$ISSUE" ]; then
         echo "$LINK" >> $LINKED_ISSUES_MENTIONED
       fi
     done < "$LINKED_ISSUES"
