@@ -364,7 +364,6 @@ com.puppycrawl.tools.checkstyle.XdocsPropertyTypeTest.testAllPropertyTypesAreUse
 com.puppycrawl.tools.checkstyle.XdocsPropertyTypeTest.testAllPropertyTypesHaveDescription()
 com.puppycrawl.tools.checkstyle.XmlLoaderTest.testIsProperUtilsClass()
 com.puppycrawl.tools.checkstyle.XmlLoaderTest.testParserConfiguredSuccessfully()
-com.puppycrawl.tools.checkstyle.XmlLoaderTest.testResolveEntityDefault()
 com.puppycrawl.tools.checkstyle.XmlLoaderTest.testResolveEntityMap()
 com.puppycrawl.tools.checkstyle.XpathFileGeneratorAstFilterTest.test()
 com.puppycrawl.tools.checkstyle.XpathFileGeneratorAstFilterTest.testAcceptNoToken()
