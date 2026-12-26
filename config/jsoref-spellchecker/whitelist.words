@@ -613,7 +613,6 @@ importcontroltest
 importnolinewrap
 importorder
 importrule
-imprt
 inappropriatejavadocblocktagsonfield
 inappropriatejavadocblocktagsonpackage
 inappropriatejavadocblocktagsontype

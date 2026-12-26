@@ -174,8 +174,8 @@ public class UnusedImportsCheck extends AbstractJavadocCheck {
         currentFrame.finish();
         // loop over all the imports to see if referenced.
         imports.stream()
-            .filter(imprt -> isUnusedImport(imprt.getText()))
-            .forEach(imprt -> log(imprt.getDetailAst(), MSG_KEY, imprt.getText()));
+            .filter(importName -> isUnusedImport(importName.getText()))
+            .forEach(importName -> log(importName.getDetailAst(), MSG_KEY, importName.getText()));
     }
 
     @Override
@@ -255,12 +255,12 @@ public class UnusedImportsCheck extends AbstractJavadocCheck {
     /**
      * Checks whether an import is unused.
      *
-     * @param imprt an import.
+     * @param importText the text of the import.
      * @return true if an import is unused.
      */
-    private boolean isUnusedImport(String imprt) {
-        final Matcher javaLangPackageMatcher = JAVA_LANG_PACKAGE_PATTERN.matcher(imprt);
-        return !currentFrame.isReferencedType(CommonUtil.baseClassName(imprt))
+    private boolean isUnusedImport(String importText) {
+        final Matcher javaLangPackageMatcher = JAVA_LANG_PACKAGE_PATTERN.matcher(importText);
+        return !currentFrame.isReferencedType(CommonUtil.baseClassName(importText))
             || javaLangPackageMatcher.matches();
     }
 
