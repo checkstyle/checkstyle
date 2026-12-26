@@ -72,11 +72,13 @@ public class XpathRegressionUnnecessaryFullyQualifiedTypeTest extends AbstractXp
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathUnnecessaryFullyQualifiedTypeNew']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST"
-                        + "/VARIABLE_DEF[./IDENT[@text='list']]/ASSIGN/EXPR/LITERAL_NEW"
-                        + "/DOT[./IDENT[@text='ArrayList']]"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+                [@text='InputXpathUnnecessaryFullyQualifiedTypeNew']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST\
+                /VARIABLE_DEF[./IDENT[@text='list']]/ASSIGN/EXPR/LITERAL_NEW\
+                /DOT[./IDENT[@text='ArrayList']]\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
