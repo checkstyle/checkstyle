@@ -123,6 +123,19 @@ public class JavaNCSSCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testMethodModifiers() throws Exception {
+        final String[] expected = {
+            "15:5: " + getCheckMessage(MSG_METHOD, 4, 0),
+            "22:5: " + getCheckMessage(MSG_METHOD, 4, 0),
+            "29:5: " + getCheckMessage(MSG_METHOD, 4, 0),
+            "37:5: " + getCheckMessage(MSG_METHOD, 3, 0),
+            "45:9: " + getCheckMessage(MSG_METHOD, 1, 0),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavaNCSSMethodModifiers.java"), expected);
+    }
+
+    @Test
     public void testForMutation() throws Exception {
         final String[] expected = {
             "13:1: " + getCheckMessage(MSG_CLASS, 84, 80),
