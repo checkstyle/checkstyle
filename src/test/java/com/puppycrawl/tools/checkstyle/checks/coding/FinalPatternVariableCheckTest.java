@@ -176,4 +176,14 @@ public class FinalPatternVariableCheckTest extends AbstractModuleTestSupport {
             "InputFinalPatternVariableCheck6.java"), expected);
     }
 
+    @Test
+    public void testFinalPatternVariableCheck8() throws Exception {
+        final String[] expected = {
+            "14:35: " + getCheckMessage(MSG_KEY, "s"),
+        };
+
+        verifyWithInlineConfigParser(getPath(
+            "InputFinalPatternVariableCheck8.java"), expected);
+    }
+
 }
