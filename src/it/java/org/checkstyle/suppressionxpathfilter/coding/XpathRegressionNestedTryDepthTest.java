@@ -52,12 +52,10 @@ public class XpathRegressionNestedTryDepthTest extends AbstractXpathTestSupport 
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathNestedTryDepth']]/OBJBLOCK\
-            /METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_TRY/SLIST\
-            /LITERAL_TRY/SLIST/LITERAL_TRY\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathNestedTryDepth']]/OBJBLOCK"
+                + "/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_TRY/SLIST"
+                + "/LITERAL_TRY/SLIST/LITERAL_TRY"
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries,
@@ -75,16 +73,14 @@ public class XpathRegressionNestedTryDepthTest extends AbstractXpathTestSupport 
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathNestedTryDepthMax']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
-            /SLIST/LITERAL_TRY\
-            /SLIST/LITERAL_TRY\
-            /SLIST/LITERAL_TRY\
-            /SLIST/LITERAL_TRY\
-            /SLIST/LITERAL_TRY\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathNestedTryDepthMax']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
+                + "/SLIST/LITERAL_TRY"
+                + "/SLIST/LITERAL_TRY"
+                + "/SLIST/LITERAL_TRY"
+                + "/SLIST/LITERAL_TRY"
+                + "/SLIST/LITERAL_TRY"
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries,
@@ -102,14 +98,12 @@ public class XpathRegressionNestedTryDepthTest extends AbstractXpathTestSupport 
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathNestedTryDepthInnerClass']]\
-            /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
-            /SLIST/LITERAL_TRY/SLIST\
-            /LITERAL_TRY/SLIST/LITERAL_TRY\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathNestedTryDepthInnerClass']]"
+                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
+                + "/SLIST/LITERAL_TRY/SLIST"
+                + "/LITERAL_TRY/SLIST/LITERAL_TRY"
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries,

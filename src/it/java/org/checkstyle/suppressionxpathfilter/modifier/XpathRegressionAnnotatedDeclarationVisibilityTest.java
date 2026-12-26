@@ -48,11 +48,9 @@ public class XpathRegressionAnnotatedDeclarationVisibilityTest extends AbstractX
         };
 
         final String methodXpath =
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathAnnotatedDeclarationVisibilityPublic']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='violationMethod']]\
-            """;
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathAnnotatedDeclarationVisibilityPublic']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='violationMethod']]";
 
         final List<String> expectedXpathQueries = List.of(
             methodXpath,
@@ -75,12 +73,10 @@ public class XpathRegressionAnnotatedDeclarationVisibilityTest extends AbstractX
         };
 
         final String methodXpath =
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathAnnotatedDeclarationVisibilityPrivate']]\
-            /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='violationMethod']]\
-            """;
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathAnnotatedDeclarationVisibilityPrivate']]"
+                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='violationMethod']]";
 
         final List<String> expectedXpathQueries = List.of(
             methodXpath,
@@ -103,13 +99,11 @@ public class XpathRegressionAnnotatedDeclarationVisibilityTest extends AbstractX
         };
 
         final String methodXpath =
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathAnnotatedDeclarationVisibilityPackagePrivate']]\
-            /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='object']]\
-            /ASSIGN/EXPR/LITERAL_NEW[./IDENT[@text='Object']]/OBJBLOCK\
-            /METHOD_DEF[./IDENT[@text='violationMethod']]\
-            """;
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathAnnotatedDeclarationVisibilityPackagePrivate']]"
+                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='object']]"
+                + "/ASSIGN/EXPR/LITERAL_NEW[./IDENT[@text='Object']]/OBJBLOCK"
+                + "/METHOD_DEF[./IDENT[@text='violationMethod']]";
 
         final List<String> expectedXpathQueries = List.of(
             methodXpath,
@@ -132,11 +126,9 @@ public class XpathRegressionAnnotatedDeclarationVisibilityTest extends AbstractX
         };
 
         final String declarationXpath =
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathAnnotatedDeclarationVisibilityNestedClass']]\
-            /OBJBLOCK/CLASS_DEF[./IDENT[@text='ViolationNestedClass']]\
-            """;
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathAnnotatedDeclarationVisibilityNestedClass']]"
+                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='ViolationNestedClass']]";
 
         final List<String> expectedXpathQueries = List.of(
             declarationXpath,
@@ -159,13 +151,11 @@ public class XpathRegressionAnnotatedDeclarationVisibilityTest extends AbstractX
         };
 
         final String declarationXpath =
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathAnnotatedDeclarationVisibilityAnonymousField']]\
-            /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='object']]\
-            /ASSIGN/EXPR/LITERAL_NEW[./IDENT[@text='Object']]/OBJBLOCK\
-            /VARIABLE_DEF[./IDENT[@text='violationField']]\
-            """;
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathAnnotatedDeclarationVisibilityAnonymousField']]"
+                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='object']]"
+                + "/ASSIGN/EXPR/LITERAL_NEW[./IDENT[@text='Object']]/OBJBLOCK"
+                + "/VARIABLE_DEF[./IDENT[@text='violationField']]";
 
         final List<String> expectedXpathQueries = List.of(
             declarationXpath,

@@ -44,9 +44,9 @@ public final class DetailAstImpl implements DetailAST {
     private static final int NOT_INITIALIZED = Integer.MIN_VALUE;
 
     /** The line number. */
-    private int lineNo;
+    private int lineNo = NOT_INITIALIZED;
     /** The column number. */
-    private int columnNo;
+    private int columnNo = NOT_INITIALIZED;
 
     /** Number of children. */
     private int childCount;
@@ -89,16 +89,15 @@ public final class DetailAstImpl implements DetailAST {
      * Creates a new {@code DetailAstImpl} instance.
      */
     public DetailAstImpl() {
-        lineNo = NOT_INITIALIZED;
-        columnNo = NOT_INITIALIZED;
+        // no code by default
     }
 
     /**
-     * Creates a new {@code DetailAstImpl} instance.
+     * Initializes this DetailAstImpl.
      *
      * @param token the token to generate this DetailAstImpl from
      */
-    public DetailAstImpl(Token token) {
+    public void initialize(Token token) {
         text = token.getText();
         type = token.getType();
         lineNo = token.getLine();
@@ -106,16 +105,14 @@ public final class DetailAstImpl implements DetailAST {
     }
 
     /**
-     * Creates a new {@code DetailAstImpl} instance.
+     * Initializes this DetailAstImpl.
      *
      * @param tokenType the type of this DetailAstImpl
      * @param tokenText the text of this DetailAstImpl
      */
-    public DetailAstImpl(int tokenType, String tokenText) {
+    public void initialize(int tokenType, String tokenText) {
         type = tokenType;
         text = tokenText;
-        lineNo = NOT_INITIALIZED;
-        columnNo = NOT_INITIALIZED;
     }
 
     /**
@@ -264,8 +261,8 @@ public final class DetailAstImpl implements DetailAST {
         int resultNo = -1;
 
         if (lineNo == NOT_INITIALIZED) {
-            // an inner AST that has been created
-            // with DetailAstImpl(int, String)
+            // an inner AST that has been initialized
+            // with initialize(String text)
             resultNo = findLineNo(firstChild);
 
             if (resultNo == -1) {
@@ -293,8 +290,8 @@ public final class DetailAstImpl implements DetailAST {
         int resultNo = -1;
 
         if (columnNo == NOT_INITIALIZED) {
-            // an inner AST that has been created
-            // with DetailAstImpl(int, String)
+            // an inner AST that has been initialized
+            // with initialize(String text)
             resultNo = findColumnNo(firstChild);
 
             if (resultNo == -1) {

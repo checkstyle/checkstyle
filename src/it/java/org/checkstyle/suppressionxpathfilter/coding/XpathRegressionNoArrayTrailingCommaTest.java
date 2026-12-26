@@ -49,12 +49,10 @@ public class XpathRegressionNoArrayTrailingCommaTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF[./IDENT\
-            [@text='InputXpathNoArrayTrailingCommaOne']]\
-            /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='t1']]/ASSIGN/EXPR\
-            /LITERAL_NEW/ARRAY_INIT/COMMA[4]\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
+                    + "[@text='InputXpathNoArrayTrailingCommaOne']]"
+                    + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='t1']]/ASSIGN/EXPR"
+                    + "/LITERAL_NEW/ARRAY_INIT/COMMA[4]"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -71,12 +69,10 @@ public class XpathRegressionNoArrayTrailingCommaTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathNoArrayTrailingCommaTwo']]\
-            /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='t4']]\
-            /ASSIGN/EXPR/LITERAL_NEW/ARRAY_INIT/COMMA\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF"
+                    + "[./IDENT[@text='InputXpathNoArrayTrailingCommaTwo']]"
+                    + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='t4']]"
+                    + "/ASSIGN/EXPR/LITERAL_NEW/ARRAY_INIT/COMMA"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -93,13 +89,11 @@ public class XpathRegressionNoArrayTrailingCommaTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathNoArrayTrailingCommaThree']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]\
-            /SLIST/EXPR/METHOD_CALL[./IDENT[@text='print']]\
-            /ELIST/EXPR/LITERAL_NEW/ARRAY_INIT/COMMA[3]\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF"
+                    + "[./IDENT[@text='InputXpathNoArrayTrailingCommaThree']]"
+                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]"
+                    + "/SLIST/EXPR/METHOD_CALL[./IDENT[@text='print']]"
+                    + "/ELIST/EXPR/LITERAL_NEW/ARRAY_INIT/COMMA[3]"
         );
 
         verifyXpathWithInlineConfigParser(

@@ -52,12 +52,10 @@ public class XpathRegressionUnnecessarySemicolonAfterTypeMemberDeclarationTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF[./IDENT\
-            [@text=\
-            'InputXpathUnnecessarySemicolonAfterTypeMemberDeclarationDefault']]\
-            /OBJBLOCK/SEMI\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
+                + "[@text="
+                + "'InputXpathUnnecessarySemicolonAfterTypeMemberDeclarationDefault']]"
+                + "/OBJBLOCK/SEMI"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -74,12 +72,10 @@ public class XpathRegressionUnnecessarySemicolonAfterTypeMemberDeclarationTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF[.\
-            /IDENT[@text='InputXpathUnnecessarySemicolonAfterTypeMember\
-            DeclarationTokens']]\
-            /OBJBLOCK/SEMI[1]\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF[."
+                + "/IDENT[@text='InputXpathUnnecessarySemicolonAfterTypeMember"
+                    + "DeclarationTokens']]"
+                + "/OBJBLOCK/SEMI[1]"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -96,12 +92,10 @@ public class XpathRegressionUnnecessarySemicolonAfterTypeMemberDeclarationTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            """
-            /COMPILATION_UNIT/ENUM_DEF[./IDENT\
-            [@text=\
-            'InputXpathUnnecessarySemicolonAfterTypeMemberDeclarationEnum']]\
-            /OBJBLOCK/SEMI[2]\
-            """
+            "/COMPILATION_UNIT/ENUM_DEF[./IDENT"
+                + "[@text="
+                + "'InputXpathUnnecessarySemicolonAfterTypeMemberDeclarationEnum']]"
+                + "/OBJBLOCK/SEMI[2]"
         );
 
         verifyXpathWithInlineConfigParser(

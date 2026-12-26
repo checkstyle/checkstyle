@@ -25,7 +25,6 @@ import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
-import com.puppycrawl.tools.checkstyle.utils.CodePointUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 
 /**
@@ -263,7 +262,7 @@ public class EmptyLineWrappingInBlockCheck extends AbstractCheck {
      */
     private boolean hasBlankLineAfter(DetailAST leftCurly, DetailAST rightCurly) {
         return leftCurly.getLineNo() != rightCurly.getLineNo()
-                && CodePointUtil.isBlank(getLineCodePoints(leftCurly.getLineNo()));
+                && CommonUtil.isBlank(getLine(leftCurly.getLineNo()));
     }
 
     /**
@@ -278,9 +277,9 @@ public class EmptyLineWrappingInBlockCheck extends AbstractCheck {
         boolean result = false;
         final int nextLineIndex = leftCurly.getLineNo();
         if (leftCurly.getLineNo() != rightCurly.getLineNo()
-                && CodePointUtil.isBlank(getLineCodePoints(nextLineIndex))) {
+                && CommonUtil.isBlank(getLine(nextLineIndex))) {
             final int lineAfterNext = nextLineIndex + 1;
-            result = !CodePointUtil.isBlank(getLineCodePoints(lineAfterNext));
+            result = !CommonUtil.isBlank(getLine(lineAfterNext));
         }
         return result;
     }
@@ -295,7 +294,7 @@ public class EmptyLineWrappingInBlockCheck extends AbstractCheck {
      */
     private boolean hasBlankLineBefore(DetailAST leftCurly, DetailAST rightCurly) {
         return leftCurly.getLineNo() != rightCurly.getLineNo()
-                && CodePointUtil.isBlank(getLineCodePoints(rightCurly.getLineNo() - 2));
+                && CommonUtil.isBlank(getLine(rightCurly.getLineNo() - 2));
     }
 
     /**
@@ -310,8 +309,8 @@ public class EmptyLineWrappingInBlockCheck extends AbstractCheck {
         boolean result = false;
         final int prevLineIndex = rightCurly.getLineNo() - 2;
         if (leftCurly.getLineNo() != rightCurly.getLineNo()
-                && CodePointUtil.isBlank(getLineCodePoints(prevLineIndex))) {
-            result = !CodePointUtil.isBlank(getLineCodePoints(prevLineIndex - 1));
+                && CommonUtil.isBlank(getLine(prevLineIndex))) {
+            result = !CommonUtil.isBlank(getLine(prevLineIndex - 1));
         }
         return result;
     }

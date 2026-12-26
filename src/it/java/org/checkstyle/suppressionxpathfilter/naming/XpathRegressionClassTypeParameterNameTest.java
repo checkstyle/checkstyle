@@ -51,18 +51,14 @@ public class XpathRegressionClassTypeParameterNameTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathClassTypeParameterNameClass']]\
-                /OBJBLOCK/CLASS_DEF[./IDENT[@text='MyClass2']]\
-                /TYPE_PARAMETERS/TYPE_PARAMETER[./IDENT[@text='abc']]\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathClassTypeParameterNameClass']]\
-                /OBJBLOCK/CLASS_DEF[./IDENT[@text='MyClass2']]/TYPE_PARAMETERS\
-                /TYPE_PARAMETER/IDENT[@text='abc']\
-                """
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathClassTypeParameterNameClass']]"
+                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='MyClass2']]"
+                        + "/TYPE_PARAMETERS/TYPE_PARAMETER[./IDENT[@text='abc']]",
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathClassTypeParameterNameClass']]"
+                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='MyClass2']]/TYPE_PARAMETERS"
+                        + "/TYPE_PARAMETER/IDENT[@text='abc']"
         );
 
         verifyXpathWithInlineConfigParser(getPath("InputXpathClassTypeParameterNameClass.java"),
@@ -80,18 +76,14 @@ public class XpathRegressionClassTypeParameterNameTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                """
-                /COMPILATION_UNIT/INTERFACE_DEF\
-                [./IDENT[@text='InputXpathClassTypeParameterNameInterface']]\
-                /OBJBLOCK/CLASS_DEF[./IDENT[@text='MyClass2']]\
-                /TYPE_PARAMETERS/TYPE_PARAMETER[./IDENT[@text='aBc']]\
-                """,
-                """
-                /COMPILATION_UNIT/INTERFACE_DEF\
-                [./IDENT[@text='InputXpathClassTypeParameterNameInterface']]\
-                /OBJBLOCK/CLASS_DEF[./IDENT[@text='MyClass2']]\
-                /TYPE_PARAMETERS/TYPE_PARAMETER/IDENT[@text='aBc']\
-                """
+                "/COMPILATION_UNIT/INTERFACE_DEF"
+                        + "[./IDENT[@text='InputXpathClassTypeParameterNameInterface']]"
+                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='MyClass2']]"
+                        + "/TYPE_PARAMETERS/TYPE_PARAMETER[./IDENT[@text='aBc']]",
+                "/COMPILATION_UNIT/INTERFACE_DEF"
+                        + "[./IDENT[@text='InputXpathClassTypeParameterNameInterface']]"
+                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='MyClass2']]"
+                        + "/TYPE_PARAMETERS/TYPE_PARAMETER/IDENT[@text='aBc']"
         );
 
         verifyXpathWithInlineConfigParser(getPath("InputXpathClassTypeParameterNameInterface.java"),
@@ -109,20 +101,16 @@ public class XpathRegressionClassTypeParameterNameTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathClassTypeParameterNameMethod']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='myTest2']]/SLIST/CLASS_DEF\
-                [./IDENT[@text='MyClass2']]/TYPE_PARAMETERS\
-                /TYPE_PARAMETER[./IDENT[@text='ABC']]\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathClassTypeParameterNameMethod']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='myTest2']]/SLIST/CLASS_DEF\
-                [./IDENT[@text='MyClass2']]/TYPE_PARAMETERS\
-                /TYPE_PARAMETER/IDENT[@text='ABC']\
-                """
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathClassTypeParameterNameMethod']]"
+                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='myTest2']]/SLIST/CLASS_DEF"
+                        + "[./IDENT[@text='MyClass2']]/TYPE_PARAMETERS"
+                        + "/TYPE_PARAMETER[./IDENT[@text='ABC']]",
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathClassTypeParameterNameMethod']]"
+                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='myTest2']]/SLIST/CLASS_DEF"
+                        + "[./IDENT[@text='MyClass2']]/TYPE_PARAMETERS"
+                        + "/TYPE_PARAMETER/IDENT[@text='ABC']"
         );
 
         verifyXpathWithInlineConfigParser(getPath("InputXpathClassTypeParameterNameMethod.java"),

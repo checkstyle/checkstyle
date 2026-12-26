@@ -49,16 +49,14 @@ public class XpathRegressionOperatorWrapTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                """
-                /COMPILATION_UNIT\
-                /CLASS_DEF[./IDENT[@text\
-                ='InputXpathOperatorWrapNewLine']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
-                /SLIST/VARIABLE_DEF[./IDENT[@text='x']]\
-                /ASSIGN/EXPR/MINUS[./NUM_INT[@text='4']]\
-                /MINUS[./NUM_INT[@text='3']]\
-                /PLUS[./NUM_INT[@text='1']]\
-                """
+                "/COMPILATION_UNIT"
+                        + "/CLASS_DEF[./IDENT[@text"
+                        + "='InputXpathOperatorWrapNewLine']]"
+                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
+                        + "/SLIST/VARIABLE_DEF[./IDENT[@text='x']]"
+                        + "/ASSIGN/EXPR/MINUS[./NUM_INT[@text='4']]"
+                        + "/MINUS[./NUM_INT[@text='3']]"
+                        + "/PLUS[./NUM_INT[@text='1']]"
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathOperatorWrapNewLine.java"),
@@ -74,12 +72,10 @@ public class XpathRegressionOperatorWrapTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                """
-                /COMPILATION_UNIT\
-                /CLASS_DEF[./IDENT[@text='InputXpathOperatorWrapPreviousLine']]\
-                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='b']]\
-                /ASSIGN\
-                """
+             "/COMPILATION_UNIT"
+                + "/CLASS_DEF[./IDENT[@text='InputXpathOperatorWrapPreviousLine']]"
+                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='b']]"
+                + "/ASSIGN"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -96,22 +92,18 @@ public class XpathRegressionOperatorWrapTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = List.of(
-                """
-                /COMPILATION_UNIT\
-                /CLASS_DEF[./IDENT[@text='InputXpathOperatorWrapInnerClass']]\
-                /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='compute']]\
-                /SLIST/VARIABLE_DEF[./IDENT[@text='y']]\
-                /ASSIGN/EXPR\
-                """,
-                """
-                /COMPILATION_UNIT\
-                /CLASS_DEF[./IDENT[@text='InputXpathOperatorWrapInnerClass']]\
-                /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='compute']]\
-                /SLIST/VARIABLE_DEF[./IDENT[@text='y']]\
-                /ASSIGN/EXPR/PLUS[./NUM_INT[@text='5']]\
-                """
+             "/COMPILATION_UNIT"
+                + "/CLASS_DEF[./IDENT[@text='InputXpathOperatorWrapInnerClass']]"
+                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='compute']]"
+                + "/SLIST/VARIABLE_DEF[./IDENT[@text='y']]"
+                + "/ASSIGN/EXPR",
+             "/COMPILATION_UNIT"
+                + "/CLASS_DEF[./IDENT[@text='InputXpathOperatorWrapInnerClass']]"
+                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='compute']]"
+                + "/SLIST/VARIABLE_DEF[./IDENT[@text='y']]"
+                + "/ASSIGN/EXPR/PLUS[./NUM_INT[@text='5']]"
         );
 
         verifyXpathWithInlineConfigParser(

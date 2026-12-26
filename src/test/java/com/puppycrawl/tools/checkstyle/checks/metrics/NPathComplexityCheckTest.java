@@ -419,8 +419,8 @@ public class NPathComplexityCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testDefaultHooks() {
         final NPathComplexityCheck npathComplexityCheckObj = new NPathComplexityCheck();
-        final DetailAstImpl ast = new DetailAstImpl(
-            new CommonToken(TokenTypes.INTERFACE_DEF, "interface"));
+        final DetailAstImpl ast = new DetailAstImpl();
+        ast.initialize(new CommonToken(TokenTypes.INTERFACE_DEF, "interface"));
 
         npathComplexityCheckObj.visitToken(ast);
         final SortedSet<Violation> violations1 = npathComplexityCheckObj.getViolations();
@@ -514,7 +514,9 @@ public class NPathComplexityCheckTest extends AbstractModuleTestSupport {
         final CommonToken tokenImportSemi = new CommonToken(tokenType, tokenText);
         tokenImportSemi.setLine(tokenRow);
         tokenImportSemi.setCharPositionInLine(tokenColumn);
-        return new DetailAstImpl(tokenImportSemi);
+        final DetailAstImpl astSemi = new DetailAstImpl();
+        astSemi.initialize(tokenImportSemi);
+        return astSemi;
     }
 
 }

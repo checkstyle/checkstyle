@@ -50,21 +50,15 @@ public class XpathRegressionMissingOverrideOnRecordAccessorTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            """
-            /COMPILATION_UNIT/RECORD_DEF[./IDENT\
-            [@text='InputXpathMissingOverrideOnRecordAccessorSimple']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='name']]\
-            """,
-            """
-            /COMPILATION_UNIT/RECORD_DEF[./IDENT\
-            [@text='InputXpathMissingOverrideOnRecordAccessorSimple']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='name']]/MODIFIERS\
-            """,
-            """
-            /COMPILATION_UNIT/RECORD_DEF[./IDENT\
-            [@text='InputXpathMissingOverrideOnRecordAccessorSimple']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='name']]/MODIFIERS/LITERAL_PUBLIC\
-            """
+            "/COMPILATION_UNIT/RECORD_DEF[./IDENT"
+                + "[@text='InputXpathMissingOverrideOnRecordAccessorSimple']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='name']]",
+            "/COMPILATION_UNIT/RECORD_DEF[./IDENT"
+                + "[@text='InputXpathMissingOverrideOnRecordAccessorSimple']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='name']]/MODIFIERS",
+            "/COMPILATION_UNIT/RECORD_DEF[./IDENT"
+                + "[@text='InputXpathMissingOverrideOnRecordAccessorSimple']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='name']]/MODIFIERS/LITERAL_PUBLIC"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -81,24 +75,18 @@ public class XpathRegressionMissingOverrideOnRecordAccessorTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            """
-            /COMPILATION_UNIT/RECORD_DEF[./IDENT\
-            [@text='InputXpathMissingOverrideOnRecordAccessorNested']]\
-            /OBJBLOCK/RECORD_DEF[./IDENT[@text='Inner']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='value']]\
-            """,
-            """
-            /COMPILATION_UNIT/RECORD_DEF[./IDENT\
-            [@text='InputXpathMissingOverrideOnRecordAccessorNested']]\
-            /OBJBLOCK/RECORD_DEF[./IDENT[@text='Inner']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='value']]/MODIFIERS\
-            """,
-            """
-            /COMPILATION_UNIT/RECORD_DEF[./IDENT\
-            [@text='InputXpathMissingOverrideOnRecordAccessorNested']]\
-            /OBJBLOCK/RECORD_DEF[./IDENT[@text='Inner']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='value']]/MODIFIERS/LITERAL_PUBLIC\
-            """
+            "/COMPILATION_UNIT/RECORD_DEF[./IDENT"
+                + "[@text='InputXpathMissingOverrideOnRecordAccessorNested']]"
+                + "/OBJBLOCK/RECORD_DEF[./IDENT[@text='Inner']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='value']]",
+            "/COMPILATION_UNIT/RECORD_DEF[./IDENT"
+                + "[@text='InputXpathMissingOverrideOnRecordAccessorNested']]"
+                + "/OBJBLOCK/RECORD_DEF[./IDENT[@text='Inner']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='value']]/MODIFIERS",
+            "/COMPILATION_UNIT/RECORD_DEF[./IDENT"
+                + "[@text='InputXpathMissingOverrideOnRecordAccessorNested']]"
+                + "/OBJBLOCK/RECORD_DEF[./IDENT[@text='Inner']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='value']]/MODIFIERS/LITERAL_PUBLIC"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -115,21 +103,15 @@ public class XpathRegressionMissingOverrideOnRecordAccessorTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            """
-            /COMPILATION_UNIT/RECORD_DEF[./IDENT\
-            [@text='InputXpathMissingOverrideOnRecordAccessorInterface']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='name']]\
-            """,
-            """
-            /COMPILATION_UNIT/RECORD_DEF[./IDENT\
-            [@text='InputXpathMissingOverrideOnRecordAccessorInterface']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='name']]/MODIFIERS\
-            """,
-            """
-            /COMPILATION_UNIT/RECORD_DEF[./IDENT\
-            [@text='InputXpathMissingOverrideOnRecordAccessorInterface']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='name']]/MODIFIERS/LITERAL_PUBLIC\
-            """
+            "/COMPILATION_UNIT/RECORD_DEF[./IDENT"
+                + "[@text='InputXpathMissingOverrideOnRecordAccessorInterface']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='name']]",
+            "/COMPILATION_UNIT/RECORD_DEF[./IDENT"
+                + "[@text='InputXpathMissingOverrideOnRecordAccessorInterface']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='name']]/MODIFIERS",
+            "/COMPILATION_UNIT/RECORD_DEF[./IDENT"
+                + "[@text='InputXpathMissingOverrideOnRecordAccessorInterface']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='name']]/MODIFIERS/LITERAL_PUBLIC"
         );
 
         verifyXpathWithInlineConfigParser(

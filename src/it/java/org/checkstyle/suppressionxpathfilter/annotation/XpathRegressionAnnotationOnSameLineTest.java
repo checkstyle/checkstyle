@@ -49,28 +49,20 @@ public class XpathRegressionAnnotationOnSameLineTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathAnnotationOnSameLineMethod']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='getX']]\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathAnnotationOnSameLineMethod']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='getX']]/MODIFIERS\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathAnnotationOnSameLineMethod']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='getX']]/MODIFIERS\
-                /ANNOTATION[./IDENT[@text='Deprecated']]\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathAnnotationOnSameLineMethod']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='getX']]\
-                /MODIFIERS/ANNOTATION[./IDENT[@text='Deprecated']]/AT\
-                """
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathAnnotationOnSameLineMethod']]"
+                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='getX']]",
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathAnnotationOnSameLineMethod']]"
+                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='getX']]/MODIFIERS",
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathAnnotationOnSameLineMethod']]"
+                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='getX']]/MODIFIERS"
+                        + "/ANNOTATION[./IDENT[@text='Deprecated']]",
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathAnnotationOnSameLineMethod']]"
+                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='getX']]"
+                        + "/MODIFIERS/ANNOTATION[./IDENT[@text='Deprecated']]/AT"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -86,28 +78,20 @@ public class XpathRegressionAnnotationOnSameLineTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathAnnotationOnSameLineField']]\
-                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='names']]\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathAnnotationOnSameLineField']]\
-                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='names']]/MODIFIERS\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathAnnotationOnSameLineField']]\
-                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='names']]/MODIFIERS\
-                /ANNOTATION[./IDENT[@text='Deprecated']]\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathAnnotationOnSameLineField']]\
-                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='names']]/MODIFIERS\
-                /ANNOTATION[./IDENT[@text='Deprecated']]/AT\
-                """
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathAnnotationOnSameLineField']]"
+                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='names']]",
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathAnnotationOnSameLineField']]"
+                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='names']]/MODIFIERS",
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathAnnotationOnSameLineField']]"
+                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='names']]/MODIFIERS"
+                        + "/ANNOTATION[./IDENT[@text='Deprecated']]",
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathAnnotationOnSameLineField']]"
+                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='names']]/MODIFIERS"
+                        + "/ANNOTATION[./IDENT[@text='Deprecated']]/AT"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -123,25 +107,17 @@ public class XpathRegressionAnnotationOnSameLineTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                """
-                /COMPILATION_UNIT/INTERFACE_DEF[\
-                ./IDENT[@text='InputXpathAnnotationOnSameLineInterface']]\
-                """,
-                """
-                /COMPILATION_UNIT/INTERFACE_DEF[\
-                ./IDENT[@text='InputXpathAnnotationOnSameLineInterface']]\
-                /MODIFIERS\
-                """,
-                """
-                /COMPILATION_UNIT/INTERFACE_DEF[\
-                ./IDENT[@text='InputXpathAnnotationOnSameLineInterface']]\
-                /MODIFIERS/ANNOTATION[./IDENT[@text='Deprecated']]\
-                """,
-                """
-                /COMPILATION_UNIT/INTERFACE_DEF[\
-                ./IDENT[@text='InputXpathAnnotationOnSameLineInterface']]\
-                /MODIFIERS/ANNOTATION[./IDENT[@text='Deprecated']]/AT\
-                """
+                "/COMPILATION_UNIT/INTERFACE_DEF["
+                        + "./IDENT[@text='InputXpathAnnotationOnSameLineInterface']]",
+                "/COMPILATION_UNIT/INTERFACE_DEF["
+                        + "./IDENT[@text='InputXpathAnnotationOnSameLineInterface']]"
+                        + "/MODIFIERS",
+                "/COMPILATION_UNIT/INTERFACE_DEF["
+                        + "./IDENT[@text='InputXpathAnnotationOnSameLineInterface']]"
+                        + "/MODIFIERS/ANNOTATION[./IDENT[@text='Deprecated']]",
+                "/COMPILATION_UNIT/INTERFACE_DEF["
+                        + "./IDENT[@text='InputXpathAnnotationOnSameLineInterface']]"
+                        + "/MODIFIERS/ANNOTATION[./IDENT[@text='Deprecated']]/AT"
         );
 
         verifyXpathWithInlineConfigParser(

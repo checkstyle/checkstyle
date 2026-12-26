@@ -51,12 +51,9 @@ public class XpathRegressionIllegalIdentifierNameTest extends AbstractXpathTestS
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            """
-            /COMPILATION_UNIT/RECORD_DEF\
-            [./IDENT[@text='InputXpathIllegalIdentifierNameOne']]\
-            /RECORD_COMPONENTS/RECORD_COMPONENT_DEF\
-            /IDENT[@text='var']\
-            """
+            "/COMPILATION_UNIT/RECORD_DEF"
+                + "[./IDENT[@text='InputXpathIllegalIdentifierNameOne'"
+                + "]]/RECORD_COMPONENTS/RECORD_COMPONENT_DEF/IDENT[@text='var']"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -75,12 +72,10 @@ public class XpathRegressionIllegalIdentifierNameTest extends AbstractXpathTestS
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathIllegalIdentifierNameTwo']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]/PARAMETERS/PARAMETER_DEF\
-            /IDENT[@text='te$t']\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathIllegalIdentifierNameTwo']"
+                + "]/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]/PARAMETERS/PARAMETER_DEF"
+                + "/IDENT[@text='te$t']"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -99,13 +94,11 @@ public class XpathRegressionIllegalIdentifierNameTest extends AbstractXpathTestS
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathIllegalIdentifierNameInnerClass']]\
-            /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/PARAMETERS/PARAMETER_DEF\
-            /IDENT[@text='var']\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathIllegalIdentifierNameInnerClass']]"
+                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/PARAMETERS/PARAMETER_DEF"
+                + "/IDENT[@text='var']"
         );
 
         verifyXpathWithInlineConfigParser(

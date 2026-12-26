@@ -374,7 +374,8 @@ public class VisibilityModifierCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testWrongTokenType() {
         final VisibilityModifierCheck obj = new VisibilityModifierCheck();
-        final DetailAstImpl ast = new DetailAstImpl(new CommonToken(TokenTypes.CLASS_DEF, "class"));
+        final DetailAstImpl ast = new DetailAstImpl();
+        ast.initialize(new CommonToken(TokenTypes.CLASS_DEF, "class"));
         final IllegalArgumentException exc =
             TestUtil.getExpectedThrowable(
                 IllegalArgumentException.class, () -> {
