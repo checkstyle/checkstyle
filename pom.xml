@@ -201,6 +201,13 @@
     <project.build.outputTimestamp>2026-12-02T16:38:09Z</project.build.outputTimestamp>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <surefire.options />
+    <checkstyle.it.style.includes>
+      com/google/**/*.java,com/openjdk/**/*.java,com/sun/**/*.java,com/doccomments/**/*.java
+    </checkstyle.it.style.includes>
+    <checkstyle.it.core.includes>org/checkstyle/**/*.java</checkstyle.it.core.includes>
+    <checkstyle.it.includes>
+      ${checkstyle.it.style.includes},${checkstyle.it.core.includes}
+    </checkstyle.it.includes>
     <projectVersion>${project.version}</projectVersion>
     <antlr4.version>4.13.2</antlr4.version>
     <site.plugin.version>3.22.0</site.plugin.version>
@@ -1805,11 +1812,7 @@
         <configuration>
           <useModulePath>false</useModulePath>
           <includes>
-            <include>com/google/**/*.java</include>
-            <include>com/openjdk/**/*.java</include>
-            <include>com/sun/**/*.java</include>
-            <include>com/doccomments/**/*.java</include>
-            <include>org/checkstyle/**/*.java</include>
+            <include>${checkstyle.it.includes}</include>
           </includes>
           <systemPropertyVariables>
             <header.file.paths.separated.by.coma>
@@ -2492,6 +2495,18 @@
   </reporting>
 
   <profiles>
+    <profile>
+      <id>style-integration-tests</id>
+      <properties>
+        <checkstyle.it.includes>${checkstyle.it.style.includes}</checkstyle.it.includes>
+      </properties>
+    </profile>
+    <profile>
+      <id>core-integration-tests</id>
+      <properties>
+        <checkstyle.it.includes>${checkstyle.it.core.includes}</checkstyle.it.includes>
+      </properties>
+    </profile>
 
     <profile>
       <id>cacio-tta-pre-jdk25</id>
