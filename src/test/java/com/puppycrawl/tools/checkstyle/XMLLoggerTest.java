@@ -56,35 +56,27 @@ public class XMLLoggerTest extends AbstractXmlTestSupport {
     }
 
     @Test
-    public void testEncode()
-            throws IOException {
-        final XMLLogger test = new XMLLogger(outStream, OutputStreamOptions.NONE);
-        assertWithMessage("should be able to create XMLLogger without issue")
-            .that(test)
-            .isNotNull();
-        final String[][] encodings = {
-            {"<", "&lt;"},
-            {">", "&gt;"},
-            {"'", "&apos;"},
-            {"\"", "&quot;"},
-            {"&", "&amp;"},
-            {"&lt;", "&amp;lt;"},
-            {"abc;", "abc;"},
-            {"&#0;", "&amp;#0;"},
-            {"&#0", "&amp;#0"},
-            {"&#X0;", "&amp;#X0;"},
-            {"\u0001", "#x1;"},
-            {"\u0080", "#x80;"},
-        };
-        for (String[] encoding : encodings) {
-            final String encoded = XMLLogger.encode(encoding[0]);
-            assertWithMessage("\"%s\"", encoding[0])
-                .that(encoded)
-                .isEqualTo(encoding[1]);
-        }
-        outStream.close();
+    public void testEncode() throws Exception {
+        verifyWithInlineConfigParserAndXmlLogger("InputXMLLoggerEncode.java",
+                "ExpectedXMLLoggerEncode.xml");
     }
 
+    /**
+     * Cannot use verifyWithInlineConfigParserAndXmlLogger because it compares parsed XML,
+     * where an escaped apostrophe or greater-than sign is the same as a plain one,
+     * so it would not notice if they were no longer escaped.
+     */
+    @Test
+    public void testEncodeApostropheAndGreaterThan() {
+        assertWithMessage("Apostrophe and greater-than sign should be escaped")
+            .that(XMLLogger.encode("'>"))
+            .isEqualTo("&apos;&gt;");
+    }
+
+    /**
+     * Cannot use verifyWithInlineConfigParserAndXmlLogger because XMLLogger does not call
+     * isReference when it writes a report, so no input file can reach this method.
+     */
     @Test
     public void testIsReference()
             throws IOException {
