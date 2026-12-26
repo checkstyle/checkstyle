@@ -153,6 +153,18 @@ public class ExecutableStatementCountCheckTest
     }
 
     @Test
+    public void testSwitchCaseGroups() throws Exception {
+        final String[] expected = {
+            "14:5: " + getCheckMessage(MSG_KEY, 4, 0),
+            "26:5: " + getCheckMessage(MSG_KEY, 4, 0),
+            "41:5: " + getCheckMessage(MSG_KEY, 6, 0),
+            "54:5: " + getCheckMessage(MSG_KEY, 8, 0),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputExecutableStatementCountSwitchCaseGroups.java"), expected);
+    }
+
+    @Test
     public void testDefaultConfiguration() throws Exception {
 
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
