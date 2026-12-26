@@ -365,6 +365,12 @@ public class JavaNCSSCheck extends AbstractCheck {
         else if (tokenType == TokenTypes.VARIABLE_DEF) {
             countable = isVariableDefCountable(ast);
         }
+        // check if a modifier is countable
+        else if ((tokenType == TokenTypes.LITERAL_DEFAULT
+                || tokenType == TokenTypes.LITERAL_SYNCHRONIZED)
+                && ast.getParent().getType() == TokenTypes.MODIFIERS) {
+            countable = false;
+        }
         return countable;
     }
 
