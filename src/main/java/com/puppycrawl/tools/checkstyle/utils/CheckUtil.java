@@ -72,29 +72,26 @@ public final class CheckUtil {
     /**
      * Tests whether a method definition AST defines an equals covariant.
      *
-     * @param methodAst the method definition AST to test.
-     *     Precondition: methodAst is a TokenTypes.METHOD_DEF node.
-     * @return true if methodAst defines an equals covariant.
+     * @param ast the method definition AST to test.
+     *     Precondition: ast is a TokenTypes.METHOD_DEF node.
+     * @return true if ast defines an equals covariant.
      */
-    public static boolean isEqualsMethod(DetailAST methodAst) {
+    public static boolean isEqualsMethod(DetailAST ast) {
         boolean equalsMethod = false;
 
-        if (methodAst.getType() == TokenTypes.METHOD_DEF) {
-            final DetailAST modifiers =
-                    NullUtil.notNull(methodAst.findFirstToken(TokenTypes.MODIFIERS));
+        if (ast.getType() == TokenTypes.METHOD_DEF) {
+            final DetailAST modifiers = ast.findFirstToken(TokenTypes.MODIFIERS);
             final boolean staticOrAbstract =
                     modifiers.findFirstToken(TokenTypes.LITERAL_STATIC) != null
                     || modifiers.findFirstToken(TokenTypes.ABSTRACT) != null;
 
             if (!staticOrAbstract) {
-                final DetailAST nameNode =
-                        NullUtil.notNull(methodAst.findFirstToken(TokenTypes.IDENT));
+                final DetailAST nameNode = ast.findFirstToken(TokenTypes.IDENT);
                 final String name = nameNode.getText();
 
                 if ("equals".equals(name)) {
                     // one parameter?
-                    final DetailAST paramsNode =
-                            NullUtil.notNull(methodAst.findFirstToken(TokenTypes.PARAMETERS));
+                    final DetailAST paramsNode = ast.findFirstToken(TokenTypes.PARAMETERS);
                     equalsMethod = paramsNode.getChildCount() == 1;
                 }
             }
@@ -222,15 +219,15 @@ public final class CheckUtil {
         final List<String> typeParameterNames = new ArrayList<>();
         if (typeParameters != null) {
             final DetailAST typeParam =
-                    NullUtil.notNull(typeParameters.findFirstToken(TokenTypes.TYPE_PARAMETER));
-            typeParameterNames.add(NullUtil.notNull(
-                    typeParam.findFirstToken(TokenTypes.IDENT)).getText());
+                typeParameters.findFirstToken(TokenTypes.TYPE_PARAMETER);
+            typeParameterNames.add(
+                    typeParam.findFirstToken(TokenTypes.IDENT).getText());
 
             DetailAST sibling = typeParam.getNextSibling();
             while (sibling != null) {
                 if (sibling.getType() == TokenTypes.TYPE_PARAMETER) {
-                    typeParameterNames.add(NullUtil.notNull(
-                            sibling.findFirstToken(TokenTypes.IDENT)).getText());
+                    typeParameterNames.add(
+                            sibling.findFirstToken(TokenTypes.IDENT).getText());
                 }
                 sibling = sibling.getNextSibling();
             }
@@ -252,7 +249,7 @@ public final class CheckUtil {
         final List<DetailAST> typeParams = new ArrayList<>();
         if (typeParameters != null) {
             final DetailAST typeParam =
-                    NullUtil.notNull(typeParameters.findFirstToken(TokenTypes.TYPE_PARAMETER));
+                typeParameters.findFirstToken(TokenTypes.TYPE_PARAMETER);
             typeParams.add(typeParam);
 
             DetailAST sibling = typeParam.getNextSibling();
@@ -276,8 +273,7 @@ public final class CheckUtil {
     public static boolean isNonVoidMethod(DetailAST methodDefAst) {
         boolean returnValue = false;
         if (methodDefAst.getType() == TokenTypes.METHOD_DEF) {
-            final DetailAST typeAST =
-                    NullUtil.notNull(methodDefAst.findFirstToken(TokenTypes.TYPE));
+            final DetailAST typeAST = methodDefAst.findFirstToken(TokenTypes.TYPE);
             if (typeAST.findFirstToken(TokenTypes.LITERAL_VOID) == null) {
                 returnValue = true;
             }
@@ -677,22 +673,21 @@ public final class CheckUtil {
      * Checks if a given IF terminated by return, throw or,
      * if allowed break, continue.
      *
-     * @param astIf IF to check
+     * @param ast IF to check
      * @param useBreak should we consider break as terminator
      * @param useContinue should we consider continue as terminator
      * @param labels label names
      * @return true if IF is terminated.
      */
-    private static boolean checkIf(final DetailAST astIf, boolean useBreak,
+    private static boolean checkIf(final DetailAST ast, boolean useBreak,
                                    boolean useContinue, Set<String> labels) {
-        final DetailAST thenStmt = getNextNonCommentAst(
-                NullUtil.notNull(astIf.findFirstToken(TokenTypes.RPAREN)));
+        final DetailAST thenStmt = getNextNonCommentAst(ast.findFirstToken(TokenTypes.RPAREN));
 
-        final DetailAST elseStmt = astIf.findFirstToken(TokenTypes.LITERAL_ELSE);
+        final DetailAST elseStmt = ast.findFirstToken(TokenTypes.LITERAL_ELSE);
 
         final boolean isTerminated;
 
-        if (checkInfiniteLoop(astIf.getParent().getParent())) {
+        if (checkInfiniteLoop(ast.getParent().getParent())) {
             isTerminated = isTerminated(thenStmt, useBreak, useContinue, labels)
                     || elseStmt != null
                     && isTerminated(elseStmt.getLastChild(), useBreak, useContinue, labels);
@@ -725,24 +720,22 @@ public final class CheckUtil {
      * Checks if a given loop terminated by return, throw or,
      * if allowed break, continue.
      *
-     * @param astLoop loop to check
+     * @param ast loop to check
      * @param labels label names
      * @return true if loop is terminated.
      */
-    private static boolean checkLoop(final DetailAST astLoop, Set<String> labels) {
+    private static boolean checkLoop(final DetailAST ast, Set<String> labels) {
         final DetailAST loopBody;
-        if (astLoop.getType() == TokenTypes.LITERAL_DO) {
-            final DetailAST lparen =
-                    NullUtil.notNull(astLoop.findFirstToken(TokenTypes.DO_WHILE));
+        if (ast.getType() == TokenTypes.LITERAL_DO) {
+            final DetailAST lparen = ast.findFirstToken(TokenTypes.DO_WHILE);
             loopBody = lparen.getPreviousSibling();
         }
         else {
-            final DetailAST rparen =
-                    NullUtil.notNull(astLoop.findFirstToken(TokenTypes.RPAREN));
+            final DetailAST rparen = ast.findFirstToken(TokenTypes.RPAREN);
             loopBody = rparen.getNextSibling();
         }
 
-        return checkInfiniteLoop(astLoop) && !isTerminated(loopBody, true, false, labels)
+        return checkInfiniteLoop(ast) && !isTerminated(loopBody, true, false, labels)
                 || isTerminated(loopBody, false, false, labels);
     }
 
@@ -750,21 +743,21 @@ public final class CheckUtil {
      * Checks if a given try/catch/finally block terminated by return, throw or,
      * if allowed break, continue.
      *
-     * @param astTry try to check
+     * @param ast loop to check
      * @param useBreak should we consider break as terminator
      * @param useContinue should we consider continue as terminator
      * @param labels label names
      * @return true if try/catch/finally block is terminated
      */
-    private static boolean checkTry(final DetailAST astTry, boolean useBreak,
+    private static boolean checkTry(final DetailAST ast, boolean useBreak,
                                     boolean useContinue, Set<String> labels) {
-        final DetailAST finallyAst = astTry.getLastChild();
-        boolean isTerminated = finallyAst.getType() == TokenTypes.LITERAL_FINALLY
-                && isTerminated(NullUtil.notNull(finallyAst.findFirstToken(TokenTypes.SLIST)),
+        final DetailAST finalStmt = ast.getLastChild();
+        boolean isTerminated = finalStmt.getType() == TokenTypes.LITERAL_FINALLY
+                && isTerminated(finalStmt.findFirstToken(TokenTypes.SLIST),
                 useBreak, useContinue, labels);
 
         if (!isTerminated) {
-            DetailAST firstChild = astTry.getFirstChild();
+            DetailAST firstChild = ast.getFirstChild();
 
             if (firstChild.getType() == TokenTypes.RESOURCE_SPECIFICATION) {
                 firstChild = firstChild.getNextSibling();
@@ -773,14 +766,14 @@ public final class CheckUtil {
             isTerminated = isTerminated(firstChild,
                     useBreak, useContinue, labels);
 
-            DetailAST catchAst = astTry.findFirstToken(TokenTypes.LITERAL_CATCH);
-            while (catchAst != null
+            DetailAST catchStmt = ast.findFirstToken(TokenTypes.LITERAL_CATCH);
+            while (catchStmt != null
                     && isTerminated
-                    && catchAst.getType() == TokenTypes.LITERAL_CATCH) {
+                    && catchStmt.getType() == TokenTypes.LITERAL_CATCH) {
                 final DetailAST catchBody =
-                        NullUtil.notNull(catchAst.findFirstToken(TokenTypes.SLIST));
+                        catchStmt.findFirstToken(TokenTypes.SLIST);
                 isTerminated = isTerminated(catchBody, useBreak, useContinue, labels);
-                catchAst = catchAst.getNextSibling();
+                catchStmt = catchStmt.getNextSibling();
             }
         }
         return isTerminated;

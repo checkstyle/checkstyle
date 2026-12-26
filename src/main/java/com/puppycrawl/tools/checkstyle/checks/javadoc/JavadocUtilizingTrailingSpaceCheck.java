@@ -385,7 +385,7 @@ public class JavadocUtilizingTrailingSpaceCheck extends AbstractJavadocCheck {
             }
 
             if (line.length > lineLimit && !line.isOnlyInlineTag()
-                    && !ignorePattern.matcher(getLineContent(line.lineNumber - 1)).find()) {
+                    && !ignorePattern.matcher(getLine(line.lineNumber - 1)).find()) {
                 log(line.firstNode, MSG_TOO_LONG, lineLimit, line.length);
             }
 
@@ -440,7 +440,7 @@ public class JavadocUtilizingTrailingSpaceCheck extends AbstractJavadocCheck {
         final String text = node.getText();
 
         initCurrentLine(node.getLineNumber());
-        currentLine.updateLength(node.getColumnNumber(), text);
+        currentLine.updateLength(node.getColumnNumber(), text.length());
 
         final String trimmed = text.trim();
         if (!trimmed.isEmpty()) {
@@ -518,7 +518,7 @@ public class JavadocUtilizingTrailingSpaceCheck extends AbstractJavadocCheck {
 
         final DetailNode end = lastLeaf(node);
         if (end.getLineNumber() == node.getLineNumber()) {
-            currentLine.updateLength(end.getColumnNumber(), end.getText());
+            currentLine.updateLength(end.getColumnNumber(), end.getText().length());
         }
         else {
             currentLine.skippedLinesFollow = true;
@@ -535,7 +535,7 @@ public class JavadocUtilizingTrailingSpaceCheck extends AbstractJavadocCheck {
     private void updateLengthToEnd(DetailNode node) {
         final DetailNode end = lastLeaf(node);
         if (end.getLineNumber() == node.getLineNumber()) {
-            currentLine.updateLength(end.getColumnNumber(), end.getText());
+            currentLine.updateLength(end.getColumnNumber(), end.getText().length());
         }
     }
 
@@ -571,7 +571,7 @@ public class JavadocUtilizingTrailingSpaceCheck extends AbstractJavadocCheck {
 
         if (!line.skippedLinesFollow && currentIndex + 1 < lines.size()
                 && !ignoreTooShortPattern.matcher(
-                    getLineContent(line.lineNumber - 1).stripTrailing()).find()) {
+                    getLine(line.lineNumber - 1).stripTrailing()).find()) {
 
             final JavadocLine nextLine = lines.get(currentIndex + 1);
 
@@ -596,7 +596,7 @@ public class JavadocUtilizingTrailingSpaceCheck extends AbstractJavadocCheck {
     private int getPullLength(JavadocLine nextLine) {
         final int pullLength;
         if (validateOnlyJoinableLines) {
-            final String sourceLine = getLineContent(nextLine.lineNumber - 1);
+            final String sourceLine = getLine(nextLine.lineNumber - 1);
             final int contentStart = sourceLine.length()
                     - LINE_PREFIX.matcher(sourceLine).replaceFirst("").length();
             pullLength = nextLine.length - contentStart;
@@ -605,17 +605,6 @@ public class JavadocUtilizingTrailingSpaceCheck extends AbstractJavadocCheck {
             pullLength = nextLine.firstWordLength();
         }
         return pullLength;
-    }
-
-    /**
-     * Returns the line content at the given 0-based index as a String built from code points.
-     *
-     * @param index the 0-based line index
-     * @return the line content
-     */
-    private String getLineContent(int index) {
-        final int[] codePoints = getLineCodePoints(index);
-        return new String(codePoints, 0, codePoints.length);
     }
 
     /**
@@ -687,13 +676,13 @@ public class JavadocUtilizingTrailingSpaceCheck extends AbstractJavadocCheck {
         }
 
         /**
-         * Updates the line length based on column position and text content.
+         * Updates the line length based on column position and content length.
          *
-         * @param startColumn the starting column (0-indexed)
-         * @param content     the text content
+         * @param startColumn   the starting column (0-indexed)
+         * @param contentLength the length of the content
          */
-        private void updateLength(int startColumn, String content) {
-            length = startColumn + content.codePointCount(0, content.length());
+        private void updateLength(int startColumn, int contentLength) {
+            length = startColumn + contentLength;
         }
 
         /**
@@ -722,7 +711,7 @@ public class JavadocUtilizingTrailingSpaceCheck extends AbstractJavadocCheck {
          * @param text the text that follows the first content of the line
          */
         private void markAdditionalContent(String text) {
-            if (text.stripTrailing().codePoints().anyMatch(Character::isWhitespace)) {
+            if (text.stripTrailing().chars().anyMatch(Character::isWhitespace)) {
                 hasAdditionalContent = true;
             }
         }
@@ -743,7 +732,7 @@ public class JavadocUtilizingTrailingSpaceCheck extends AbstractJavadocCheck {
          * @return the first word length
          */
         private int firstWordLength() {
-            return firstWord.codePointCount(0, firstWord.length());
+            return firstWord.length();
         }
 
     }

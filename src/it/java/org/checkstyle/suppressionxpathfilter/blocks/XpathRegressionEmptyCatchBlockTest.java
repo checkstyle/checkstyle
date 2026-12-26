@@ -49,12 +49,10 @@ public class XpathRegressionEmptyCatchBlockTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathEmptyCatchBlockOne']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='main']]\
-            /SLIST/LITERAL_TRY/LITERAL_CATCH/SLIST\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathEmptyCatchBlockOne']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='main']]"
+                + "/SLIST/LITERAL_TRY/LITERAL_CATCH/SLIST"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -70,12 +68,10 @@ public class XpathRegressionEmptyCatchBlockTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathEmptyCatchBlockTwo']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='main']]\
-            /SLIST/LITERAL_TRY/LITERAL_CATCH/SLIST\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathEmptyCatchBlockTwo']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='main']]"
+                + "/SLIST/LITERAL_TRY/LITERAL_CATCH/SLIST"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -91,12 +87,10 @@ public class XpathRegressionEmptyCatchBlockTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathEmptyCatchBlockThree']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='process']]\
-            /SLIST/LITERAL_TRY/SLIST/LITERAL_TRY/LITERAL_CATCH/SLIST\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathEmptyCatchBlockThree']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='process']]"
+                + "/SLIST/LITERAL_TRY/SLIST/LITERAL_TRY/LITERAL_CATCH/SLIST"
         );
 
         verifyXpathWithInlineConfigParser(

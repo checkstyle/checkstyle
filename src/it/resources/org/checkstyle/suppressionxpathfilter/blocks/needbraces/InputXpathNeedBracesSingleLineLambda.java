@@ -1,7 +1,7 @@
 /*
 NeedBraces
 allowEmptyLoopBody = (default)false
-allowSingleLineStatement = (default)false
+allowSingleLineStatement = true
 tokens = LAMBDA
 
 

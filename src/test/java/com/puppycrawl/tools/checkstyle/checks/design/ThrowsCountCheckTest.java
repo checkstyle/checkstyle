@@ -92,7 +92,8 @@ public class ThrowsCountCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testWrongTokenType() {
         final ThrowsCountCheck obj = new ThrowsCountCheck();
-        final DetailAstImpl ast = new DetailAstImpl(new CommonToken(TokenTypes.CLASS_DEF, "class"));
+        final DetailAstImpl ast = new DetailAstImpl();
+        ast.initialize(new CommonToken(TokenTypes.CLASS_DEF, "class"));
         final IllegalStateException exc =
             TestUtil.getExpectedThrowable(
                 IllegalStateException.class, () -> {

@@ -51,12 +51,10 @@ public class XpathRegressionUnnecessarySemicolonInTryWithResourcesTest
                 UnnecessarySemicolonInTryWithResourcesCheck.MSG_SEMI),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
-                'InputXpathUnnecessarySemicolonInTryWithResourcesDefault']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='m']]/SLIST/LITERAL_TRY\
-                /RESOURCE_SPECIFICATION/SEMI\
-                """
+                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
+                        + "'InputXpathUnnecessarySemicolonInTryWithResourcesDefault']]"
+                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='m']]/SLIST/LITERAL_TRY"
+                        + "/RESOURCE_SPECIFICATION/SEMI"
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathUnnecessarySemicolonInTryWithResourcesDefault.java"),
@@ -72,12 +70,10 @@ public class XpathRegressionUnnecessarySemicolonInTryWithResourcesTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
-            'InputXpathUnnecessarySemicolonInTryWithResourcesNoBrace']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
-            /SLIST/LITERAL_TRY/RESOURCE_SPECIFICATION/SEMI\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
+                    + "'InputXpathUnnecessarySemicolonInTryWithResourcesNoBrace']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
+                + "/SLIST/LITERAL_TRY/RESOURCE_SPECIFICATION/SEMI"
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathUnnecessarySemicolonInTryWithResourcesNoBrace.java"),
@@ -93,13 +89,11 @@ public class XpathRegressionUnnecessarySemicolonInTryWithResourcesTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
-            'InputXpathUnnecessarySemicolonInTryWithResourcesInnerClass']]\
-            /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
-            /SLIST/LITERAL_TRY/RESOURCE_SPECIFICATION/SEMI\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
+                + "'InputXpathUnnecessarySemicolonInTryWithResourcesInnerClass']]"
+                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
+                + "/SLIST/LITERAL_TRY/RESOURCE_SPECIFICATION/SEMI"
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathUnnecessarySemicolonInTryWithResourcesInnerClass.java"),

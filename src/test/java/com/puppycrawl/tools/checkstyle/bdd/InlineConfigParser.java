@@ -461,7 +461,7 @@ public final class InlineConfigParser {
         final InlineConfigUtils.MatchedDelimiter matched =
                 InlineConfigUtils.matchDelimiter(lines, inputFilePath);
         if (matched == null || !matched.xmlStyleConfig()) {
-            throw new CheckstyleException("Config cannot be parsed as xml: " + inputFilePath);
+            throw new CheckstyleException("Config cannot be parsed as xml.");
         }
 
         final List<String> inlineConfig = getInlineConfig(lines, inputFilePath, matched);

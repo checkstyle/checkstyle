@@ -57,12 +57,10 @@ public class XpathRegressionUnusedTryResourceShouldBeUnnamedTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
-                [@text='InputXpathUnusedTryResourceShouldBeUnnamedSimple']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_TRY\
-                /RESOURCE_SPECIFICATION/RESOURCES/RESOURCE/IDENT[@text='a']\
-                """
+                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
+                        + "[@text='InputXpathUnusedTryResourceShouldBeUnnamedSimple']]"
+                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_TRY"
+                        + "/RESOURCE_SPECIFICATION/RESOURCES/RESOURCE/IDENT[@text='a']"
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolation);
@@ -81,12 +79,10 @@ public class XpathRegressionUnusedTryResourceShouldBeUnnamedTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
-                [@text='InputXpathUnusedTryResourceShouldBeUnnamedNested']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_TRY\
-                /SLIST/LITERAL_TRY/RESOURCE_SPECIFICATION/RESOURCES/RESOURCE/IDENT[@text='b']\
-                """
+                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
+                + "[@text='InputXpathUnusedTryResourceShouldBeUnnamedNested']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_TRY"
+                + "/SLIST/LITERAL_TRY/RESOURCE_SPECIFICATION/RESOURCES/RESOURCE/IDENT[@text='b']"
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolation);
@@ -101,14 +97,12 @@ public class XpathRegressionUnusedTryResourceShouldBeUnnamedTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
-                [@text='InputXpathUnusedTryResourceShouldBeUnnamedAnon']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/VARIABLE_DEF\
-                [./IDENT[@text='runnable']]/ASSIGN/EXPR/LITERAL_NEW[./IDENT[@text='Runnable']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='run']]/SLIST/LITERAL_TRY\
-                /RESOURCE_SPECIFICATION/RESOURCES/RESOURCE/IDENT[@text='a']\
-                """
+                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
+                + "[@text='InputXpathUnusedTryResourceShouldBeUnnamedAnon']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/VARIABLE_DEF"
+                + "[./IDENT[@text='runnable']]/ASSIGN/EXPR/LITERAL_NEW[./IDENT[@text='Runnable']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='run']]/SLIST/LITERAL_TRY"
+                + "/RESOURCE_SPECIFICATION/RESOURCES/RESOURCE/IDENT[@text='a']"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -130,12 +124,10 @@ public class XpathRegressionUnusedTryResourceShouldBeUnnamedTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
-                [@text='InputXpathUnusedTryResourceShouldBeUnnamedVar']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_TRY\
-                /RESOURCE_SPECIFICATION/RESOURCES/RESOURCE/IDENT[@text='a']\
-                """
+                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
+                        + "[@text='InputXpathUnusedTryResourceShouldBeUnnamedVar']]"
+                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_TRY"
+                        + "/RESOURCE_SPECIFICATION/RESOURCES/RESOURCE/IDENT[@text='a']"
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolation);

@@ -699,7 +699,9 @@ public class ImportOrderCheckTest extends AbstractModuleTestSupport {
         final CommonToken tokenImportSemi = new CommonToken(tokenType, tokenText);
         tokenImportSemi.setLine(tokenRow);
         tokenImportSemi.setCharPositionInLine(tokenColumn);
-        return new DetailAstImpl(tokenImportSemi);
+        final DetailAstImpl astSemi = new DetailAstImpl();
+        astSemi.initialize(tokenImportSemi);
+        return astSemi;
     }
 
     @Test

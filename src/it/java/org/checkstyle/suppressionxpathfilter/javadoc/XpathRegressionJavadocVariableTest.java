@@ -49,21 +49,15 @@ public class XpathRegressionJavadocVariableTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathJavadocVariablePrivateClassFields']]/OBJBLOCK\
-            /VARIABLE_DEF[./IDENT[@text='age']]\
-            """,
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathJavadocVariablePrivateClassFields']]/OBJBLOCK\
-            /VARIABLE_DEF[./IDENT[@text='age']]/MODIFIERS\
-            """,
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathJavadocVariablePrivateClassFields']]/OBJBLOCK\
-            /VARIABLE_DEF[./IDENT[@text='age']]/MODIFIERS/LITERAL_PRIVATE\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathJavadocVariablePrivateClassFields']]/OBJBLOCK"
+                + "/VARIABLE_DEF[./IDENT[@text='age']]",
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathJavadocVariablePrivateClassFields']]/OBJBLOCK"
+                + "/VARIABLE_DEF[./IDENT[@text='age']]/MODIFIERS",
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathJavadocVariablePrivateClassFields']]/OBJBLOCK"
+                + "/VARIABLE_DEF[./IDENT[@text='age']]/MODIFIERS/LITERAL_PRIVATE"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -80,25 +74,19 @@ public class XpathRegressionJavadocVariableTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathJavadocVariableInnerClassFields']]/OBJBLOCK\
-            /CLASS_DEF[./IDENT[@text='InnerInner2']]/OBJBLOCK\
-            /VARIABLE_DEF[./IDENT[@text='fData']]\
-            """,
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathJavadocVariableInnerClassFields']]/OBJBLOCK\
-            /CLASS_DEF[./IDENT[@text='InnerInner2']]/OBJBLOCK\
-            /VARIABLE_DEF[./IDENT[@text='fData']]/MODIFIERS\
-            """,
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathJavadocVariableInnerClassFields']]/OBJBLOCK\
-            /CLASS_DEF[./IDENT[@text='InnerInner2']]/OBJBLOCK\
-            /VARIABLE_DEF[./IDENT[@text='fData']]/MODIFIERS\
-            /LITERAL_PUBLIC\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathJavadocVariableInnerClassFields']]/OBJBLOCK"
+                + "/CLASS_DEF[./IDENT[@text='InnerInner2']]/OBJBLOCK"
+                + "/VARIABLE_DEF[./IDENT[@text='fData']]",
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathJavadocVariableInnerClassFields']]/OBJBLOCK"
+                + "/CLASS_DEF[./IDENT[@text='InnerInner2']]/OBJBLOCK"
+                + "/VARIABLE_DEF[./IDENT[@text='fData']]/MODIFIERS",
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathJavadocVariableInnerClassFields']]/OBJBLOCK"
+                + "/CLASS_DEF[./IDENT[@text='InnerInner2']]/OBJBLOCK"
+                + "/VARIABLE_DEF[./IDENT[@text='fData']]/MODIFIERS"
+                + "/LITERAL_PUBLIC"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -115,22 +103,16 @@ public class XpathRegressionJavadocVariableTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            """
-            /COMPILATION_UNIT/ENUM_DEF\
-            [./IDENT[@text='InputXpathJavadocVariableEnum']]/OBJBLOCK\
-            /VARIABLE_DEF[./IDENT[@text='count']]\
-            """,
-            """
-            /COMPILATION_UNIT/ENUM_DEF\
-            [./IDENT[@text='InputXpathJavadocVariableEnum']]/OBJBLOCK\
-            /VARIABLE_DEF[./IDENT[@text='count']]/MODIFIERS\
-            """,
-            """
-            /COMPILATION_UNIT/ENUM_DEF\
-            [./IDENT[@text='InputXpathJavadocVariableEnum']]/OBJBLOCK\
-            /VARIABLE_DEF[./IDENT[@text='count']]/MODIFIERS\
-            /LITERAL_PRIVATE\
-            """
+            "/COMPILATION_UNIT/ENUM_DEF"
+                + "[./IDENT[@text='InputXpathJavadocVariableEnum']]/OBJBLOCK"
+                + "/VARIABLE_DEF[./IDENT[@text='count']]",
+            "/COMPILATION_UNIT/ENUM_DEF"
+                + "[./IDENT[@text='InputXpathJavadocVariableEnum']]/OBJBLOCK"
+                + "/VARIABLE_DEF[./IDENT[@text='count']]/MODIFIERS",
+            "/COMPILATION_UNIT/ENUM_DEF"
+                + "[./IDENT[@text='InputXpathJavadocVariableEnum']]/OBJBLOCK"
+                + "/VARIABLE_DEF[./IDENT[@text='count']]/MODIFIERS"
+                + "/LITERAL_PRIVATE"
         );
 
         verifyXpathWithInlineConfigParser(

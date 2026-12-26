@@ -54,18 +54,14 @@ public class XpathRegressionMultipleStringLiteralsTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathMultipleStringLiteralsDefault']]\
-                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='a']]\
-                /ASSIGN/EXPR[./STRING_LITERAL[@text='StringContents']]\
-                """,
-                 """
-                 /COMPILATION_UNIT/CLASS_DEF\
-                 [./IDENT[@text='InputXpathMultipleStringLiteralsDefault']]\
-                 /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='a']]\
-                 /ASSIGN/EXPR/STRING_LITERAL[@text='StringContents']\
-                 """
+                "/COMPILATION_UNIT/CLASS_DEF"
+                    + "[./IDENT[@text='InputXpathMultipleStringLiteralsDefault']]"
+                    + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='a']]"
+                    + "/ASSIGN/EXPR[./STRING_LITERAL[@text='StringContents']]",
+                 "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathMultipleStringLiteralsDefault']]"
+                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='a']]"
+                + "/ASSIGN/EXPR/STRING_LITERAL[@text='StringContents']"
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolations);
@@ -82,13 +78,11 @@ public class XpathRegressionMultipleStringLiteralsTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
-                [@text='InputXpathMultipleStringLiteralsAllowDuplicates']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='myTest']]/SLIST/VARIABLE_DEF\
-                [./IDENT[@text='a5']]/ASSIGN/EXPR/PLUS[./STRING_LITERAL[@text=', ']]\
-                /PLUS/STRING_LITERAL[@text=', ']\
-                """
+                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
+                + "[@text='InputXpathMultipleStringLiteralsAllowDuplicates']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='myTest']]/SLIST/VARIABLE_DEF"
+                + "[./IDENT[@text='a5']]/ASSIGN/EXPR/PLUS[./STRING_LITERAL[@text=', ']]"
+                + "/PLUS/STRING_LITERAL[@text=', ']"
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolations);
@@ -105,12 +99,10 @@ public class XpathRegressionMultipleStringLiteralsTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
-                [@text='InputXpathMultipleStringLiteralsIgnoreRegexp']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='myTest']]/SLIST/VARIABLE_DEF\
-                [./IDENT[@text='a3']]/ASSIGN/EXPR/PLUS/STRING_LITERAL[@text='DoubleString']\
-                """
+                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
+                + "[@text='InputXpathMultipleStringLiteralsIgnoreRegexp']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='myTest']]/SLIST/VARIABLE_DEF"
+                + "[./IDENT[@text='a3']]/ASSIGN/EXPR/PLUS/STRING_LITERAL[@text='DoubleString']"
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolations);
@@ -127,18 +119,14 @@ public class XpathRegressionMultipleStringLiteralsTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-               """
-               /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
-               'InputXpathMultipleStringLiteralsIgnoreOccurrenceContext']]\
-               /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='a1']]\
-               /ASSIGN/EXPR[./STRING_LITERAL[@text='unchecked']]\
-               """,
-               """
-               /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
-               'InputXpathMultipleStringLiteralsIgnoreOccurrenceContext']]\
-               /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='a1']]\
-               /ASSIGN/EXPR/STRING_LITERAL[@text='unchecked']\
-               """
+               "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
+               + "'InputXpathMultipleStringLiteralsIgnoreOccurrenceContext']]"
+               + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='a1']]"
+               + "/ASSIGN/EXPR[./STRING_LITERAL[@text='unchecked']]",
+               "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
+               + "'InputXpathMultipleStringLiteralsIgnoreOccurrenceContext']]"
+               + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='a1']]"
+               + "/ASSIGN/EXPR/STRING_LITERAL[@text='unchecked']"
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolations);

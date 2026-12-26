@@ -111,8 +111,7 @@ public class BlockCommentPositionTest extends AbstractModuleTestSupport {
             if (node.getType() == TokenTypes.BLOCK_COMMENT_BEGIN
                     && JavadocUtil.isJavadocComment(node)) {
                 if (!assertion.apply(node)) {
-                    throw new IllegalStateException(
-                            "Position of comment is defined correctly: " + node);
+                    throw new IllegalStateException("Position of comment is defined correctly");
                 }
                 matchFound++;
             }

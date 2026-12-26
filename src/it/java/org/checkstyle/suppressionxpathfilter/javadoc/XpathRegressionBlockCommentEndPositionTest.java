@@ -46,17 +46,15 @@ public class XpathRegressionBlockCommentEndPositionTest extends AbstractXpathTes
 
         final String[] expectedViolation = {
             "14:17: " + getCheckMessage(BlockCommentEndPositionCheck.class,
-               BlockCommentEndPositionCheck.MSG_BLOCK_COMMENT_END),
+                    BlockCommentEndPositionCheck.MSG_BLOCK_COMMENT_END),
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathBlockCommentEndPositionOne']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
-                /TYPE/BLOCK_COMMENT_BEGIN\
-                [./COMMENT_CONTENT[@text='*\\n     * Comment. ']]\
-                /BLOCK_COMMENT_END\
-                """
+            "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathBlockCommentEndPositionOne']]"
+                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
+                    + "/TYPE/BLOCK_COMMENT_BEGIN"
+                    + "[./COMMENT_CONTENT[@text='*\\n     * Comment. ']]"
+                    + "/BLOCK_COMMENT_END"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -73,13 +71,10 @@ public class XpathRegressionBlockCommentEndPositionTest extends AbstractXpathTes
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathBlockCommentEndPositionTwo']]\
-                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='a']]\
-                /TYPE/BLOCK_COMMENT_BEGIN\
-                [./COMMENT_CONTENT[@text='* Text. ']]\
-                /BLOCK_COMMENT_END\
-                """
+            "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathBlockCommentEndPositionTwo']]"
+                    + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='a']]"
+                    + "/TYPE/BLOCK_COMMENT_BEGIN[./COMMENT_CONTENT"
+                    + "[@text='* Text. ']]/BLOCK_COMMENT_END"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -97,14 +92,9 @@ public class XpathRegressionBlockCommentEndPositionTest extends AbstractXpathTes
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathBlockCommentEndPositionThree']]\
-                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='a']]\
-                /TYPE/BLOCK_COMMENT_BEGIN\
-                [./COMMENT_CONTENT[@text='*\\n     * Text. ']]\
-                /BLOCK_COMMENT_END\
-                """
+            "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathBlockCommentEndPositionThree']]"
+                    + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='a']]/TYPE/BLOCK_COMMENT_BEGIN"
+                    + "[./COMMENT_CONTENT[@text='*\\n     * Text. ']]/BLOCK_COMMENT_END"
         );
 
         verifyXpathWithInlineConfigParser(

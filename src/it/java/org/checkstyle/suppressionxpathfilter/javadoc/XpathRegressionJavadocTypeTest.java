@@ -53,20 +53,14 @@ public class XpathRegressionJavadocTypeTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = List.of(
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathJavadocTypeMissingTag']]\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathJavadocTypeMissingTag']]\
-                /MODIFIERS\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathJavadocTypeMissingTag']]\
-                /MODIFIERS/LITERAL_PUBLIC\
-                """);
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathJavadocTypeMissingTag']]",
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathJavadocTypeMissingTag']]"
+                        + "/MODIFIERS",
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathJavadocTypeMissingTag']]"
+                        + "/MODIFIERS/LITERAL_PUBLIC");
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathJavadocTypeMissingTag.java"),
@@ -82,19 +76,13 @@ public class XpathRegressionJavadocTypeTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = List.of(
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
-                [@text='InputXpathJavadocTypeWrongFormat']]\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
-                [@text='InputXpathJavadocTypeWrongFormat']]/MODIFIERS\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
-                [@text='InputXpathJavadocTypeWrongFormat']]\
-                /MODIFIERS/LITERAL_PUBLIC\
-                """);
+                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
+                        + "[@text='InputXpathJavadocTypeWrongFormat']]",
+                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
+                        + "[@text='InputXpathJavadocTypeWrongFormat']]/MODIFIERS",
+                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
+                        + "[@text='InputXpathJavadocTypeWrongFormat']]"
+                        + "/MODIFIERS/LITERAL_PUBLIC");
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathJavadocTypeWrongFormat.java"),
@@ -110,20 +98,14 @@ public class XpathRegressionJavadocTypeTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = List.of(
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathJavadocTypeIncomplete']]\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathJavadocTypeIncomplete']]\
-                /MODIFIERS\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathJavadocTypeIncomplete']]\
-                /MODIFIERS/LITERAL_PUBLIC\
-                """);
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathJavadocTypeIncomplete']]",
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathJavadocTypeIncomplete']]"
+                        + "/MODIFIERS",
+                "/COMPILATION_UNIT/CLASS_DEF"
+                        + "[./IDENT[@text='InputXpathJavadocTypeIncomplete']]"
+                        + "/MODIFIERS/LITERAL_PUBLIC");
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathJavadocTypeIncomplete.java"),

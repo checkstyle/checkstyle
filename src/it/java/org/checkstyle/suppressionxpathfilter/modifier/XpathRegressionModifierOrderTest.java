@@ -48,18 +48,14 @@ public class XpathRegressionModifierOrderTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = List.of(
-                """
-                /COMPILATION_UNIT\
-                /CLASS_DEF[./IDENT[@text='InputXpathModifierOrderMethod']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
-                /MODIFIERS/ANNOTATION[./IDENT[@text='MethodAnnotation']]\
-                """,
-                """
-                /COMPILATION_UNIT\
-                /CLASS_DEF[./IDENT[@text='InputXpathModifierOrderMethod']]\
-                /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
-                /MODIFIERS/ANNOTATION[./IDENT[@text='MethodAnnotation']]/AT\
-                """);
+                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
+                        + "[@text='InputXpathModifierOrderMethod']]"
+                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]/MODIFIERS"
+                        + "/ANNOTATION[./IDENT[@text='MethodAnnotation']]",
+                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
+                        + "[@text='InputXpathModifierOrderMethod']]"
+                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]/MODIFIERS"
+                        + "/ANNOTATION[./IDENT[@text='MethodAnnotation']]/AT");
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathModifierOrderMethod.java"),
@@ -75,11 +71,9 @@ public class XpathRegressionModifierOrderTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = List.of(
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
-                [@text='InputXpathModifierOrderVariable']]\
-                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='var']]/MODIFIERS/LITERAL_PRIVATE\
-                """);
+                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
+                        + "[@text='InputXpathModifierOrderVariable']]"
+                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='var']]/MODIFIERS/LITERAL_PRIVATE");
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathModifierOrderVariable.java"),
@@ -95,16 +89,12 @@ public class XpathRegressionModifierOrderTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = List.of(
-                """
-                /COMPILATION_UNIT\
-                /ANNOTATION_DEF[./IDENT[@text='InputXpathModifierOrderAnnotation']]\
-                /MODIFIERS/ANNOTATION[./IDENT[@text='InterfaceAnnotation']]\
-                """,
-                """
-                /COMPILATION_UNIT\
-                /ANNOTATION_DEF[./IDENT[@text='InputXpathModifierOrderAnnotation']]\
-                /MODIFIERS/ANNOTATION[./IDENT[@text='InterfaceAnnotation']]/AT\
-                """);
+                "/COMPILATION_UNIT/ANNOTATION_DEF[./IDENT"
+                        + "[@text='InputXpathModifierOrderAnnotation']]"
+                        + "/MODIFIERS/ANNOTATION[./IDENT[@text='InterfaceAnnotation']]",
+                "/COMPILATION_UNIT/ANNOTATION_DEF[./IDENT"
+                        + "[@text='InputXpathModifierOrderAnnotation']]"
+                        + "/MODIFIERS/ANNOTATION[./IDENT[@text='InterfaceAnnotation']]/AT");
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathModifierOrderAnnotation.java"),

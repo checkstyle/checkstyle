@@ -49,22 +49,16 @@ public class XpathRegressionCyclomaticComplexityTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathCyclomaticComplexityConditionals']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
-            """,
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathCyclomaticComplexityConditionals']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/MODIFIERS\
-            """,
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathCyclomaticComplexityConditionals']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/MODIFIERS/LITERAL_PUBLIC\
-            """
-        );
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathCyclomaticComplexityConditionals']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]",
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathCyclomaticComplexityConditionals']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/MODIFIERS",
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathCyclomaticComplexityConditionals']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/MODIFIERS/LITERAL_PUBLIC"
+                );
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathCyclomaticComplexityConditionals.java"),
@@ -80,21 +74,15 @@ public class XpathRegressionCyclomaticComplexityTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathCyclomaticComplexitySwitchBlock']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo2']]\
-            """,
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathCyclomaticComplexitySwitchBlock']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo2']]/MODIFIERS\
-            """,
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathCyclomaticComplexitySwitchBlock']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo2']]/MODIFIERS/LITERAL_PUBLIC\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF"
+                    + "[./IDENT[@text='InputXpathCyclomaticComplexitySwitchBlock']]"
+                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo2']]",
+            "/COMPILATION_UNIT/CLASS_DEF"
+                    + "[./IDENT[@text='InputXpathCyclomaticComplexitySwitchBlock']]"
+                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo2']]/MODIFIERS",
+            "/COMPILATION_UNIT/CLASS_DEF"
+                    + "[./IDENT[@text='InputXpathCyclomaticComplexitySwitchBlock']]"
+                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo2']]/MODIFIERS/LITERAL_PUBLIC"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -111,24 +99,18 @@ public class XpathRegressionCyclomaticComplexityTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathCyclomaticComplexityInnerClassLoops']]\
-            /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='loops']]\
-            """,
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathCyclomaticComplexityInnerClassLoops']]\
-            /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='loops']]/MODIFIERS\
-            """,
-            """
-            /COMPILATION_UNIT/CLASS_DEF\
-            [./IDENT[@text='InputXpathCyclomaticComplexityInnerClassLoops']]\
-            /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
-            /OBJBLOCK/METHOD_DEF[./IDENT[@text='loops']]/MODIFIERS/LITERAL_PUBLIC\
-            """
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathCyclomaticComplexityInnerClassLoops']]"
+                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='loops']]",
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathCyclomaticComplexityInnerClassLoops']]"
+                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='loops']]/MODIFIERS",
+            "/COMPILATION_UNIT/CLASS_DEF"
+                + "[./IDENT[@text='InputXpathCyclomaticComplexityInnerClassLoops']]"
+                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
+                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='loops']]/MODIFIERS/LITERAL_PUBLIC"
         );
 
         verifyXpathWithInlineConfigParser(

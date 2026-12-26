@@ -2189,7 +2189,8 @@ public final class JavaAstVisitor extends JavaLanguageParserBaseVisitor<DetailAs
         final List<Token> tokensToRight =
                 tokens.getHiddenTokensToRight(tokenIndex, JavaLanguageLexer.COMMENTS);
 
-        final DetailAstImpl detailAst = new DetailAstImpl(token);
+        final DetailAstImpl detailAst = new DetailAstImpl();
+        detailAst.initialize(token);
         if (tokensToLeft != null) {
             detailAst.setHiddenBefore(tokensToLeft);
         }

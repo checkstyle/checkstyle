@@ -225,9 +225,8 @@ public abstract class AbstractXpathTestSupport extends AbstractCheckstyleModuleT
             throws Exception {
         if (expectedViolation.length != 1) {
             throw new IllegalArgumentException(
-                    "Expected violations should contain exactly one element, but found "
-                            + expectedViolation.length
-                            + ". Multiple violations are not supported."
+                    "Expected violations should contain exactly one element."
+                            + " Multiple violations are not supported."
             );
         }
 
@@ -271,9 +270,8 @@ public abstract class AbstractXpathTestSupport extends AbstractCheckstyleModuleT
             throws Exception {
         if (expectedViolation.length != 1) {
             throw new IllegalArgumentException(
-                    "Expected violations should contain exactly one element, but found "
-                            + expectedViolation.length
-                            + ". Multiple violations are not supported."
+                    "Expected violations should contain exactly one element."
+                            + " Multiple violations are not supported."
             );
         }
 

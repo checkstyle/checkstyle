@@ -51,12 +51,10 @@ public class XpathRegressionExceptionThrowShouldUseContextTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathExceptionThrowShouldUseContextOne']]/OBJBLOCK\
-                /METHOD_DEF[./IDENT[@text='test']]/SLIST\
-                /LITERAL_TRY/LITERAL_CATCH/SLIST/LITERAL_THROW\
-                """
+                "/COMPILATION_UNIT/CLASS_DEF"
+                    + "[./IDENT[@text='InputXpathExceptionThrowShouldUseContextOne']]/OBJBLOCK"
+                    + "/METHOD_DEF[./IDENT[@text='test']]/SLIST"
+                    + "/LITERAL_TRY/LITERAL_CATCH/SLIST/LITERAL_THROW"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -73,12 +71,10 @@ public class XpathRegressionExceptionThrowShouldUseContextTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathExceptionThrowShouldUseContextTwo']]/OBJBLOCK\
-                /CTOR_DEF[./IDENT[@text='InputXpathExceptionThrowShouldUseContextTwo']]\
-                /SLIST/LITERAL_TRY/LITERAL_CATCH/SLIST/LITERAL_THROW\
-                """
+                "/COMPILATION_UNIT/CLASS_DEF"
+                    + "[./IDENT[@text='InputXpathExceptionThrowShouldUseContextTwo']]/OBJBLOCK"
+                    + "/CTOR_DEF[./IDENT[@text='InputXpathExceptionThrowShouldUseContextTwo']]"
+                    + "/SLIST/LITERAL_TRY/LITERAL_CATCH/SLIST/LITERAL_THROW"
         );
 
         verifyXpathWithInlineConfigParser(
@@ -95,13 +91,11 @@ public class XpathRegressionExceptionThrowShouldUseContextTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                """
-                /COMPILATION_UNIT/CLASS_DEF\
-                [./IDENT[@text='InputXpathExceptionThrowShouldUseContextThree']]\
-                /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]/OBJBLOCK\
-                /METHOD_DEF[./IDENT[@text='test']]/SLIST\
-                /LITERAL_TRY/LITERAL_CATCH/SLIST/LITERAL_THROW\
-                """
+                "/COMPILATION_UNIT/CLASS_DEF"
+                    + "[./IDENT[@text='InputXpathExceptionThrowShouldUseContextThree']]"
+                    + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]/OBJBLOCK"
+                    + "/METHOD_DEF[./IDENT[@text='test']]/SLIST"
+                    + "/LITERAL_TRY/LITERAL_CATCH/SLIST/LITERAL_THROW"
         );
 
         verifyXpathWithInlineConfigParser(
