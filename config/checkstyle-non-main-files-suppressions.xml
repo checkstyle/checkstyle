@@ -474,6 +474,10 @@
   <suppress id="lineLength"
             files="config/projects-to-test/all-checks-on-all-checkstyle-inputs.yml"/>
 
+  <!-- Expected audit output lines cannot be wrapped and use [WARN] severity. -->
+  <suppress id="lineLength"
+            files="src/test/resources/.*/auditeventdefaultformatter/Expected.*\.txt"/>
+
   <!-- files used for redirection to not break old links -->
   <suppress id="siteXmlFileNaming"
     files="src/site/xdoc/config_.*\.xml"/>
