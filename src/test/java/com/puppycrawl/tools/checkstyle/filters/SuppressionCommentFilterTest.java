@@ -300,6 +300,11 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
                 removeSuppressed(messages, suppressed));
     }
 
+    /**
+     * Verifies equals and hashCode contracts of the internal Tag class using EqualsVerifier.
+     * A verify method is not used because this tests an internal helper class rather than
+     * filter output on an input file.
+     */
     @Test
     public void testEqualsAndHashCodeOfTagClass() {
         final Object tag = getTagsAfterExecutionOnDefaultFilter("//CHECKSTYLE:OFF").getFirst();
@@ -310,6 +315,10 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * Verifies the string representation of the internal Tag class. A verify method is not used
+     * because toString output is an internal detail not exposed through normal filter execution.
+     */
     @Test
     public void testToStringOfTagClass() {
         final Object tag = getTagsAfterExecutionOnDefaultFilter("//CHECKSTYLE:OFF").getFirst();
@@ -319,6 +328,11 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
                     + " tagCheckRegexp=.*, tagMessageRegexp=null, tagIdRegexp=null]");
     }
 
+    /**
+     * Verifies the string representation of the internal Tag class when messageFormat is set.
+     * A verify method is not used because toString output is an internal detail not exposed
+     * through normal filter execution.
+     */
     @Test
     public void testToStringOfTagClassWithMessage() {
         final SuppressionCommentFilter filter = new SuppressionCommentFilter();
@@ -331,6 +345,11 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
                 + " tagCheckRegexp=.*, tagMessageRegexp=.*, tagIdRegexp=null]");
     }
 
+    /**
+     * Verifies the string representation of the internal Tag class when idFormat is set.
+     * A verify method is not used because toString output is an internal detail not exposed
+     * through normal filter execution.
+     */
     @Test
     public void testToStringOfTagClassWithIdFormat() {
         final SuppressionCommentFilter filter = new SuppressionCommentFilter();
@@ -343,6 +362,11 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
                     + " tagCheckRegexp=.*, tagMessageRegexp=null, tagIdRegexp=id]");
     }
 
+    /**
+     * Verifies compareTo ordering of the internal Tag class across line, column, and tag type.
+     * A verify method is not used because this directly tests an internal helper class rather
+     * than filter output on an input file.
+     */
     @Test
     public void testCompareToOfTagClass() {
         final List<Comparable<Object>> tags1 =
@@ -376,6 +400,11 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
             .isEqualTo(0);
     }
 
+    /**
+     * Verifies that an invalid checkFormat pattern throws a CheckstyleException with the
+     * expected cause message. A verify method is not used because it expects an exception
+     * instead of violations.
+     */
     @Test
     public void testInvalidCheckFormat() {
         final DefaultConfiguration treeWalkerConfig =
@@ -401,6 +430,11 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
             .isEqualTo("unable to parse expanded comment e[l");
     }
 
+    /**
+     * Verifies that an invalid messageFormat pattern throws a CheckstyleException with the
+     * expected cause message. A verify method is not used because it expects an exception
+     * instead of violations.
+     */
     @Test
     public void testInvalidMessageFormat() {
         final DefaultConfiguration treeWalkerConfig =
@@ -426,6 +460,10 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
             .isEqualTo("unable to parse expanded comment e[l");
     }
 
+    /**
+     * Verifies that accept returns true when the TreeWalkerAuditEvent has a null violation.
+     * A verify method is not used because normal execution never passes a null violation.
+     */
     @Test
     public void testAcceptNullViolation() {
         final SuppressionCommentFilter filter = new SuppressionCommentFilter();
@@ -442,6 +480,10 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
             .isNull();
     }
 
+    /**
+     * Verifies that accept returns true when the TreeWalkerAuditEvent has null FileContents.
+     * A verify method is not used because normal execution never passes null FileContents.
+     */
     @Test
     public void testAcceptNullFileContents() {
         final SuppressionCommentFilter filter = new SuppressionCommentFilter();
@@ -622,6 +664,12 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
                 expectedViolation, suppressedViolation);
     }
 
+    /**
+     * Verifies that accept rejects a violation at the same line and column as the suppression
+     * comment by constructing a synthetic TreeWalkerAuditEvent directly. A verify method is not
+     * used because a violation cannot occur at the exact same column as a comment in normal
+     * execution.
+     */
     @Test
     public void testFindNearestMatchDontAllowSameColumn() {
         final SuppressionCommentFilter suppressionCommentFilter = new SuppressionCommentFilter();
@@ -636,6 +684,11 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
             .isFalse();
     }
 
+    /**
+     * Verifies that the internal tags list is cleared between runs on different files. A verify
+     * method is not used because this inspects internal filter state across two separate file
+     * executions.
+     */
     @Test
     public void testTagsAreClearedEachRun() {
         final SuppressionCommentFilter suppressionCommentFilter = new SuppressionCommentFilter();
@@ -680,6 +733,11 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
         return TestUtil.getInternalStateListComparable(filter, "tags");
     }
 
+    /**
+     * Verifies that comments are cached per FileContents instance using a mock that throws on a
+     * second lookup. A verify method is not used because this requires mocking FileContents to
+     * assert internal caching behavior.
+     */
     @Test
     public void testCachingByFileContentsInstance() throws Exception {
 
