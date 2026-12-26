@@ -202,4 +202,15 @@ public class PackageDeclarationCheckTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParser(fileName1, fileName2, expected1, expected2);
     }
 
+    @Test
+    public void testDirectoryNameEndsWithPackageName() throws Exception {
+        final String[] expected = {
+            "8:1: " + getCheckMessage(MSG_KEY_MISMATCH),
+        };
+
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("InputPackageDeclarationDirectorySuffix.java"),
+                expected);
+    }
+
 }

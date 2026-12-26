@@ -135,9 +135,10 @@ public final class PackageDeclarationCheck extends AbstractCheck {
             final FullIdent fullIdent = FullIdent.createFullIdent(packageNameAst);
             final String packageName = fullIdent.getText().replace('.', File.separatorChar);
 
-            final String directoryName = getDirectoryName();
+            // separators make sure that only whole directory names are compared
+            final String directoryName = File.separator + getDirectoryName();
 
-            if (!directoryName.endsWith(packageName)) {
+            if (!directoryName.endsWith(File.separator + packageName)) {
                 log(ast, MSG_KEY_MISMATCH, packageName);
             }
         }
