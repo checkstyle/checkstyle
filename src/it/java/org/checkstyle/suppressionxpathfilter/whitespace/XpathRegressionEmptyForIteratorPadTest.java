@@ -49,12 +49,16 @@ public class XpathRegressionEmptyForIteratorPadTest extends AbstractXpathTestSup
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathEmptyForIteratorPadFollowed']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_FOR/FOR_ITERATOR",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathEmptyForIteratorPadFollowed']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_FOR/RPAREN"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathEmptyForIteratorPadFollowed']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_FOR/FOR_ITERATOR\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathEmptyForIteratorPadFollowed']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_FOR/RPAREN\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -71,12 +75,16 @@ public class XpathRegressionEmptyForIteratorPadTest extends AbstractXpathTestSup
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathEmptyForIteratorPadNotFollowed']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_FOR/FOR_ITERATOR",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathEmptyForIteratorPadNotFollowed']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_FOR/RPAREN"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathEmptyForIteratorPadNotFollowed']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_FOR/FOR_ITERATOR\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathEmptyForIteratorPadNotFollowed']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_FOR/RPAREN\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -93,12 +101,16 @@ public class XpathRegressionEmptyForIteratorPadTest extends AbstractXpathTestSup
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathEmptyForIteratorPadFollowedStaticInit']]/OBJBLOCK"
-                + "/STATIC_INIT/SLIST/LITERAL_FOR/FOR_ITERATOR",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathEmptyForIteratorPadFollowedStaticInit']]/OBJBLOCK"
-                + "/STATIC_INIT/SLIST/LITERAL_FOR/RPAREN"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathEmptyForIteratorPadFollowedStaticInit']]/OBJBLOCK\
+            /STATIC_INIT/SLIST/LITERAL_FOR/FOR_ITERATOR\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathEmptyForIteratorPadFollowedStaticInit']]/OBJBLOCK\
+            /STATIC_INIT/SLIST/LITERAL_FOR/RPAREN\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
