@@ -942,13 +942,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.design.OneTopLevelClassCheck"/>
-        <Or>
-          <Method name="isPublic"/>
-          <Method name="visitToken"/>
-        </Or>
-      </And>
-      <And>
         <Class
           name=
           "com.puppycrawl.tools.checkstyle.checks.design.SealedShouldHavePermitsListCheck"/>
