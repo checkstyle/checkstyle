@@ -285,9 +285,11 @@ no-exception-samples-ant)
   checkout_from https://github.com/sevntu-checkstyle/checkstyle-samples
   cd .ci-temp/checkstyle-samples/ant-project
 
+  # The Checkstyle snapshot needs the SLF4J dependencies excluded by the sample.
   sed -i -e "/<dependencies>/,/<\/dependencies>/ "`
     `"s|name=\"checkstyle\" rev=\".*\""`
-    `"|name=\"checkstyle\" rev=\"$CS_POM_VERSION\"|g" ivy.xml
+    `"|name=\"checkstyle\" rev=\"$CS_POM_VERSION\"|g" \
+    -e '/<exclude org="org\.slf4j"\/>/d' ivy.xml
 
   ant checkstyle
 
