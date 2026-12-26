@@ -51,11 +51,13 @@ public class XpathRegressionMultilineCommentLeadingAsteriskPresenceTest
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                    + "[@text='InputXpathMultilineCommentLeadingAsteriskPresenceOne']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/MODIFIERS"
-                    + "/BLOCK_COMMENT_BEGIN[./COMMENT_CONTENT"
-                    + "[@text='  // warn\\n        line5\\n     ']]"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+            [@text='InputXpathMultilineCommentLeadingAsteriskPresenceOne']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/MODIFIERS\
+            /BLOCK_COMMENT_BEGIN[./COMMENT_CONTENT\
+            [@text='  // warn\\n        line5\\n     ']]\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -73,10 +75,12 @@ public class XpathRegressionMultilineCommentLeadingAsteriskPresenceTest
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                    + "[@text='InputXpathMultilineCommentLeadingAsteriskPresenceTwo']]"
-                    + "/MODIFIERS/BLOCK_COMMENT_BEGIN[./COMMENT_CONTENT"
-                    + "[@text=' // warn\\n   line4\\n ']]"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+            [@text='InputXpathMultilineCommentLeadingAsteriskPresenceTwo']]\
+            /MODIFIERS/BLOCK_COMMENT_BEGIN[./COMMENT_CONTENT\
+            [@text=' // warn\\n   line4\\n ']]\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -94,10 +98,12 @@ public class XpathRegressionMultilineCommentLeadingAsteriskPresenceTest
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                    + "[@text='InputXpathMultilineCommentLeadingAsteriskPresenceThree']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST/BLOCK_COMMENT_BEGIN"
-                    + "[./COMMENT_CONTENT[@text='  // warn\\n           line6\\n         ']]"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+            [@text='InputXpathMultilineCommentLeadingAsteriskPresenceThree']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST/BLOCK_COMMENT_BEGIN\
+            [./COMMENT_CONTENT[@text='  // warn\\n           line6\\n         ']]\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
