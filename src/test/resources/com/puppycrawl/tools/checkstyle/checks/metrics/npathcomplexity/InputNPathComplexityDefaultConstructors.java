@@ -77,6 +77,7 @@ public class InputNPathComplexityDefaultConstructors {
     public int apply(Object o) { return 0; }
 
     public void inClass(int type, Short s, int color) {
+        // violation above 'NPath Complexity is 2 (max allowed is 0).'
         switch (type) {
         case 3:
             new Object() {

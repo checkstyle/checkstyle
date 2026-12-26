@@ -96,8 +96,9 @@ public class NPathComplexityCheckTest extends AbstractModuleTestSupport {
             "64:5: " + getCheckMessage(MSG_KEY, 48, 0),
             "75:5: " + getCheckMessage(MSG_KEY, 1, 0),
             "77:5: " + getCheckMessage(MSG_KEY, 1, 0),
-            "83:17: " + getCheckMessage(MSG_KEY, 3, 0),
-            "99:21: " + getCheckMessage(MSG_KEY, 3, 0),
+            "79:5: " + getCheckMessage(MSG_KEY, 2, 0),
+            "84:17: " + getCheckMessage(MSG_KEY, 3, 0),
+            "100:21: " + getCheckMessage(MSG_KEY, 3, 0),
         };
 
         verifyWithInlineConfigParser(
@@ -173,10 +174,6 @@ public class NPathComplexityCheckTest extends AbstractModuleTestSupport {
         assertWithMessage("Stateful field is not cleared after beginTree")
                 .that(TestUtil.isStatefulFieldClearedDuringBeginTree(check, ast, "expressionValues",
                         expressionValues -> ((Collection<Context>) expressionValues).isEmpty()))
-                .isTrue();
-        assertWithMessage("Stateful field is not cleared after beginTree")
-                .that(TestUtil.isStatefulFieldClearedDuringBeginTree(check, ast, "branchVisited",
-                        branchVisited -> !(boolean) branchVisited))
                 .isTrue();
         assertWithMessage("Stateful field is not cleared after beginTree")
                 .that(TestUtil.isStatefulFieldClearedDuringBeginTree(check, ast,
@@ -515,6 +512,24 @@ public class NPathComplexityCheckTest extends AbstractModuleTestSupport {
         tokenImportSemi.setLine(tokenRow);
         tokenImportSemi.setCharPositionInLine(tokenColumn);
         return new DetailAstImpl(tokenImportSemi);
+    }
+
+    @Test
+    public void testNestedTypes() throws Exception {
+        final String[] expected = {
+            "13:5: " + getCheckMessage(MSG_KEY, 4, 0),
+            "22:5: " + getCheckMessage(MSG_KEY, 4, 0),
+            "26:13: " + getCheckMessage(MSG_KEY, 2, 0),
+            "34:5: " + getCheckMessage(MSG_KEY, 4, 0),
+            "46:5: " + getCheckMessage(MSG_KEY, 3, 0),
+            "51:21: " + getCheckMessage(MSG_KEY, 2, 0),
+            "63:5: " + getCheckMessage(MSG_KEY, 3, 0),
+            "69:17: " + getCheckMessage(MSG_KEY, 2, 0),
+            "77:5: " + getCheckMessage(MSG_KEY, 2, 0),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputNPathComplexityNestedTypes.java"), expected);
     }
 
 }
