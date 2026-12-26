@@ -86,14 +86,22 @@ private static List<String> getErrorProneErrors(String profile) {
             " ${profile} -Perror-prone-${profile}"
     println "Execution of error-prone by command:"
     println command
-    final Process process = getOsSpecificCmd(command).execute()
-    process.in.eachLine { line ->
+    final Process process = new ProcessBuilder(getOsSpecificCmd(command).tokenize())
+            .redirectErrorStream(true)
+            .start()
+    process.inputStream.eachLine { line ->
         if (line.startsWith("[ERROR]")) {
             errorProneErrors.add(line)
         }
         println(line)
     }
-    process.waitFor()
+    final int mavenExitCode = process.waitFor()
+    // Error Prone violations do not fail the build (failOnError=false),
+    // so a non-zero code means that the report is incomplete.
+    if (mavenExitCode != 0) {
+        throw new IllegalStateException("Maven failed with exit code ${mavenExitCode},"
+                + " suppressions were not checked. See the Maven output above.")
+    }
     return errorProneErrors
 }
 

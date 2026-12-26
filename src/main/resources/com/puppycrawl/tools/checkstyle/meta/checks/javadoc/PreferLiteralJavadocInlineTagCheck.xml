@@ -11,11 +11,11 @@
  Javadoc inline tags should be preferred over their HTML equivalents.
  Entities that are flagged by the check are:
  &lt;ul&gt;
- &lt;li&gt;&amp;amp;lt;&lt;/li&gt;
- &lt;li&gt;&amp;amp;gt;&lt;/li&gt;
- &lt;li&gt;&amp;amp;amp;&lt;/li&gt;
- &lt;li&gt;&amp;amp;quot;&lt;/li&gt;
- &lt;li&gt;&amp;amp;apos;&lt;/li&gt;
+ &lt;li&gt;&lt;code&gt;&amp;amp;&lt;/code&gt;&lt;code&gt;lt;&lt;/code&gt;&lt;/li&gt;
+ &lt;li&gt;&lt;code&gt;&amp;amp;&lt;/code&gt;&lt;code&gt;gt;&lt;/code&gt;&lt;/li&gt;
+ &lt;li&gt;&lt;code&gt;&amp;amp;&lt;/code&gt;&lt;code&gt;amp;&lt;/code&gt;&lt;/li&gt;
+ &lt;li&gt;&lt;code&gt;&amp;amp;&lt;/code&gt;&lt;code&gt;quot;&lt;/code&gt;&lt;/li&gt;
+ &lt;li&gt;&lt;code&gt;&amp;amp;&lt;/code&gt;&lt;code&gt;apos;&lt;/code&gt;&lt;/li&gt;
  &lt;/ul&gt;
 
  &lt;p&gt;
