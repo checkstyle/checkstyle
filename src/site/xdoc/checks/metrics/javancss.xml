@@ -106,7 +106,8 @@
         <td>The finally block counts as 1.</td></tr>
         <tr><td><code>synchronized</code></td><td>1</td>
         <td>The synchronized statement counts as 1.</td></tr>
-        <tr><td><code>return</code>, <code>break</code>, <code>continue</code>, <code>throw</code></td><td>1</td>
+        <tr><td><code>return</code>, <code>break</code>, <code>continue</code>, <code>throw</code>, <code>yield</code></td>
+        <td>1</td>
         <td>Each counts as 1.</td></tr>
         <tr><td><code>assert</code></td><td>1</td>
         <td>Each assert statement counts as 1, with or without a message expression.</td></tr>
