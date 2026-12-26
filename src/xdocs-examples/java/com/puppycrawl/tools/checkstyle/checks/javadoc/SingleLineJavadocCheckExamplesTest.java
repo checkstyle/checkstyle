@@ -36,7 +36,7 @@ public class SingleLineJavadocCheckExamplesTest extends AbstractExamplesModuleTe
     @Test
     public void testExample1() throws Exception {
         final String[] expected = {
-            "12: " + getCheckMessage(MSG_KEY),
+            "12:6: " + getCheckMessage(MSG_KEY),
         };
 
         verifyWithInlineConfigParser(getPath("Example1.java"), expected);
@@ -54,8 +54,8 @@ public class SingleLineJavadocCheckExamplesTest extends AbstractExamplesModuleTe
     @Test
     public void testExample3() throws Exception {
         final String[] expected = {
-            "14: " + getCheckMessage(MSG_KEY),
-            "26: " + getCheckMessage(MSG_KEY),
+            "14:6: " + getCheckMessage(MSG_KEY),
+            "26:6: " + getCheckMessage(MSG_KEY),
         };
 
         verifyWithInlineConfigParser(getPath("Example3.java"), expected);
@@ -64,7 +64,7 @@ public class SingleLineJavadocCheckExamplesTest extends AbstractExamplesModuleTe
     @Test
     public void testExample4() throws Exception {
         final String[] expected = {
-            "14: " + getCheckMessage(MSG_KEY),
+            "14:6: " + getCheckMessage(MSG_KEY),
             "32: " + getCheckMessage(MSG_UNCLOSED_HTML_TAG, "p"),
         };
 
