@@ -141,6 +141,14 @@ public class ImportControlLoaderTest {
         }
     }
 
+    /**
+     * Tests exception handling when the import-control stream fails on read.
+     * {@code URI}, {@code URL}, and {@code InputStream} are mocked because {@code URI}
+     * and {@code URL} are final classes and cannot be subclassed to inject a failing
+     * stream through {@code ImportControlLoader.load(URI)}.
+     *
+     * @throws Exception if an unexpected error occurs.
+     */
     @Test
     public void testInputStreamFailsOnRead() throws Exception {
         try (InputStream inputStream = mock()) {

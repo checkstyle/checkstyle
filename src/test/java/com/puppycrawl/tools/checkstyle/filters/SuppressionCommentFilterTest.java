@@ -680,6 +680,13 @@ public class SuppressionCommentFilterTest extends AbstractModuleTestSupport {
         return TestUtil.getInternalStateListComparable(filter, "tags");
     }
 
+    /**
+     * Tests that comment parsing results are cached per {@code FileContents} instance.
+     * {@code FileContents} is mocked because it is a final class and cannot be
+     * subclassed to assert that {@code getSingleLineComments()} is called only once.
+     *
+     * @throws Exception if an unexpected error occurs.
+     */
     @Test
     public void testCachingByFileContentsInstance() throws Exception {
 
