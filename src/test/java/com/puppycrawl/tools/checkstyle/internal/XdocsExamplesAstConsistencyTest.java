@@ -144,14 +144,6 @@ public class XdocsExamplesAstConsistencyTest {
     );
 
     /**
-     * Modules with no example demonstrating the default configuration. Most require
-     * at least one property to be meaningful; others are documentation gaps.
-     */
-    private static final Set<String> EXAMPLE_DEFAULT_CONFIG_SUPPRESSED_MODULES = Set.of(
-            "filters/suppresswithplaintextcommentfilter"
-    );
-
-    /**
      * Tests that examples with same code structure maintain consistency.
      *
      * @throws IOException if an I/O error occurs
@@ -331,10 +323,9 @@ public class XdocsExamplesAstConsistencyTest {
             examples.addAll(getNonCompilableExamplePropertyCoverageFiles(dir));
 
             final String moduleName = toModuleClassSimpleName(dir.getFileName().toString());
-            final String relativePath = getRelativePath(dir);
 
-            if (moduleName != null && !examples.isEmpty() && !isModuleWithNoProperties(examples)
-                    && !EXAMPLE_DEFAULT_CONFIG_SUPPRESSED_MODULES.contains(relativePath)) {
+            if (moduleName != null && !examples.isEmpty()
+                    && !isModuleWithNoProperties(examples)) {
                 final String xmlModuleName = stripCheckSuffix(moduleName);
                 boolean hasDefaultConfig = false;
 
@@ -346,6 +337,7 @@ public class XdocsExamplesAstConsistencyTest {
                 }
 
                 if (!hasDefaultConfig) {
+                    final String relativePath = getRelativePath(dir);
                     final String template =
                         """
                         Directory: %s
@@ -682,7 +674,9 @@ public class XdocsExamplesAstConsistencyTest {
     }
 
     /**
-     * Extracts embedded XML configuration block from example file.
+     * Extracts embedded XML configuration block from example file. Examples use
+     * {@code /*xml ... *}{@code /} in Java-like files, {@code <!--xml ... -->} in
+     * XML files, and a {@code #}-commented module element in properties files.
      *
      * @param file the example file to read
      * @return the XML content between the markers, or null if no such block is present
@@ -690,17 +684,108 @@ public class XdocsExamplesAstConsistencyTest {
      */
     public static String extractXmlConfigBlock(Path file) throws IOException {
         final String content = Files.readString(file);
+        String result = extractDelimitedXmlConfigBlock(content, "/*xml", "*/");
+
+        if (result == null) {
+            result = extractDelimitedXmlConfigBlock(content, "<!--xml", "-->");
+        }
+        if (result == null) {
+            result = extractPropertiesXmlConfigBlock(content);
+        }
+
+        return result;
+    }
+
+    /**
+     * Extracts XML configuration block delimited by comment markers.
+     *
+     * @param content the example file content
+     * @param startMarker the marker before the XML content
+     * @param endMarker the marker after the XML content
+     * @return the XML content between the markers, or null if no such block is present
+     */
+    private static String extractDelimitedXmlConfigBlock(String content, String startMarker,
+            String endMarker) {
         String result = null;
 
-        final int startMarker = content.indexOf("/*xml");
-        if (startMarker >= 0) {
-            final int contentStart = startMarker + "/*xml".length();
-            final int endMarker = content.indexOf("*/", contentStart);
-            if (endMarker >= 0) {
-                result = content.substring(contentStart, endMarker).strip();
+        final int start = content.indexOf(startMarker);
+        if (start >= 0) {
+            final int contentStart = start + startMarker.length();
+            final int end = content.indexOf(endMarker, contentStart);
+            if (end >= 0) {
+                result = content.substring(contentStart, end).strip();
             }
         }
 
+        return result;
+    }
+
+    /**
+     * Extracts XML configuration block from a properties example, where each line
+     * of the module element is commented out with a leading {@code #}.
+     *
+     * @param content the example file content
+     * @return the uncommented XML content, or null if no such block is present
+     */
+    private static String extractPropertiesXmlConfigBlock(String content) {
+        final StringBuilder builder = new StringBuilder(256);
+        boolean started = false;
+        boolean finished = false;
+        boolean collecting = true;
+        int depth = 0;
+
+        for (String line : content.lines().toList()) {
+            if (!started && line.startsWith("#<module")) {
+                started = true;
+            }
+            if (started && collecting) {
+                if (line.startsWith("#")) {
+                    depth = appendPropertiesConfigLine(builder, line, depth);
+                    finished = depth == 0;
+                    collecting = !finished;
+                }
+                else {
+                    collecting = false;
+                }
+            }
+        }
+
+        String result = null;
+        if (finished) {
+            result = builder.toString().strip();
+        }
+        return result;
+    }
+
+    /**
+     * Appends one commented properties config line and updates module depth.
+     *
+     * @param builder the builder collecting the uncommented XML
+     * @param line the commented line
+     * @param depth the current module element depth
+     * @return the updated module element depth
+     */
+    private static int appendPropertiesConfigLine(StringBuilder builder, String line,
+            int depth) {
+        builder.append(line.substring(1)).append('\n');
+        return updateModuleDepth(line.substring(1).strip(), depth);
+    }
+
+    /**
+     * Updates module nesting depth for one uncommented properties config line.
+     *
+     * @param uncommented the line without the leading {@code #}, stripped
+     * @param depth the current nesting depth
+     * @return the nesting depth after this line
+     */
+    private static int updateModuleDepth(String uncommented, int depth) {
+        int result = depth;
+        if (uncommented.startsWith("<module") && !uncommented.endsWith("/>")) {
+            result++;
+        }
+        else if ("</module>".equals(uncommented)) {
+            result--;
+        }
         return result;
     }
 
@@ -1216,8 +1301,8 @@ public class XdocsExamplesAstConsistencyTest {
 
     /**
      * Gets all Example* files from a directory (and its own subdirectories) that
-     * contain an embedded {@code /*xml ... *}{@code /} config block, regardless
-     * of file extension. Used only for property-coverage checking
+     * contain an embedded XML config block, regardless of file extension.
+     * Used only for property-coverage checking
      * ({@link #testEveryPropertyHasAnExample}), which inspects the embedded block
      * rather than parsing the file as Java. Files matching the {@code Example<N>}
      * pattern without a config block are excluded.
@@ -1237,7 +1322,7 @@ public class XdocsExamplesAstConsistencyTest {
     }
 
     /**
-     * Checks whether a file contains an embedded {@code /*xml ... *}{@code /} configuration block.
+     * Checks whether a file contains an embedded XML configuration block.
      *
      * @param file the file to check
      * @return true if an XML config block is present
