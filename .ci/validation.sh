@@ -303,6 +303,10 @@ no-error-kafka)
   echo "Checkout target sources ..."
   checkout_from "https://github.com/apache/kafka.git"
   cd .ci-temp/kafka/
+  # SimplifyBooleanReturn flags places in kafka code with the new
+  # detection from #11608, fix is open upstream in apache/kafka#23788.
+  # Remove this sed once that merges.
+  sed -i'' '/<module name="SimplifyBooleanReturn"\/>/d' checkstyle/checkstyle.xml
   cat >> customConfig.gradle<< EOF
 allprojects {
     repositories {
@@ -391,6 +395,10 @@ no-error-hazelcast)
   echo "Checkout Hazelcast sources..."
   checkout_from "https://github.com/hazelcast/hazelcast.git"
   cd .ci-temp/hazelcast
+  # SimplifyBooleanReturn flags places in hazelcast code with the new
+  # detection from #11608, fix is open upstream in
+  # hazelcast/hazelcast#26634. Remove this sed once that merges.
+  sed -i'' '/<module name="SimplifyBooleanReturn"\/>/d' checkstyle/checkstyle.xml
 
   # Modules using Apache License header
   APACHE_SOURCES=()
@@ -1253,6 +1261,9 @@ no-error-equalsverifier)
   checkout_from https://github.com/jqno/equalsverifier.git \
     "12352d5f4eeb444b5c703cd856134b3d3""9bd1ce7"
   cd .ci-temp/equalsverifier
+  # SimplifyBooleanReturn flags places in equalsverifier code with the
+  # new detection from #11608. Remove this sed once upstream fixes them.
+  sed -i'' '/<module name="SimplifyBooleanReturn"\/>/d' build/checkstyle-config.xml
   readarray -t files < <(find . \( -path '*/src/main/java/*.java' \
     -o -path '*/src/test/java/*.java' \))
   java -jar "../../target/checkstyle-${CS_POM_VERSION}-all.jar" \
