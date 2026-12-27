@@ -801,6 +801,7 @@
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.RequireThisCheck$ClassFrame"/>
         <Or>
           <Method name="hasFinalField"/>
+          <Method name="hasInitializedFinalField"/>
           <Method name="isSimilarSignature"/>
         </Or>
       </And>
