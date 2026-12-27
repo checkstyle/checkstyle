@@ -67,9 +67,11 @@ public class XpathRegressionUnnecessarySemicolonInEnumerationTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/ENUM_DEF[./IDENT[@text="
-                + "'InputXpathUnnecessarySemicolonInEnumerationAll']]"
-                + "/OBJBLOCK/SEMI"
+                """
+                /COMPILATION_UNIT/ENUM_DEF[./IDENT[@text=\
+                'InputXpathUnnecessarySemicolonInEnumerationAll']]\
+                /OBJBLOCK/SEMI\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -85,10 +87,12 @@ public class XpathRegressionUnnecessarySemicolonInEnumerationTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
-                + "'InputXpathUnnecessarySemicolonInEnumerationInnerEnum']]"
-                + "/OBJBLOCK/ENUM_DEF[./IDENT[@text='Status']]"
-                + "/OBJBLOCK/SEMI"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
+                'InputXpathUnnecessarySemicolonInEnumerationInnerEnum']]\
+                /OBJBLOCK/ENUM_DEF[./IDENT[@text='Status']]\
+                /OBJBLOCK/SEMI\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
