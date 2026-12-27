@@ -85,3 +85,8 @@ class OverrideClass extends FinalizeWithArgs {
         super.finalize(new Object());
     }
 }
+
+abstract class AbstractFinalize {
+    @Override
+    protected abstract void finalize();
+}

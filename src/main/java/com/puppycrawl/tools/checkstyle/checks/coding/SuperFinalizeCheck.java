@@ -24,7 +24,7 @@ import com.puppycrawl.tools.checkstyle.StatelessCheck;
 /**
  * <div>
  * Checks that an overriding {@code finalize()} method invokes {@code super.finalize()}.
- * Does not check native methods, as they have no possible java defined implementation.
+ * Skips abstract and native methods because they have no Java method body.
  * </div>
  *
  * <p>

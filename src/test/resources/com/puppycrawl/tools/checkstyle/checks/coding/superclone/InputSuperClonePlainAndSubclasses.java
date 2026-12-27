@@ -51,3 +51,8 @@ class D extends B {
   }
 
 }
+
+abstract class AbstractClone implements Cloneable {
+    @Override
+    public abstract AbstractClone clone();
+}
