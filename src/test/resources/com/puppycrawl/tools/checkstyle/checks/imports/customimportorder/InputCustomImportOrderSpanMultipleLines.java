@@ -47,7 +47,7 @@ import java.util.HashSet; // violation 'Extra separation in import group before 
 // comment between import groups
 
 import org.apache.tools.ant.*; // violation '.* should be separated from previous import group by one line'
-import org.apache.commons.beanutils.*;
+import org.apache.commons.beanutils2.*;
 // comment between import groups
 
 
