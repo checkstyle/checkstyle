@@ -34,7 +34,7 @@ import com.google.thirdparty.*; // THIRD_PARTY_PACKAGE
 import com.google.common.*; // violation 'Extra separation in import group before .*'
 
 import org.apache.tools.*; // SPECIAL_IMPORTS
-import org.apache.commons.beanutils.*;
+import org.apache.commons.beanutils2.*;
 
 
 import org.apache.commons.collections.*; // violation 'Extra separation in import group before .*'
