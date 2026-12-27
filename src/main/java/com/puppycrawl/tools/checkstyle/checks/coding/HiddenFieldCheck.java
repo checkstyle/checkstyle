@@ -269,7 +269,10 @@ public class HiddenFieldCheck extends AbstractCheck {
                 || ast.getType() == TokenTypes.RECORD_DEF
                 || ast.getType() == TokenTypes.ENUM_DEF
                 // member type of interface or annotation is implicitly static
-                || ScopeUtil.isInInterfaceOrAnnotationBlock(ast);
+                || ScopeUtil.isInInterfaceOrAnnotationBlock(ast)
+                // local type in static context has no enclosing instance
+                || TokenUtil.isOfType(ast.getParent(), TokenTypes.SLIST)
+                    && isInStatic(ast);
     }
 
     /**
@@ -367,23 +370,24 @@ public class HiddenFieldCheck extends AbstractCheck {
      * @return true if ast is in a static method or a static block;
      */
     private static boolean isInStatic(DetailAST ast) {
-        DetailAST parent = ast.getParent();
+        DetailAST node = ast;
         boolean inStatic = false;
 
-        while (parent != null && !inStatic) {
-            if (parent.getType() == TokenTypes.STATIC_INIT) {
+        while (node != null && !inStatic) {
+            if (node.getType() == TokenTypes.STATIC_INIT) {
                 inStatic = true;
             }
-            else if (parent.getType() == TokenTypes.METHOD_DEF
-                        && !ScopeUtil.isInScope(parent, Scope.ANONINNER)
-                        || parent.getType() == TokenTypes.VARIABLE_DEF) {
+            else if (node.getType() == TokenTypes.METHOD_DEF
+                        && !ScopeUtil.isInScope(node, Scope.ANONINNER)
+                        || node.getType() == TokenTypes.VARIABLE_DEF
+                        && !ScopeUtil.isLocalVariableDef(node)) {
                 final DetailAST mods =
-                    parent.findFirstToken(TokenTypes.MODIFIERS);
+                    node.findFirstToken(TokenTypes.MODIFIERS);
                 inStatic = mods.findFirstToken(TokenTypes.LITERAL_STATIC) != null;
                 break;
             }
             else {
-                parent = parent.getParent();
+                node = node.getParent();
             }
         }
         return inStatic;
