@@ -3,7 +3,6 @@
 # One method full name per line, in alphabetical order.
 com.puppycrawl.tools.checkstyle.checks.indentation.IndentationCheck.beginTree(com.puppycrawl.tools.checkstyle.api.DetailAST)
 com.puppycrawl.tools.checkstyle.checks.javadoc.BlockCommentEndPositionCheck.isAlone(com.puppycrawl.tools.checkstyle.api.DetailAST)
-com.puppycrawl.tools.checkstyle.checks.modules.ModuleDirectiveOrderCheck.countBlankLinesBetweenDirectives(com.puppycrawl.tools.checkstyle.api.DetailAST, com.puppycrawl.tools.checkstyle.api.DetailAST)
 com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck.getEmptyLines(com.puppycrawl.tools.checkstyle.api.DetailAST)
 com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck.hasConsecutiveEmptyLines(int, int)
 com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck.hasEmptyLine(int, int)
