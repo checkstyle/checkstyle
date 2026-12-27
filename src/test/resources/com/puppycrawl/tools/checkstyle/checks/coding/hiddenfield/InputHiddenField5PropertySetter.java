@@ -92,3 +92,15 @@ enum PropertySetter45 {
         return this;
     }
 }
+
+/** tests a chain-setter with a fully qualified return type */
+class FullyQualifiedPropertySetter55
+{
+    private int prop;
+
+    public com.puppycrawl.tools.checkstyle.checks.coding.hiddenfield.FullyQualifiedPropertySetter55 setProp(int prop)
+    {
+        this.prop = prop;
+        return this;
+    }
+}
