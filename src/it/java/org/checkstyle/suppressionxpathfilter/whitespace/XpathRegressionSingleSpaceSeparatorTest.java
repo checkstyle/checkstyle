@@ -49,9 +49,11 @@ public class XpathRegressionSingleSpaceSeparatorTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathSingleSpaceSeparator']]/OBJBLOCK"
-                + "/VARIABLE_DEF/IDENT[@text='bad']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathSingleSpaceSeparator']]/OBJBLOCK\
+            /VARIABLE_DEF/IDENT[@text='bad']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -68,10 +70,12 @@ public class XpathRegressionSingleSpaceSeparatorTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[."
-                + "/IDENT[@text='InputXpathSingleSpaceSeparatorValidateComments']]"
-                + "/OBJBLOCK/SINGLE_LINE_COMMENT[./COMMENT_CONTENT"
-                + "[@text=' an invalid comment // warn\\n']]"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[.\
+            /IDENT[@text='InputXpathSingleSpaceSeparatorValidateComments']]\
+            /OBJBLOCK/SINGLE_LINE_COMMENT[./COMMENT_CONTENT\
+            [@text=' an invalid comment // warn\\n']]\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -88,10 +92,12 @@ public class XpathRegressionSingleSpaceSeparatorTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathSingleSpaceSeparatorInnerClass']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]/OBJBLOCK/VARIABLE_DEF"
-                + "/IDENT[@text='bad']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathSingleSpaceSeparatorInnerClass']]\
+            /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]/OBJBLOCK/VARIABLE_DEF\
+            /IDENT[@text='bad']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
