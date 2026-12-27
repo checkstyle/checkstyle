@@ -30,6 +30,7 @@ import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.FullIdent;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.CheckUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * <div>
@@ -98,9 +99,9 @@ public final class IllegalCatchCheck extends AbstractCheck {
     @Override
     public void visitToken(DetailAST detailAST) {
         final DetailAST parameterDef =
-            detailAST.findFirstToken(TokenTypes.PARAMETER_DEF);
+                NullUtil.notNull(detailAST.findFirstToken(TokenTypes.PARAMETER_DEF));
         final DetailAST excTypeParent =
-                parameterDef.findFirstToken(TokenTypes.TYPE);
+                NullUtil.notNull(parameterDef.findFirstToken(TokenTypes.TYPE));
 
         DetailAST currentNode = excTypeParent.getFirstChild();
         while (currentNode != null) {
