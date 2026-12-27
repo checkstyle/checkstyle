@@ -37,7 +37,7 @@ open module com.puppycrawl.tools.checkstyle {
     requires info.picocli;
     // Token / Parser appear in public signatures (CheckstyleParserErrorStrategy, JavadocNodeImpl).
     requires transitive org.antlr.antlr4.runtime;
-    requires org.apache.commons.beanutils;
+    requires org.apache.commons.beanutils2;
     requires org.apache.commons.logging;
     requires com.google.common;
     // org.reflections is an automatic module and cannot declare its own runtime dependency
