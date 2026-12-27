@@ -452,14 +452,15 @@ public final class DetailAstImpl implements DetailAST {
     }
 
     /**
-     * Clears branchTokenTypes cache for all parents of the current DetailAST instance, and the
-     * child count for the current DetailAST instance.
+     * Clears branchTokenTypes cache of the current DetailAST instance and of all its parents.
+     * A parent never has the cache when one of its descendants does not have it, so the first
+     * instance without the cache ends the loop.
      */
     private void clearBranchTokenTypes() {
-        DetailAstImpl prevParent = parent;
-        while (prevParent != null) {
-            prevParent.branchTokenTypes = null;
-            prevParent = prevParent.parent;
+        DetailAstImpl instance = this;
+        while (instance != null && instance.branchTokenTypes != null) {
+            instance.branchTokenTypes = null;
+            instance = instance.parent;
         }
     }
 
