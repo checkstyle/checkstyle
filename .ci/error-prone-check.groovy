@@ -86,14 +86,21 @@ private static List<String> getErrorProneErrors(String profile) {
             " ${profile} -Perror-prone-${profile}"
     println "Execution of error-prone by command:"
     println command
-    final Process process = getOsSpecificCmd(command).execute()
-    process.in.eachLine { line ->
+    final ProcessBuilder processBuilder =
+            new ProcessBuilder(getOsSpecificCmd(command).split(' '))
+    processBuilder.redirectErrorStream(true)
+    final Process process = processBuilder.start()
+    process.inputStream.eachLine { line ->
         if (line.startsWith("[ERROR]")) {
             errorProneErrors.add(line)
         }
         println(line)
     }
-    process.waitFor()
+    final int exitValue = process.waitFor()
+    if (exitValue != 0) {
+        throw new IllegalStateException(
+                "Error-prone command failed with exit code ${exitValue}: ${command}")
+    }
     return errorProneErrors
 }
 

@@ -19,100 +19,81 @@
 
 package com.puppycrawl.tools.checkstyle.filters;
 
-import static com.google.common.truth.Truth.assertWithMessage;
+import static com.puppycrawl.tools.checkstyle.checks.regexp.RegexpSinglelineCheck.MSG_REGEXP_EXCEEDED;
 
 import org.junit.jupiter.api.Test;
 
-import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
-import com.puppycrawl.tools.checkstyle.api.AuditEvent;
-import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
-import com.puppycrawl.tools.checkstyle.api.SeverityLevel;
-import com.puppycrawl.tools.checkstyle.api.Violation;
+import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
+import com.puppycrawl.tools.checkstyle.checks.regexp.RegexpSinglelineCheck;
 
-public class SeverityMatchFilterTest {
+public class SeverityMatchFilterTest extends AbstractModuleTestSupport {
 
-    private final SeverityMatchFilter filter = new SeverityMatchFilter();
-
-    @Test
-    public void testDefault() {
-        final AuditEvent ev = new AuditEvent(this, "Test.java");
-        assertWithMessage("no message")
-            .that(filter.accept(ev))
-            .isFalse();
-        final SeverityLevel errorLevel = SeverityLevel.ERROR;
-        final Violation errorViolation =
-            new Violation(1, 0, "", "", null,
-                errorLevel, null, getClass(), null);
-        final AuditEvent ev2 = new AuditEvent(this, "FirstTest.java", errorViolation);
-        assertWithMessage("level:%s", errorLevel)
-                .that(filter.accept(ev2))
-                .isTrue();
-        final SeverityLevel infoLevel = SeverityLevel.INFO;
-        final Violation infoViolation =
-                new Violation(1, 0, "", "", null, infoLevel, null, getClass(), null);
-        final AuditEvent ev3 = new AuditEvent(this, "FirstTest.java", infoViolation);
-        assertWithMessage("level:%s", infoLevel)
-            .that(filter.accept(ev3))
-            .isFalse();
+    @Override
+    public String getPackageLocation() {
+        return "com/puppycrawl/tools/checkstyle/filters/severitymatchfilter";
     }
 
     @Test
-    public void testSeverity() {
-        filter.setSeverity(SeverityLevel.INFO);
-        final AuditEvent ev = new AuditEvent(this, "Test.java");
-        // event with no message has severity level INFO
-        assertWithMessage("no message")
-                .that(filter.accept(ev))
-                .isTrue();
-        final SeverityLevel errorLevel = SeverityLevel.ERROR;
-        final Violation errorViolation =
-            new Violation(1, 0, "", "", null,
-                errorLevel, null, getClass(), null);
-        final AuditEvent ev2 = new AuditEvent(this, "FirstTest.java", errorViolation);
-        assertWithMessage("level:%s", errorLevel)
-            .that(filter.accept(ev2))
-            .isFalse();
-        final SeverityLevel infoLevel = SeverityLevel.INFO;
-        final Violation infoViolation =
-                new Violation(1, 0, "", "", null, infoLevel, null, getClass(), null);
-        final AuditEvent ev3 = new AuditEvent(this, "FirstTest.java", infoViolation);
-        assertWithMessage("level:%s", infoLevel)
-                .that(filter.accept(ev3))
-                .isTrue();
+    public void testDefault() throws Exception {
+        final String[] violationMessages = {
+            "31: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "33: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "FIXME$"),
+        };
+        final String[] suppressedMessages = {
+            "33: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "FIXME$"),
+        };
+
+        verifyFilterWithInlineConfigParser(
+                getPath("InputSeverityMatchFilterDefault.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
     }
 
     @Test
-    public void testAcceptOnMatch() {
-        filter.setSeverity(SeverityLevel.INFO);
-        filter.setAcceptOnMatch(false);
-        final AuditEvent ev = new AuditEvent(this, "Test.java");
-        // event with no message has severity level INFO
-        assertWithMessage("no message")
-            .that(filter.accept(ev))
-            .isFalse();
-        final SeverityLevel errorLevel = SeverityLevel.ERROR;
-        final Violation errorViolation =
-            new Violation(1, 0, "", "", null,
-                errorLevel, null, getClass(), null);
-        final AuditEvent ev2 = new AuditEvent(this, "FirstTest.java", errorViolation);
-        assertWithMessage("level:%s", errorLevel)
-                .that(filter.accept(ev2))
-                .isTrue();
-        final SeverityLevel infoLevel = SeverityLevel.INFO;
-        final Violation infoViolation = new Violation(1, 0, "", "", null, infoLevel,
-            null, getClass(), null);
-        final AuditEvent ev3 = new AuditEvent(this, "FirstTest.java", infoViolation);
-        assertWithMessage("level:%s", infoLevel)
-            .that(filter.accept(ev3))
-            .isFalse();
+    public void testSeverity() throws Exception {
+        final String[] violationMessages = {
+            "31: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "33: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "FIXME$"),
+        };
+        final String[] suppressedMessages = {
+            "31: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+        };
+
+        verifyFilterWithInlineConfigParser(
+                getPath("InputSeverityMatchFilterSeverity.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
     }
 
     @Test
-    public void testConfigure() throws CheckstyleException {
-        filter.configure(new DefaultConfiguration("test"));
-        assertWithMessage("object exists")
-            .that(filter)
-            .isNotNull();
+    public void testAcceptOnMatch() throws Exception {
+        final String[] violationMessages = {
+            "31: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "TODO$"),
+            "33: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "FIXME$"),
+        };
+        final String[] suppressedMessages = {
+            "33: "
+                + getCheckMessage(RegexpSinglelineCheck.class,
+                    MSG_REGEXP_EXCEEDED, "FIXME$"),
+        };
+
+        verifyFilterWithInlineConfigParser(
+                getPath("InputSeverityMatchFilterAcceptOnMatch.java"),
+                violationMessages, removeSuppressed(violationMessages, suppressedMessages));
     }
 
 }

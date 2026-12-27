@@ -5,6 +5,7 @@ set -e
 # Script requires GITHUB_TOKEN env variable
 MENTIONED_ISSUES_GREP_OUTPUT=/tmp/mentioned_issues_grep_output
 CLOSED_ISSUES=/tmp/failed_issues
+MALFORMED_REFS=/tmp/malformed_refs
 
 # Linked issues that are mentioned in the code
 LINKED_ISSUES_MENTIONED=/tmp/linked_issues_mentioned
@@ -19,13 +20,22 @@ if [ -n "$PR_HEAD_REPO_NAME" ]; then
   DEFAULT_BRANCH=$GITHUB_HEAD_REF
 fi
 
-# collect issues where full link is used
-grep -IPonr "(after|[Tt]il[l]?) (<a href=\")?$GITHUB_HOST/[\w.-]+/[\w.-]+/issues/\d{1,5}" . \
-  | sed -e 's/:[a-zA-Z].*github.com\//:/' >> $MENTIONED_ISSUES_GREP_OUTPUT
+# collect issues where full link is used, in "until <link>" style comments.
+# Pull request links are normalized to the issues form, as the API returns
+# the state of a pull request from the issues endpoint as well.
+UNTIL_LINK_PATTERN="\b(until|till|til|after)\b:?\s+(<a href=\")?"
+UNTIL_LINK_PATTERN+="$GITHUB_HOST/[\w.-]+/[\w.-]+/(issues|pull)/"
+grep -i -IPonr "${UNTIL_LINK_PATTERN}\d+" . \
+  | sed -e 's/:[a-zA-Z].*github.com\//:/I' -e 's|/pull/|/issues/|' \
+  >> $MENTIONED_ISSUES_GREP_OUTPUT
 
 # collect checkstyle issues where only hash sign is used
-grep -IPonr "[Tt]il[l]? #\d{1,5}" . \
+grep -i -IPonr "\b(until|till|til|after)\b:?\s+#\d+" . \
   | sed -e 's/:[a-zA-Z].*#/:checkstyle\/checkstyle\/issues\//' >> $MENTIONED_ISSUES_GREP_OUTPUT
+
+# collect malformed references, where the link has no issue number
+grep -i -IPonr "${UNTIL_LINK_PATTERN}(?!\d)" . \
+  >> $MALFORMED_REFS || true
 
 while IFS= read -r MENTIONED_ISSUES_GREP_OUTPUT_LINE \
       || [ -n "$MENTIONED_ISSUES_GREP_OUTPUT_LINE" ]; do
@@ -62,6 +72,15 @@ if [ -f "$CLOSED_ISSUES" ]; then
     echo "Such lines should be removed or the issue should be examined:"
     echo
     cat $CLOSED_ISSUES
+    EXIT_CODE=1
+fi
+
+if [ -s "$MALFORMED_REFS" ]; then
+    echo
+    echo "Following lines are referencing issues without a valid issue number."
+    echo "Such lines should be fixed to use a full issue link:"
+    echo
+    cat $MALFORMED_REFS
     EXIT_CODE=1
 fi
 

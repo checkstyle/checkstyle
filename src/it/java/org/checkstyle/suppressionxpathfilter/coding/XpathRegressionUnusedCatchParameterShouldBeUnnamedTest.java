@@ -52,24 +52,33 @@ public class XpathRegressionUnusedCatchParameterShouldBeUnnamedTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathUnusedCatchParameterShouldBeUnnamedSimple']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_TRY/"
-                        + "LITERAL_CATCH/PARAMETER_DEF[./IDENT[@text='e']]",
-                "/COMPILATION_UNIT/CLASS_DEF["
-                        + "./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedSimple']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/"
-                        + "LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF[./IDENT[@text='e']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF["
-                        + "./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedSimple']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_TRY/"
-                        + "LITERAL_CATCH/PARAMETER_DEF[./IDENT[@text='e']]"
-                        + "/TYPE[./IDENT[@text='Exception']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedSimple']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_TRY"
-                        + "/LITERAL_CATCH/PARAMETER_DEF[./IDENT[@text='e']]"
-                        + "/TYPE/IDENT[@text='Exception']"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedSimple']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+                /SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF[./IDENT[@text='e']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedSimple']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+                /SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF[./IDENT[@text='e']]\
+                /MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedSimple']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+                /SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF[./IDENT[@text='e']]\
+                /TYPE[./IDENT[@text='Exception']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedSimple']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+                /SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF[./IDENT[@text='e']]\
+                /TYPE/IDENT[@text='Exception']\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -86,26 +95,37 @@ public class XpathRegressionUnusedCatchParameterShouldBeUnnamedTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF["
-                        + "./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedNested']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_TRY/"
-                        + "LITERAL_CATCH/SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF"
-                        + "[./IDENT[@text='exception']]",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathUnusedCatchParameterShouldBeUnnamedNested']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_TRY"
-                        + "/LITERAL_CATCH/SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF["
-                        + "./IDENT[@text='exception']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedNested']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_TRY/"
-                        + "LITERAL_CATCH/SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF"
-                        + "[./IDENT[@text='exception']]/TYPE[./IDENT[@text='Exception']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedNested']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_TRY"
-                        + "/LITERAL_CATCH/SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF"
-                        + "[./IDENT[@text='exception']]/TYPE/IDENT[@text='Exception']"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedNested']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+                /SLIST/LITERAL_TRY/LITERAL_CATCH/SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF\
+                [./IDENT[@text='exception']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedNested']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+                /SLIST/LITERAL_TRY/LITERAL_CATCH/SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF\
+                [./IDENT[@text='exception']]\
+                /MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedNested']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+                /SLIST/LITERAL_TRY/LITERAL_CATCH/SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF\
+                [./IDENT[@text='exception']]\
+                /TYPE[./IDENT[@text='Exception']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedNested']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+                /SLIST/LITERAL_TRY/LITERAL_CATCH/SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF\
+                [./IDENT[@text='exception']]\
+                /TYPE/IDENT[@text='Exception']\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathUnusedCatchParameterShouldBeUnnamedNested.java"),
@@ -121,28 +141,37 @@ public class XpathRegressionUnusedCatchParameterShouldBeUnnamedTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpath"
-                        + "UnusedCatchParameterShouldBeUnnamedConstructor']]"
-                        + "/OBJBLOCK/CTOR_DEF[./IDENT[@text='InputXpath"
-                        + "UnusedCatchParameterShouldBeUnnamedConstructor']]/SLIST"
-                        + "/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF[./IDENT[@text='e']]",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpath"
-                        + "UnusedCatchParameterShouldBeUnnamedConstructor']]"
-                        + "/OBJBLOCK/CTOR_DEF[./IDENT[@text='InputXpath"
-                        + "UnusedCatchParameterShouldBeUnnamedConstructor']]/SLIST"
-                        + "/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF[./IDENT[@text='e']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpath"
-                        + "UnusedCatchParameterShouldBeUnnamedConstructor']]"
-                        + "/OBJBLOCK/CTOR_DEF[./IDENT[@text='InputXpath"
-                        + "UnusedCatchParameterShouldBeUnnamedConstructor']]/SLIST"
-                        + "/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF[./IDENT[@text='e']]"
-                        + "/TYPE[./IDENT[@text='Exception']]",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpath"
-                        + "UnusedCatchParameterShouldBeUnnamedConstructor']]"
-                        + "/OBJBLOCK/CTOR_DEF[./IDENT[@text='InputXpath"
-                        + "UnusedCatchParameterShouldBeUnnamedConstructor']]/SLIST"
-                        + "/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF[./IDENT[@text='e']]"
-                        + "/TYPE/IDENT[@text='Exception']"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedConstructor']]\
+                /OBJBLOCK/CTOR_DEF\
+                [./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedConstructor']]\
+                /SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF[./IDENT[@text='e']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedConstructor']]\
+                /OBJBLOCK/CTOR_DEF\
+                [./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedConstructor']]\
+                /SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF[./IDENT[@text='e']]\
+                /MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedConstructor']]\
+                /OBJBLOCK/CTOR_DEF\
+                [./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedConstructor']]\
+                /SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF[./IDENT[@text='e']]\
+                /TYPE[./IDENT[@text='Exception']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedConstructor']]\
+                /OBJBLOCK/CTOR_DEF\
+                [./IDENT[@text='InputXpathUnusedCatchParameterShouldBeUnnamedConstructor']]\
+                /SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF[./IDENT[@text='e']]\
+                /TYPE/IDENT[@text='Exception']\
+                """
         );
 
         verifyXpathWithInlineConfigParser(

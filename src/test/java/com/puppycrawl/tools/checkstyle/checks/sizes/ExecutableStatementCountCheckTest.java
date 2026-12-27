@@ -130,9 +130,7 @@ public class ExecutableStatementCountCheckTest
     public void testVisitTokenWithWrongTokenType() {
         final ExecutableStatementCountCheck checkObj =
             new ExecutableStatementCountCheck();
-        final DetailAstImpl ast = new DetailAstImpl();
-        ast.initialize(
-            new CommonToken(TokenTypes.ENUM, "ENUM"));
+        final DetailAstImpl ast = new DetailAstImpl(new CommonToken(TokenTypes.ENUM, "ENUM"));
         final IllegalStateException visit =
                 getExpectedThrowable(IllegalStateException.class,
                         () -> checkObj.visitToken(ast));
@@ -145,9 +143,7 @@ public class ExecutableStatementCountCheckTest
     public void testLeaveTokenWithWrongTokenType() {
         final ExecutableStatementCountCheck checkObj =
             new ExecutableStatementCountCheck();
-        final DetailAstImpl ast = new DetailAstImpl();
-        ast.initialize(
-            new CommonToken(TokenTypes.ENUM, "ENUM"));
+        final DetailAstImpl ast = new DetailAstImpl(new CommonToken(TokenTypes.ENUM, "ENUM"));
         final IllegalStateException leave =
                 getExpectedThrowable(IllegalStateException.class,
                         () -> checkObj.leaveToken(ast));

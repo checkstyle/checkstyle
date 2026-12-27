@@ -159,7 +159,8 @@ public abstract class AbstractIndentationTestSupport extends AbstractGoogleModul
             case NON_STRICT_LEVEL ->
                 isNonStrictCommentConsistent(comment, indentInComment, isWarnComment);
             case UNKNOWN ->
-                    throw new IllegalArgumentException("Cannot determine comment consistent");
+                    throw new IllegalArgumentException(
+                            "Cannot determine comment consistency for comment: " + comment);
         };
     }
 

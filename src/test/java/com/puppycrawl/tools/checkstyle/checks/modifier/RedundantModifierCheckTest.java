@@ -146,6 +146,11 @@ public class RedundantModifierCheckTest extends AbstractModuleTestSupport {
             expected);
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final RedundantModifierCheck redundantModifierCheckObj = new RedundantModifierCheck();
@@ -173,8 +178,7 @@ public class RedundantModifierCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testWrongTokenType() {
         final RedundantModifierCheck obj = new RedundantModifierCheck();
-        final DetailAstImpl ast = new DetailAstImpl();
-        ast.initialize(TokenTypes.LITERAL_NULL, "null");
+        final DetailAstImpl ast = new DetailAstImpl(TokenTypes.LITERAL_NULL, "null");
 
         final IllegalStateException exception =
                 getExpectedThrowable(IllegalStateException.class,
@@ -185,6 +189,10 @@ public class RedundantModifierCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo("Unexpected token type: " + ast.getType());
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final RedundantModifierCheck redundantModifierCheckObj = new RedundantModifierCheck();

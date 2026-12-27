@@ -38,6 +38,10 @@ public class EmptyLineWrappingInBlockCheckTest extends AbstractModuleTestSupport
         return "com/puppycrawl/tools/checkstyle/checks/whitespace/emptylinewrappinginblock";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final EmptyLineWrappingInBlockCheck checkObj = new EmptyLineWrappingInBlockCheck();
@@ -47,6 +51,11 @@ public class EmptyLineWrappingInBlockCheckTest extends AbstractModuleTestSupport
             .isEqualTo(CommonUtil.EMPTY_INT_ARRAY);
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final EmptyLineWrappingInBlockCheck checkObj = new EmptyLineWrappingInBlockCheck();
@@ -86,6 +95,10 @@ public class EmptyLineWrappingInBlockCheckTest extends AbstractModuleTestSupport
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the default tokens of the check directly. A verify method is not used, as an input
+     * file can only show the default tokens that produce violations, not the full default list.
+     */
     @Test
     public void testGetDefaultTokens() {
         final EmptyLineWrappingInBlockCheck checkObj = new EmptyLineWrappingInBlockCheck();
@@ -344,6 +357,16 @@ public class EmptyLineWrappingInBlockCheckTest extends AbstractModuleTestSupport
         };
         verifyWithInlineConfigParser(
                 getPath("InputEmptyLineWrappingInBlockTwoEmptyLines.java"), expected);
+    }
+
+    @Test
+    public void testUnicode() throws Exception {
+        final String[] expected = {
+            "17:17: " + getCheckMessage(MSG_EMPTY_LINE_WRAPPING_TOP_ONE, "{"),
+            "19:5: " + getCheckMessage(MSG_EMPTY_LINE_WRAPPING_BOTTOM_ONE, "}"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputEmptyLineWrappingInBlockUnicode.java"), expected);
     }
 
 }

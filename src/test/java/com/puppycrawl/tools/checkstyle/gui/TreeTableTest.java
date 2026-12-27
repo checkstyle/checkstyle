@@ -20,7 +20,6 @@
 package com.puppycrawl.tools.checkstyle.gui;
 
 import static com.google.common.truth.Truth.assertWithMessage;
-import static org.mockito.Mockito.mock;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -31,7 +30,6 @@ import java.io.IOException;
 import javax.swing.JButton;
 import javax.swing.JTextArea;
 import javax.swing.KeyStroke;
-import javax.swing.tree.TreePath;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -55,10 +53,9 @@ public class TreeTableTest extends AbstractGuiTestSupport {
         model.openFile(new File(getPath(TEST_FILE_NAME)));
         treeTable = new TreeTable(model.getParseTreeTableModel());
         treeTable.setLinePositionList(model.getLinesToPosition());
-        treeTable.setEditor(mock(JTextArea.class));
-        treeTable.setXpathEditor(mock(JTextArea.class));
-        treeTable.getTree().setSelectionPath(
-                new TreePath(treeTable.getTree().getModel().getRoot()));
+        treeTable.setEditor(new JTextArea(model.getText()));
+        treeTable.setXpathEditor(new JTextArea());
+        treeTable.getTree().setSelectionRow(0);
     }
 
     @Test

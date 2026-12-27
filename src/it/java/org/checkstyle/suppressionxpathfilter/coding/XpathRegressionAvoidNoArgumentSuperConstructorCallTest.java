@@ -51,11 +51,13 @@ public class XpathRegressionAvoidNoArgumentSuperConstructorCallTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                    + "[@text='InputXpathAvoidNoArgumentSuperConstructorCallDefault']]"
-                    + "/OBJBLOCK/CTOR_DEF[./IDENT["
-                    + "@text='InputXpathAvoidNoArgumentSuperConstructorCallDefault']]"
-                    + "/SLIST/SUPER_CTOR_CALL"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+                [@text='InputXpathAvoidNoArgumentSuperConstructorCallDefault']]\
+                /OBJBLOCK/CTOR_DEF[./IDENT[\
+                @text='InputXpathAvoidNoArgumentSuperConstructorCallDefault']]\
+                /SLIST/SUPER_CTOR_CALL\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -71,12 +73,14 @@ public class XpathRegressionAvoidNoArgumentSuperConstructorCallTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
-                + "'InputXpathAvoidNoArgumentSuperConstructorCallInnerClass']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
-                + "/SLIST/CLASS_DEF[./IDENT[@text='Inner']]"
-                + "/OBJBLOCK/CTOR_DEF[./IDENT[@text='Inner']]"
-                + "/SLIST/SUPER_CTOR_CALL"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
+            'InputXpathAvoidNoArgumentSuperConstructorCallInnerClass']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+            /SLIST/CLASS_DEF[./IDENT[@text='Inner']]\
+            /OBJBLOCK/CTOR_DEF[./IDENT[@text='Inner']]\
+            /SLIST/SUPER_CTOR_CALL\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -92,11 +96,13 @@ public class XpathRegressionAvoidNoArgumentSuperConstructorCallTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
-                + "'InputXpathAvoidNoArgumentSuperConstructorCallStaticInner']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Nested']]"
-                + "/OBJBLOCK/CTOR_DEF[./IDENT[@text='Nested']]"
-                + "/SLIST/SUPER_CTOR_CALL"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
+            'InputXpathAvoidNoArgumentSuperConstructorCallStaticInner']]\
+            /OBJBLOCK/CLASS_DEF[./IDENT[@text='Nested']]\
+            /OBJBLOCK/CTOR_DEF[./IDENT[@text='Nested']]\
+            /SLIST/SUPER_CTOR_CALL\
+            """
         );
 
         verifyXpathWithInlineConfigParser(

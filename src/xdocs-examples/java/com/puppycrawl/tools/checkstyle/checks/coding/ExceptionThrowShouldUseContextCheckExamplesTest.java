@@ -37,6 +37,7 @@ public class ExceptionThrowShouldUseContextCheckExamplesTest
     public void testExample1() throws Exception {
         final String[] expected = {
             "20:7: " + getCheckMessage(MSG_KEY),
+            "31:7: " + getCheckMessage(MSG_KEY),
         };
 
         verifyWithInlineConfigParser(getPath("Example1.java"), expected);

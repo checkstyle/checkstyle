@@ -35,6 +35,10 @@ public class PackageNameCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/checks/naming/packagename";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final PackageNameCheck checkObj = new PackageNameCheck();
@@ -142,6 +146,11 @@ public class PackageNameCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final PackageNameCheck packageNameCheckObj = new PackageNameCheck();

@@ -48,12 +48,18 @@ public class XpathRegressionFinalClassTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                        + "@text='InputXpathFinalClassDefault']]",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                        + "@text='InputXpathFinalClassDefault']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                        + "@text='InputXpathFinalClassDefault']]/MODIFIERS/LITERAL_PUBLIC"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+                @text='InputXpathFinalClassDefault']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+                @text='InputXpathFinalClassDefault']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+                @text='InputXpathFinalClassDefault']]/MODIFIERS/LITERAL_PUBLIC\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -70,15 +76,21 @@ public class XpathRegressionFinalClassTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                        + "@text='InputXpathFinalClassInnerClass']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Test']]",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                        + "@text='InputXpathFinalClassInnerClass']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Test']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                        + "@text='InputXpathFinalClassInnerClass']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Test']]/LITERAL_CLASS"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+                @text='InputXpathFinalClassInnerClass']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='Test']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+                @text='InputXpathFinalClassInnerClass']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='Test']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+                @text='InputXpathFinalClassInnerClass']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='Test']]/LITERAL_CLASS\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -95,16 +107,22 @@ public class XpathRegressionFinalClassTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                        + "@text='InputXpathFinalClassStaticNestedClass']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='StaticNestedClass']]",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                        + "@text='InputXpathFinalClassStaticNestedClass']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='StaticNestedClass']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                        + "@text='InputXpathFinalClassStaticNestedClass']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='StaticNestedClass']]"
-                        + "/MODIFIERS/LITERAL_STATIC"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+                @text='InputXpathFinalClassStaticNestedClass']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='StaticNestedClass']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+                @text='InputXpathFinalClassStaticNestedClass']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='StaticNestedClass']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+                @text='InputXpathFinalClassStaticNestedClass']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='StaticNestedClass']]\
+                /MODIFIERS/LITERAL_STATIC\
+                """
         );
 
         verifyXpathWithInlineConfigParser(

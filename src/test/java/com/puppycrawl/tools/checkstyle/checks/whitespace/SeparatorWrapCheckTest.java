@@ -66,6 +66,10 @@ public class SeparatorWrapCheckTest extends AbstractModuleTestSupport {
                 getPath("InputSeparatorWrapForTestMethodRef.java"), expected);
     }
 
+    /**
+     * Verifies the default tokens of the check directly. A verify method is not used, as an input
+     * file can only show the default tokens that produce violations, not the full default list.
+     */
     @Test
     public void testGetDefaultTokens() {
         final SeparatorWrapCheck separatorWrapCheckObj = new SeparatorWrapCheck();

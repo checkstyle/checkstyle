@@ -20,6 +20,7 @@
 package com.puppycrawl.tools.checkstyle;
 
 import java.util.BitSet;
+import java.util.Collections;
 import java.util.List;
 
 import org.antlr.v4.runtime.Token;
@@ -43,9 +44,9 @@ public final class DetailAstImpl implements DetailAST {
     private static final int NOT_INITIALIZED = Integer.MIN_VALUE;
 
     /** The line number. */
-    private int lineNo = NOT_INITIALIZED;
+    private int lineNo;
     /** The column number. */
-    private int columnNo = NOT_INITIALIZED;
+    private int columnNo;
 
     /** Number of children. */
     private int childCount;
@@ -88,15 +89,16 @@ public final class DetailAstImpl implements DetailAST {
      * Creates a new {@code DetailAstImpl} instance.
      */
     public DetailAstImpl() {
-        // no code by default
+        lineNo = NOT_INITIALIZED;
+        columnNo = NOT_INITIALIZED;
     }
 
     /**
-     * Initializes this DetailAstImpl.
+     * Creates a new {@code DetailAstImpl} instance.
      *
      * @param token the token to generate this DetailAstImpl from
      */
-    public void initialize(Token token) {
+    public DetailAstImpl(Token token) {
         text = token.getText();
         type = token.getType();
         lineNo = token.getLine();
@@ -104,14 +106,16 @@ public final class DetailAstImpl implements DetailAST {
     }
 
     /**
-     * Initializes this DetailAstImpl.
+     * Creates a new {@code DetailAstImpl} instance.
      *
      * @param tokenType the type of this DetailAstImpl
      * @param tokenText the text of this DetailAstImpl
      */
-    public void initialize(int tokenType, String tokenText) {
+    public DetailAstImpl(int tokenType, String tokenText) {
         type = tokenType;
         text = tokenText;
+        lineNo = NOT_INITIALIZED;
+        columnNo = NOT_INITIALIZED;
     }
 
     /**
@@ -260,8 +264,8 @@ public final class DetailAstImpl implements DetailAST {
         int resultNo = -1;
 
         if (lineNo == NOT_INITIALIZED) {
-            // an inner AST that has been initialized
-            // with initialize(String text)
+            // an inner AST that has been created
+            // with DetailAstImpl(int, String)
             resultNo = findLineNo(firstChild);
 
             if (resultNo == -1) {
@@ -289,8 +293,8 @@ public final class DetailAstImpl implements DetailAST {
         int resultNo = -1;
 
         if (columnNo == NOT_INITIALIZED) {
-            // an inner AST that has been initialized
-            // with initialize(String text)
+            // an inner AST that has been created
+            // with DetailAstImpl(int, String)
             resultNo = findColumnNo(firstChild);
 
             if (resultNo == -1) {
@@ -531,7 +535,7 @@ public final class DetailAstImpl implements DetailAST {
      * @param hiddenBefore comment token preceding this DetailAstImpl
      */
     public void setHiddenBefore(List<Token> hiddenBefore) {
-        this.hiddenBefore = UnmodifiableCollectionUtil.unmodifiableList(hiddenBefore);
+        this.hiddenBefore = Collections.unmodifiableList(hiddenBefore);
     }
 
     /**
@@ -540,7 +544,7 @@ public final class DetailAstImpl implements DetailAST {
      * @param hiddenAfter comment token following this DetailAstImpl
      */
     public void setHiddenAfter(List<Token> hiddenAfter) {
-        this.hiddenAfter = UnmodifiableCollectionUtil.unmodifiableList(hiddenAfter);
+        this.hiddenAfter = Collections.unmodifiableList(hiddenAfter);
     }
 
 }

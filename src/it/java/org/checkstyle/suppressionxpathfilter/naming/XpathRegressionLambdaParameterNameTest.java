@@ -52,10 +52,12 @@ public class XpathRegressionLambdaParameterNameTest extends AbstractXpathTestSup
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-               "/COMPILATION_UNIT/CLASS_DEF"
-                       + "[./IDENT[@text='InputXpathLambdaParameterNameDefault']]"
-                       + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/VARIABLE_DEF["
-                       + "./IDENT[@text='trimmer']]/ASSIGN/LAMBDA/IDENT[@text='S']"
+               """
+               /COMPILATION_UNIT/CLASS_DEF\
+               [./IDENT[@text='InputXpathLambdaParameterNameDefault']]\
+               /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/VARIABLE_DEF[\
+               ./IDENT[@text='trimmer']]/ASSIGN/LAMBDA/IDENT[@text='S']\
+               """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -74,34 +76,44 @@ public class XpathRegressionLambdaParameterNameTest extends AbstractXpathTestSup
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathLambdaParameterNameNonDefaultPattern']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/"
-                        + "VARIABLE_DEF[./IDENT[@text='trimmer']]/ASSIGN/LAMBDA/PARAMETERS",
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathLambdaParameterNameNonDefaultPattern']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/\
+                VARIABLE_DEF[./IDENT[@text='trimmer']]/ASSIGN/LAMBDA/PARAMETERS\
+                """,
 
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathLambdaParameterNameNonDefaultPattern']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/"
-                        + "VARIABLE_DEF[./IDENT[@text='trimmer']]/ASSIGN/LAMBDA/PARAMETERS"
-                        + "/PARAMETER_DEF[./IDENT[@text='s']]",
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathLambdaParameterNameNonDefaultPattern']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/\
+                VARIABLE_DEF[./IDENT[@text='trimmer']]/ASSIGN/LAMBDA/PARAMETERS\
+                /PARAMETER_DEF[./IDENT[@text='s']]\
+                """,
 
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathLambdaParameterNameNonDefaultPattern']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST"
-                        + "/VARIABLE_DEF[./IDENT[@text='trimmer']]/ASSIGN/LAMBDA/PARAMETERS"
-                        + "/PARAMETER_DEF[./IDENT[@text='s']]/MODIFIERS",
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathLambdaParameterNameNonDefaultPattern']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST\
+                /VARIABLE_DEF[./IDENT[@text='trimmer']]/ASSIGN/LAMBDA/PARAMETERS\
+                /PARAMETER_DEF[./IDENT[@text='s']]/MODIFIERS\
+                """,
 
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathLambdaParameterNameNonDefaultPattern']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/"
-                        + "VARIABLE_DEF[./IDENT[@text='trimmer']]/ASSIGN/LAMBDA/PARAMETERS"
-                        + "/PARAMETER_DEF[./IDENT[@text='s']]/TYPE",
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathLambdaParameterNameNonDefaultPattern']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/\
+                VARIABLE_DEF[./IDENT[@text='trimmer']]/ASSIGN/LAMBDA/PARAMETERS\
+                /PARAMETER_DEF[./IDENT[@text='s']]/TYPE\
+                """,
 
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathLambdaParameterNameNonDefaultPattern']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/"
-                        + "VARIABLE_DEF[./IDENT[@text='trimmer']]/ASSIGN/LAMBDA/PARAMETERS"
-                        + "/PARAMETER_DEF/IDENT[@text='s']"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathLambdaParameterNameNonDefaultPattern']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/\
+                VARIABLE_DEF[./IDENT[@text='trimmer']]/ASSIGN/LAMBDA/PARAMETERS\
+                /PARAMETER_DEF/IDENT[@text='s']\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -120,10 +132,12 @@ public class XpathRegressionLambdaParameterNameTest extends AbstractXpathTestSup
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-               "/COMPILATION_UNIT/CLASS_DEF"
-                       + "[./IDENT[@text='InputXpathLambdaParameterNameField']]"
-                       + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='trimmer']]"
-                       + "/ASSIGN/LAMBDA/IDENT[@text='S']"
+               """
+               /COMPILATION_UNIT/CLASS_DEF\
+               [./IDENT[@text='InputXpathLambdaParameterNameField']]\
+               /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='trimmer']]\
+               /ASSIGN/LAMBDA/IDENT[@text='S']\
+               """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -140,10 +154,12 @@ public class XpathRegressionLambdaParameterNameTest extends AbstractXpathTestSup
                     LambdaParameterNameCheck.MSG_INVALID_PATTERN, "Word", defaultPattern),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathLambdaParameterNameSwitchRule']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_RETURN"
-                        + "/EXPR/LITERAL_SWITCH/SWITCH_RULE/LAMBDA/IDENT[@text='Word']"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathLambdaParameterNameSwitchRule']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_RETURN\
+                /EXPR/LITERAL_SWITCH/SWITCH_RULE/LAMBDA/IDENT[@text='Word']\
+                """
         );
 
         verifyXpathWithInlineConfigParser(

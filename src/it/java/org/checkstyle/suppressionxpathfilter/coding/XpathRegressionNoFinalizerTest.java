@@ -47,15 +47,21 @@ public class XpathRegressionNoFinalizerTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNoFinalizerMain']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='finalize']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNoFinalizerMain']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNoFinalizerMain']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS/LITERAL_PROTECTED"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathNoFinalizerMain']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='finalize']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathNoFinalizerMain']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathNoFinalizerMain']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS/LITERAL_PROTECTED\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -72,24 +78,32 @@ public class XpathRegressionNoFinalizerTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNoFinalizerInner']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK/"
-                + "METHOD_DEF[./IDENT[@text='finalize']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNoFinalizerInner']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK/"
-                + "METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNoFinalizerInner']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK/"
-                + "METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS/"
-                + "ANNOTATION[./IDENT[@text='Override']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNoFinalizerInner']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK/"
-                + "METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS/"
-                + "ANNOTATION[./IDENT[@text='Override']]/AT"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathNoFinalizerInner']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK/\
+                METHOD_DEF[./IDENT[@text='finalize']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathNoFinalizerInner']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK/\
+                METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathNoFinalizerInner']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK/\
+                METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS/\
+                ANNOTATION[./IDENT[@text='Override']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathNoFinalizerInner']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK/\
+                METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS/\
+                ANNOTATION[./IDENT[@text='Override']]/AT\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -106,18 +120,24 @@ public class XpathRegressionNoFinalizerTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/INTERFACE_DEF"
-                + "[./IDENT[@text='InputXpathNoFinalizerInEnum']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='finalize']]",
-                "/COMPILATION_UNIT/INTERFACE_DEF"
-                + "[./IDENT[@text='InputXpathNoFinalizerInEnum']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS",
-                "/COMPILATION_UNIT/INTERFACE_DEF"
-                + "[./IDENT[@text='InputXpathNoFinalizerInEnum']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS/LITERAL_PROTECTED"
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF\
+                [./IDENT[@text='InputXpathNoFinalizerInEnum']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK\
+                /METHOD_DEF[./IDENT[@text='finalize']]\
+                """,
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF\
+                [./IDENT[@text='InputXpathNoFinalizerInEnum']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK\
+                /METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF\
+                [./IDENT[@text='InputXpathNoFinalizerInEnum']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/OBJBLOCK\
+                /METHOD_DEF[./IDENT[@text='finalize']]/MODIFIERS/LITERAL_PROTECTED\
+                """
         );
 
         verifyXpathWithInlineConfigParser(

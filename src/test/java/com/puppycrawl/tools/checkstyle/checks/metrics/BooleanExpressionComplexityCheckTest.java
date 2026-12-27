@@ -81,8 +81,8 @@ public class BooleanExpressionComplexityCheckTest extends AbstractModuleTestSupp
     public void testWrongToken() {
         final BooleanExpressionComplexityCheck booleanExpressionComplexityCheckObj =
             new BooleanExpressionComplexityCheck();
-        final DetailAstImpl ast = new DetailAstImpl();
-        ast.initialize(new CommonToken(TokenTypes.INTERFACE_DEF, "interface"));
+        final DetailAstImpl ast = new DetailAstImpl(
+            new CommonToken(TokenTypes.INTERFACE_DEF, "interface"));
         final IllegalArgumentException exc =
                 getExpectedThrowable(IllegalArgumentException.class,
                         () -> booleanExpressionComplexityCheckObj.visitToken(ast));

@@ -34,6 +34,10 @@ public class FinalPatternVariableCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/checks/coding/finalpatternvariable";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final FinalPatternVariableCheck check = new FinalPatternVariableCheck();
@@ -43,6 +47,10 @@ public class FinalPatternVariableCheckTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the default tokens of the check directly. A verify method is not used, as an input
+     * file can only show the default tokens that produce violations, not the full default list.
+     */
     @Test
     public void testGetDefaultTokens() {
         final FinalPatternVariableCheck check = new FinalPatternVariableCheck();
@@ -52,6 +60,11 @@ public class FinalPatternVariableCheckTest extends AbstractModuleTestSupport {
             .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final FinalPatternVariableCheck check = new FinalPatternVariableCheck();
@@ -105,6 +118,62 @@ public class FinalPatternVariableCheckTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParser(getNonCompilablePath(
                 "compact/InputFinalPatternVariableCompactSourceFile.java"),
                 expected);
+    }
+
+    @Test
+    public void testFinalPatternVariableCheck3() throws Exception {
+        final String[] expected = {
+            "15:35: " + getCheckMessage(MSG_KEY, "str"),
+            "26:35: " + getCheckMessage(MSG_KEY, "str"),
+            "37:35: " + getCheckMessage(MSG_KEY, "str"),
+            "41:35: " + getCheckMessage(MSG_KEY, "str"),
+            "48:35: " + getCheckMessage(MSG_KEY, "str"),
+            "56:35: " + getCheckMessage(MSG_KEY, "str"),
+            "76:36: " + getCheckMessage(MSG_KEY, "text"),
+            "85:35: " + getCheckMessage(MSG_KEY, "str"),
+            "98:35: " + getCheckMessage(MSG_KEY, "str"),
+            "102:52: " + getCheckMessage(MSG_KEY, "other"),
+        };
+
+        verifyWithInlineConfigParser(getPath(
+            "InputFinalPatternVariableCheck3.java"), expected);
+    }
+
+    @Test
+    public void testFinalPatternVariableCheck5() throws Exception {
+        final String[] expected = {
+            "17:41: " + getCheckMessage(MSG_KEY, "str"),
+            "24:35: " + getCheckMessage(MSG_KEY, "str"),
+            "35:35: " + getCheckMessage(MSG_KEY, "str"),
+            "49:43: " + getCheckMessage(MSG_KEY, "str"),
+        };
+
+        verifyWithInlineConfigParser(getNonCompilablePath(
+            "InputFinalPatternVariableCheck5.java"), expected);
+    }
+
+    @Test
+    public void testFinalPatternVariableCheck7() throws Exception {
+        final String[] expected = {
+            "14:35: " + getCheckMessage(MSG_KEY, "str"),
+            "26:35: " + getCheckMessage(MSG_KEY, "str"),
+            "42:35: " + getCheckMessage(MSG_KEY, "str"),
+            "51:35: " + getCheckMessage(MSG_KEY, "str"),
+            "65:35: " + getCheckMessage(MSG_KEY, "str"),
+        };
+
+        verifyWithInlineConfigParser(getPath(
+            "InputFinalPatternVariableCheck7.java"), expected);
+    }
+
+    @Test
+    public void testFinalPatternVariableCheck6() throws Exception {
+        final String[] expected = {
+            "14:40: " + getCheckMessage(MSG_KEY, "_"),
+        };
+
+        verifyWithInlineConfigParser(getNonCompilablePath(
+            "InputFinalPatternVariableCheck6.java"), expected);
     }
 
 }

@@ -155,8 +155,7 @@ public class UncommentedMainCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testIllegalStateException() {
         final UncommentedMainCheck check = new UncommentedMainCheck();
-        final DetailAstImpl ast = new DetailAstImpl();
-        ast.initialize(new CommonToken(TokenTypes.CTOR_DEF, "ctor"));
+        final DetailAstImpl ast = new DetailAstImpl(new CommonToken(TokenTypes.CTOR_DEF, "ctor"));
         final IllegalStateException exc = getExpectedThrowable(
                 IllegalStateException.class,
                 () -> check.visitToken(ast));

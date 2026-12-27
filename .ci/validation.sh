@@ -357,7 +357,7 @@ no-error-configurate)
   echo "CS_version: ${CS_POM_VERSION}"
   ./mvnw -e --no-transfer-progress clean install -DskipTests -Pno-validations
   echo "Checkout target sources ..."
-  # until https://github.com/SpongePowered/Configurate/pull/631
+  # until https://github.com/SpongePowered/Configurate/pull/613
   checkout_from "https://github.com/muntasir-396/Configurate.git"
   cd .ci-temp/Configurate
   git fetch --depth 1 origin update-checkstyle-14:update-checkstyle-14
@@ -638,7 +638,8 @@ checkstyle-and-sevntu)
 spotbugs-and-pmd)
   export MAVEN_OPTS="-Xmx4g"
   ./mvnw -e --no-transfer-progress clean pmd:check
-  ./mvnw -e --no-transfer-progress clean test-compile spotbugs:check
+  # Analyze the original bytecode to avoid false positives from coverage probes.
+  ./mvnw -e --no-transfer-progress clean test-compile spotbugs:check -Djacoco.skip=true
   ;;
 
 site)
@@ -1245,7 +1246,12 @@ no-error-equalsverifier)
   echo CS_version: "${CS_POM_VERSION}"
   ./mvnw -e --no-transfer-progress clean package -Passembly,no-validations
   echo "Checkout target sources ..."
-  checkout_from https://github.com/jqno/equalsverifier.git
+  # equalsverifier switched to Java 28 value classes and value records
+  # (JEP 401 preview), which checkstyle cannot parse yet, see
+  # https://github.com/checkstyle/checkstyle/issues/23514
+  # Stay on the latest SHA before that switch until #23514 is done.
+  checkout_from https://github.com/jqno/equalsverifier.git \
+    "12352d5f4eeb444b5c703cd856134b3d3""9bd1ce7"
   cd .ci-temp/equalsverifier
   readarray -t files < <(find . \( -path '*/src/main/java/*.java' \
     -o -path '*/src/test/java/*.java' \))
@@ -1833,7 +1839,7 @@ check-unused-test-inputs)
 
   # Collect all Input class names referenced in test java files and configs
   find src/test/java src/it/java config -type f ! -name "*.jar" ! -name "*.class" \
-    -exec grep -hoE "Input[A-Za-z0-9_]+" {} + | sort -u > "$TEMP_DIR/referenced-inputs.txt"
+    -exec grep -hoE "Input[A-Za-z0-9_-]+" {} + | sort -u > "$TEMP_DIR/referenced-inputs.txt"
 
   # Read ignore list, stripping comments and empty lines
   grep -v -E "^\s*(#|$)" "$IGNORE_LIST_FILE" | sort -u > "$TEMP_DIR/ignored-inputs.txt"
@@ -1886,7 +1892,7 @@ pmd)
   ;;
 
 spotbugs)
-  ./mvnw -e --no-transfer-progress clean test-compile spotbugs:check
+  ./mvnw -e --no-transfer-progress clean test-compile spotbugs:check -Djacoco.skip=true
   ;;
 
 checkstyle)

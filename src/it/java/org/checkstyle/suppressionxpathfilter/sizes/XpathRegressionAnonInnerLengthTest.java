@@ -48,16 +48,20 @@ public class XpathRegressionAnonInnerLengthTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathAnonInnerLengthDefault']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
-                + "/SLIST/VARIABLE_DEF[./IDENT[@text='runnable']]"
-                + "/ASSIGN/EXPR",
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathAnonInnerLengthDefault']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
-                + "/SLIST/VARIABLE_DEF[./IDENT[@text='runnable']]"
-                + "/ASSIGN/EXPR/LITERAL_NEW[./IDENT[@text='Runnable']]"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathAnonInnerLengthDefault']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='runnable']]\
+            /ASSIGN/EXPR\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathAnonInnerLengthDefault']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='runnable']]\
+            /ASSIGN/EXPR/LITERAL_NEW[./IDENT[@text='Runnable']]\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -75,15 +79,19 @@ public class XpathRegressionAnonInnerLengthTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnonInnerLength']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='compare']]/SLIST"
-                        + "/VARIABLE_DEF[./IDENT[@text='comp']]/ASSIGN/EXPR",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnonInnerLength']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='compare']]/SLIST"
-                        + "/VARIABLE_DEF[./IDENT[@text='comp']]/ASSIGN/EXPR"
-                        + "/LITERAL_NEW[./IDENT[@text='Comparator']]"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnonInnerLength']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='compare']]/SLIST\
+                /VARIABLE_DEF[./IDENT[@text='comp']]/ASSIGN/EXPR\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnonInnerLength']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='compare']]/SLIST\
+                /VARIABLE_DEF[./IDENT[@text='comp']]/ASSIGN/EXPR\
+                /LITERAL_NEW[./IDENT[@text='Comparator']]\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -101,14 +109,18 @@ public class XpathRegressionAnonInnerLengthTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnonInnerLengthField']]"
-                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='runnable']]"
-                        + "/ASSIGN/EXPR",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathAnonInnerLengthField']]"
-                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='runnable']]"
-                        + "/ASSIGN/EXPR/LITERAL_NEW[./IDENT[@text='Runnable']]"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnonInnerLengthField']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='runnable']]\
+                /ASSIGN/EXPR\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathAnonInnerLengthField']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='runnable']]\
+                /ASSIGN/EXPR/LITERAL_NEW[./IDENT[@text='Runnable']]\
+                """
         );
 
         verifyXpathWithInlineConfigParser(

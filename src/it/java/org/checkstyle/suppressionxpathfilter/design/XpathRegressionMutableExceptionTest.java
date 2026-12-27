@@ -48,18 +48,24 @@ public class XpathRegressionMutableExceptionTest extends AbstractXpathTestSuppor
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathMutableExceptionDefault']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='FooException']]"
-                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathMutableExceptionDefault']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='FooException']]"
-                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathMutableExceptionDefault']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='FooException']]"
-                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]/MODIFIERS/LITERAL_PRIVATE"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathMutableExceptionDefault']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='FooException']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathMutableExceptionDefault']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='FooException']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathMutableExceptionDefault']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='FooException']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]/MODIFIERS/LITERAL_PRIVATE\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -76,18 +82,26 @@ public class XpathRegressionMutableExceptionTest extends AbstractXpathTestSuppor
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathMutableExceptionClassName']]"
-                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathMutableExceptionClassName']]"
-                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathMutableExceptionClassName']]"
-                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]/TYPE",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathMutableExceptionClassName']]"
-                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]/TYPE/LITERAL_INT"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathMutableExceptionClassName']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathMutableExceptionClassName']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathMutableExceptionClassName']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]/TYPE\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathMutableExceptionClassName']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]/TYPE/LITERAL_INT\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -104,18 +118,25 @@ public class XpathRegressionMutableExceptionTest extends AbstractXpathTestSuppor
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathMutableExceptionExtendedClassName']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='FooException']]"
-                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathMutableExceptionExtendedClassName']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='FooException']]"
-                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathMutableExceptionExtendedClassName']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='FooException']]"
-                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]/MODIFIERS/LITERAL_PRIVATE");
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathMutableExceptionExtendedClassName']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='FooException']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathMutableExceptionExtendedClassName']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='FooException']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathMutableExceptionExtendedClassName']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='FooException']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='code']]/MODIFIERS/LITERAL_PRIVATE\
+                """
+        );
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathMutableExceptionExtendedClassName.java"),

@@ -27,6 +27,7 @@ import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.CodePointUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
@@ -101,7 +102,7 @@ public class CommentsIndentationCheck extends AbstractCheck {
     }
 
     /**
-     * Checks comment indentations over surrounding code, e.g.:
+     * Checks comment indentations over surrounding code. For example:
      *
      * <p>
      * {@code
@@ -725,10 +726,9 @@ public class CommentsIndentationCheck extends AbstractCheck {
      */
     private int countEmptyLines(DetailAST startStatement, DetailAST endStatement) {
         int emptyLinesNumber = 0;
-        final String[] lines = getLines();
         final int endLineNo = endStatement.getLineNo();
         for (int lineNo = startStatement.getLineNo(); lineNo < endLineNo; lineNo++) {
-            if (CommonUtil.isBlank(lines[lineNo])) {
+            if (CodePointUtil.isBlank(getLineCodePoints(lineNo))) {
                 emptyLinesNumber++;
             }
         }
@@ -841,8 +841,8 @@ public class CommentsIndentationCheck extends AbstractCheck {
 
     /**
      * Checks if comment and next code statement
-     * (or previous code stmt like <b>case</b> in switch block) are indented at the same level,
-     * e.g.:
+     * (or previous code stmt like <b>case</b> in switch block) are indented at the same level.
+     * For example:
      * <pre>
      * {@code
      * // some comment - same indentation level
@@ -874,7 +874,7 @@ public class CommentsIndentationCheck extends AbstractCheck {
      * @return the column number where a code starts.
      */
     private int getLineStart(int lineNo) {
-        final char[] line = getLines()[lineNo - 1].toCharArray();
+        final int[] line = getLineCodePoints(lineNo - 1);
         int lineStart = 0;
         while (Character.isWhitespace(line[lineStart])) {
             lineStart++;
@@ -900,7 +900,7 @@ public class CommentsIndentationCheck extends AbstractCheck {
     }
 
     /**
-     * Checks if current single-line comment is trailing comment, e.g.:
+     * Checks if current single-line comment is trailing comment. For example:
      *
      * <p>
      * {@code
@@ -912,13 +912,13 @@ public class CommentsIndentationCheck extends AbstractCheck {
      * @return true if current single-line comment is trailing comment.
      */
     private boolean isTrailingSingleLineComment(DetailAST singleLineComment) {
-        final String targetSourceLine = getLine(singleLineComment.getLineNo() - 1);
+        final int[] targetSourceLine = getLineCodePoints(singleLineComment.getLineNo() - 1);
         final int commentColumnNo = singleLineComment.getColumnNo();
-        return !CommonUtil.hasWhitespaceBefore(commentColumnNo, targetSourceLine);
+        return !CodePointUtil.hasWhitespaceBefore(commentColumnNo, targetSourceLine);
     }
 
     /**
-     * Checks if current comment block is trailing comment, e.g.:
+     * Checks if current comment block is trailing comment. For example:
      *
      * <p>
      * {@code
@@ -931,10 +931,10 @@ public class CommentsIndentationCheck extends AbstractCheck {
      * @return true if current comment block is trailing comment.
      */
     private boolean isTrailingBlockComment(DetailAST blockComment) {
-        final String commentLine = getLine(blockComment.getLineNo() - 1);
+        final int[] commentLine = getLineCodePoints(blockComment.getLineNo() - 1);
         final int commentColumnNo = blockComment.getColumnNo();
         final DetailAST nextSibling = blockComment.getNextSibling();
-        return !CommonUtil.hasWhitespaceBefore(commentColumnNo, commentLine)
+        return !CodePointUtil.hasWhitespaceBefore(commentColumnNo, commentLine)
             || nextSibling != null && TokenUtil.areOnSameLine(nextSibling, blockComment);
     }
 

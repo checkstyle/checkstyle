@@ -22,11 +22,13 @@ package com.puppycrawl.tools.checkstyle.gui;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GridLayout;
+import java.awt.Insets;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.io.File;
 import java.io.Serial;
+import java.util.Objects;
 
 import javax.swing.AbstractAction;
 import javax.swing.BorderFactory;
@@ -43,6 +45,7 @@ import javax.swing.JTextArea;
 import javax.swing.SwingConstants;
 import javax.swing.border.Border;
 import javax.swing.filechooser.FileFilter;
+import javax.swing.text.Element;
 
 import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
 import com.puppycrawl.tools.checkstyle.gui.MainFrameModel.ParseMode;
@@ -69,6 +72,10 @@ public final class MainFrame extends JFrame {
     private final ReloadAction reloadAction = new ReloadAction();
     /** Code text area. */
     private JTextArea textArea;
+    /** Source line numbers in the scroll pane's row header. */
+    private JTextArea sourceLineNumbers;
+    /** Current source caret coordinates. */
+    private JLabel sourcePosition;
     /** Xpath text area. */
     private JTextArea xpathTextArea;
     /** Tree table. */
@@ -84,12 +91,9 @@ public final class MainFrame extends JFrame {
         setLayout(new BorderLayout());
         setIconImage(Toolkit.getDefaultToolkit().getImage(MainFrame.class.getResource(ICON)));
 
-        textArea = new JTextArea(20, 15);
-        textArea.setEditable(false);
-        final JScrollPane textAreaScrollPane = new JScrollPane(textArea);
         final JPanel textAreaPanel = new JPanel();
         textAreaPanel.setLayout(new BorderLayout());
-        textAreaPanel.add(textAreaScrollPane);
+        textAreaPanel.add(createSourcePanel());
         textAreaPanel.add(createButtonsPanel(), BorderLayout.PAGE_END);
 
         treeTable = new TreeTable(model.getParseTreeTableModel());
@@ -117,6 +121,53 @@ public final class MainFrame extends JFrame {
         xpathAreaPanel.setBorder(title);
 
         add(xpathAreaPanel, BorderLayout.PAGE_END);
+    }
+
+    /**
+     * Create the source viewer and its position indicators.
+     *
+     * @return the source viewer panel.
+     */
+    private JPanel createSourcePanel() {
+        textArea = new JTextArea(20, 15);
+        textArea.setName("sourceTextArea");
+        textArea.setEditable(false);
+
+        sourceLineNumbers = new JTextArea("1");
+        sourceLineNumbers.setName("sourceLineNumbers");
+        sourceLineNumbers.setEditable(false);
+        sourceLineNumbers.setFocusable(false);
+        sourceLineNumbers.setFont(textArea.getFont());
+        final Insets sourceInsets = textArea.getInsets();
+        sourceLineNumbers.setBorder(
+                BorderFactory.createEmptyBorder(sourceInsets.top, 4, sourceInsets.bottom, 8));
+
+        final JScrollPane scrollPane = new JScrollPane(textArea);
+        scrollPane.setRowHeaderView(sourceLineNumbers);
+
+        sourcePosition = new JLabel();
+        sourcePosition.setName("sourcePosition");
+        updateSourcePosition(0);
+        textArea.addCaretListener(event -> updateSourcePosition(event.getDot()));
+
+        final JPanel panel = new JPanel(new BorderLayout());
+        panel.add(scrollPane, BorderLayout.CENTER);
+        panel.add(sourcePosition, BorderLayout.PAGE_END);
+        return panel;
+    }
+
+    /**
+     * Display the caret position using the parse tree's zero-based columns.
+     *
+     * @param offset the caret's document offset.
+     */
+    private void updateSourcePosition(int offset) {
+        final Element lines = textArea.getDocument().getDefaultRootElement();
+        final int line = lines.getElementIndex(offset);
+        final int start = lines.getElement(line).getStartOffset();
+        final String source = Objects.toString(model.getText(), "");
+        final int column = source.codePointCount(start, offset);
+        sourcePosition.setText("Line " + (line + 1) + ", column " + column);
     }
 
     /**
@@ -203,6 +254,14 @@ public final class MainFrame extends JFrame {
             setTitle(model.getTitle());
             reloadAction.setEnabled(model.isReloadActionEnabled());
             textArea.setText(model.getText());
+            textArea.setCaretPosition(0);
+            updateSourcePosition(0);
+            final int lineCount = textArea.getLineCount();
+            final StringBuilder numbers = new StringBuilder(lineCount);
+            for (int line = 1; line < lineCount; line++) {
+                numbers.append(line).append('\n');
+            }
+            sourceLineNumbers.setText(numbers.append(lineCount).toString());
             treeTable.setLinePositionList(model.getLinesToPosition());
         }
         catch (final CheckstyleException exc) {

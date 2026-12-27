@@ -68,10 +68,14 @@ public class XpathRegressionPackageDeclarationTest extends AbstractXpathTestSupp
         final List<String> expectedXpathQueries = Arrays.asList(
                 "/COMPILATION_UNIT",
                 "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathMissingPackage']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathMissingPackage']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathMissingPackage']]/MODIFIERS/LITERAL_PUBLIC"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathMissingPackage']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathMissingPackage']]/MODIFIERS/LITERAL_PUBLIC\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -90,11 +94,15 @@ public class XpathRegressionPackageDeclarationTest extends AbstractXpathTestSupp
         final List<String> expectedXpathQueries = Arrays.asList(
             "/COMPILATION_UNIT",
             "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathPackageDeclarationInnerClass']]",
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathPackageDeclarationInnerClass']]/MODIFIERS",
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathPackageDeclarationInnerClass']]"
-                + "/MODIFIERS/LITERAL_PUBLIC"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathPackageDeclarationInnerClass']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathPackageDeclarationInnerClass']]\
+            /MODIFIERS/LITERAL_PUBLIC\
+            """
         );
 
         verifyXpathWithInlineConfigParser(

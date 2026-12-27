@@ -24,7 +24,7 @@ public class InputNeedBracesSwitchExpressionAndLambdaAllowSingleLine {
                 .map(i -> x.length()).toList();
 
         numbers = numbers.stream()
-                .map(i -> x.length() + y.length() // violation ''->' construct must use '{}'s'
+                .map(i -> x.length() + y.length() // ok, wrapped single statement lambda
                         + z.length()
                 ).toList();
 

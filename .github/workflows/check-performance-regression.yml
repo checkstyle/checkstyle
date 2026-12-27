@@ -65,6 +65,9 @@ jobs:
           restore-keys: |
             checkstyle-maven-cache-
 
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
+
       - name: Run performance test
         run: |
           ./.ci/check-performance-regression.sh "$CONFIG_FILE"

@@ -152,6 +152,9 @@ public class AllChecksTest extends AbstractModuleTestSupport {
                 // these are covered by GenericWhitespaceCheck
                 "WILDCARD_TYPE", "GENERIC_END", "GENERIC_START")
             .collect(Collectors.toUnmodifiableSet()));
+        CHECKSTYLE_TOKENS_IN_CONFIG_TO_IGNORE.put("EmptyLineSeparator", Stream.of(
+                // annotation type members are opt-in, not part of the default token set
+                "ANNOTATION_FIELD_DEF").collect(Collectors.toUnmodifiableSet()));
         // google
         GOOGLE_TOKENS_IN_CONFIG_TO_IGNORE.put("AbbreviationAsWordInName", Stream.of(
                 // enum values should be uppercase
@@ -185,7 +188,9 @@ public class AllChecksTest extends AbstractModuleTestSupport {
             .collect(Collectors.toUnmodifiableSet()));
         GOOGLE_TOKENS_IN_CONFIG_TO_IGNORE.put("EmptyLineSeparator", Stream.of(
                 // module import declarations are not part of the Google style config token set
-                "MODULE_IMPORT", "ENUM_CONSTANT_DEF").collect(Collectors.toUnmodifiableSet()));
+                // annotation type members are not part of the Google style config token set
+                "MODULE_IMPORT", "ENUM_CONSTANT_DEF", "ANNOTATION_FIELD_DEF")
+                .collect(Collectors.toUnmodifiableSet()));
         GOOGLE_TOKENS_IN_CONFIG_TO_IGNORE.put("WhitespaceAround", Stream.of(
                 //  allowed via '4.8.3 Arrays'
                 "ARRAY_INIT",

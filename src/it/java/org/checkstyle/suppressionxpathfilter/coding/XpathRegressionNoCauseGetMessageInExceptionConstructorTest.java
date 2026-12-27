@@ -49,10 +49,12 @@ public class XpathRegressionNoCauseGetMessageInExceptionConstructorTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
-                + "'InputXpathNoCauseGetMessageInExceptionConstructorOne']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_TRY"
-                + "/LITERAL_CATCH/SLIST/LITERAL_THROW"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
+            'InputXpathNoCauseGetMessageInExceptionConstructorOne']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]/SLIST/LITERAL_TRY\
+            /LITERAL_CATCH/SLIST/LITERAL_THROW\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -68,10 +70,12 @@ public class XpathRegressionNoCauseGetMessageInExceptionConstructorTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
-                + "'InputXpathNoCauseGetMessageInExceptionConstructorTwo']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_TRY"
-                + "/LITERAL_CATCH/SLIST/LITERAL_THROW"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
+            'InputXpathNoCauseGetMessageInExceptionConstructorTwo']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_TRY\
+            /LITERAL_CATCH/SLIST/LITERAL_THROW\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -87,10 +91,12 @@ public class XpathRegressionNoCauseGetMessageInExceptionConstructorTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
-                + "'InputXpathNoCauseGetMessageInExceptionConstructorThree']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='process']]/SLIST/LITERAL_TRY"
-                + "/LITERAL_CATCH/SLIST/LITERAL_THROW"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
+            'InputXpathNoCauseGetMessageInExceptionConstructorThree']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='process']]/SLIST/LITERAL_TRY\
+            /LITERAL_CATCH/SLIST/LITERAL_THROW\
+            """
         );
 
         verifyXpathWithInlineConfigParser(

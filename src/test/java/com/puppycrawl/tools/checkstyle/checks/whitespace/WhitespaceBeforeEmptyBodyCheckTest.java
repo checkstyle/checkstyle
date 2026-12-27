@@ -34,6 +34,10 @@ public class WhitespaceBeforeEmptyBodyCheckTest extends AbstractModuleTestSuppor
         return "com/puppycrawl/tools/checkstyle/checks/whitespace/whitespacebeforeemptybody";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final WhitespaceBeforeEmptyBodyCheck checkObj = new WhitespaceBeforeEmptyBodyCheck();
@@ -43,6 +47,11 @@ public class WhitespaceBeforeEmptyBodyCheckTest extends AbstractModuleTestSuppor
                 .isEmpty();
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final WhitespaceBeforeEmptyBodyCheck checkObj = new WhitespaceBeforeEmptyBodyCheck();
@@ -232,6 +241,39 @@ public class WhitespaceBeforeEmptyBodyCheckTest extends AbstractModuleTestSuppor
         final String filename = "compact/InputWhitespaceBeforeEmptyBodyCompactSourceFile.java";
         verifyWithInlineConfigParser(
                 getNonCompilablePath(filename), expected);
+    }
+
+    @Test
+    public void testSupplementaryCharacters() throws Exception {
+        final String[] expected = {
+            "19:12: " + getCheckMessage(MSG_KEY, "{"),
+            "23:16: " + getCheckMessage(MSG_KEY, "{"),
+            "27:12: " + getCheckMessage(MSG_KEY, "{"),
+            "31:18: " + getCheckMessage(MSG_KEY, "{"),
+            "35:39: " + getCheckMessage(MSG_KEY, "{"),
+            "39:25: " + getCheckMessage(MSG_KEY, "{"),
+            "43:12: " + getCheckMessage(MSG_KEY, "{"),
+            "47:16: " + getCheckMessage(MSG_KEY, "{"),
+            "51:42: " + getCheckMessage(MSG_KEY, "{"),
+            "57:34: " + getCheckMessage(MSG_KEY, "{"),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputWhitespaceBeforeEmptyBodySupplementaryCharacters.java"), expected);
+    }
+
+    @Test
+    public void testTabsAroundEmptyBody() throws Exception {
+        final String[] expected = {
+            "19:12: " + getCheckMessage(MSG_KEY, "{"),
+            "23:14: " + getCheckMessage(MSG_KEY, "{"),
+            "27:12: " + getCheckMessage(MSG_KEY, "{"),
+            "31:12: " + getCheckMessage(MSG_KEY, "{"),
+            "35:13: " + getCheckMessage(MSG_KEY, "{"),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputWhitespaceBeforeEmptyBodyTabs.java"), expected);
     }
 
 }

@@ -47,22 +47,28 @@ public class XpathRegressionMissingJavadocMethodTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                    + "[@text='InputXpathMissingJavadocMethodCtor']]"
-                    + "/OBJBLOCK/CTOR_DEF[."
-                    + "/IDENT[@text='InputXpathMissingJavadocMethodCtor']]",
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+                [@text='InputXpathMissingJavadocMethodCtor']]\
+                /OBJBLOCK/CTOR_DEF[.\
+                /IDENT[@text='InputXpathMissingJavadocMethodCtor']]\
+                """,
 
-                "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputXpathMissingJavadocMethodCtor']]"
-                    + "/OBJBLOCK/CTOR_DEF[."
-                    + "/IDENT[@text='InputXpathMissingJavadocMethodCtor']]"
-                    + "/MODIFIERS",
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathMissingJavadocMethodCtor']]\
+                /OBJBLOCK/CTOR_DEF[.\
+                /IDENT[@text='InputXpathMissingJavadocMethodCtor']]\
+                /MODIFIERS\
+                """,
 
-                "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputXpathMissingJavadocMethodCtor']]"
-                    + "/OBJBLOCK/CTOR_DEF[."
-                    + "/IDENT[@text='InputXpathMissingJavadocMethodCtor']]"
-                    + "/MODIFIERS/LITERAL_PUBLIC"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathMissingJavadocMethodCtor']]\
+                /OBJBLOCK/CTOR_DEF[.\
+                /IDENT[@text='InputXpathMissingJavadocMethodCtor']]\
+                /MODIFIERS/LITERAL_PUBLIC\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -79,19 +85,25 @@ public class XpathRegressionMissingJavadocMethodTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputXpathMissingJavadocMethod']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]",
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathMissingJavadocMethod']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+                """,
 
-                "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputXpathMissingJavadocMethod']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                    + "/MODIFIERS",
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathMissingJavadocMethod']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+                /MODIFIERS\
+                """,
 
-                "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputXpathMissingJavadocMethod']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                    + "/MODIFIERS/LITERAL_PUBLIC"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathMissingJavadocMethod']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+                /MODIFIERS/LITERAL_PUBLIC\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -108,19 +120,25 @@ public class XpathRegressionMissingJavadocMethodTest extends AbstractXpathTestSu
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/INTERFACE_DEF"
-                    + "[./IDENT[@text='InputXpathMissingJavadocMethodInInterface']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]",
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF\
+                [./IDENT[@text='InputXpathMissingJavadocMethodInInterface']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+                """,
 
-                "/COMPILATION_UNIT/INTERFACE_DEF"
-                    + "[./IDENT[@text='InputXpathMissingJavadocMethodInInterface']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                    + "/MODIFIERS",
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF\
+                [./IDENT[@text='InputXpathMissingJavadocMethodInInterface']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+                /MODIFIERS\
+                """,
 
-                "/COMPILATION_UNIT/INTERFACE_DEF"
-                    + "[./IDENT[@text='InputXpathMissingJavadocMethodInInterface']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                    + "/MODIFIERS/LITERAL_PUBLIC"
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF\
+                [./IDENT[@text='InputXpathMissingJavadocMethodInInterface']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+                /MODIFIERS/LITERAL_PUBLIC\
+                """
         );
 
         verifyXpathWithInlineConfigParser(

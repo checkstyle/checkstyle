@@ -353,8 +353,7 @@ public class RequireThisCheckTest extends AbstractModuleTestSupport {
     public void testDefaultSwitch() {
         final RequireThisCheck check = new RequireThisCheck();
 
-        final DetailAstImpl ast = new DetailAstImpl();
-        ast.initialize(new CommonToken(TokenTypes.ENUM, "ENUM"));
+        final DetailAstImpl ast = new DetailAstImpl(new CommonToken(TokenTypes.ENUM, "ENUM"));
 
         check.visitToken(ast);
         final SortedSet<Violation> violations = check.getViolations();

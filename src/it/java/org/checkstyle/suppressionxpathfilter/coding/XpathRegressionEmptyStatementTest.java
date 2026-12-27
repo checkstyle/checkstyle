@@ -47,10 +47,12 @@ public class XpathRegressionEmptyStatementTest extends AbstractXpathTestSupport 
             "11:36: " + getCheckMessage(EmptyStatementCheck.class, EmptyStatementCheck.MSG_KEY),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text='InputXpathEmptyStatementLoops']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                        + "/SLIST/LITERAL_FOR/EMPTY_STAT"
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text='InputXpathEmptyStatementLoops']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+                /SLIST/LITERAL_FOR/EMPTY_STAT\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathEmptyStatementLoops.java"),
@@ -64,10 +66,12 @@ public class XpathRegressionEmptyStatementTest extends AbstractXpathTestSupport 
             "12:19: " + getCheckMessage(EmptyStatementCheck.class, EmptyStatementCheck.MSG_KEY),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text='InputXpathEmptyStatementConditionals']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                        + "/SLIST/LITERAL_IF/EMPTY_STAT"
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text='InputXpathEmptyStatementConditionals']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+                /SLIST/LITERAL_IF/EMPTY_STAT\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathEmptyStatementConditionals.java"),
@@ -81,10 +85,12 @@ public class XpathRegressionEmptyStatementTest extends AbstractXpathTestSupport 
             "11:21: " + getCheckMessage(EmptyStatementCheck.class, EmptyStatementCheck.MSG_KEY),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text='InputXpathEmptyStatementWhile']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]"
-                        + "/SLIST/LITERAL_WHILE/EMPTY_STAT"
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text='InputXpathEmptyStatementWhile']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]\
+                /SLIST/LITERAL_WHILE/EMPTY_STAT\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathEmptyStatementWhile.java"),

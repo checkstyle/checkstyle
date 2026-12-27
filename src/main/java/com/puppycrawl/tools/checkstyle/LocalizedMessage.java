@@ -20,11 +20,10 @@
 package com.puppycrawl.tools.checkstyle;
 
 import java.text.MessageFormat;
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.MissingResourceException;
 import java.util.ResourceBundle;
-
-import com.puppycrawl.tools.checkstyle.utils.UnmodifiableCollectionUtil;
 
 /**
  * Represents a message that can be localised. The translations come from
@@ -72,7 +71,7 @@ public class LocalizedMessage {
             this.args = null;
         }
         else {
-            this.args = UnmodifiableCollectionUtil.copyOfArray(args, args.length);
+            this.args = Arrays.copyOf(args, args.length);
         }
     }
 

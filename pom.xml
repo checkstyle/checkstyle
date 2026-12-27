@@ -213,9 +213,9 @@
     <saxon.version>13.1</saxon.version>
     <checkstyle.plugin.version>3.6.0</checkstyle.plugin.version>
     <checkstyle-files-generator.version>1.0.4</checkstyle-files-generator.version>
-    <sevntu.checkstyle.plugin.version>1.44.1</sevntu.checkstyle.plugin.version>
+    <sevntu.checkstyle.plugin.version>1.45.0</sevntu.checkstyle.plugin.version>
     <sevntu-checkstyle-check.checkstyle.version>
-      14.0.0
+      14.2.0
     </sevntu-checkstyle-check.checkstyle.version>
     <versions.plugin.version>2.26.0</versions.plugin.version>
     <compiler.plugin.version>3.16.0</compiler.plugin.version>
@@ -223,7 +223,7 @@
     <checkstyle.openrewrite.version>1.0.0</checkstyle.openrewrite.version>
     <java.version>21</java.version>
     <maven.compiler.release>${java.version}</maven.compiler.release>
-    <pitest.plugin.version>1.30.2</pitest.plugin.version>
+    <pitest.plugin.version>1.31.1</pitest.plugin.version>
     <pitest.plugin.timeout.factor>10</pitest.plugin.timeout.factor>
     <pitest.plugin.output.formats>HTML,XML</pitest.plugin.output.formats>
     <pitest.plugin.timeout.constant>50000</pitest.plugin.timeout.constant>
@@ -236,8 +236,8 @@
     <json-schema-validator.version>1.2.0</json-schema-validator.version>
     <checkerframework.version>4.5.0</checkerframework.version>
     <jspecify.version>1.0.1</jspecify.version>
-    <error-prone.version>2.53.0</error-prone.version>
-    <error-prone-support.version>0.31.0</error-prone-support.version>
+    <error-prone.version>2.54.0</error-prone.version>
+    <error-prone-support.version>0.32.0</error-prone-support.version>
     <error-prone.configuration-args>
       -Xep:AmbiguousJsonCreator:ERROR
       -Xep:AssertJNullnessAssertion:ERROR
@@ -865,7 +865,7 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-source-plugin</artifactId>
-          <version>3.4.0</version>
+          <version>3.5.0</version>
           <executions>
             <execution>
               <id>attach-sources</id>
@@ -1801,7 +1801,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-failsafe-plugin</artifactId>
-        <version>3.6.1</version>
+        <version>3.7.0</version>
         <configuration>
           <useModulePath>false</useModulePath>
           <includes>
@@ -1840,7 +1840,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.6.1</version>
+        <version>3.7.0</version>
         <configuration>
           <useModulePath>false</useModulePath>
           <systemPropertyVariables>
@@ -2408,7 +2408,7 @@
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-surefire-report-plugin</artifactId>
-        <version>3.6.1</version>
+        <version>3.7.0</version>
         <reportSets>
           <reportSet>
             <reports>
@@ -4109,9 +4109,11 @@
                 <param>com.puppycrawl.tools.checkstyle.checks.imports.*</param>
               </targetTests>
               <avoidCallsTo>
-                <avoidCallsTo>com.puppycrawl.tools.checkstyle.utils.UnmodifiableCollectionUtil</avoidCallsTo>
                 <avoidCallsTo>com.puppycrawl.tools.checkstyle.utils.NullUtil</avoidCallsTo>
               </avoidCallsTo>
+              <features>
+                <feature>+funmodifiablecollection</feature>
+              </features>
               <excludedTestClasses>
                 <param>*.Input*</param>
               </excludedTestClasses>
@@ -4223,11 +4225,15 @@
               </targetClasses>
               <targetTests>
                 <param>com.puppycrawl.tools.checkstyle.checks.javadoc.*</param>
+                <!-- Legacy tag metadata is exercised by the parser utility tests. -->
+                <param>com.puppycrawl.tools.checkstyle.utils.JavadocUtilTest</param>
               </targetTests>
               <avoidCallsTo>
                 <avoidCallsTo>com.puppycrawl.tools.checkstyle.utils.NullUtil</avoidCallsTo>
-                <avoidCallsTo>com.puppycrawl.tools.checkstyle.utils.UnmodifiableCollectionUtil</avoidCallsTo>
               </avoidCallsTo>
+              <features>
+                <feature>+funmodifiablecollection</feature>
+              </features>
               <excludedTestClasses>
                 <param>*.Input*</param>
               </excludedTestClasses>
@@ -4362,9 +4368,11 @@
                 <param>com.puppycrawl.tools.checkstyle.checks.modifier.*</param>
               </targetTests>
               <avoidCallsTo>
-                <avoidCallsTo>com.puppycrawl.tools.checkstyle.utils.UnmodifiableCollectionUtil</avoidCallsTo>
                 <avoidCallsTo>com.puppycrawl.tools.checkstyle.utils.NullUtil</avoidCallsTo>
               </avoidCallsTo>
+              <features>
+                <feature>+funmodifiablecollection</feature>
+              </features>
               <excludedTestClasses>
                 <param>*.Input*</param>
               </excludedTestClasses>
@@ -5562,6 +5570,13 @@
                 <!-- CheckUtil#getNextNonCommentAst and CheckUtil#isTerminated -->
                 <param>
                   com.puppycrawl.tools.checkstyle.checks.coding.FallThroughCheckTest
+                </param>
+                <!-- TokenUtil#isOfType fixed-arity overloads -->
+                <param>
+                  com.puppycrawl.tools.checkstyle.checks.blocks.GoogleRightCurlyCheckTest
+                </param>
+                <param>
+                  com.puppycrawl.tools.checkstyle.checks.imports.UnusedImportsCheckTest
                 </param>
                 <param>
                   com.puppycrawl.tools.checkstyle.checks.coding.RequireThisCheckTest

@@ -49,10 +49,12 @@ public class XpathRegressionLambdaBodyLengthTest
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathLambdaBodyLengthDefaultMax']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST"
-                + "/VARIABLE_DEF[./IDENT[@text='trimmer']]/ASSIGN/LAMBDA");
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathLambdaBodyLengthDefaultMax']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST\
+            /VARIABLE_DEF[./IDENT[@text='trimmer']]/ASSIGN/LAMBDA\
+            """);
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathLambdaBodyLengthDefaultMax.java"),
@@ -67,10 +69,12 @@ public class XpathRegressionLambdaBodyLengthTest
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathLambdaBodyLengthCustomMax']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST"
-                + "/VARIABLE_DEF[./IDENT[@text='r']]/ASSIGN/LAMBDA");
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathLambdaBodyLengthCustomMax']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST\
+            /VARIABLE_DEF[./IDENT[@text='r']]/ASSIGN/LAMBDA\
+            """);
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathLambdaBodyLengthCustomMax.java"),
@@ -85,10 +89,12 @@ public class XpathRegressionLambdaBodyLengthTest
         };
 
         final List<String> expectedXpathQueries = List.of(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathLambdaBodyLengthNested']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST"
-                + "/VARIABLE_DEF[./IDENT[@text='r']]/ASSIGN/LAMBDA");
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathLambdaBodyLengthNested']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST\
+            /VARIABLE_DEF[./IDENT[@text='r']]/ASSIGN/LAMBDA\
+            """);
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathLambdaBodyLengthNested.java"),

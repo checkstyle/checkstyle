@@ -50,9 +50,11 @@ public class XpathRegressionGoogleRightCurlyTest extends AbstractXpathTestSuppor
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathGoogleRightCurlyOne']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='test']]/SLIST/RCURLY"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathGoogleRightCurlyOne']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='test']]/SLIST/RCURLY\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -70,10 +72,12 @@ public class XpathRegressionGoogleRightCurlyTest extends AbstractXpathTestSuppor
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathGoogleRightCurlyTwo']]/OBJBLOCK"
-                        + "/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_IF/LITERAL_ELSE"
-                        + "/LITERAL_IF/SLIST/RCURLY"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathGoogleRightCurlyTwo']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_IF/LITERAL_ELSE\
+            /LITERAL_IF/SLIST/RCURLY\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -91,10 +95,12 @@ public class XpathRegressionGoogleRightCurlyTest extends AbstractXpathTestSuppor
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathGoogleRightCurlyThree']]/OBJBLOCK"
-                        + "/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_IF/LITERAL_ELSE"
-                        + "/LITERAL_IF/SLIST/RCURLY"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathGoogleRightCurlyThree']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_IF/LITERAL_ELSE\
+            /LITERAL_IF/SLIST/RCURLY\
+            """
         );
 
         verifyXpathWithInlineConfigParser(

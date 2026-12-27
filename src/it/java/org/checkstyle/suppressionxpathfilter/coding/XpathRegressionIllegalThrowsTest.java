@@ -49,10 +49,12 @@ public class XpathRegressionIllegalThrowsTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathIllegalThrowsRuntimeException']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='sayHello']]/LITERAL_THROWS"
-                + "/IDENT[@text='RuntimeException']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathIllegalThrowsRuntimeException']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='sayHello']]/LITERAL_THROWS\
+            /IDENT[@text='RuntimeException']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -68,10 +70,12 @@ public class XpathRegressionIllegalThrowsTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathIllegalThrowsError']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='methodTwo']]/LITERAL_THROWS"
-                + "/DOT[./IDENT[@text='Error']]"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathIllegalThrowsError']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='methodTwo']]/LITERAL_THROWS\
+            /DOT[./IDENT[@text='Error']]\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -87,12 +91,14 @@ public class XpathRegressionIllegalThrowsTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-               + "[./IDENT[@text='InputXpathIllegalThrowsThrowable']]/OBJBLOCK"
-               + "/VARIABLE_DEF[./IDENT[@text='obj']]"
-               + "/ASSIGN/EXPR/LITERAL_NEW[./IDENT[@text='Object']]"
-               + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
-               + "/LITERAL_THROWS/IDENT[@text='Throwable']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathIllegalThrowsThrowable']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='obj']]\
+            /ASSIGN/EXPR/LITERAL_NEW[./IDENT[@text='Object']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+            /LITERAL_THROWS/IDENT[@text='Throwable']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(

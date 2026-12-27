@@ -16,6 +16,9 @@
   <suppress checks="FileLength"
              files="TokenTypes.java|IndentationCheckTest.java|XdocsPagesTest|CheckerTest.java"
              lines="1"/>
+  <suppress checks="FileLength"
+             files="XdocsExamplesAstConsistencyTest.java"
+             lines="1"/>
   <!-- Until reduce the suppression data blocks -->
   <suppress checks="FileLength"
             files="/bdd/InlineConfigParser\.java"/>
@@ -68,6 +71,8 @@
   <suppress checks="MethodCount" files="/VisibilityModifierCheck.java$"/>
   <!-- RequireThisCheck has a hierarchy of nested classes which contains a lot of methods. -->
   <suppress checks="MethodCount" files="/RequireThisCheck.java$"/>
+  <!-- FinalLocalVariableCheck requires large number of methods -->
+  <suppress checks="MethodCount" files="/FinalLocalVariableCheck.java$"/>
   <!-- public access on private nested class is intentional for future top-level extraction -->
   <suppress checks="RedundantModifier" files="/RequireThisCheck\.java$"/>
   <!-- Apart from complex logic, there is a nested class which contains many methods.  -->

@@ -81,8 +81,8 @@ public final class ParserUtil {
      * @return DetailAST with BLOCK_COMMENT type.
      */
     public static DetailAST createBlockCommentNode(CommonToken token) {
-        final DetailAstImpl blockComment = new DetailAstImpl();
-        blockComment.initialize(TokenTypes.BLOCK_COMMENT_BEGIN, BLOCK_MULTIPLE_COMMENT_BEGIN);
+        final DetailAstImpl blockComment = new DetailAstImpl(
+            TokenTypes.BLOCK_COMMENT_BEGIN, BLOCK_MULTIPLE_COMMENT_BEGIN);
 
         final int tokenCharPositionInLine = token.getCharPositionInLine();
         final int tokenLine = token.getLine();
@@ -99,8 +99,8 @@ public final class ParserUtil {
         blockCommentContent.setLineNo(tokenLine);
         blockCommentContent.setText(tokenText);
 
-        final DetailAstImpl blockCommentClose = new DetailAstImpl();
-        blockCommentClose.initialize(TokenTypes.BLOCK_COMMENT_END, BLOCK_MULTIPLE_COMMENT_END);
+        final DetailAstImpl blockCommentClose = new DetailAstImpl(
+            TokenTypes.BLOCK_COMMENT_END, BLOCK_MULTIPLE_COMMENT_END);
 
         final Map.Entry<Integer, Integer> linesColumns = countLinesColumns(
                 tokenText, tokenLine, tokenCharPositionInLine + 1);

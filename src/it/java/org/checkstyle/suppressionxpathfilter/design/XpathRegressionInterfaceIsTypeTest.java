@@ -48,13 +48,19 @@ public class XpathRegressionInterfaceIsTypeTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT["
-                    + "@text='InputXpathInterfaceIsTypeAllowMarker']]",
-                "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT["
-                    + "@text='InputXpathInterfaceIsTypeAllowMarker']]/MODIFIERS",
-                "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT["
-                    + "@text='InputXpathInterfaceIsTypeAllowMarker']]"
-                    + "/MODIFIERS/LITERAL_PUBLIC"
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF[./IDENT[\
+            @text='InputXpathInterfaceIsTypeAllowMarker']]\
+            """,
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF[./IDENT[\
+            @text='InputXpathInterfaceIsTypeAllowMarker']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF[./IDENT[\
+            @text='InputXpathInterfaceIsTypeAllowMarker']]\
+            /MODIFIERS/LITERAL_PUBLIC\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -71,13 +77,19 @@ public class XpathRegressionInterfaceIsTypeTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT["
-                    + "@text='InputXpathInterfaceIsType']]",
-                "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT["
-                    + "@text='InputXpathInterfaceIsType']]/MODIFIERS",
-                "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT["
-                    + "@text='InputXpathInterfaceIsType']]"
-                    + "/MODIFIERS/LITERAL_PUBLIC"
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF[./IDENT[\
+            @text='InputXpathInterfaceIsType']]\
+            """,
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF[./IDENT[\
+            @text='InputXpathInterfaceIsType']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF[./IDENT[\
+            @text='InputXpathInterfaceIsType']]\
+            /MODIFIERS/LITERAL_PUBLIC\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -94,16 +106,22 @@ public class XpathRegressionInterfaceIsTypeTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                    + "@text='InputXpathInterfaceIsTypeNested']]"
-                    + "/OBJBLOCK/INTERFACE_DEF[./IDENT[@text='Foo']]",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                    + "@text='InputXpathInterfaceIsTypeNested']]"
-                    + "/OBJBLOCK/INTERFACE_DEF[./IDENT[@text='Foo']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                    + "@text='InputXpathInterfaceIsTypeNested']]"
-                    + "/OBJBLOCK/INTERFACE_DEF[./IDENT[@text='Foo']]"
-                    + "/MODIFIERS/LITERAL_PUBLIC"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathInterfaceIsTypeNested']]\
+            /OBJBLOCK/INTERFACE_DEF[./IDENT[@text='Foo']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathInterfaceIsTypeNested']]\
+            /OBJBLOCK/INTERFACE_DEF[./IDENT[@text='Foo']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathInterfaceIsTypeNested']]\
+            /OBJBLOCK/INTERFACE_DEF[./IDENT[@text='Foo']]\
+            /MODIFIERS/LITERAL_PUBLIC\
+            """
         );
 
         verifyXpathWithInlineConfigParser(

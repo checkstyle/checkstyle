@@ -54,13 +54,19 @@ public class XpathRegressionInappropriateJavadocBlockTagsOnTypeTest
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='"
-                        + "InputXpathInappropriateJavadocBlockTagsOnTypeClass']]",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='"
-                        + "InputXpathInappropriateJavadocBlockTagsOnTypeClass']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='"
-                        + "InputXpathInappropriateJavadocBlockTagsOnTypeClass']]"
-                        + "/MODIFIERS/LITERAL_PUBLIC");
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='\
+                InputXpathInappropriateJavadocBlockTagsOnTypeClass']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='\
+                InputXpathInappropriateJavadocBlockTagsOnTypeClass']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='\
+                InputXpathInappropriateJavadocBlockTagsOnTypeClass']]\
+                /MODIFIERS/LITERAL_PUBLIC\
+                """);
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathInappropriateJavadocBlockTagsOnTypeClass.java"),
@@ -77,13 +83,19 @@ public class XpathRegressionInappropriateJavadocBlockTagsOnTypeTest
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT[@text='"
-                        + "InputXpathInappropriateJavadocBlockTagsOnTypeInterface']]",
-                "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT[@text='"
-                        + "InputXpathInappropriateJavadocBlockTagsOnTypeInterface']]/MODIFIERS",
-                "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT[@text='"
-                        + "InputXpathInappropriateJavadocBlockTagsOnTypeInterface']]"
-                        + "/MODIFIERS/LITERAL_PUBLIC");
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF[./IDENT[@text='\
+                InputXpathInappropriateJavadocBlockTagsOnTypeInterface']]\
+                """,
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF[./IDENT[@text='\
+                InputXpathInappropriateJavadocBlockTagsOnTypeInterface']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF[./IDENT[@text='\
+                InputXpathInappropriateJavadocBlockTagsOnTypeInterface']]\
+                /MODIFIERS/LITERAL_PUBLIC\
+                """);
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathInappropriateJavadocBlockTagsOnTypeInterface.java"),
@@ -100,13 +112,19 @@ public class XpathRegressionInappropriateJavadocBlockTagsOnTypeTest
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/RECORD_DEF[./IDENT[@text='"
-                        + "InputXpathInappropriateJavadocBlockTagsOnTypeRecord']]",
-                "/COMPILATION_UNIT/RECORD_DEF[./IDENT[@text='"
-                        + "InputXpathInappropriateJavadocBlockTagsOnTypeRecord']]/MODIFIERS",
-                "/COMPILATION_UNIT/RECORD_DEF[./IDENT[@text='"
-                        + "InputXpathInappropriateJavadocBlockTagsOnTypeRecord']]"
-                        + "/MODIFIERS/LITERAL_PUBLIC");
+                """
+                /COMPILATION_UNIT/RECORD_DEF[./IDENT[@text='\
+                InputXpathInappropriateJavadocBlockTagsOnTypeRecord']]\
+                """,
+                """
+                /COMPILATION_UNIT/RECORD_DEF[./IDENT[@text='\
+                InputXpathInappropriateJavadocBlockTagsOnTypeRecord']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/RECORD_DEF[./IDENT[@text='\
+                InputXpathInappropriateJavadocBlockTagsOnTypeRecord']]\
+                /MODIFIERS/LITERAL_PUBLIC\
+                """);
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathInappropriateJavadocBlockTagsOnTypeRecord.java"),

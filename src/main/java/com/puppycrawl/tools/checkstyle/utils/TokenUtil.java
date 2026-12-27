@@ -33,6 +33,8 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import org.jspecify.annotations.Nullable;
+
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 
@@ -301,6 +303,17 @@ public final class TokenUtil {
     }
 
     /**
+     * Determines if the token type matches the given type without creating a varargs array.
+     *
+     * @param targetType the token type to check
+     * @param matchType the acceptable type
+     * @return true if the token type matches
+     */
+    public static boolean isOfType(int targetType, int matchType) {
+        return targetType == matchType;
+    }
+
+    /**
      * Determines if the token type belongs to the given types.
      *
      * @param type the Token Type to check
@@ -332,6 +345,17 @@ public final class TokenUtil {
     }
 
     /**
+     * Determines if the AST matches the given type without creating a varargs array.
+     *
+     * @param ast the AST node to check, or null
+     * @param matchType the acceptable type
+     * @return true if the non-null AST matches
+     */
+    public static boolean isOfType(@Nullable DetailAST ast, int matchType) {
+        return ast != null && isOfType(ast.getType(), matchType);
+    }
+
+    /**
      * Determines if the AST belongs to the given types.
      *
      * @param ast the AST node to check
@@ -341,6 +365,30 @@ public final class TokenUtil {
      */
     public static boolean isOfType(DetailAST ast, int... types) {
         return ast != null && isOfType(ast.getType(), types);
+    }
+
+    /**
+     * Determines if the token type matches either given type without creating a varargs array.
+     *
+     * @param targetType the token type to check
+     * @param firstType the first acceptable type
+     * @param secondType the second acceptable type
+     * @return true if the token type matches
+     */
+    public static boolean isOfType(int targetType, int firstType, int secondType) {
+        return targetType == firstType || targetType == secondType;
+    }
+
+    /**
+     * Determines if the AST matches either given type without creating a varargs array.
+     *
+     * @param ast the AST node to check, or null
+     * @param firstType the first acceptable type
+     * @param secondType the second acceptable type
+     * @return true if the non-null AST matches
+     */
+    public static boolean isOfType(@Nullable DetailAST ast, int firstType, int secondType) {
+        return ast != null && isOfType(ast.getType(), firstType, secondType);
     }
 
     /**

@@ -4,6 +4,13 @@
 @GrabExclude('org.apache.groovy:groovy-xml')
 import java.lang.Object
 
+if (args.length == 1 && args[0] == '--versions') {
+    println "CodeNarc ${org.codenarc.util.CodeNarcVersion.version}"
+    println "Groovy ${GroovySystem.version}"
+    println "Java ${System.getProperty('java.version')}"
+    return
+}
+
 org.codenarc.CodeNarc.main([
         "-basedir=${args[0]}",
         "-includes=**/${args[1]}",

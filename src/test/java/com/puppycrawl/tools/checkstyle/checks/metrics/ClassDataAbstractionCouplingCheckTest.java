@@ -140,8 +140,7 @@ public class ClassDataAbstractionCouplingCheckTest extends AbstractModuleTestSup
     public void testWrongToken() {
         final ClassDataAbstractionCouplingCheck classDataAbstractionCouplingCheckObj =
             new ClassDataAbstractionCouplingCheck();
-        final DetailAstImpl ast = new DetailAstImpl();
-        ast.initialize(new CommonToken(TokenTypes.CTOR_DEF, "ctor"));
+        final DetailAstImpl ast = new DetailAstImpl(new CommonToken(TokenTypes.CTOR_DEF, "ctor"));
         final IllegalArgumentException exc =
                 getExpectedThrowable(IllegalArgumentException.class,
                         () -> classDataAbstractionCouplingCheckObj.visitToken(ast));

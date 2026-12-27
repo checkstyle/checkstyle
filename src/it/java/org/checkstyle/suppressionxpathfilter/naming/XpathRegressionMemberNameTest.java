@@ -51,10 +51,11 @@ public class XpathRegressionMemberNameTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text"
-                        + "='InputXpathMemberNameDefault']]"
-                        + "/OBJBLOCK/VARIABLE_DEF/IDENT[@text='NUM2']"
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text='InputXpathMemberNameDefault']]\
+                /OBJBLOCK/VARIABLE_DEF/IDENT[@text='NUM2']\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathMemberNameDefault.java"),
@@ -72,11 +73,12 @@ public class XpathRegressionMemberNameTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text"
-                        + "='InputXpathMemberNameIgnoreProtected']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
-                        + "/OBJBLOCK/VARIABLE_DEF/IDENT[@text='NUM1']"
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text='InputXpathMemberNameIgnoreProtected']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
+                /OBJBLOCK/VARIABLE_DEF/IDENT[@text='NUM1']\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathMemberNameIgnoreProtected.java"),
@@ -94,9 +96,11 @@ public class XpathRegressionMemberNameTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/ENUM_DEF[./IDENT[@text='InputXpathMemberNameEnum']]"
-                        + "/OBJBLOCK/VARIABLE_DEF/IDENT[@text='NUM3']"
+                """
+                /COMPILATION_UNIT\
+                /ENUM_DEF[./IDENT[@text='InputXpathMemberNameEnum']]\
+                /OBJBLOCK/VARIABLE_DEF/IDENT[@text='NUM3']\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathMemberNameEnum.java"),

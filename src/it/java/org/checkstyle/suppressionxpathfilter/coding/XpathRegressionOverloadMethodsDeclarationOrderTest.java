@@ -53,16 +53,22 @@ public class XpathRegressionOverloadMethodsDeclarationOrderTest extends Abstract
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathOverloadMethodsDeclarationOrderDefault']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathOverloadMethodsDeclarationOrderDefault']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathOverloadMethodsDeclarationOrderDefault']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]"
-                        + "/MODIFIERS/LITERAL_PUBLIC"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+                [@text='InputXpathOverloadMethodsDeclarationOrderDefault']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+                [@text='InputXpathOverloadMethodsDeclarationOrderDefault']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+                [@text='InputXpathOverloadMethodsDeclarationOrderDefault']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]\
+                /MODIFIERS/LITERAL_PUBLIC\
+                """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolation);
@@ -79,22 +85,28 @@ public class XpathRegressionOverloadMethodsDeclarationOrderTest extends Abstract
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
-                        + "'InputXpathOverloadMethodsDeclarationOrderAnonymous']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text="
-                        + "'MyInputXpathOverloadMethodsDeclarationOrderAnonymous']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
-                        + "'InputXpathOverloadMethodsDeclarationOrderAnonymous']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text="
-                        + "'MyInputXpathOverloadMethodsDeclarationOrderAnonymous']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text="
-                        + "'InputXpathOverloadMethodsDeclarationOrderAnonymous']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text="
-                        + "'MyInputXpathOverloadMethodsDeclarationOrderAnonymous']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]"
-                        + "/MODIFIERS/LITERAL_PUBLIC"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
+                'InputXpathOverloadMethodsDeclarationOrderAnonymous']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text=\
+                'MyInputXpathOverloadMethodsDeclarationOrderAnonymous']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
+                'InputXpathOverloadMethodsDeclarationOrderAnonymous']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text=\
+                'MyInputXpathOverloadMethodsDeclarationOrderAnonymous']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text=\
+                'InputXpathOverloadMethodsDeclarationOrderAnonymous']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text=\
+                'MyInputXpathOverloadMethodsDeclarationOrderAnonymous']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]\
+                /MODIFIERS/LITERAL_PUBLIC\
+                """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolation);
@@ -111,16 +123,22 @@ public class XpathRegressionOverloadMethodsDeclarationOrderTest extends Abstract
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/ENUM_DEF[./IDENT"
-                        + "[@text='InputXpathOverloadMethodsDeclarationOrderEnum']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]",
-                "/COMPILATION_UNIT/ENUM_DEF[./IDENT"
-                        + "[@text='InputXpathOverloadMethodsDeclarationOrderEnum']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]/MODIFIERS",
-                "/COMPILATION_UNIT/ENUM_DEF[./IDENT"
-                        + "[@text='InputXpathOverloadMethodsDeclarationOrderEnum']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]"
-                        + "/MODIFIERS/LITERAL_PUBLIC"
+                """
+                /COMPILATION_UNIT/ENUM_DEF[./IDENT\
+                [@text='InputXpathOverloadMethodsDeclarationOrderEnum']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]\
+                """,
+                """
+                /COMPILATION_UNIT/ENUM_DEF[./IDENT\
+                [@text='InputXpathOverloadMethodsDeclarationOrderEnum']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/ENUM_DEF[./IDENT\
+                [@text='InputXpathOverloadMethodsDeclarationOrderEnum']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='overloadMethod']]\
+                /MODIFIERS/LITERAL_PUBLIC\
+                """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolation);

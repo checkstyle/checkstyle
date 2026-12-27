@@ -34,6 +34,11 @@ public class SingleLineJavadocCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/checks/javadoc/singlelinejavadoc";
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testAcceptableTokens() {
         final SingleLineJavadocCheck checkObj = new SingleLineJavadocCheck();
@@ -43,6 +48,10 @@ public class SingleLineJavadocCheckTest extends AbstractModuleTestSupport {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final SingleLineJavadocCheck checkObj = new SingleLineJavadocCheck();
@@ -55,11 +64,11 @@ public class SingleLineJavadocCheckTest extends AbstractModuleTestSupport {
     @Test
     public void simpleTest() throws Exception {
         final String[] expected = {
-            "22: " + getCheckMessage(MSG_KEY),
-            "41: " + getCheckMessage(MSG_KEY),
-            "54: " + getCheckMessage(MSG_KEY),
-            "58: " + getCheckMessage(MSG_KEY),
-            "64: " + getCheckMessage(MSG_KEY),
+            "22:8: " + getCheckMessage(MSG_KEY),
+            "41:8: " + getCheckMessage(MSG_KEY),
+            "54:8: " + getCheckMessage(MSG_KEY),
+            "58:8: " + getCheckMessage(MSG_KEY),
+            "64:8: " + getCheckMessage(MSG_KEY),
         };
         verifyWithInlineConfigParser(
                 getPath("InputSingleLineJavadoc.java"), expected);
@@ -68,12 +77,12 @@ public class SingleLineJavadocCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testIgnoredTags() throws Exception {
         final String[] expected = {
-            "14: " + getCheckMessage(MSG_KEY),
-            "46: " + getCheckMessage(MSG_KEY),
-            "51: " + getCheckMessage(MSG_KEY),
-            "57: " + getCheckMessage(MSG_KEY),
-            "63: " + getCheckMessage(MSG_KEY),
-            "68: " + getCheckMessage(MSG_KEY),
+            "14:12: " + getCheckMessage(MSG_KEY),
+            "46:8: " + getCheckMessage(MSG_KEY),
+            "51:8: " + getCheckMessage(MSG_KEY),
+            "57:8: " + getCheckMessage(MSG_KEY),
+            "63:8: " + getCheckMessage(MSG_KEY),
+            "68:8: " + getCheckMessage(MSG_KEY),
         };
         verifyWithInlineConfigParser(
                 getPath("InputSingleLineJavadocIgnoredTags.java"), expected);
@@ -87,7 +96,7 @@ public class SingleLineJavadocCheckTest extends AbstractModuleTestSupport {
         final String[] expected = {
             "14: " + getCheckMessage(AbstractJavadocCheck.MSG_JAVADOC_PARSE_RULE_ERROR,
                         3, "token recognition error at: '@'", "{@"),
-            "19: " + getCheckMessage(MSG_KEY),
+            "19:8: " + getCheckMessage(MSG_KEY),
         };
         verifyWithInlineConfigParser(
                 getPath("InputSingleLineJavadocLexerError.java"), expected);
@@ -96,9 +105,9 @@ public class SingleLineJavadocCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testCompactSourceFile() throws Exception {
         final String[] expected = {
-            "22: " + getCheckMessage(MSG_KEY),
-            "35: " + getCheckMessage(MSG_KEY),
-            "40: " + getCheckMessage(MSG_KEY),
+            "22:4: " + getCheckMessage(MSG_KEY),
+            "35:4: " + getCheckMessage(MSG_KEY),
+            "40:4: " + getCheckMessage(MSG_KEY),
         };
         verifyWithInlineConfigParser(
                 getNonCompilablePath(
@@ -109,7 +118,7 @@ public class SingleLineJavadocCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testCompactSourceFileIgnoredTags() throws Exception {
         final String[] expected = {
-            "12: " + getCheckMessage(MSG_KEY),
+            "12:4: " + getCheckMessage(MSG_KEY),
         };
         verifyWithInlineConfigParser(
                 getNonCompilablePath(

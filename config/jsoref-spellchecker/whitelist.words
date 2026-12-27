@@ -24,10 +24,12 @@ amazonaws
 amd
 androidx
 annotateddeclarationvisibility
+annotationgood
 annotationlocation
 annotationnojavadoc
 annotationnonjavadoc
 annotationonsameline
+annotationsameline
 annotationusestyle
 annotationutil
 annotationwithoutjavadoc
@@ -611,7 +613,6 @@ importcontroltest
 importnolinewrap
 importorder
 importrule
-imprt
 inappropriatejavadocblocktagsonfield
 inappropriatejavadocblocktagsonpackage
 inappropriatejavadocblocktagsontype
@@ -1015,6 +1016,7 @@ OOL
 oopsla
 OOQ
 opencollective
+opengood
 openjdk
 openjdkannotationlocation
 openjdkmethodparameteralignment
@@ -1294,7 +1296,6 @@ Slawinski
 slf
 slist
 SLL
-SLo
 Slurper
 slurpersupport
 Sms

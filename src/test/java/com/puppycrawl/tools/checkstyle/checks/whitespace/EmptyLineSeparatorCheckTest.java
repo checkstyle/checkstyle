@@ -38,6 +38,10 @@ public class EmptyLineSeparatorCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/checks/whitespace/emptylineseparator";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final EmptyLineSeparatorCheck checkObj = new EmptyLineSeparatorCheck();
@@ -624,6 +628,11 @@ public class EmptyLineSeparatorCheckTest extends AbstractModuleTestSupport {
         );
     }
 
+    /**
+     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
+     * input file can only show the tokens that produce violations, not the full list the check
+     * accepts.
+     */
     @Test
     public void testGetAcceptableTokens() {
         final EmptyLineSeparatorCheck emptyLineSeparatorCheckObj = new EmptyLineSeparatorCheck();
@@ -644,8 +653,39 @@ public class EmptyLineSeparatorCheckTest extends AbstractModuleTestSupport {
             TokenTypes.VARIABLE_DEF,
             TokenTypes.RECORD_DEF,
             TokenTypes.COMPACT_CTOR_DEF,
+            TokenTypes.ANNOTATION_FIELD_DEF,
         };
         assertWithMessage("Default acceptable tokens are invalid")
+            .that(actual)
+            .isEqualTo(expected);
+    }
+
+    /**
+     * Verifies the default tokens of the check directly. A verify method is not used, as an input
+     * file can only show the default tokens that produce violations, not the full default list.
+     */
+    @Test
+    public void testGetDefaultTokens() {
+        final EmptyLineSeparatorCheck emptyLineSeparatorCheckObj = new EmptyLineSeparatorCheck();
+        final int[] actual = emptyLineSeparatorCheckObj.getDefaultTokens();
+        final int[] expected = {
+            TokenTypes.PACKAGE_DEF,
+            TokenTypes.IMPORT,
+            TokenTypes.STATIC_IMPORT,
+            TokenTypes.MODULE_IMPORT,
+            TokenTypes.CLASS_DEF,
+            TokenTypes.INTERFACE_DEF,
+            TokenTypes.ENUM_DEF,
+            TokenTypes.ENUM_CONSTANT_DEF,
+            TokenTypes.STATIC_INIT,
+            TokenTypes.INSTANCE_INIT,
+            TokenTypes.METHOD_DEF,
+            TokenTypes.CTOR_DEF,
+            TokenTypes.VARIABLE_DEF,
+            TokenTypes.RECORD_DEF,
+            TokenTypes.COMPACT_CTOR_DEF,
+        };
+        assertWithMessage("Default tokens are invalid")
             .that(actual)
             .isEqualTo(expected);
     }
@@ -1069,6 +1109,19 @@ public class EmptyLineSeparatorCheckTest extends AbstractModuleTestSupport {
         };
         verifyWithInlineConfigParser(
                 getPath("InputEmptyLineSeparatorAnnotations.java"),
+                expected);
+    }
+
+    @Test
+    public void testEmptyLineSeparatorAnnotationMembers() throws Exception {
+        final String[] expected = {
+            "18:5: " + getCheckMessage(MSG_SHOULD_BE_SEPARATED, "ANNOTATION_FIELD_DEF"),
+            "21:5: " + getCheckMessage(MSG_SHOULD_BE_SEPARATED, "ANNOTATION_FIELD_DEF"),
+            "24:5: " + getCheckMessage(MSG_SHOULD_BE_SEPARATED, "ANNOTATION_FIELD_DEF"),
+            "27:5: " + getCheckMessage(MSG_SHOULD_BE_SEPARATED, "VARIABLE_DEF"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputEmptyLineSeparatorAnnotationMembers.java"),
                 expected);
     }
 

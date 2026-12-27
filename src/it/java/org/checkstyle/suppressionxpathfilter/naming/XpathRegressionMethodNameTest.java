@@ -51,10 +51,11 @@ public class XpathRegressionMethodNameTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text"
-                        + "='InputXpathMethodNameDefault']]"
-                        + "/OBJBLOCK/METHOD_DEF/IDENT[@text='SecondMethod']"
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text='InputXpathMethodNameDefault']]\
+                /OBJBLOCK/METHOD_DEF/IDENT[@text='SecondMethod']\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathMethodNameDefault.java"),
@@ -72,11 +73,12 @@ public class XpathRegressionMethodNameTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text"
-                        + "='InputXpathMethodNameInner']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
-                        + "/OBJBLOCK/METHOD_DEF/IDENT[@text='MyMethod2']"
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text='InputXpathMethodNameInner']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
+                /OBJBLOCK/METHOD_DEF/IDENT[@text='MyMethod2']\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathMethodNameInner.java"),
@@ -95,9 +97,11 @@ public class XpathRegressionMethodNameTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/INTERFACE_DEF[./IDENT[@text='Check']]"
-                        + "/OBJBLOCK/METHOD_DEF/IDENT[@text='ThirdMethod']"
+                """
+                /COMPILATION_UNIT\
+                /INTERFACE_DEF[./IDENT[@text='Check']]\
+                /OBJBLOCK/METHOD_DEF/IDENT[@text='ThirdMethod']\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathMethodNameCustomProperties.java"),

@@ -58,6 +58,9 @@ jobs:
           restore-keys: |
             checkstyle-maven-cache-
 
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
+
       - name: Execute Error-Prone on compile phase
         run: groovy ./.ci/error-prone-check.groovy compile
 

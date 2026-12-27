@@ -51,10 +51,12 @@ public class XpathRegressionTypeNameTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text"
-                        + "='InputXpathTypeNameDefault']]"
-                        + "/OBJBLOCK/CLASS_DEF/IDENT[@text='SecondName_']"
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text\
+                ='InputXpathTypeNameDefault']]\
+                /OBJBLOCK/CLASS_DEF/IDENT[@text='SecondName_']\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathTypeNameDefault.java"),
@@ -72,10 +74,12 @@ public class XpathRegressionTypeNameTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text"
-                        + "='InputXpathTypeNameInterfaceDef']]"
-                        + "/OBJBLOCK/INTERFACE_DEF/IDENT[@text='SecondName']"
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text\
+                ='InputXpathTypeNameInterfaceDef']]\
+                /OBJBLOCK/INTERFACE_DEF/IDENT[@text='SecondName']\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathTypeNameInterfaceDef.java"),
@@ -93,11 +97,13 @@ public class XpathRegressionTypeNameTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text"
-                        + "='InputXpathTypeNameAccessModifiers']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='SecondName']]"
-                        + "/OBJBLOCK/CLASS_DEF/IDENT[@text='ThirdName']"
+                """
+                /COMPILATION_UNIT\
+                /CLASS_DEF[./IDENT[@text\
+                ='InputXpathTypeNameAccessModifiers']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='SecondName']]\
+                /OBJBLOCK/CLASS_DEF/IDENT[@text='ThirdName']\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathTypeNameAccessModifiers.java"),

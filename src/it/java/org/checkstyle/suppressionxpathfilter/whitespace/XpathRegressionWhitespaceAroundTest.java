@@ -49,9 +49,11 @@ public class XpathRegressionWhitespaceAroundTest extends AbstractXpathTestSuppor
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathWhitespaceAroundNotPreceded']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='bad']]/ASSIGN"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathWhitespaceAroundNotPreceded']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='bad']]/ASSIGN\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -68,9 +70,11 @@ public class XpathRegressionWhitespaceAroundTest extends AbstractXpathTestSuppor
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathWhitespaceAroundNotFollowed']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='bad']]/ASSIGN"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathWhitespaceAroundNotFollowed']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='bad']]/ASSIGN\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -87,10 +91,12 @@ public class XpathRegressionWhitespaceAroundTest extends AbstractXpathTestSuppor
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathWhitespaceAroundLambda']]/OBJBLOCK/METHOD_DEF"
-                + "[./IDENT[@text='foo']]/SLIST/VARIABLE_DEF[./IDENT"
-                + "[@text='function']]/ASSIGN/LAMBDA"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathWhitespaceAroundLambda']]/OBJBLOCK/METHOD_DEF\
+            [./IDENT[@text='foo']]/SLIST/VARIABLE_DEF[./IDENT\
+            [@text='function']]/ASSIGN/LAMBDA\
+            """
         );
 
         verifyXpathWithInlineConfigParser(

@@ -21,21 +21,7 @@ blocks:
           - export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
           - export PATH=$JAVA_HOME/bin:$PATH
           - java -version
-          - |
-            for i in 1 2 3 4 5; do
-                curl --fail-with-body -s "https://get.sdkman.io?ci=true" | bash && break \
-                    || sleep 15s;
-            done
-          - source "$HOME/.sdkman/bin/sdkman-init.sh"
-          - |
-            for i in 1 2 3 4 5; do
-              if sdk install groovy; then
-                break
-              fi
-              echo "Groovy installation attempt $i failed, retrying in 15 seconds..."
-              sleep 15s
-            done
-          - groovy --version
+          - source .ci/install-groovy.sh
           - export GRADLE_OPTS=-Dorg.gradle.console=plain
       epilogue:
         commands:
@@ -53,6 +39,7 @@ blocks:
         - name: codenarc analysis
           commands:
             - rm -rf $HOME/.m2
+            - ./.ci/codenarc-warmup.sh
             - ./.ci/codenarc.sh
 
         - name: Validation (openjdk21, fast pool)

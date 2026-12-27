@@ -49,12 +49,18 @@ public class XpathRegressionMissingCtorTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputXpathMissingCtor']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputXpathMissingCtor']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                    + "@text='InputXpathMissingCtor']]/MODIFIERS/LITERAL_PUBLIC"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathMissingCtor']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathMissingCtor']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathMissingCtor']]/MODIFIERS/LITERAL_PUBLIC\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -70,15 +76,21 @@ public class XpathRegressionMissingCtorTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                    + "@text='InputXpathMissingCtorInner']]"
-                    + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                    + "@text='InputXpathMissingCtorInner']]"
-                    + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                    + "@text='InputXpathMissingCtorInner']]"
-                    + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/LITERAL_CLASS"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathMissingCtorInner']]\
+            /OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathMissingCtorInner']]\
+            /OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathMissingCtorInner']]\
+            /OBJBLOCK/CLASS_DEF[./IDENT[@text='InnerClass']]/LITERAL_CLASS\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -94,15 +106,21 @@ public class XpathRegressionMissingCtorTest extends AbstractXpathTestSupport {
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT["
-                    + "@text='InputXpathMissingCtorInInterface']]"
-                    + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='NestedClass']]",
-                "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT["
-                    + "@text='InputXpathMissingCtorInInterface']]"
-                    + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='NestedClass']]/MODIFIERS",
-                "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT["
-                    + "@text='InputXpathMissingCtorInInterface']]"
-                    + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='NestedClass']]/LITERAL_CLASS"
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF[./IDENT[\
+            @text='InputXpathMissingCtorInInterface']]\
+            /OBJBLOCK/CLASS_DEF[./IDENT[@text='NestedClass']]\
+            """,
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF[./IDENT[\
+            @text='InputXpathMissingCtorInInterface']]\
+            /OBJBLOCK/CLASS_DEF[./IDENT[@text='NestedClass']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF[./IDENT[\
+            @text='InputXpathMissingCtorInInterface']]\
+            /OBJBLOCK/CLASS_DEF[./IDENT[@text='NestedClass']]/LITERAL_CLASS\
+            """
         );
 
         verifyXpathWithInlineConfigParser(

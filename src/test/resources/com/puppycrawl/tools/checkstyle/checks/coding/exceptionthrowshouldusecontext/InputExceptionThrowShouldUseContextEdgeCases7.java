@@ -61,7 +61,7 @@ public class InputExceptionThrowShouldUseContextEdgeCases7 {
         }
         catch (IOException ex) {
             ContextType local = null;
-            // violation below 'Exception throw should always use context variables.'
+            // ok, the message uses the local variable declared in the catch block
             throw new RuntimeException("error" + local, ex);
         }
     }

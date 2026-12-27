@@ -151,6 +151,34 @@ openjdk25-with-checks-nonjavadoc-error)
   removeFolderWithProtectedFiles contribution
   ;;
 
+all-checks-on-all-checkstyle-inputs | all-checks-on-all-checkstyle-inputs-javadoc)
+  if [[ $1 == *-javadoc ]]; then
+    CHECKS_CONFIG=checks-only-javadoc-error.xml
+  else
+    CHECKS_CONFIG=checks-nonjavadoc-error.xml
+  fi
+  LOCAL_GIT_REPO=$(pwd)
+  BRANCH=$(git rev-parse --abbrev-ref HEAD) \
+    || { echo "Failed to get git branch."; exit 1; }
+  checkout_from https://github.com/checkstyle/contribution
+  cd .ci-temp/contribution/checkstyle-tester
+  # convert project from yml to diff.groovy format: name|local|path|commit|excludes
+  yq -r '.projects[0] | .name + "|local|../../../|" + .reference + "|"
+      + (.excludes | join(","))' \
+      ../../../config/projects-to-test/all-checks-on-all-checkstyle-inputs.yml \
+      > all-checks-on-all-checkstyle-inputs.properties
+  export MAVEN_OPTS="-Xmx2g"
+  warmupDiffGroovy
+  groovy ./diff.groovy --listOfProjects all-checks-on-all-checkstyle-inputs.properties \
+      --mode single --allowExcludes \
+      --patchConfig "$CHECKS_CONFIG" \
+      --localGitRepo "$LOCAL_GIT_REPO" \
+      --patchBranch "$BRANCH" -xm "-Dcheckstyle.failsOnError=false"
+
+  cd ../../
+  removeFolderWithProtectedFiles contribution
+  ;;
+
 no-exception-lucene-and-others-javadoc)
   CS_POM_VERSION="$(getPomVersion)" \
     || { echo "Failed to get Checkstyle POM version."; exit 1; }

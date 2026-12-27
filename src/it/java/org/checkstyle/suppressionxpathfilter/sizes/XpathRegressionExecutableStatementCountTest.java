@@ -51,17 +51,23 @@ public class XpathRegressionExecutableStatementCountTest extends AbstractXpathTe
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-            + "@text='InputXpathExecutableStatementCountDefault']]"
-            + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='ElseIfLadder']]",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-            + "@text='InputXpathExecutableStatementCountDefault']]"
-            + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='ElseIfLadder']]"
-            + "/MODIFIERS",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-            + "@text='InputXpathExecutableStatementCountDefault']]"
-            + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='ElseIfLadder']]"
-            + "/MODIFIERS/LITERAL_PUBLIC"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathExecutableStatementCountDefault']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='ElseIfLadder']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathExecutableStatementCountDefault']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='ElseIfLadder']]\
+            /MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathExecutableStatementCountDefault']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='ElseIfLadder']]\
+            /MODIFIERS/LITERAL_PUBLIC\
+            """
         );
 
         verifyXpathWithInlineConfigParser(filePath, expectedXpathQueries, expectedViolations);
@@ -77,20 +83,26 @@ public class XpathRegressionExecutableStatementCountTest extends AbstractXpathTe
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-            + "@text='InputXpathExecutableStatementCountCustomMax']]"
-            + "/OBJBLOCK/CTOR_DEF[./IDENT["
-            + "@text='InputXpathExecutableStatementCountCustomMax']]",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-            + "@text='InputXpathExecutableStatementCountCustomMax']]"
-            + "/OBJBLOCK/CTOR_DEF[./IDENT["
-            + "@text='InputXpathExecutableStatementCountCustomMax']]"
-            + "/MODIFIERS",
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-            + "@text='InputXpathExecutableStatementCountCustomMax']]"
-            + "/OBJBLOCK/CTOR_DEF[./IDENT["
-            + "@text='InputXpathExecutableStatementCountCustomMax']]"
-            + "/MODIFIERS/LITERAL_PUBLIC"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathExecutableStatementCountCustomMax']]\
+            /OBJBLOCK/CTOR_DEF[./IDENT[\
+            @text='InputXpathExecutableStatementCountCustomMax']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathExecutableStatementCountCustomMax']]\
+            /OBJBLOCK/CTOR_DEF[./IDENT[\
+            @text='InputXpathExecutableStatementCountCustomMax']]\
+            /MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathExecutableStatementCountCustomMax']]\
+            /OBJBLOCK/CTOR_DEF[./IDENT[\
+            @text='InputXpathExecutableStatementCountCustomMax']]\
+            /MODIFIERS/LITERAL_PUBLIC\
+            """
         );
 
         verifyXpathWithInlineConfigParser(filePath, expectedXpathQueries, expectedViolations);
@@ -106,9 +118,11 @@ public class XpathRegressionExecutableStatementCountTest extends AbstractXpathTe
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                        + "[@text='InputXpathExecutableStatementCountLambdas']]"
-                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='c']]/ASSIGN/LAMBDA"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+                [@text='InputXpathExecutableStatementCountLambdas']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='c']]/ASSIGN/LAMBDA\
+                """
         );
 
         verifyXpathWithInlineConfigParser(filePath, expectedXpathQueries, expectedViolations);

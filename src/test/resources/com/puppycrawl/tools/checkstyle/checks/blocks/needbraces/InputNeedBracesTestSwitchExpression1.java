@@ -15,7 +15,7 @@ public class InputNeedBracesTestSwitchExpression1 {
         switch (k) {
             case ONE: // violation ''case' construct must use '{}'s'
                 System.out.println("case two");
-                MathOperationTwo case5 = (a, b) -> // violation ''->' construct must use '{}'s'
+                MathOperationTwo case5 = (a, b) -> // ok, wrapped single statement lambda
                         (a + b);
             case TWO, THREE: // violation ''case' construct must use '{}'s'
                 System.out.println("case two");

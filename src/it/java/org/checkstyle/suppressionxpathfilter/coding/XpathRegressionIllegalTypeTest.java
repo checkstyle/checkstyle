@@ -50,11 +50,13 @@ public class XpathRegressionIllegalTypeTest extends AbstractXpathTestSupport {
                                       IllegalTypeCheck.MSG_KEY, "java.util.HashSet"),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT"
-                + "/CLASS_DEF[./IDENT[@text='InputXpathIllegalTypeOne']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='typeParam']]/TYPE_PARAMETERS/TYPE_PARAMETER"
-                + "[./IDENT[@text='T']]/TYPE_UPPER_BOUNDS/DOT"
-                + "[./IDENT[@text='HashSet']]/DOT/IDENT[@text='java']"
+            """
+            /COMPILATION_UNIT\
+            /CLASS_DEF[./IDENT[@text='InputXpathIllegalTypeOne']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='typeParam']]/TYPE_PARAMETERS/TYPE_PARAMETER\
+            [./IDENT[@text='T']]/TYPE_UPPER_BOUNDS/DOT\
+            [./IDENT[@text='HashSet']]/DOT/IDENT[@text='java']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries,
@@ -71,9 +73,11 @@ public class XpathRegressionIllegalTypeTest extends AbstractXpathTestSupport {
                                       IllegalTypeCheck.MSG_KEY, "Boolean"),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathIllegalTypeTwo']"
-                + "]/OBJBLOCK/METHOD_DEF[./IDENT[@text='typeParam']]/TYPE_PARAMETERS/"
-                + "TYPE_PARAMETER[./IDENT[@text='T']]/TYPE_UPPER_BOUNDS/IDENT[@text='Boolean']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathIllegalTypeTwo']\
+            ]/OBJBLOCK/METHOD_DEF[./IDENT[@text='typeParam']]/TYPE_PARAMETERS/\
+            TYPE_PARAMETER[./IDENT[@text='T']]/TYPE_UPPER_BOUNDS/IDENT[@text='Boolean']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries,
@@ -90,12 +94,14 @@ public class XpathRegressionIllegalTypeTest extends AbstractXpathTestSupport {
                                       IllegalTypeCheck.MSG_KEY, "java.util.HashMap"),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT"
-                + "/CLASS_DEF[./IDENT[@text='InputXpathIllegalTypeInnerClass']]"
-                + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='typeParam']]/TYPE_PARAMETERS/TYPE_PARAMETER"
-                + "[./IDENT[@text='T']]/TYPE_UPPER_BOUNDS/DOT"
-                + "[./IDENT[@text='HashMap']]/DOT/IDENT[@text='java']"
+            """
+            /COMPILATION_UNIT\
+            /CLASS_DEF[./IDENT[@text='InputXpathIllegalTypeInnerClass']]\
+            /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='typeParam']]/TYPE_PARAMETERS/TYPE_PARAMETER\
+            [./IDENT[@text='T']]/TYPE_UPPER_BOUNDS/DOT\
+            [./IDENT[@text='HashMap']]/DOT/IDENT[@text='java']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries,

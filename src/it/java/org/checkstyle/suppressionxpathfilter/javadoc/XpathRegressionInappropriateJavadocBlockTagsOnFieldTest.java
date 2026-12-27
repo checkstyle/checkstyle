@@ -54,19 +54,25 @@ public class XpathRegressionInappropriateJavadocBlockTagsOnFieldTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text="
-                        + "'InputXpathInappropriateJavadocBlockTagsOnFieldClass']]"
-                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='field']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text="
-                        + "'InputXpathInappropriateJavadocBlockTagsOnFieldClass']]"
-                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='field']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text="
-                        + "'InputXpathInappropriateJavadocBlockTagsOnFieldClass']]"
-                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='field']]"
-                        + "/MODIFIERS/LITERAL_PUBLIC");
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text=\
+                'InputXpathInappropriateJavadocBlockTagsOnFieldClass']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='field']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text=\
+                'InputXpathInappropriateJavadocBlockTagsOnFieldClass']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='field']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text=\
+                'InputXpathInappropriateJavadocBlockTagsOnFieldClass']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='field']]\
+                /MODIFIERS/LITERAL_PUBLIC\
+                """);
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathInappropriateJavadocBlockTagsOnFieldClass.java"),
@@ -82,22 +88,30 @@ public class XpathRegressionInappropriateJavadocBlockTagsOnFieldTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/INTERFACE_DEF"
-                        + "[./IDENT[@text="
-                        + "'InputXpathInappropriateJavadocBlockTagsOnFieldInterface']]"
-                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='FIELD']]",
-                "/COMPILATION_UNIT/INTERFACE_DEF"
-                        + "[./IDENT[@text="
-                        + "'InputXpathInappropriateJavadocBlockTagsOnFieldInterface']]"
-                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='FIELD']]/MODIFIERS",
-                "/COMPILATION_UNIT/INTERFACE_DEF"
-                        + "[./IDENT[@text="
-                        + "'InputXpathInappropriateJavadocBlockTagsOnFieldInterface']]"
-                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='FIELD']]/TYPE",
-                "/COMPILATION_UNIT/INTERFACE_DEF"
-                        + "[./IDENT[@text="
-                        + "'InputXpathInappropriateJavadocBlockTagsOnFieldInterface']]"
-                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='FIELD']]/TYPE/LITERAL_INT");
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF\
+                [./IDENT[@text=\
+                'InputXpathInappropriateJavadocBlockTagsOnFieldInterface']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='FIELD']]\
+                """,
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF\
+                [./IDENT[@text=\
+                'InputXpathInappropriateJavadocBlockTagsOnFieldInterface']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='FIELD']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF\
+                [./IDENT[@text=\
+                'InputXpathInappropriateJavadocBlockTagsOnFieldInterface']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='FIELD']]/TYPE\
+                """,
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF\
+                [./IDENT[@text=\
+                'InputXpathInappropriateJavadocBlockTagsOnFieldInterface']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='FIELD']]/TYPE/LITERAL_INT\
+                """);
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathInappropriateJavadocBlockTagsOnFieldInterface.java"),
@@ -113,19 +127,25 @@ public class XpathRegressionInappropriateJavadocBlockTagsOnFieldTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/ENUM_DEF"
-                        + "[./IDENT[@text="
-                        + "'InputXpathInappropriateJavadocBlockTagsOnFieldEnum']]"
-                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='field']]",
-                "/COMPILATION_UNIT/ENUM_DEF"
-                        + "[./IDENT[@text="
-                        + "'InputXpathInappropriateJavadocBlockTagsOnFieldEnum']]"
-                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='field']]/MODIFIERS",
-                "/COMPILATION_UNIT/ENUM_DEF"
-                        + "[./IDENT[@text="
-                        + "'InputXpathInappropriateJavadocBlockTagsOnFieldEnum']]"
-                        + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='field']]"
-                        + "/MODIFIERS/LITERAL_PRIVATE");
+                """
+                /COMPILATION_UNIT/ENUM_DEF\
+                [./IDENT[@text=\
+                'InputXpathInappropriateJavadocBlockTagsOnFieldEnum']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='field']]\
+                """,
+                """
+                /COMPILATION_UNIT/ENUM_DEF\
+                [./IDENT[@text=\
+                'InputXpathInappropriateJavadocBlockTagsOnFieldEnum']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='field']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/ENUM_DEF\
+                [./IDENT[@text=\
+                'InputXpathInappropriateJavadocBlockTagsOnFieldEnum']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='field']]\
+                /MODIFIERS/LITERAL_PRIVATE\
+                """);
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathInappropriateJavadocBlockTagsOnFieldEnum.java"),

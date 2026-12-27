@@ -48,12 +48,16 @@ public class XpathRegressionWhenShouldBeUsedTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-               "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathWhenShouldBeUsedSimple']]"
-               + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_SWITCH/SWITCH_RULE"
-               + "[./LITERAL_CASE/PATTERN_VARIABLE_DEF/IDENT[@text='s']]",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathWhenShouldBeUsedSimple']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/"
-                        + "LITERAL_SWITCH/SWITCH_RULE/LITERAL_CASE"
+               """
+               /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathWhenShouldBeUsedSimple']]\
+               /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_SWITCH/SWITCH_RULE\
+               [./LITERAL_CASE/PATTERN_VARIABLE_DEF/IDENT[@text='s']]\
+               """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathWhenShouldBeUsedSimple']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/\
+                LITERAL_SWITCH/SWITCH_RULE/LITERAL_CASE\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathWhenShouldBeUsedSimple.java"),
@@ -73,17 +77,21 @@ public class XpathRegressionWhenShouldBeUsedTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathWhenShouldBeUsedNested']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/"
-                + "VARIABLE_DEF[./IDENT[@text='x']]/ASSIGN/EXPR/LITERAL_SWITCH"
-                + "/SWITCH_RULE/SLIST/"
-                + "LITERAL_SWITCH/SWITCH_RULE[./LITERAL_CASE/PATTERN_VARIABLE_DEF/"
-                + "IDENT[@text='_']]",
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathWhenShouldBeUsedNested']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/VARIABLE_DEF"
-                + "[./IDENT[@text='x']]/ASSIGN/EXPR/LITERAL_SWITCH/"
-                + "SWITCH_RULE/SLIST/"
-                + "LITERAL_SWITCH/SWITCH_RULE/LITERAL_CASE"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathWhenShouldBeUsedNested']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/\
+                VARIABLE_DEF[./IDENT[@text='x']]/ASSIGN/EXPR/LITERAL_SWITCH\
+                /SWITCH_RULE/SLIST/\
+                LITERAL_SWITCH/SWITCH_RULE[./LITERAL_CASE/PATTERN_VARIABLE_DEF/\
+                IDENT[@text='_']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathWhenShouldBeUsedNested']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST/VARIABLE_DEF\
+                [./IDENT[@text='x']]/ASSIGN/EXPR/LITERAL_SWITCH/\
+                SWITCH_RULE/SLIST/\
+                LITERAL_SWITCH/SWITCH_RULE/LITERAL_CASE\
+                """
         );
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries, expectedViolation);
     }
@@ -96,9 +104,11 @@ public class XpathRegressionWhenShouldBeUsedTest
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-                "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathWhenShouldBeUsedStaticInit']]"
-                + "/OBJBLOCK/STATIC_INIT/SLIST/LITERAL_SWITCH/SWITCH_RULE"
-                + "[./LITERAL_CASE/PATTERN_VARIABLE_DEF/IDENT[@text='i']]",
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathWhenShouldBeUsedStaticInit']]\
+                /OBJBLOCK/STATIC_INIT/SLIST/LITERAL_SWITCH/SWITCH_RULE\
+                [./LITERAL_CASE/PATTERN_VARIABLE_DEF/IDENT[@text='i']]\
+                """,
                 "/COMPILATION_UNIT/CLASS_DEF[./IDENT[@text='InputXpathWhenShouldBeUsedStaticInit']]"
                 + "/OBJBLOCK/STATIC_INIT/SLIST/LITERAL_SWITCH/SWITCH_RULE/LITERAL_CASE"
         );

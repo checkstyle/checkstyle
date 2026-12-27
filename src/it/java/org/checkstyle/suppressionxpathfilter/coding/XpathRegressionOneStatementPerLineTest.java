@@ -53,18 +53,26 @@ public class XpathRegressionOneStatementPerLineTest extends AbstractXpathTestSup
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathOneStatementPerLineClassFields']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='j']]",
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathOneStatementPerLineClassFields']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='j']]/MODIFIERS",
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathOneStatementPerLineClassFields']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='j']]/TYPE",
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathOneStatementPerLineClassFields']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='j']]/TYPE/LITERAL_INT"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathOneStatementPerLineClassFields']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='j']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathOneStatementPerLineClassFields']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='j']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathOneStatementPerLineClassFields']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='j']]/TYPE\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathOneStatementPerLineClassFields']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='j']]/TYPE/LITERAL_INT\
+            """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries,
@@ -82,10 +90,12 @@ public class XpathRegressionOneStatementPerLineTest extends AbstractXpathTestSup
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathOneStatementPerLineForLoopBlock']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='foo5']]/SLIST/LITERAL_FOR/SLIST"
-                + "/EXPR/POST_INC/IDENT[@text='var2']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathOneStatementPerLineForLoopBlock']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='foo5']]/SLIST/LITERAL_FOR/SLIST\
+            /EXPR/POST_INC/IDENT[@text='var2']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries,
@@ -103,22 +113,30 @@ public class XpathRegressionOneStatementPerLineTest extends AbstractXpathTestSup
         };
 
         final List<String> expectedXpathQueries = Arrays.asList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathOneStatementPerLineMethodBody']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST"
-                + "/VARIABLE_DEF[./IDENT[@text='b']]",
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathOneStatementPerLineMethodBody']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST"
-                + "/VARIABLE_DEF[./IDENT[@text='b']]/MODIFIERS",
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathOneStatementPerLineMethodBody']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST"
-                + "/VARIABLE_DEF[./IDENT[@text='b']]/TYPE",
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathOneStatementPerLineMethodBody']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST"
-                + "/VARIABLE_DEF[./IDENT[@text='b']]/TYPE/LITERAL_INT"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathOneStatementPerLineMethodBody']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST\
+            /VARIABLE_DEF[./IDENT[@text='b']]\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathOneStatementPerLineMethodBody']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST\
+            /VARIABLE_DEF[./IDENT[@text='b']]/MODIFIERS\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathOneStatementPerLineMethodBody']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST\
+            /VARIABLE_DEF[./IDENT[@text='b']]/TYPE\
+            """,
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathOneStatementPerLineMethodBody']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/SLIST\
+            /VARIABLE_DEF[./IDENT[@text='b']]/TYPE/LITERAL_INT\
+            """
         );
 
         verifyXpathWithInlineConfigParser(fileToProcess, expectedXpathQueries,

@@ -171,6 +171,25 @@ steps:
     displayName: Cache Maven local repo and wrapper
     condition: ne(variables.SKIP_CACHE, 'true')
 
+  # Warm up the Maven cache with retries and a mirror fallback, same as the
+  # GitHub workflows. Without it a host that cannot reach Maven Central fails
+  # the real build when a plugin dependency is first needed, for example the
+  # json validation plugin dependencies at the verify phase.
+  - bash: |
+      ./.ci/maven-warmup.sh
+    displayName: Warm up Maven cache
+    condition: |
+        and(
+            ne(variables.SKIP_CACHE, 'true'),
+            or (
+                ne(variables.ON_CRON_ONLY, 'true'),
+                and(
+                     eq(variables.ON_CRON_ONLY, 'true'),
+                     eq(variables['Build.Reason'], 'Schedule')
+                   )
+               )
+           )
+
   - bash: |
       set -e
       ./mvnw --version

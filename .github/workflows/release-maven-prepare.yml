@@ -52,6 +52,9 @@ jobs:
           restore-keys: |
             checkstyle-maven-cache-
 
+      - name: Warm up Maven cache
+        run: ./.ci/maven-warmup.sh
+
       - name: Commit and Push Credentials
         run: |
           git config user.name 'github-actions[bot]'

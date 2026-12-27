@@ -49,9 +49,11 @@ public class XpathRegressionNoWhitespaceBeforeTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNoWhitespaceBefore']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='bad']]/SEMI"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathNoWhitespaceBefore']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='bad']]/SEMI\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -68,11 +70,13 @@ public class XpathRegressionNoWhitespaceBeforeTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNoWhitespaceBeforeTokens']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
-                + "/TYPE/DOT[./IDENT[@text='String']]"
-                + "/DOT[./IDENT[@text='java']]"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathNoWhitespaceBeforeTokens']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+            /TYPE/DOT[./IDENT[@text='String']]\
+            /DOT[./IDENT[@text='java']]\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -89,11 +93,13 @@ public class XpathRegressionNoWhitespaceBeforeTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathNoWhitespaceBeforeLineBreaks']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]"
-                + "/SLIST/VARIABLE_DEF[./IDENT[@text='array']]"
-                + "/ASSIGN/ARRAY_INIT/COMMA"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathNoWhitespaceBeforeLineBreaks']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='array']]\
+            /ASSIGN/ARRAY_INIT/COMMA\
+            """
         );
 
         verifyXpathWithInlineConfigParser(

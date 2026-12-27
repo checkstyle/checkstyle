@@ -36,6 +36,10 @@ public class JavadocUtilizingTrailingSpaceCheckTest extends AbstractModuleTestSu
         return "com/puppycrawl/tools/checkstyle/checks/javadoc/javadocutilizingtrailingspace";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final JavadocUtilizingTrailingSpaceCheck checkObj =
@@ -437,6 +441,26 @@ public class JavadocUtilizingTrailingSpaceCheckTest extends AbstractModuleTestSu
         };
         verifyWithInlineConfigParser(
                 getPath("InputJavadocUtilizingTrailingSpaceUrl.java"), expected);
+    }
+
+    @Test
+    public void testUnicode() throws Exception {
+        final String[] expected = {
+            "26:7: " + getCheckMessage(MSG_TOO_LONG, 80, 81),
+            "32:7: " + getCheckMessage(MSG_TOO_SHORT, 80, 76),
+            "57:8: " + getCheckMessage(MSG_TOO_LONG, 80, 83),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocUtilizingTrailingSpaceUnicode.java"), expected);
+    }
+
+    @Test
+    public void testUnicodeJoinableLines() throws Exception {
+        final String[] expected = {
+            "20:7: " + getCheckMessage(MSG_TOO_SHORT, 80, 75),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocUtilizingTrailingSpaceUnicodeJoinableLines.java"), expected);
     }
 
     @Test

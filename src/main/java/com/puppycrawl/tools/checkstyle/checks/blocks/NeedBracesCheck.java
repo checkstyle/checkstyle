@@ -192,7 +192,7 @@ public class NeedBracesCheck extends AbstractCheck {
     }
 
     /**
-     * Checks if current statement is single-line statement, e.g.:
+     * Checks if current statement is single-line statement. For example:
      *
      * <p>
      * {@code
@@ -216,8 +216,10 @@ public class NeedBracesCheck extends AbstractCheck {
             case TokenTypes.LITERAL_FOR -> isSingleLineFor(statement);
             case TokenTypes.LITERAL_DO -> isSingleLineDoWhile(statement);
             case TokenTypes.LITERAL_WHILE -> isSingleLineWhile(statement);
-            case TokenTypes.LAMBDA -> !isSwitchRuleLambda(statement)
-                    && isSingleLineLambda(statement);
+            // Expression-bodied lambda is a single statement even when wrapped
+            // over several lines, block-bodied lambda has braces already, and
+            // switch rule arrow is excluded in isBracesNeeded.
+            case TokenTypes.LAMBDA -> true;
             case TokenTypes.LITERAL_CASE, TokenTypes.LITERAL_DEFAULT ->
                 isSingleLineSwitchMember(statement);
             default -> isSingleLineElse(statement);
@@ -225,7 +227,7 @@ public class NeedBracesCheck extends AbstractCheck {
     }
 
     /**
-     * Checks if current while statement is single-line statement, e.g.:
+     * Checks if current while statement is single-line statement. For example:
      *
      * <p>
      * {@code
@@ -246,7 +248,7 @@ public class NeedBracesCheck extends AbstractCheck {
     }
 
     /**
-     * Checks if current do-while statement is single-line statement, e.g.:
+     * Checks if current do-while statement is single-line statement. For example:
      *
      * <p>
      * {@code
@@ -267,7 +269,7 @@ public class NeedBracesCheck extends AbstractCheck {
     }
 
     /**
-     * Checks if current for statement is single-line statement, e.g.:
+     * Checks if current for statement is single-line statement. For example:
      *
      * <p>
      * {@code
@@ -290,7 +292,7 @@ public class NeedBracesCheck extends AbstractCheck {
     }
 
     /**
-     * Checks if current if statement is single-line statement, e.g.:
+     * Checks if current if statement is single-line statement. For example:
      *
      * <p>
      * {@code
@@ -319,38 +321,7 @@ public class NeedBracesCheck extends AbstractCheck {
     }
 
     /**
-     * Checks if current lambda statement is single-line statement, e.g.:
-     *
-     * <p>
-     * {@code
-     * Runnable r = () -> System.out.println("Hello, world!");
-     * }
-     * </p>
-     *
-     * @param lambda {@link TokenTypes#LAMBDA lambda statement}.
-     * @return true if current lambda statement is single-line statement.
-     */
-    private static boolean isSingleLineLambda(DetailAST lambda) {
-        final DetailAST lastLambdaToken = getLastLambdaToken(lambda);
-        return TokenUtil.areOnSameLine(lambda, lastLambdaToken);
-    }
-
-    /**
-     * Looks for the last token in lambda.
-     *
-     * @param lambda token to check.
-     * @return last token in lambda
-     */
-    private static DetailAST getLastLambdaToken(DetailAST lambda) {
-        DetailAST node = lambda;
-        do {
-            node = node.getLastChild();
-        } while (node.getLastChild() != null);
-        return node;
-    }
-
-    /**
-     * Checks if current ast's parent is a switch rule, e.g.:
+     * Checks if current ast's parent is a switch rule. For example:
      *
      * <p>
      * {@code
@@ -396,7 +367,7 @@ public class NeedBracesCheck extends AbstractCheck {
 
     /**
      * Checks if switch member in case group (case or default statement)
-     * is single-line statement, e.g.:
+     * is single-line statement. For example:
      *
      * <p>
      * {@code
@@ -422,7 +393,7 @@ public class NeedBracesCheck extends AbstractCheck {
 
     /**
      * Checks if switch member in switch rule (case or default statement) is
-     * single-line statement, e.g.:
+     * single-line statement. For example:
      *
      * <p>
      * {@code
@@ -442,7 +413,7 @@ public class NeedBracesCheck extends AbstractCheck {
     }
 
     /**
-     * Checks if current else statement is single-line statement, e.g.:
+     * Checks if current else statement is single-line statement. For example:
      *
      * <p>
      * {@code

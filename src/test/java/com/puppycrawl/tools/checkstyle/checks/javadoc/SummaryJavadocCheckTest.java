@@ -38,6 +38,10 @@ public class SummaryJavadocCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/checks/javadoc/summaryjavadoc";
     }
 
+    /**
+     * Verifies the required tokens of the check directly. A verify method is not used, as an input
+     * file cannot show which tokens are required rather than configured.
+     */
     @Test
     public void testGetRequiredTokens() {
         final SummaryJavadocCheck checkObj = new SummaryJavadocCheck();
@@ -447,6 +451,49 @@ public class SummaryJavadocCheckTest extends AbstractModuleTestSupport {
 
         verifyWithInlineConfigParser(
                 getPath("InputSummaryJavadocFirstSentenceSpansHtmlTags.java"), expected);
+    }
+
+    @Test
+    public void testPeriodOutsideSummary() throws Exception {
+        final String[] expected = {
+            "18:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "26:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "34:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "40:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "46:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "54:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "62:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "69:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "77:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "84:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputSummaryJavadocPeriodOutsideSummary.java"), expected);
+    }
+
+    @Test
+    public void testPeriodInHtml() throws Exception {
+        final String[] expected = {
+            "52:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "58:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "64:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+            "70:8: " + getCheckMessage(MSG_SUMMARY_FIRST_SENTENCE),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputSummaryJavadocPeriodInHtml.java"), expected);
+    }
+
+    @Test
+    public void testForbiddenFragmentFirstSentence() throws Exception {
+        final String[] expected = {
+            "18:8: " + getCheckMessage(MSG_SUMMARY_JAVADOC),
+            "24:8: " + getCheckMessage(MSG_SUMMARY_JAVADOC),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputSummaryJavadocForbiddenFragmentFirstSentence.java"), expected);
     }
 
     @Test
