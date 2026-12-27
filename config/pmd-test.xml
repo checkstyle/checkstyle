@@ -22,7 +22,7 @@
     <!-- we do not need Javadoc on test code -->
     <exclude name="CommentRequired"/>
     <!-- we like static imports in UTs as they minimize the code, and we know that most of
-      such methods are from UT+moks frameworks -->
+      such methods are from unit testing and mocking frameworks -->
     <exclude name="TooManyStaticImports"/>
     <!-- we try to keep all testing for class in one place/class/file to ease navigation
       between target class and it's test -->
