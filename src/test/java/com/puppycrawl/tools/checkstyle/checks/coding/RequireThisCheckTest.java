@@ -509,6 +509,27 @@ public class RequireThisCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testPatternVariablesSwitch() throws Exception {
+        final String[] expected = {
+            "20:24: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "23:9: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "35:17: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "38:9: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "45:17: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "49:24: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "60:17: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "65:17: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "68:9: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "74:24: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "77:9: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "86:17: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+            "89:9: " + getCheckMessage(MSG_VARIABLE, "p", ""),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputRequireThisPatternVariables3.java"), expected);
+    }
+
+    @Test
     public void testValidateOnlyOverlappingTrue() throws Exception {
         final String[] expected = {
             "29:9: " + getCheckMessage(MSG_VARIABLE, "field1", ""),

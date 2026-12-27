@@ -70,21 +70,110 @@ final class RequireThisCheckPatternScope {
      */
     private static boolean isPatternVariableInScopeForParent(
             DetailAST child, DetailAST parent, String name) {
-        final boolean result;
-        switch (parent.getType()) {
-            case TokenTypes.LAND, TokenTypes.LOR -> result =
+        return switch (parent.getType()) {
+            case TokenTypes.LAND, TokenTypes.LOR ->
                 CheckUtil.isBeforeInSource(parent, child)
                     && isPatternMatchedWhen(parent.getFirstChild(), name,
                             parent.getType() == TokenTypes.LAND);
-            case TokenTypes.QUESTION -> result = isInScopeForQuestion(child, parent, name);
-            case TokenTypes.LITERAL_IF -> result = isInScopeForIf(child, parent, name);
-            case TokenTypes.LITERAL_WHILE -> result =
+            case TokenTypes.QUESTION -> isInScopeForQuestion(child, parent, name);
+            case TokenTypes.LITERAL_IF -> isInScopeForIf(child, parent, name);
+            case TokenTypes.LITERAL_WHILE ->
                 Objects.equals(child, getBodyAfterRparen(parent))
                     && isPatternMatchedWhen(parent.findFirstToken(TokenTypes.EXPR),
                             name, true);
-            case TokenTypes.LITERAL_FOR -> result = isInScopeForFor(child, parent, name);
-            case TokenTypes.SLIST -> result = isInScopeAfterPreviousStatement(child, name);
-            default -> result = false;
+            case TokenTypes.LITERAL_FOR -> isInScopeForFor(child, parent, name);
+            case TokenTypes.SLIST -> isInScopeAfterPreviousStatement(child, name);
+            case TokenTypes.CASE_GROUP, TokenTypes.SWITCH_RULE ->
+                isInScopeForSwitchLabel(child, parent, name);
+            case TokenTypes.LITERAL_WHEN -> isInScopeForGuard(child, parent, name);
+            default -> false;
+        };
+    }
+
+    /**
+     * Checks whether a pattern variable introduced by a switch label is in scope
+     * in the rule or case group containing the child.
+     *
+     * @param child child node on the path from the identifier.
+     * @param parent case group or switch rule node.
+     * @param name pattern variable name.
+     * @return true if the pattern variable is in scope.
+     */
+    private static boolean isInScopeForSwitchLabel(
+            DetailAST child, DetailAST parent, String name) {
+        final boolean result;
+        if (child.getType() == TokenTypes.LITERAL_CASE) {
+            result = false;
+        }
+        else {
+            result = hasPatternVariableInSwitchLabels(parent, name);
+        }
+        return result;
+    }
+
+    /**
+     * Checks whether a switch label in the case containing the child introduces
+     * the pattern variable.
+     *
+     * @param parent case group or switch rule node.
+     * @param name pattern variable name.
+     * @return true if the pattern variable is introduced by a case label.
+     */
+    private static boolean hasPatternVariableInSwitchLabels(DetailAST parent, String name) {
+        boolean result = false;
+        DetailAST label = parent.findFirstToken(TokenTypes.LITERAL_CASE);
+        while (label != null && !result && label.getType() == TokenTypes.LITERAL_CASE) {
+            result = hasPatternVariableInCaseLabel(label, name);
+            label = label.getNextSibling();
+        }
+        return result;
+    }
+
+    /**
+     * Checks whether a case label introduces the pattern variable.
+     *
+     * @param label case label node.
+     * @param name pattern variable name.
+     * @return true if the pattern variable is introduced by the case label.
+     */
+    private static boolean hasPatternVariableInCaseLabel(DetailAST label, String name) {
+        boolean result = false;
+        for (DetailAST child = label.getFirstChild(); child != null && !result;
+                child = child.getNextSibling()) {
+            if (child.getType() == TokenTypes.PATTERN_DEF) {
+                final DetailAST when = child.findFirstToken(TokenTypes.LITERAL_WHEN);
+                if (when == null) {
+                    result = hasPatternVariable(child, name);
+                }
+                else {
+                    result = hasPatternVariable(when.getFirstChild(), name)
+                            || isPatternMatchedWhen(when.getLastChild(), name, true);
+                }
+            }
+            else {
+                result = hasPatternVariable(child, name);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Checks whether a pattern variable declared by a guarded pattern is in scope
+     * in the guard expression.
+     *
+     * @param child child node on the path from the identifier.
+     * @param parent guard node.
+     * @param name pattern variable name.
+     * @return true if the pattern variable is in scope.
+     */
+    private static boolean isInScopeForGuard(
+            DetailAST child, DetailAST parent, String name) {
+        final boolean result;
+        if (child == parent.getLastChild()) {
+            result = hasPatternVariable(parent.getFirstChild(), name);
+        }
+        else {
+            result = false;
         }
         return result;
     }
@@ -213,7 +302,7 @@ final class RequireThisCheckPatternScope {
         final DetailAST thenStatement = getBodyAfterRparen(ifStatement);
         final DetailAST elseLiteral = ifStatement.findFirstToken(TokenTypes.LITERAL_ELSE);
         boolean result = false;
-        if (CheckUtil.isTerminated(thenStatement)) {
+        if (thenStatement != null && CheckUtil.isTerminated(thenStatement)) {
             result = isPatternMatchedWhen(condition, name, false);
         }
         if (!result && elseLiteral != null
