@@ -13,7 +13,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.NoSuchElementException;
 import javax.accessibility.Accessible;
-import org.apache.commons.beanutils.converters.ArrayConverter;
+import org.apache.commons.beanutils2.converters.ArrayConverter;
 
 /** Some javadoc. */
 public class InputOrderingAndSpacingValid {

@@ -467,7 +467,7 @@
     <module name="IllegalInstantiation">
       <property name="classes"
                 value="org.xml.sax.SAXException, org.xml.sax.SAXParseException,
-                       org.apache.commons.beanutils.ConversionException,
+                       org.apache.commons.beanutils2.ConversionException,
                        org.antlr.v4.runtime.misc.ParseCancellationException,
                        java.lang.StringBuffer"/>
     </module>
