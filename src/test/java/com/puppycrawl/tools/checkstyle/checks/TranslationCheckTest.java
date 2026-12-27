@@ -87,6 +87,50 @@ public class TranslationCheckTest extends AbstractXmlTestSupport {
     }
 
     @Test
+    public void testTranslationWithScriptCode() throws Exception {
+        final String[] expected = {
+            "1: " + getCheckMessage(MSG_KEY, "only.script"),
+        };
+        verifyWithInlineConfigParser(
+            getPath("messages_script_zh_Hans.properties"),
+            getPath("messages_script.properties"),
+            expected);
+    }
+
+    @Test
+    public void testTranslationWithThreeLetterLanguageCode() throws Exception {
+        final String[] expected = {
+            "1: " + getCheckMessage(MSG_KEY, "only.lang3"),
+        };
+        verifyWithInlineConfigParser(
+            getPath("messages_lang3_eng.properties"),
+            getPath("messages_lang3.properties"),
+            expected);
+    }
+
+    @Test
+    public void testTranslationWithScriptAndCountryCode() throws Exception {
+        final String[] expected = {
+            "1: " + getCheckMessage(MSG_KEY, "only.script.country"),
+        };
+        verifyWithInlineConfigParser(
+            getPath("messages_script_country_zh_Hans_CN.properties"),
+            getPath("messages_script_country.properties"),
+            expected);
+    }
+
+    @Test
+    public void testTranslationWithScriptCountryAndVariant() throws Exception {
+        final String[] expected = {
+            "1: " + getCheckMessage(MSG_KEY, "only.script.variant"),
+        };
+        verifyWithInlineConfigParser(
+            getPath("messages_script_variant_zh_Hans_CN_UNIX.properties"),
+            getPath("messages_script_variant.properties"),
+            expected);
+    }
+
+    @Test
     public void testDifferentBases() throws Exception {
         verifyWithInlineConfigParser(
             List.of(
