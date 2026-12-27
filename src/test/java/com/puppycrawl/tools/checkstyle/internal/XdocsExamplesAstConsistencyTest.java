@@ -323,7 +323,6 @@ public class XdocsExamplesAstConsistencyTest {
             examples.addAll(getNonCompilableExamplePropertyCoverageFiles(dir));
 
             final String moduleName = toModuleClassSimpleName(dir.getFileName().toString());
-            final String relativePath = getRelativePath(dir);
 
             if (moduleName != null && !examples.isEmpty()
                     && !isModuleWithNoProperties(examples)) {
@@ -338,6 +337,7 @@ public class XdocsExamplesAstConsistencyTest {
                 }
 
                 if (!hasDefaultConfig) {
+                    final String relativePath = getRelativePath(dir);
                     final String template =
                         """
                         Directory: %s
@@ -731,23 +731,21 @@ public class XdocsExamplesAstConsistencyTest {
         final StringBuilder builder = new StringBuilder(256);
         boolean started = false;
         boolean finished = false;
+        boolean collecting = true;
         int depth = 0;
 
         for (String line : content.lines().toList()) {
             if (!started && line.startsWith("#<module")) {
                 started = true;
             }
-            if (started) {
+            if (started && collecting) {
                 if (line.startsWith("#")) {
-                    builder.append(line.substring(1)).append('\n');
-                    depth = updateModuleDepth(line.substring(1).strip(), depth);
-                    if (depth == 0) {
-                        finished = true;
-                        break;
-                    }
+                    depth = appendPropertiesConfigLine(builder, line, depth);
+                    finished = depth == 0;
+                    collecting = !finished;
                 }
                 else {
-                    break;
+                    collecting = false;
                 }
             }
         }
@@ -757,6 +755,20 @@ public class XdocsExamplesAstConsistencyTest {
             result = builder.toString().strip();
         }
         return result;
+    }
+
+    /**
+     * Appends one commented properties config line and updates module depth.
+     *
+     * @param builder the builder collecting the uncommented XML
+     * @param line the commented line
+     * @param depth the current module element depth
+     * @return the updated module element depth
+     */
+    private static int appendPropertiesConfigLine(StringBuilder builder, String line,
+            int depth) {
+        builder.append(line.substring(1)).append('\n');
+        return updateModuleDepth(line.substring(1).strip(), depth);
     }
 
     /**
