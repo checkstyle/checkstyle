@@ -659,7 +659,7 @@ public class CustomImportOrderCheckTest extends AbstractModuleTestSupport {
                 "com.sun.accessibility.internal.resources.*"),
             "22:1: " + getCheckMessage(MSG_SEPARATED_IN_GROUP, "java.util.Arrays"),
             "30:1: " + getCheckMessage(MSG_SEPARATED_IN_GROUP,
-                "org.apache.commons.beanutils.converters.ArrayConverter"),
+                "org.apache.commons.beanutils2.converters.ArrayConverter"),
         };
         verifyWithInlineConfigParser(
                 getNonCompilablePath("InputCustomImportOrderNoPackage2.java"),

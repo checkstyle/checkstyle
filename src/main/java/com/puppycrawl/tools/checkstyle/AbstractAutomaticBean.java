@@ -27,21 +27,21 @@ import java.util.Collection;
 import java.util.List;
 import java.util.regex.Pattern;
 
-import org.apache.commons.beanutils.BeanUtilsBean;
-import org.apache.commons.beanutils.ConversionException;
-import org.apache.commons.beanutils.ConvertUtilsBean;
-import org.apache.commons.beanutils.Converter;
-import org.apache.commons.beanutils.PropertyUtils;
-import org.apache.commons.beanutils.PropertyUtilsBean;
-import org.apache.commons.beanutils.converters.ArrayConverter;
-import org.apache.commons.beanutils.converters.BooleanConverter;
-import org.apache.commons.beanutils.converters.ByteConverter;
-import org.apache.commons.beanutils.converters.CharacterConverter;
-import org.apache.commons.beanutils.converters.DoubleConverter;
-import org.apache.commons.beanutils.converters.FloatConverter;
-import org.apache.commons.beanutils.converters.IntegerConverter;
-import org.apache.commons.beanutils.converters.LongConverter;
-import org.apache.commons.beanutils.converters.ShortConverter;
+import org.apache.commons.beanutils2.BeanUtilsBean;
+import org.apache.commons.beanutils2.ConversionException;
+import org.apache.commons.beanutils2.ConvertUtilsBean;
+import org.apache.commons.beanutils2.Converter;
+import org.apache.commons.beanutils2.PropertyUtils;
+import org.apache.commons.beanutils2.PropertyUtilsBean;
+import org.apache.commons.beanutils2.converters.ArrayConverter;
+import org.apache.commons.beanutils2.converters.BooleanConverter;
+import org.apache.commons.beanutils2.converters.ByteConverter;
+import org.apache.commons.beanutils2.converters.CharacterConverter;
+import org.apache.commons.beanutils2.converters.DoubleConverter;
+import org.apache.commons.beanutils2.converters.FloatConverter;
+import org.apache.commons.beanutils2.converters.IntegerConverter;
+import org.apache.commons.beanutils2.converters.LongConverter;
+import org.apache.commons.beanutils2.converters.ShortConverter;
 import org.jspecify.annotations.Nullable;
 
 import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
@@ -129,35 +129,35 @@ public abstract class AbstractAutomaticBean
     private static void registerIntegralTypes(ConvertUtilsBean cub) {
         cub.register(new BooleanConverter(), Boolean.TYPE);
         cub.register(new BooleanConverter(), Boolean.class);
-        cub.register(new ArrayConverter(
+        cub.register(new ArrayConverter<>(
             boolean[].class, new BooleanConverter()), boolean[].class);
         cub.register(new ByteConverter(), Byte.TYPE);
         cub.register(new ByteConverter(), Byte.class);
-        cub.register(new ArrayConverter(byte[].class, new ByteConverter()),
+        cub.register(new ArrayConverter<>(byte[].class, new ByteConverter()),
             byte[].class);
         cub.register(new CharacterConverter(), Character.TYPE);
         cub.register(new CharacterConverter(), Character.class);
-        cub.register(new ArrayConverter(char[].class, new CharacterConverter()),
+        cub.register(new ArrayConverter<>(char[].class, new CharacterConverter()),
             char[].class);
         cub.register(new DoubleConverter(), Double.TYPE);
         cub.register(new DoubleConverter(), Double.class);
-        cub.register(new ArrayConverter(double[].class, new DoubleConverter()),
+        cub.register(new ArrayConverter<>(double[].class, new DoubleConverter()),
             double[].class);
         cub.register(new FloatConverter(), Float.TYPE);
         cub.register(new FloatConverter(), Float.class);
-        cub.register(new ArrayConverter(float[].class, new FloatConverter()),
+        cub.register(new ArrayConverter<>(float[].class, new FloatConverter()),
             float[].class);
         cub.register(new IntegerConverter(), Integer.TYPE);
         cub.register(new IntegerConverter(), Integer.class);
-        cub.register(new ArrayConverter(int[].class, new IntegerConverter()),
+        cub.register(new ArrayConverter<>(int[].class, new IntegerConverter()),
             int[].class);
         cub.register(new LongConverter(), Long.TYPE);
         cub.register(new LongConverter(), Long.class);
-        cub.register(new ArrayConverter(long[].class, new LongConverter()),
+        cub.register(new ArrayConverter<>(long[].class, new LongConverter()),
             long[].class);
         cub.register(new ShortConverter(), Short.TYPE);
         cub.register(new ShortConverter(), Short.class);
-        cub.register(new ArrayConverter(short[].class, new ShortConverter()),
+        cub.register(new ArrayConverter<>(short[].class, new ShortConverter()),
             short[].class);
         cub.register(new RelaxedStringArrayConverter(), String[].class);
 
