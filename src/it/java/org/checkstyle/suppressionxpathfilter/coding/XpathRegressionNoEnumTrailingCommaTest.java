@@ -49,9 +49,11 @@ public class XpathRegressionNoEnumTrailingCommaTest extends AbstractXpathTestSup
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputXpathNoEnumTrailingCommaOne']]"
-                    + "/OBJBLOCK/ENUM_DEF[./IDENT[@text='Foo3']]/OBJBLOCK/COMMA[2]"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathNoEnumTrailingCommaOne']]\
+                /OBJBLOCK/ENUM_DEF[./IDENT[@text='Foo3']]/OBJBLOCK/COMMA[2]\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -67,9 +69,11 @@ public class XpathRegressionNoEnumTrailingCommaTest extends AbstractXpathTestSup
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputXpathNoEnumTrailingCommaTwo']]"
-                    + "/OBJBLOCK/ENUM_DEF[./IDENT[@text='Foo6']]/OBJBLOCK/COMMA[2]"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathNoEnumTrailingCommaTwo']]\
+                /OBJBLOCK/ENUM_DEF[./IDENT[@text='Foo6']]/OBJBLOCK/COMMA[2]\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -85,10 +89,12 @@ public class XpathRegressionNoEnumTrailingCommaTest extends AbstractXpathTestSup
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputXpathNoEnumTrailingCommaInnerClass']]"
-                    + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]/OBJBLOCK/ENUM_DEF"
-                    + "[./IDENT[@text='Foo']]/OBJBLOCK/COMMA[2]"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathNoEnumTrailingCommaInnerClass']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]/OBJBLOCK/ENUM_DEF\
+                [./IDENT[@text='Foo']]/OBJBLOCK/COMMA[2]\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
