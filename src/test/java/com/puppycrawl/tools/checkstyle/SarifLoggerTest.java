@@ -424,6 +424,11 @@ public class SarifLoggerTest extends AbstractModuleTestSupport {
         verifyContent(getPath("ExpectedSarifLoggerQuoteInPath.sarif"), outStream);
     }
 
+    /**
+     * Cannot use verifyWithInlineConfigParserAndLogger because Windows does not allow
+     * the characters {@code ?} and {@code <} in file names, so an input file with this name
+     * can not be stored in the repository.
+     */
     @Test
     public void testAddErrorWithReservedCharactersInPath() throws IOException {
         final SarifLogger logger = new SarifLogger(outStream, OutputStreamOptions.CLOSE);

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="">
+<file name="InputXMLLoggerEncode.java">
+<error line="16" severity="error" message="&lt; &gt; &apos; &quot; &amp; &amp;lt; abc; &amp;#0; &amp;#0 &amp;#X0; #x1; #x80;" source="com.puppycrawl.tools.checkstyle.checks.regexp.RegexpSinglelineJavaCheck"/>
+</file>
+</checkstyle>
