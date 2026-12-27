@@ -23,6 +23,7 @@
   <allow class="org.jspecify.annotations.Nullable"/>
   <allow pkg="javax.xml.parsers"/>
   <allow pkg="org.apache.commons.beanutils"/>
+  <allow pkg="org.apache.commons.beanutils2"/>
   <allow pkg="org.apache.commons.logging"/>
   <allow pkg="org.xml.sax"/>
 

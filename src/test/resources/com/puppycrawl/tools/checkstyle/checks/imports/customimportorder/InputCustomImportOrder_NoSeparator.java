@@ -18,7 +18,7 @@ import java.util.*;
 import java.util.StringTokenizer;
 import java.util.concurrent.locks.AbstractOwnableSynchronizer.*;
 import java.util.concurrent.locks.*; // violation 'Wrong lexicographical order for.*. Should be before .*'
-import org.apache.commons.beanutils.*;
+import org.apache.commons.beanutils2.*;
 
 public class InputCustomImportOrder_NoSeparator {
 }
