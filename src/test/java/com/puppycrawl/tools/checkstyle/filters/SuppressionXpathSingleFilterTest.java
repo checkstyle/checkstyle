@@ -35,6 +35,7 @@ import org.junit.jupiter.api.Test;
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
 import com.puppycrawl.tools.checkstyle.JavaParser;
 import com.puppycrawl.tools.checkstyle.TreeWalkerAuditEvent;
+import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
 import com.puppycrawl.tools.checkstyle.api.FileContents;
 import com.puppycrawl.tools.checkstyle.api.FileText;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
@@ -170,13 +171,12 @@ public class SuppressionXpathSingleFilterTest
 
     @Test
     public void testIncorrectQuery() {
-        final String xpath = "1@#";
         final IllegalArgumentException exc = getExpectedThrowable(
                 IllegalArgumentException.class,
                 () -> {
-                    createSuppressionXpathSingleFilter(
-                            "InputSuppressionXpathSingleFilterComplexQuery", "Test",
-                            null, null, xpath);
+                    verifyFilterWithInlineConfigParser(
+                            getPath("InputSuppressionXpathSingleFilterIncorrectQuery.java"),
+                            CommonUtil.EMPTY_STRING_ARRAY);
                 });
         assertWithMessage("Message should be: Unexpected xpath query")
                 .that(exc.getMessage())
@@ -234,27 +234,37 @@ public class SuppressionXpathSingleFilterTest
 
     @Test
     public void testInvalidFileRegexp() {
-        final SuppressionXpathSingleFilter filter = new SuppressionXpathSingleFilter();
-        final PatternSyntaxException exc = getExpectedThrowable(
-                PatternSyntaxException.class,
+        final CheckstyleException exc = getExpectedThrowable(
+                CheckstyleException.class,
                 () -> {
-                    filter.setFiles("e[l");
+                    verifyFilterWithInlineConfigParser(
+                            getPath("InputSuppressionXpathSingleFilterInvalidFileRegexp.java"),
+                            CommonUtil.EMPTY_STRING_ARRAY);
                 });
+        final Throwable cause = exc.getCause().getCause().getCause().getCause();
+        assertWithMessage("Exception cause has invalid type")
+                .that(cause)
+                .isInstanceOf(PatternSyntaxException.class);
         assertWithMessage("Message should be: Unclosed character class")
-                .that(exc.getMessage())
+                .that(cause.getMessage())
                 .contains("Unclosed character class");
     }
 
     @Test
     public void testInvalidCheckRegexp() {
-        final SuppressionXpathSingleFilter filter = new SuppressionXpathSingleFilter();
-        final PatternSyntaxException exc = getExpectedThrowable(
-                PatternSyntaxException.class,
+        final CheckstyleException exc = getExpectedThrowable(
+                CheckstyleException.class,
                 () -> {
-                    filter.setChecks("e[l");
+                    verifyFilterWithInlineConfigParser(
+                            getPath("InputSuppressionXpathSingleFilterInvalidCheckRegexp.java"),
+                            CommonUtil.EMPTY_STRING_ARRAY);
                 });
+        final Throwable cause = exc.getCause().getCause().getCause().getCause();
+        assertWithMessage("Exception cause has invalid type")
+                .that(cause)
+                .isInstanceOf(PatternSyntaxException.class);
         assertWithMessage("Message should be: Unclosed character class")
-                .that(exc.getMessage())
+                .that(cause.getMessage())
                 .contains("Unclosed character class");
     }
 
@@ -367,6 +377,15 @@ public class SuppressionXpathSingleFilterTest
             expected, removeSuppressed(expected, suppressed));
     }
 
+    /**
+     * Verifies that {@code accept} throws an {@link IllegalStateException} when evaluating an
+     * XPath query against a {@link TreeWalkerAuditEvent} whose root AST is null.
+     * The event is constructed manually with a {@code CLASS_DEF} violation and a null root AST,
+     * a synthetic combination that cannot be produced by running a {@code verify*} method on an
+     * input file.
+     *
+     * @throws Exception if reading the input file fails
+     */
     @Test
     public void testThrowException() throws Exception {
         final String xpath = "//CLASS_DEF[@text='InputSuppressionXpathSingleFilterComplexQuery']";
