@@ -26,8 +26,8 @@ import java.io.PrintWriter;
 import javax.swing.AbstractAction; /* ok: no trailing comment
 */
 
-import org.apache.commons.beanutils.locale.converters.ByteLocaleConverter;
-import org.apache.commons.beanutils.BasicDynaBean;
+import org.apache.commons.beanutils2.locale.converters.ByteLocaleConverter;
+import org.apache.commons.beanutils2.BasicDynaBean;
 class InputEmptyLineSeparator // violation ''CLASS_DEF' should be separated from previous line.'
 {
     public static final double FOO_PI = 3.1415;
