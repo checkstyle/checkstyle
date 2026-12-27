@@ -30,6 +30,7 @@ import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * <div>
@@ -93,14 +94,16 @@ public class MethodLengthCheck extends AbstractCheck {
         if (openingBrace != null) {
             final int length;
             if (countEmpty) {
-                final DetailAST closingBrace = openingBrace.findFirstToken(TokenTypes.RCURLY);
+                final DetailAST closingBrace =
+                        NullUtil.notNull(openingBrace.findFirstToken(TokenTypes.RCURLY));
                 length = getLengthOfBlock(openingBrace, closingBrace);
             }
             else {
                 length = countUsedLines(openingBrace);
             }
             if (length > max) {
-                final String methodName = ast.findFirstToken(TokenTypes.IDENT).getText();
+                final String methodName =
+                        NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT)).getText();
                 log(ast, MSG_KEY, length, max, methodName);
             }
         }

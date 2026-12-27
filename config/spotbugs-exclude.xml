@@ -1226,12 +1226,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.sizes.ParameterNumberCheck"/>
         <Or>
           <Method name="visitToken"/>
