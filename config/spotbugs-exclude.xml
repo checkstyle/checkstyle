@@ -693,12 +693,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.coding.IllegalCatchCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.IllegalInstantiationCheck"/>
         <Or>
           <Method name="processClassDef"/>
