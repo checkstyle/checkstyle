@@ -15,6 +15,15 @@
  will avoid a potential &lt;code&gt;NullPointerException&lt;/code&gt;. Also, it is
  pretty common to see null checks right before equals comparisons
  but following this rule such checks are not required.
+ &lt;/p&gt;
+
+ &lt;p&gt;
+ This check does not perform type resolution. It reports &lt;code&gt;equals()&lt;/code&gt; and
+ &lt;code&gt;equalsIgnoreCase()&lt;/code&gt; only when they are called on a field or variable that is declared as
+ &lt;code&gt;String&lt;/code&gt; in the same file and is referenced by its name, through &lt;code&gt;this&lt;/code&gt;, or through
+ its class name. Calls on the result of a method, such as &lt;code&gt;getName().equals("text")&lt;/code&gt;, or on
+ a field of another object, such as &lt;code&gt;person.name.equals("text")&lt;/code&gt;, are not checked, as the
+ type of the object is not known.
  &lt;/p&gt;</description>
          <properties>
             <property default-value="false" name="ignoreEqualsIgnoreCase" type="boolean">

@@ -44,6 +44,15 @@
           pretty common to see null checks right before equals comparisons
           but following this rule such checks are not required.
         </p>
+
+        <p>
+          This check does not perform type resolution. It reports <code>equals()</code> and
+          <code>equalsIgnoreCase()</code> only when they are called on a field or variable that is declared as
+          <code>String</code> in the same file and is referenced by its name, through <code>this</code>, or through
+          its class name. Calls on the result of a method, such as <code>getName().equals("text")</code>, or on
+          a field of another object, such as <code>person.name.equals("text")</code>, are not checked, as the
+          type of the object is not known.
+        </p>
       </subsection>
 
       <subsection name="Properties" id="EqualsAvoidNull_Properties">

@@ -341,6 +341,19 @@ public class EqualsAvoidNullCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testEqualsAvoidNullUnknownType() throws Exception {
+        final String[] expected = {
+            "27:20: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
+            "28:35: " + getCheckMessage(MSG_EQUALS_IGNORE_CASE_AVOID_NULL),
+            "33:20: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
+            "34:30: " + getCheckMessage(MSG_EQUALS_IGNORE_CASE_AVOID_NULL),
+            "38:53: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputEqualsAvoidNullUnknownType.java"), expected);
+    }
+
+    @Test
     public void testTokensNotNull() {
         final EqualsAvoidNullCheck check = new EqualsAvoidNullCheck();
         assertWithMessage("Acceptable tokens should not be null")
