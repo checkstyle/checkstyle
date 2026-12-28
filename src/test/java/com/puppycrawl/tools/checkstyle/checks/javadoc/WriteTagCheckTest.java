@@ -181,7 +181,7 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testRegularExError() throws Exception {
         final String[] expected = {
-            "15: " + getCheckMessage(MSG_TAG_FORMAT, "@author", "ABC"),
+            "15:4: " + getCheckMessage(MSG_TAG_FORMAT, "@author", "ABC"),
         };
         verifyWithInlineConfigParserTwice(
                 getPath("InputWriteTagExpressionError.java"), expected);
@@ -204,7 +204,7 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testWriteTagRecordsAndCompactCtors() throws Exception {
         final String[] expected = {
-            "19: " + getCheckMessage(MSG_TAG_FORMAT, "@incomplete", "\\S"),
+            "19:8: " + getCheckMessage(MSG_TAG_FORMAT, "@incomplete", "\\S"),
         };
         verifyWithInlineConfigParserTwice(
             getPath("InputWriteTagRecordsAndCompactCtors.java"), expected);
