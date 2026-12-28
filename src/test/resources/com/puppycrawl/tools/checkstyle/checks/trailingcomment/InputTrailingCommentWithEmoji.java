@@ -27,7 +27,7 @@ public class InputTrailingCommentWithEmoji {
     // violation below 'Don't use trailing comments.'
     /* 🎃 ☠️ */ // 👿 asd😱
     /* 😱 🎄 */ /*🎄 🥶 */
-
+    // violation above 'Don't use trailing comments.'
     /**  // comment
      * 🤛🏻q🥳w👆🏻e😠r👇🏻t😨y
      */
