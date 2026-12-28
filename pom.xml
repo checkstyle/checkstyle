@@ -2050,6 +2050,7 @@
                 <exclude>sarif-schema-2.1.0.json</exclude>
                 <exclude>signatures-test.txt</exclude>
                 <exclude>signatures.txt</exclude>
+                <exclude>spotbugs-exclude.xml</exclude>
                 <exclude>spotless/import.order</exclude>
                 <exclude>spotless/licence.header</exclude>
                 <exclude>yamllint.yaml</exclude>
@@ -2078,6 +2079,14 @@
                 <include>**/*.xml</include>
               </includes>
               <systemId>config/error-prone-suppressions.xsd</systemId>
+            </validationSet>
+            <validationSet>
+              <validating>true</validating>
+              <dir>config</dir>
+              <includes>
+                <include>spotbugs-exclude.xml</include>
+              </includes>
+              <systemId>config/spotbugs-filter-4.10.0.xsd</systemId>
             </validationSet>
             <validationSet>
               <validating>true</validating>
