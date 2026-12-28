@@ -178,7 +178,7 @@ public class WriteTagCheck extends AbstractJavadocCheck {
             final String content = getTagContent(ast);
 
             if (tagFormat != null && !tagFormat.matcher(content).find()) {
-                log(ast.getLineNumber(), MSG_TAG_FORMAT, tag, tagFormat.pattern());
+                log(ast, MSG_TAG_FORMAT, tag, tagFormat.pattern());
             }
         }
     }
