@@ -27,7 +27,6 @@ import org.antlr.v4.runtime.CommonToken;
 import org.junit.jupiter.api.Test;
 
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
-import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
 import com.puppycrawl.tools.checkstyle.DetailAstImpl;
 import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
@@ -98,27 +97,23 @@ public class ClassDataAbstractionCouplingCheckTest extends AbstractModuleTestSup
 
     @Test
     public void testExcludedPackageWithEndingDot() {
-        final DefaultConfiguration checkConfig =
-            createModuleConfig(ClassDataAbstractionCouplingCheck.class);
-
-        checkConfig.addProperty("max", "0");
-        checkConfig.addProperty("excludedPackages",
-            "com.puppycrawl.tools.checkstyle.checks.metrics.inputs.a.");
+        final String fileName =
+                "InputClassDataAbstractionCouplingExcludedPackageWithEndingDot.java";
 
         final CheckstyleException exc =
                 getExpectedThrowable(CheckstyleException.class,
-                        () -> createChecker(checkConfig));
+                        () -> verifyWithInlineConfigParser(getPath(fileName)));
         assertWithMessage("Invalid exception message")
-            .that(exc.getMessage())
-            .isEqualTo("cannot initialize module com.puppycrawl.tools.checkstyle.TreeWalker");
+                .that(exc.getMessage())
+                .isEqualTo("cannot initialize module com.puppycrawl.tools.checkstyle.TreeWalker");
         assertWithMessage("Invalid exception message")
-            .that(exc.getCause().getMessage())
-            .isEqualTo("cannot initialize module com.puppycrawl.tools.checkstyle.checks."
-                + "metrics.ClassDataAbstractionCouplingCheck");
+                .that(exc.getCause().getMessage())
+                .isEqualTo("cannot initialize module com.puppycrawl.tools.checkstyle.checks."
+                        + "metrics.ClassDataAbstractionCouplingCheck");
         assertWithMessage("Invalid exception message,")
-            .that(exc.getCause().getCause().getCause().getCause().getMessage())
-            .isEqualTo("the following values are not valid identifiers: ["
-                + "com.puppycrawl.tools.checkstyle.checks.metrics.inputs.a.]");
+                .that(exc.getCause().getCause().getCause().getCause().getMessage())
+                .isEqualTo("the following values are not valid identifiers: ["
+                        + "com.puppycrawl.tools.checkstyle.checks.metrics.inputs.a.]");
     }
 
     @Test
