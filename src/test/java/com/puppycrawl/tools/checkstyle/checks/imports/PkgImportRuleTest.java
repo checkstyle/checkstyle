@@ -19,122 +19,114 @@
 
 package com.puppycrawl.tools.checkstyle.checks.imports;
 
-import static com.google.common.truth.Truth.assertWithMessage;
+import static com.puppycrawl.tools.checkstyle.checks.imports.ImportControlCheck.MSG_DISALLOWED;
 
 import org.junit.jupiter.api.Test;
 
-public class PkgImportRuleTest {
+import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
 
-    private static void assertAccess(PkgImportRule rule, String forImport,
-            AccessResult expected) {
-        assertWithMessage("Invalid access result for %s", forImport)
-            .that(rule.verifyImport(forImport))
-            .isEqualTo(expected);
+public class PkgImportRuleTest extends AbstractModuleTestSupport {
+
+    @Override
+    public String getPackageLocation() {
+        return "com/puppycrawl/tools/checkstyle/checks/imports/pkgimportrule";
     }
 
     @Test
-    public void testPkgImportRule() {
-        final PkgImportRule rule = new PkgImportRule(true, false, "pkg", false, false);
-        assertWithMessage("Rule must not be null")
-            .that(rule)
-            .isNotNull();
-        assertAccess(rule, "other", AccessResult.UNKNOWN);
-        assertAccess(rule, "p", AccessResult.UNKNOWN);
-        assertAccess(rule, "pkgExtra", AccessResult.UNKNOWN);
-        assertAccess(rule, "pkg.a", AccessResult.ALLOWED);
-        assertAccess(rule, "pkg.a.b", AccessResult.ALLOWED);
-        assertAccess(rule, "pkg", AccessResult.UNKNOWN);
+    public void testPkgImportRule() throws Exception {
+        final String[] expected = {
+            "11:1: " + getCheckMessage(ImportControlCheck.class, MSG_DISALLOWED,
+                "java.io.File"),
+            "13:1: " + getCheckMessage(ImportControlCheck.class, MSG_DISALLOWED,
+                "java.lang.reflect.Method"),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputPkgImportRule.java"), expected);
     }
 
     @Test
-    public void testPkgImportRuleExactMatch() {
-        final PkgImportRule rule = new PkgImportRule(true, false, "pkg", true, false);
-        assertWithMessage("Rule must not be null")
-            .that(rule)
-            .isNotNull();
-        assertAccess(rule, "other", AccessResult.UNKNOWN);
-        assertAccess(rule, "p", AccessResult.UNKNOWN);
-        assertAccess(rule, "pkg.a", AccessResult.ALLOWED);
-        assertAccess(rule, "pkg.a.b", AccessResult.UNKNOWN);
-        assertAccess(rule, "pkg", AccessResult.UNKNOWN);
+    public void testPkgImportRuleExactMatch() throws Exception {
+        final String[] expected = {
+            "11:1: " + getCheckMessage(ImportControlCheck.class, MSG_DISALLOWED,
+                "java.io.File"),
+            "13:1: " + getCheckMessage(ImportControlCheck.class, MSG_DISALLOWED,
+                "java.util.zip.CRC32"),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputPkgImportRuleExactMatch.java"), expected);
     }
 
     @Test
-    public void testPkgImportRuleRegexpSimple() {
-        final PkgImportRule rule = new PkgImportRule(true, false, "pkg", false, true);
-        assertWithMessage("Rule must not be null")
-            .that(rule)
-            .isNotNull();
-        assertAccess(rule, "other", AccessResult.UNKNOWN);
-        assertAccess(rule, "p", AccessResult.UNKNOWN);
-        assertAccess(rule, "pkgExtra", AccessResult.UNKNOWN);
-        assertAccess(rule, "pkg.a", AccessResult.ALLOWED);
-        assertAccess(rule, "pkg.a.b", AccessResult.ALLOWED);
-        assertAccess(rule, "pkg", AccessResult.UNKNOWN);
+    public void testPkgImportRuleRegexpSimple() throws Exception {
+        final String[] expected = {
+            "11:1: " + getCheckMessage(ImportControlCheck.class, MSG_DISALLOWED,
+                "java.io.File"),
+            "13:1: " + getCheckMessage(ImportControlCheck.class, MSG_DISALLOWED,
+                "java.lang.reflect.Method"),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputPkgImportRuleRegexpSimple.java"), expected);
     }
 
     @Test
-    public void testPkgImportRuleExactMatchRegexpSimple() {
-        final PkgImportRule rule = new PkgImportRule(true, false, "pkg", true, true);
-        assertWithMessage("Rule must not be null")
-            .that(rule)
-            .isNotNull();
-        assertAccess(rule, "other", AccessResult.UNKNOWN);
-        assertAccess(rule, "p", AccessResult.UNKNOWN);
-        assertAccess(rule, "pkg.a", AccessResult.ALLOWED);
-        assertAccess(rule, "pkg.a.b", AccessResult.UNKNOWN);
-        assertAccess(rule, "pkg", AccessResult.UNKNOWN);
+    public void testPkgImportRuleExactMatchRegexpSimple() throws Exception {
+        final String[] expected = {
+            "11:1: " + getCheckMessage(ImportControlCheck.class, MSG_DISALLOWED,
+                "java.io.File"),
+            "13:1: " + getCheckMessage(ImportControlCheck.class, MSG_DISALLOWED,
+                "java.util.zip.CRC32"),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputPkgImportRuleExactMatchRegexpSimple.java"), expected);
     }
 
     @Test
-    public void testPkgImportRuleRegexp() {
-        final PkgImportRule rule = new PkgImportRule(true, false, "(pkg|hallo)", false, true);
-        assertWithMessage("Rule must not be null")
-            .that(rule)
-            .isNotNull();
-        assertAccess(rule, "other", AccessResult.UNKNOWN);
-        assertAccess(rule, "p", AccessResult.UNKNOWN);
-        assertAccess(rule, "pkgExtra", AccessResult.UNKNOWN);
-        assertAccess(rule, "pkg.a", AccessResult.ALLOWED);
-        assertAccess(rule, "pkg.a.b", AccessResult.ALLOWED);
-        assertAccess(rule, "pkg", AccessResult.UNKNOWN);
-        assertAccess(rule, "halloa", AccessResult.UNKNOWN);
-        assertAccess(rule, "hallo.a", AccessResult.ALLOWED);
-        assertAccess(rule, "hallo.a.b", AccessResult.ALLOWED);
-        assertAccess(rule, "hallo", AccessResult.UNKNOWN);
+    public void testPkgImportRuleRegexp() throws Exception {
+        final String[] expected = {
+            "11:1: " + getCheckMessage(ImportControlCheck.class, MSG_DISALLOWED,
+                "java.io.File"),
+            "13:1: " + getCheckMessage(ImportControlCheck.class, MSG_DISALLOWED,
+                "java.lang.reflect.Method"),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputPkgImportRuleRegexp.java"), expected);
     }
 
     @Test
-    public void testPkgImportRuleNoRegexp() {
-        final PkgImportRule rule = new PkgImportRule(true, false, "(pkg|hallo)", false, false);
-        assertWithMessage("Rule must not be null")
-            .that(rule)
-            .isNotNull();
-        assertAccess(rule, "pkgExtra", AccessResult.UNKNOWN);
-        assertAccess(rule, "pkg.a", AccessResult.UNKNOWN);
-        assertAccess(rule, "pkg.a.b", AccessResult.UNKNOWN);
-        assertAccess(rule, "pkg", AccessResult.UNKNOWN);
-        assertAccess(rule, "halloa", AccessResult.UNKNOWN);
-        assertAccess(rule, "hallo.a", AccessResult.UNKNOWN);
-        assertAccess(rule, "hallo.a.b", AccessResult.UNKNOWN);
-        assertAccess(rule, "hallo", AccessResult.UNKNOWN);
-        assertAccess(rule, "(pkg|hallo).a", AccessResult.ALLOWED);
+    public void testPkgImportRuleNoRegexp() throws Exception {
+        final String[] expected = {
+            "11:1: " + getCheckMessage(ImportControlCheck.class, MSG_DISALLOWED,
+                "java.nio.Buffer"),
+            "12:1: " + getCheckMessage(ImportControlCheck.class, MSG_DISALLOWED,
+                "java.nio.file.Path"),
+            "13:1: " + getCheckMessage(ImportControlCheck.class, MSG_DISALLOWED,
+                "java.util.List"),
+            "14:1: " + getCheckMessage(ImportControlCheck.class, MSG_DISALLOWED,
+                "java.util.zip.CRC32"),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputPkgImportRuleNoRegexp.java"), expected);
     }
 
     @Test
-    public void testPkgImportRuleExactMatchRegexp() {
-        final PkgImportRule rule = new PkgImportRule(true, false, "(pkg|hallo)", true, true);
-        assertWithMessage("Rule must not be null")
-            .that(rule)
-            .isNotNull();
-        assertAccess(rule, "other", AccessResult.UNKNOWN);
-        assertAccess(rule, "p", AccessResult.UNKNOWN);
-        assertAccess(rule, "pkg.a", AccessResult.ALLOWED);
-        assertAccess(rule, "pkg.a.b", AccessResult.UNKNOWN);
-        assertAccess(rule, "pkg", AccessResult.UNKNOWN);
-        assertAccess(rule, "hallo.a", AccessResult.ALLOWED);
-        assertAccess(rule, "hallo.a.b", AccessResult.UNKNOWN);
-        assertAccess(rule, "hallo", AccessResult.UNKNOWN);
+    public void testPkgImportRuleExactMatchRegexp() throws Exception {
+        final String[] expected = {
+            "11:1: " + getCheckMessage(ImportControlCheck.class, MSG_DISALLOWED,
+                "java.io.File"),
+            "13:1: " + getCheckMessage(ImportControlCheck.class, MSG_DISALLOWED,
+                "java.nio.file.Path"),
+            "15:1: " + getCheckMessage(ImportControlCheck.class, MSG_DISALLOWED,
+                "java.util.zip.CRC32"),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputPkgImportRuleExactMatchRegexp.java"), expected);
     }
 
 }
