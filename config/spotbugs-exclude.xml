@@ -1268,7 +1268,7 @@
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.whitespace.OperatorWrapCheck"/>
         <Or>
-          <Method name="getRightNode"/>
+          <Method name="isRightNodeOnSameLine"/>
         </Or>
       </And>
       <And>
