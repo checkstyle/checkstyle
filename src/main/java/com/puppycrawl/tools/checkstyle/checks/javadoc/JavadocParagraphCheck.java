@@ -150,13 +150,15 @@ public class JavadocParagraphCheck extends AbstractJavadocCheck {
 
     /**
      * Determines whether or not the next line after empty line has paragraph tag in the beginning.
+     * The first paragraph does not need a tag, even if there is an empty line before it.
      *
      * @param newline NEWLINE node.
      */
     private void checkEmptyLine(DetailNode newline) {
         final DetailNode nearestToken = getNearestNode(newline);
         if (nearestToken != null && nearestToken.getType() == JavadocCommentsTokenTypes.TEXT
-                && !CommonUtil.isBlank(nearestToken.getText())) {
+                && !CommonUtil.isBlank(nearestToken.getText())
+                && !isFirstParagraph(newline)) {
             log(newline, MSG_TAG_AFTER);
         }
     }
@@ -359,14 +361,14 @@ public class JavadocParagraphCheck extends AbstractJavadocCheck {
     }
 
     /**
-     * Determines whether or not the line with paragraph tag is first line in javadoc.
+     * Determines whether or not there is only whitespace before the node in javadoc.
      *
-     * @param paragraphTag paragraph tag.
-     * @return true, if line with paragraph tag is first line in javadoc.
+     * @param node paragraph tag or NEWLINE node.
+     * @return true, if the paragraph at the node is the first one in javadoc.
      */
-    private static boolean isFirstParagraph(DetailNode paragraphTag) {
+    private static boolean isFirstParagraph(DetailNode node) {
         boolean result = true;
-        DetailNode previousNode = paragraphTag.getPreviousSibling();
+        DetailNode previousNode = node.getPreviousSibling();
         while (previousNode != null) {
             if (previousNode.getType() == JavadocCommentsTokenTypes.TEXT
                     && !CommonUtil.isBlank(previousNode.getText())

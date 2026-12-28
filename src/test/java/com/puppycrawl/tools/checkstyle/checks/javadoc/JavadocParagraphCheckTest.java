@@ -276,6 +276,18 @@ public class JavadocParagraphCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testFirstEmptyLine() throws Exception {
+        final String[] expected = {
+            "28:8: " + getCheckMessage(MSG_REDUNDANT_PARAGRAPH),
+            "37:7: " + getCheckMessage(MSG_TAG_AFTER),
+            "46:7: " + getCheckMessage(MSG_TAG_AFTER),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocParagraphFirstEmptyLine.java"), expected);
+    }
+
+    @Test
     public void testJavadocParagraphCompactSourceFileDefault() throws Exception {
         final String[] expected = {
             "14:4: " + getCheckMessage(MSG_LINE_BEFORE),
