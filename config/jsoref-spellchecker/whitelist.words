@@ -1095,6 +1095,7 @@ pinentry
 pipefail
 PIPESTATUS
 pitest
+pkgimportrule
 PLHM
 plugin
 Plychee

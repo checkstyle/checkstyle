@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<!DOCTYPE import-control PUBLIC
+    "-//Checkstyle//DTD ImportControl Configuration 1.2//EN"
+    "https://checkstyle.org/dtds/import_control_1_2.dtd">
+
+<import-control pkg="com.puppycrawl.tools.checkstyle.checks.imports.pkgimportrule">
+  <allow pkg="java\.lang\.ref" regex="true"/>
+  <allow pkg="java\.util" regex="true"/>
+</import-control>
