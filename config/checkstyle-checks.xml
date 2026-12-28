@@ -554,6 +554,22 @@
       <message key="matchxpath.match"
              value="@Deprecated annotation should contain 'since' property."/>
     </module>
+    <!--
+      XPath has no line information, so the rule counts string literals instead of lines:
+      in our code every literal of such a chain starts its own line. Any operand other than
+      a string literal (variable, constant, method call, number, ...) skips the whole chain.
+    -->
+    <module name="MatchXpath">
+      <property name="id" value="textBlockForStringLiteralConcatenation"/>
+      <property name="query"
+                value="//PLUS[not(parent::PLUS) and PLUS/PLUS
+                       and not(descendant-or-self::PLUS/*[not(self::PLUS
+                           or self::STRING_LITERAL or self::SINGLE_LINE_COMMENT
+                           or self::BLOCK_COMMENT_BEGIN)])]
+                       //PLUS[not(PLUS)]/STRING_LITERAL[1]"/>
+      <message key="matchxpath.match"
+               value="Concatenation of more than 3 string literals should be a text block."/>
+    </module>
     <module name="MatchXpath">
       <property name="query" value="//COMMENT_CONTENT[contains(@text, '@noinspection')
                       and not(contains(@text, '@noinspectionreason'))]"/>
