@@ -19,10 +19,23 @@
 
 package com.puppycrawl.tools.checkstyle.grammar.antlr4;
 
+import static com.google.common.truth.Truth.assertWithMessage;
+import static com.puppycrawl.tools.checkstyle.internal.utils.TestUtil.getExpectedThrowable;
+
+import java.io.File;
+import java.nio.file.Path;
+
+import org.antlr.v4.runtime.CharStream;
+import org.antlr.v4.runtime.CharStreams;
+import org.antlr.v4.runtime.CommonTokenStream;
+import org.antlr.v4.runtime.atn.DecisionInfo;
 import org.junit.jupiter.api.Test;
 
 import com.puppycrawl.tools.checkstyle.AbstractTreeTestSupport;
 import com.puppycrawl.tools.checkstyle.JavaParser;
+import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
+import com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageLexer;
+import com.puppycrawl.tools.checkstyle.grammar.java.JavaLanguageParser;
 
 public class Antlr4AstRegressionTest extends AbstractTreeTestSupport {
 
@@ -469,6 +482,52 @@ public class Antlr4AstRegressionTest extends AbstractTreeTestSupport {
     public void testInterfaceMemberAlternativePrecedence() throws Exception {
         verifyAst(getPath("ExpectedAntlr4AstRegressionInterfaceRecordDef.txt"),
                 getPath("InputAntlr4AstRegressionInterfaceRecordDef.java"));
+    }
+
+    /**
+     * A verify method is not possible, because the file has a {@code case} without a colon.
+     * It must be rejected, so there is no tree to compare.
+     *
+     * @throws Exception if an error occurs
+     */
+    @Test
+    public void testSwitchLabelWithoutColon() throws Exception {
+        final File file = new File(
+                getPath("InputAntlr4AstRegressionSwitchLabelWithoutColon.java.fail"));
+
+        final CheckstyleException exception = getExpectedThrowable(CheckstyleException.class,
+                () -> JavaParser.parseFile(file, JavaParser.Options.WITHOUT_COMMENTS),
+                "Exception should be thrown due to parsing failure.");
+
+        assertWithMessage("Cause should contain the position of the missing colon")
+                .that(exception.getCause().getMessage())
+                .contains("8:16: no viable alternative at input 'switch(value){case1System'");
+    }
+
+    /**
+     * A verify method is not possible, because the tree does not show how many tokens the parser
+     * reads ahead. If it reads to the end of the method at every call, parsing gets very slow.
+     *
+     * @throws Exception if an error occurs
+     */
+    @Test
+    public void testLookaheadAtMethodCalls() throws Exception {
+        final CharStream input = CharStreams.fromPath(
+                Path.of(getPath("InputAntlr4AstRegressionMethodCalls.java")));
+        final JavaLanguageParser parser = new JavaLanguageParser(
+                new CommonTokenStream(new JavaLanguageLexer(input, true)));
+        parser.setProfile(true);
+        parser.compilationUnit();
+
+        long maxLookahead = 0;
+        for (DecisionInfo decision : parser.getParseInfo().getDecisionInfo()) {
+            final long lookahead = Math.max(decision.SLL_MaxLook, decision.LL_MaxLook);
+            maxLookahead = Math.max(maxLookahead, lookahead);
+        }
+
+        assertWithMessage("Parser should not read ahead beyond a method call")
+                .that(maxLookahead)
+                .isAtMost(5);
     }
 
 }

@@ -1,0 +1,12 @@
+package com.puppycrawl.tools.checkstyle.grammar.antlr4;
+
+public class InputAntlr4AstRegressionSwitchLabelWithoutColon {
+
+    void test(int value) {
+        switch (value) {
+            case 1
+                System.out.println("one");
+        }
+    }
+
+}
