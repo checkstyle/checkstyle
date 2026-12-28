@@ -156,7 +156,7 @@ public class AtclauseOrderCheck extends AbstractJavadocCheck {
 
                 if (indexOfCurrentTag != -1) {
                     if (indexOfCurrentTag < maxIndexOfPreviousTag) {
-                        log(node.getLineNumber(), MSG_KEY, tagOrder.toString());
+                        log(node, MSG_KEY, tagOrder.toString());
                     }
                     else {
                         maxIndexOfPreviousTag = indexOfCurrentTag;
