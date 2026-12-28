@@ -190,6 +190,21 @@ public class RedundantThisCheckTest extends AbstractModuleTestSupport {
                 getPath("InputRedundantThisSwitchCase.java"), expected);
     }
 
+    @Test
+    public void testForwardReference() throws Exception {
+        final String[] expected = {
+            "26:36: " + getCheckMessage(MSG_KEY_FIELD, "second"),
+            "36:9: " + getCheckMessage(MSG_KEY_FIELD, "later"),
+            "53:28: " + getCheckMessage(MSG_KEY_FIELD, "LATER_STATIC"),
+            "64:35: " + getCheckMessage(MSG_KEY_FIELD, "inner"),
+            "78:16: " + getCheckMessage(MSG_KEY_FIELD, "later"),
+            "93:34: " + getCheckMessage(MSG_KEY_FIELD, "inherited"),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputRedundantThisForwardReference.java"), expected);
+    }
+
     /**
      * Statements stored for one file are nodes of the tree of that file, they never
      * match nodes of another file. So a missing reset keeps all trees in memory but
@@ -239,6 +254,17 @@ public class RedundantThisCheckTest extends AbstractModuleTestSupport {
 
         verifyWithInlineConfigParser(
             getNonCompilablePath("compact/InputRedundantThisCompact.java"),
+                expected);
+    }
+
+    @Test
+    public void testCompactSourceFileFieldRead() throws Exception {
+        final String[] expected = {
+            "13:24: " + getCheckMessage(MSG_KEY_FIELD, "a"),
+        };
+
+        verifyWithInlineConfigParser(
+            getNonCompilablePath("compact/InputRedundantThisCompactFieldRead.java"),
                 expected);
     }
 
