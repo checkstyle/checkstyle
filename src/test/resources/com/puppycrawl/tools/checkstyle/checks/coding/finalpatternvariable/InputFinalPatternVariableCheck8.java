@@ -38,4 +38,14 @@ public class InputFinalPatternVariableCheck8 {
         }
         return result;
     }
+
+    public int reassignedAfterAnnotatedDeclaration(Object obj) {
+        if (obj instanceof String s) {
+            @SuppressWarnings(value = "unused")
+            int length = s.length();
+            s = "x" + length;
+            return s.length();
+        }
+        return 0;
+    }
 }
