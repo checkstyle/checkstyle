@@ -22,6 +22,7 @@ package com.puppycrawl.tools.checkstyle.checks;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -84,19 +85,22 @@ public class AvoidEscapedUnicodeCharactersCheck extends AbstractCheck {
      * See <a href="https://docs.oracle.com/javase/specs/jls/se15/html/jls-3.html#jls-3.10.7">
      * EscapeSequence</a>
      */
-    private static final Pattern ALL_ESCAPED_CHARS = Pattern.compile("^("
-            + UNICODE_REGEXP.pattern()
-            + "|\""
-            + "|'"
-            + "|\\\\"
-            + "|\\\\b"
-            + "|\\\\f"
-            + "|\\\\n"
-            + "|\\R"
-            + "|\\\\r"
-            + "|\\\\s"
-            + "|\\\\t"
-            + ")+$");
+    private static final Pattern ALL_ESCAPED_CHARS = Pattern.compile(
+            String.format(Locale.ROOT,
+                """
+                ^(%s\
+                |"\
+                |'\
+                |\\\\\
+                |\\\\b\
+                |\\\\f\
+                |\\\\n\
+                |\\R\
+                |\\\\r\
+                |\\\\s\
+                |\\\\t\
+                )+$\
+                """, UNICODE_REGEXP.pattern()));
 
     /** Regular expression for escaped backslash. */
     private static final Pattern ESCAPED_BACKSLASH = Pattern.compile("\\\\\\\\");
