@@ -6,7 +6,11 @@
              parent="com.puppycrawl.tools.checkstyle.TreeWalker">
          <description>&lt;div&gt;
  Checks that a variable has a Javadoc comment. Ignores &lt;code&gt;serialVersionUID&lt;/code&gt; fields.
- &lt;/div&gt;</description>
+ &lt;/div&gt;
+
+ &lt;p&gt;
+ Markdown documentation comments (&lt;code&gt;///&lt;/code&gt;) are accepted as Javadoc comments.
+ &lt;/p&gt;</description>
          <properties>
             <property default-value="public, protected, package, private"
                       name="accessModifiers"
