@@ -68,6 +68,7 @@ import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
  * {@code java.util.Set} would be considered referenced with the Javadoc
  * comment {@code {@link Set}}. The alternative to avoid introducing a compile-time
  * dependency would be to write the Javadoc comment as {@code {@link Set}}.
+ * Markdown documentation comments ({@code ///}) are processed as well.
  * </li>
  * </ul>
  *
@@ -226,6 +227,7 @@ public class UnusedImportsCheck extends AbstractJavadocCheck {
             TokenTypes.SLIST,
             // Javadoc
             TokenTypes.BLOCK_COMMENT_BEGIN,
+            TokenTypes.SINGLE_LINE_COMMENT,
         };
     }
 
@@ -239,6 +241,11 @@ public class UnusedImportsCheck extends AbstractJavadocCheck {
             case TokenTypes.BLOCK_COMMENT_BEGIN -> {
                 if (processJavadoc) {
                     super.visitToken(ast);
+                }
+            }
+            case TokenTypes.SINGLE_LINE_COMMENT -> {
+                if (processJavadoc) {
+                    processMarkdownJavadoc(ast);
                 }
             }
             default -> throw new IllegalArgumentException("Unknown token type " + ast);
@@ -399,6 +406,27 @@ public class UnusedImportsCheck extends AbstractJavadocCheck {
                 JavadocUtil.findFirstToken(ast, JavadocCommentsTokenTypes.IDENTIFIER);
         if (ident != null) {
             currentFrame.addReferencedType(ident.getText());
+        }
+    }
+
+    /**
+     * Collects references made by a Markdown documentation comment. Each line of the comment is
+     * a separate node, so the whole comment is processed when its first line is visited.
+     *
+     * @param comment the single-line comment node to process
+     */
+    private void processMarkdownJavadoc(DetailAST comment) {
+        final DetailAST previous = comment.getPreviousSibling();
+        if (previous == null || !JavadocUtil.isMarkdownJavadocComment(previous)) {
+            final StringBuilder text = new StringBuilder(256);
+            DetailAST line = comment;
+            while (JavadocUtil.isMarkdownJavadocComment(line)) {
+                text.append(JavadocUtil.getJavadocCommentContent(line).stripTrailing())
+                    .append('\n');
+                line = line.getNextSibling();
+            }
+            MarkdownReferences.findReferencedTypes(text.toString())
+                .forEach(currentFrame::addReferencedType);
         }
     }
 
