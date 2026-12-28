@@ -51,7 +51,8 @@ public class InnerTypeLastCheck extends AbstractCheck {
             TokenTypes.CTOR_DEF,
             TokenTypes.INSTANCE_INIT,
             TokenTypes.STATIC_INIT,
-            TokenTypes.COMPACT_CTOR_DEF
+            TokenTypes.COMPACT_CTOR_DEF,
+            TokenTypes.ANNOTATION_FIELD_DEF
     );
 
     /**
@@ -77,6 +78,8 @@ public class InnerTypeLastCheck extends AbstractCheck {
             TokenTypes.CLASS_DEF,
             TokenTypes.INTERFACE_DEF,
             TokenTypes.RECORD_DEF,
+            TokenTypes.ENUM_DEF,
+            TokenTypes.ANNOTATION_DEF,
         };
     }
 
