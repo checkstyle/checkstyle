@@ -49,9 +49,11 @@ public class XpathRegressionCovariantEqualsTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathCovariantEqualsInClass']]"
-                + "/OBJBLOCK/METHOD_DEF/IDENT[@text='equals']"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathCovariantEqualsInClass']]\
+                /OBJBLOCK/METHOD_DEF/IDENT[@text='equals']\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -68,9 +70,12 @@ public class XpathRegressionCovariantEqualsTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/ENUM_DEF"
-                + "[./IDENT[@text='InputXpathCovariantEqualsInEnum']]"
-                        + "/OBJBLOCK/METHOD_DEF/IDENT[@text='equals']");
+                """
+                /COMPILATION_UNIT/ENUM_DEF\
+                [./IDENT[@text='InputXpathCovariantEqualsInEnum']]\
+                /OBJBLOCK/METHOD_DEF/IDENT[@text='equals']\
+                """
+        );
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathCovariantEqualsInEnum.java"),
@@ -86,9 +91,12 @@ public class XpathRegressionCovariantEqualsTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/RECORD_DEF"
-                + "[./IDENT[@text='InputXpathCovariantEqualsInRecord']]"
-                        + "/OBJBLOCK/METHOD_DEF/IDENT[@text='equals']");
+                """
+                /COMPILATION_UNIT/RECORD_DEF\
+                [./IDENT[@text='InputXpathCovariantEqualsInRecord']]\
+                /OBJBLOCK/METHOD_DEF/IDENT[@text='equals']\
+                """
+        );
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathCovariantEqualsInRecord.java"),
