@@ -39,7 +39,7 @@ public class AtclauseOrderCheckExamplesTest extends AbstractExamplesModuleTestSu
             + " @see, @since, @serial, @serialField, @serialData, @deprecated]";
 
         final String[] expected = {
-            "48: " + getCheckMessage(MSG_KEY, tagOrder),
+            "48:6: " + getCheckMessage(MSG_KEY, tagOrder),
         };
 
         verifyWithInlineConfigParser(getPath("Example1.java"), expected);
@@ -52,10 +52,10 @@ public class AtclauseOrderCheckExamplesTest extends AbstractExamplesModuleTestSu
             + " @deprecated, @see, @serial, @serialField, @serialData]";
 
         final String[] expected = {
-            "29: " + getCheckMessage(MSG_KEY, tagOrder),
-            "44: " + getCheckMessage(MSG_KEY, tagOrder),
-            "45: " + getCheckMessage(MSG_KEY, tagOrder),
-            "52: " + getCheckMessage(MSG_KEY, tagOrder),
+            "29:3: " + getCheckMessage(MSG_KEY, tagOrder),
+            "44:6: " + getCheckMessage(MSG_KEY, tagOrder),
+            "45:6: " + getCheckMessage(MSG_KEY, tagOrder),
+            "52:6: " + getCheckMessage(MSG_KEY, tagOrder),
         };
 
         verifyWithInlineConfigParser(getPath("Example2.java"), expected);
@@ -68,8 +68,8 @@ public class AtclauseOrderCheckExamplesTest extends AbstractExamplesModuleTestSu
             + " @deprecated, @see, @serial, @serialField, @serialData]";
 
         final String[] expected = {
-            "44: " + getCheckMessage(MSG_KEY, tagOrder),
-            "45: " + getCheckMessage(MSG_KEY, tagOrder),
+            "44:6: " + getCheckMessage(MSG_KEY, tagOrder),
+            "45:6: " + getCheckMessage(MSG_KEY, tagOrder),
         };
 
         verifyWithInlineConfigParser(getPath("Example3.java"), expected);
@@ -82,7 +82,7 @@ public class AtclauseOrderCheckExamplesTest extends AbstractExamplesModuleTestSu
             + " @see, @since, @serial, @serialField, @serialData]";
 
         final String[] expected = {
-            "23: " + getCheckMessage(MSG_KEY, tagOrder),
+            "23:3: " + getCheckMessage(MSG_KEY, tagOrder),
         };
 
         verifyWithInlineConfigParser(getPath("UseCase1.java"), expected);
