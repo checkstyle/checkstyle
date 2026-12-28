@@ -2200,7 +2200,6 @@
                 <exclude>**/MissingDeprecatedCheck.class</exclude>
                 <exclude>**/NonEmptyAtclauseDescriptionCheck.class</exclude>
                 <exclude>**/PreferLiteralJavadocInlineTagCheck.class</exclude>
-                <exclude>**/RequireEmptyLineBeforeBlockTagGroupCheck.class</exclude>
                 <exclude>**/SingleLineJavadocCheck.class</exclude>
                 <exclude>**/SummaryJavadocCheck.class</exclude>
                 <exclude>**/WriteTagCheck.class</exclude>

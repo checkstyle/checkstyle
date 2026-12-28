@@ -155,7 +155,7 @@ public class RequireEmptyLineBeforeBlockTagGroupCheck extends AbstractJavadocChe
                 && !isOnlyTagInWholeJavadoc(tagNode)
                 && hasInsufficientConsecutiveNewlines(tagNode)) {
             final String tagName = JavadocUtil.getTagName(tagNode);
-            log(tagNode.getLineNumber(),
+            log(tagNode,
                     MSG_JAVADOC_TAG_LINE_BEFORE,
                     "@" + tagName);
         }
