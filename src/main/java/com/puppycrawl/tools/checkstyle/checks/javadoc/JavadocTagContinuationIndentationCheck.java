@@ -102,7 +102,7 @@ public class JavadocTagContinuationIndentationCheck extends AbstractJavadocCheck
             final List<DetailNode> textNodes = getTargetedTextNodes(ast);
             for (DetailNode textNode : textNodes) {
                 if (isViolation(textNode)) {
-                    log(textNode.getLineNumber(), MSG_KEY, offset);
+                    log(textNode, MSG_KEY, offset);
                 }
             }
         }
