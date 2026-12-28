@@ -118,15 +118,27 @@ private static List<List<String>> getCheckerFrameworkErrors(final String profile
     println("Execution of Checker by command:")
     println(command)
     final ProcessBuilder processBuilder = new ProcessBuilder(getOsSpecificCmd(command).split(' '))
+    if (System.lineSeparator() == '\r\n') {
+        // CRLF inside a multiline diagnostic makes Maven split the warning and lose details.
+        final Map<String, String> environment = processBuilder.environment()
+        final String options = environment.getOrDefault('JAVA_TOOL_OPTIONS', '')
+        environment.put('JAVA_TOOL_OPTIONS', options + ' "-Dline.separator=\n"')
+    }
     processBuilder.redirectErrorStream(true)
     final Process process = processBuilder.start()
 
+    // javac's JAVA_TOOL_OPTIONS notice can take the first warning's Maven prefix.
+    final Pattern unprefixedWarning = Pattern
+            .compile('^[A-Za-z]:[\\\\/].*\\.java:\\[\\d+,\\d+\\] \\[')
     BufferedReader reader = null
     try {
         reader = new BufferedReader(new InputStreamReader(process.inputStream))
         String lineFromReader = reader.readLine()
         while (lineFromReader != null) {
             println(lineFromReader)
+            if (unprefixedWarning.matcher(lineFromReader).find()) {
+                lineFromReader = '[WARNING] ' + lineFromReader
+            }
             checkerFrameworkLines.add(lineFromReader)
             lineFromReader = reader.readLine()
         }

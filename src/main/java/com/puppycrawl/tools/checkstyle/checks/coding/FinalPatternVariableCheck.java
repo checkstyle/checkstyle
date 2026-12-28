@@ -364,8 +364,7 @@ public class FinalPatternVariableCheck extends AbstractCheck {
      * @param assignTokenIdent AST ident of the assignment target
      * @return the preceding PATTERN_VARIABLE_DEF node, or null if there is none
      */
-    @Nullable
-    private static DetailAST getPrecedingSiblingPatternVariableDef(
+    private static @Nullable DetailAST getPrecedingSiblingPatternVariableDef(
             final DetailAST assignTokenIdent) {
         DetailAST result = null;
         for (DetailAST node = assignTokenIdent;
@@ -395,8 +394,7 @@ public class FinalPatternVariableCheck extends AbstractCheck {
      * @param assignTokenIdent AST ident of the assignment target
      * @return the covering PATTERN_VARIABLE_DEF node, or null if there is none
      */
-    @Nullable
-    private static DetailAST getCoveringPatternVariableDef(
+    private static @Nullable DetailAST getCoveringPatternVariableDef(
             final DetailAST assignTokenIdent) {
         DetailAST result = null;
         for (DetailAST node = assignTokenIdent;
@@ -421,8 +419,7 @@ public class FinalPatternVariableCheck extends AbstractCheck {
      * @return the PATTERN_VARIABLE_DEF node, or null if the condition
      *         declares no pattern variable with that name
      */
-    @Nullable
-    private static DetailAST findPatternVariableDefInCondition(
+    private static @Nullable DetailAST findPatternVariableDefInCondition(
             final DetailAST conditional, final String name) {
         DetailAST result = null;
         DetailAST child = conditional.getFirstChild();
@@ -444,8 +441,7 @@ public class FinalPatternVariableCheck extends AbstractCheck {
      * @param name the pattern variable name to look for
      * @return the PATTERN_VARIABLE_DEF node, or null if there is none
      */
-    @Nullable
-    private static DetailAST findPatternVariableDef(
+    private static @Nullable DetailAST findPatternVariableDef(
             final DetailAST branch, final String name) {
         DetailAST result = null;
         for (DetailAST node = branch;
