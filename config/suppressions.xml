@@ -152,6 +152,46 @@
   <!-- until https://github.com/checkstyle/checkstyle/issues/5234 -->
   <suppress id="MatchXPathBranchContains" files="/DetailAstImplTest.java"/>
 
+  <!-- prose, paths or escape-heavy data split for line length, a text block does not help -->
+  <suppress id="textBlockForStringLiteralConcatenation" files="/Main.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation" files="/CommitValidationTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation"
+            files="/MultiFileRegexpHeaderCheckExamplesTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation"
+            files="/MultipleStringLiteralsCheckTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation" files="/XdocsPagesTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation" files="/XmlLoaderTest.java"/>
+  <!-- until https://github.com/checkstyle/checkstyle/issues/21417 -->
+  <suppress id="textBlockForStringLiteralConcatenation" files="/MainTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation"
+            files="/XpathRegressionCatchParameterNameTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation"
+            files="/XpathRegressionClassHeaderWrapOpenjdkTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation"
+            files="/XpathRegressionGoogleNonConstantFieldNameTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation"
+            files="/XpathRegressionInterfaceTypeParameterNameTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation"
+            files="/XpathRegressionJavadocEndCommentDelimiterTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation"
+            files="/XpathRegressionOpenjdkMethodThrowsAlignmentTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation"
+            files="/XpathRegressionRecordComponentNumberTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation"
+            files="/XpathRegressionStaticVariableNameTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation"
+            files="/XpathRegressionStringLiteralEqualityTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation"
+            files="/XpathRegressionTextBlockGoogleStyleFormattingTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation"
+            files="/XpathRegressionUnnecessaryPermitsClauseTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation"
+            files="/XpathRegressionUnusedPrivateFieldTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation"
+            files="/XpathRegressionUseEnhancedSwitchTest.java"/>
+  <suppress id="textBlockForStringLiteralConcatenation"
+            files="/XpathRegressionWhitespaceAfterTest.java"/>
+
   <!-- required by JavaAstVisitor design -->
   <suppress checks="MethodCount"
             files="/src/main/java/com/puppycrawl/tools/checkstyle/JavaAstVisitor.java"/>
