@@ -234,8 +234,8 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
     }
 
     /**
-     * Checks if the given AST node contains a field access or method call on the
-     * variable of the instanceof operand, evaluated before that operand.
+     * Checks if the given AST node contains a field access, method call, or method
+     * reference on the variable before it is used as the instanceof operand.
      *
      * @param node the AST node to check
      * @param instanceOfIdent the identifier from the instanceof expression
@@ -248,7 +248,8 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
         DetailAST child = node.getFirstChild();
 
         while (child != null && !found) {
-            found = node.getType() == TokenTypes.DOT
+            found = (node.getType() == TokenTypes.DOT
+                    || node.getType() == TokenTypes.METHOD_REF)
                     && instanceOfIdent.getText().equals(child.getText())
                     && child.getNextSibling() != null
                     && isBefore(child, instanceOfIdent)
