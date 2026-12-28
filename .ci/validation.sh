@@ -1180,9 +1180,15 @@ no-error-sevntu-checks)
   echo "Checkout target sources ..."
   checkout_from https://github.com/sevntu-checkstyle/sevntu.checkstyle.git
   cd .ci-temp/sevntu.checkstyle/sevntu-checks
+  # InnerTypeLast now also covers inner enums and annotations (issue #22027),
+  # sevntu sources declare members after inner enums, so drop the check here
+  # until sevntu resolves those violations. Work on a copy in .ci-temp so
+  # the tracked config stays unchanged.
+  cp ../../../config/checkstyle-checks.xml ../../../.ci-temp/checkstyle-checks.xml
+  sed -i'' '/<module name="InnerTypeLast"\/>/d' ../../../.ci-temp/checkstyle-checks.xml
   mvn -e --no-transfer-progress -Pno-validations verify  -Dcheckstyle.ant.skip=false \
      -Dcheckstyle.version="${CS_POM_VERSION}" \
-     -Dcheckstyle.configLocation=../../../config/checkstyle-checks.xml \
+     -Dcheckstyle.configLocation=../../../.ci-temp/checkstyle-checks.xml \
      -Dcheckstyle.nonMain.configLocation=../../../config/checkstyle-non-main-files-checks.xml \
      -Dcheckstyle.non-main-files-suppressions.file=config/checkstyle-non-main-files-suppressions.xml
   cd ../../
@@ -1198,9 +1204,15 @@ no-error-checkstyle-openrewrite-recipes)
   echo "Checkout target sources ..."
   checkout_from https://github.com/checkstyle/checkstyle-openrewrite-recipes.git
   cd .ci-temp/checkstyle-openrewrite-recipes
+  # InnerTypeLast now also covers inner enums and annotations (issue #22027),
+  # one class declares members after an inner enum, so drop the check here
+  # until that is resolved. Work on a copy in .ci-temp so the tracked
+  # config stays unchanged.
+  cp ../../config/checkstyle-checks.xml ../../.ci-temp/checkstyle-checks.xml
+  sed -i'' '/<module name="InnerTypeLast"\/>/d' ../../.ci-temp/checkstyle-checks.xml
   ./mvnw -e --no-transfer-progress verify -DskipTests -Drewrite.skip=true \
     -Dcheckstyle.version="${CS_POM_VERSION}" \
-    -Dcheckstyle.config=../../config/checkstyle-checks.xml
+    -Dcheckstyle.config=../../.ci-temp/checkstyle-checks.xml
   cd ../
   removeFolderWithProtectedFiles checkstyle-openrewrite-recipes
   ;;
@@ -1315,6 +1327,10 @@ no-error-spring-integration)
   echo "Checkout target sources ..."
   checkout_from https://github.com/spring-projects/spring-integration.git
   cd .ci-temp/spring-integration
+  # InnerTypeLast now also covers inner enums and annotations (issue #22027),
+  # one class declares members after an inner enum, so drop the check here
+  # until spring-integration resolves those violations.
+  sed -i'' '/<module name="InnerTypeLast"\/>/d' src/checkstyle/checkstyle.xml
   PROP_MAVEN_LOCAL="mavenLocal"
   PROP_CS_VERSION="checkstyleVersion"
   warmupGradle "-P${PROP_MAVEN_LOCAL}" "-P${PROP_CS_VERSION}=${CS_POM_VERSION}"
