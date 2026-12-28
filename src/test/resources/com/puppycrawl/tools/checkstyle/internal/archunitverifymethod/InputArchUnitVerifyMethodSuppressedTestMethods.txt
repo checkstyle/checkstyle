@@ -656,8 +656,6 @@ com.puppycrawl.tools.checkstyle.checks.coding.IllegalTokenTextCheckTest.testToke
 com.puppycrawl.tools.checkstyle.checks.coding.IllegalTypeCheckTest.testImproperToken()
 com.puppycrawl.tools.checkstyle.checks.coding.IllegalTypeCheckTest.testTokensNotNull()
 com.puppycrawl.tools.checkstyle.checks.coding.InnerAssignmentCheckTest.testTokensNotNull()
-com.puppycrawl.tools.checkstyle.checks.coding.MatchXpathCheckTest.testEvaluationException()
-com.puppycrawl.tools.checkstyle.checks.coding.MatchXpathCheckTest.testInvalidQuery()
 com.puppycrawl.tools.checkstyle.checks.coding.MissingCtorCheckTest.testTokensNotNull()
 com.puppycrawl.tools.checkstyle.checks.coding.MissingNullCaseInSwitchCheckTest.testTokensNotNull()
 com.puppycrawl.tools.checkstyle.checks.coding.MissingSwitchDefaultCheckTest.testTokensNotNull()

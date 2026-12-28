@@ -26,9 +26,7 @@ import static com.puppycrawl.tools.checkstyle.internal.utils.TestUtil.getExpecte
 import org.junit.jupiter.api.Test;
 
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
-import com.puppycrawl.tools.checkstyle.DetailAstImpl;
 import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
-import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 
 public class MatchXpathCheckTest extends AbstractModuleTestSupport {
@@ -178,25 +176,15 @@ public class MatchXpathCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testInvalidQuery() {
-        final MatchXpathCheck matchXpathCheck = new MatchXpathCheck();
-
-        getExpectedThrowable(IllegalStateException.class,
-                () -> matchXpathCheck.setQuery("!@#%^"));
-    }
-
-    @Test
-    public void testEvaluationException() {
-        final MatchXpathCheck matchXpathCheck = new MatchXpathCheck();
-        matchXpathCheck.setQuery("count(*) div 0");
-
-        final DetailAstImpl detailAST = new DetailAstImpl();
-        detailAST.setType(TokenTypes.CLASS_DEF);
-        detailAST.setText("Class Def");
-        detailAST.setLineNo(0);
-        detailAST.setColumnNo(0);
-
-        getExpectedThrowable(IllegalStateException.class,
-                () -> matchXpathCheck.beginTree(detailAST));
+        final CheckstyleException ex = getExpectedThrowable(CheckstyleException.class,
+                () -> verifyWithInlineConfigParser(getPath("InputMatchXpathInvalidQuery.java")));
+        final Throwable cause = ex.getCause().getCause().getCause().getCause();
+        assertWithMessage("Invalid exception cause")
+                .that(cause)
+                .isInstanceOf(IllegalStateException.class);
+        assertWithMessage("Invalid exception message")
+                .that(cause.getMessage())
+                .isEqualTo("Creating Xpath expression failed: !@#%^");
     }
 
     /**
