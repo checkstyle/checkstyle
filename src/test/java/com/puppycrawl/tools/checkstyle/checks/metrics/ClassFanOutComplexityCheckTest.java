@@ -31,7 +31,6 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
-import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
 import com.puppycrawl.tools.checkstyle.JavaParser;
 import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
@@ -81,26 +80,22 @@ public class ClassFanOutComplexityCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testExcludedPackagesCommonPackagesWithEndingDot() {
-        final DefaultConfiguration checkConfig =
-            createModuleConfig(ClassFanOutComplexityCheck.class);
-
-        checkConfig.addProperty("max", "0");
-        checkConfig.addProperty("excludedPackages",
-            "com.puppycrawl.tools.checkstyle.checks.metrics.inputs.a.");
+        final String fileName =
+                "InputClassFanOutComplexityExcludedPackageWithEndingDot.java";
 
         final CheckstyleException exc =
                 getExpectedThrowable(CheckstyleException.class,
-                        () -> createChecker(checkConfig));
+                        () -> verifyWithInlineConfigParser(getPath(fileName)));
         assertWithMessage("Invalid exception message")
-            .that(exc.getMessage())
-            .isEqualTo("cannot initialize module com.puppycrawl.tools.checkstyle.TreeWalker");
+                .that(exc.getMessage())
+                .isEqualTo("cannot initialize module com.puppycrawl.tools.checkstyle.TreeWalker");
         assertWithMessage("Invalid exception message")
-            .that(exc.getCause().getMessage())
-            .isEqualTo("cannot initialize module com.puppycrawl.tools.checkstyle.checks."
-                + "metrics.ClassFanOutComplexityCheck");
+                .that(exc.getCause().getMessage())
+                .isEqualTo("cannot initialize module com.puppycrawl.tools.checkstyle.checks."
+                        + "metrics.ClassFanOutComplexityCheck");
         assertWithMessage("Invalid exception message,")
-            .that(exc.getCause().getCause().getCause().getCause().getMessage())
-            .isEqualTo("the following values are not valid identifiers: ["
+                .that(exc.getCause().getCause().getCause().getCause().getMessage())
+                .isEqualTo("the following values are not valid identifiers: ["
                         + "com.puppycrawl.tools.checkstyle.checks.metrics.inputs.a.]");
     }
 
