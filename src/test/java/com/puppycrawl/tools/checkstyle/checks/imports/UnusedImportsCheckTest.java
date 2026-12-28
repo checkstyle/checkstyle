@@ -218,6 +218,7 @@ public class UnusedImportsCheckTest extends AbstractModuleTestSupport {
             TokenTypes.OBJBLOCK,
             TokenTypes.SLIST,
             TokenTypes.BLOCK_COMMENT_BEGIN,
+            TokenTypes.SINGLE_LINE_COMMENT,
         };
 
         assertWithMessage("Default required tokens are invalid")
@@ -242,6 +243,7 @@ public class UnusedImportsCheckTest extends AbstractModuleTestSupport {
             TokenTypes.OBJBLOCK,
             TokenTypes.SLIST,
             TokenTypes.BLOCK_COMMENT_BEGIN,
+            TokenTypes.SINGLE_LINE_COMMENT,
         };
 
         assertWithMessage("Default acceptable tokens are invalid")
@@ -528,6 +530,44 @@ public class UnusedImportsCheckTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParser(
                 getNonCompilablePath("compact/InputUnusedImportsCompactSourceFileProperties.java"),
                 expected);
+    }
+
+    @Test
+    public void testMarkdownJavadoc() throws Exception {
+        final String[] expected = {
+            "14:8: " + getCheckMessage(MSG_KEY, "java.util.Base64"),
+            "27:8: " + getCheckMessage(MSG_KEY, "java.util.Enumeration"),
+            "31:8: " + getCheckMessage(MSG_KEY, "java.util.Hashtable"),
+            "32:8: " + getCheckMessage(MSG_KEY, "java.util.IdentityHashMap"),
+            "36:8: " + getCheckMessage(MSG_KEY, "java.util.LinkedHashSet"),
+            "47:8: " + getCheckMessage(MSG_KEY, "java.util.Timer"),
+            "49:8: " + getCheckMessage(MSG_KEY, "java.util.UUID"),
+            "50:8: " + getCheckMessage(MSG_KEY, "java.util.Vector"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnusedImportsMarkdown.java"), expected);
+    }
+
+    @Test
+    public void testMarkdownJavadocCodeBlocks() throws Exception {
+        final String[] expected = {
+            "13:8: " + getCheckMessage(MSG_KEY, "java.util.PriorityQueue"),
+            "14:8: " + getCheckMessage(MSG_KEY, "java.util.Properties"),
+            "15:8: " + getCheckMessage(MSG_KEY, "java.util.Random"),
+            "16:8: " + getCheckMessage(MSG_KEY, "java.util.Scanner"),
+            "17:8: " + getCheckMessage(MSG_KEY, "java.util.Stack"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnusedImportsMarkdownCodeBlocks.java"), expected);
+    }
+
+    @Test
+    public void testMarkdownJavadocWithoutProcessJavadoc() throws Exception {
+        final String[] expected = {
+            "11:8: " + getCheckMessage(MSG_KEY, "java.util.List"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnusedImportsMarkdownJavadocDisabled.java"), expected);
     }
 
 }
