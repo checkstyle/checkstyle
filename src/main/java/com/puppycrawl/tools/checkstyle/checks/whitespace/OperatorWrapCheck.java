@@ -195,7 +195,7 @@ public class OperatorWrapCheck extends AbstractCheck {
      */
     private static boolean isNewLineModeViolation(DetailAST ast) {
         return TokenUtil.areOnSameLine(ast, getLeftNode(ast))
-                && !TokenUtil.areOnSameLine(ast, getRightNode(ast));
+                && !isRightNodeOnSameLine(ast);
     }
 
     /**
@@ -252,14 +252,12 @@ public class OperatorWrapCheck extends AbstractCheck {
     }
 
     /**
-     * Returns the right neighbour of a binary operator. This is the leftmost
-     * grandchild of the right child or sibling. For the ternary operator this
-     * is the node between {@code ?} and {@code :} .
+     * Checks if any right neighbour node is on the same line as the binary operator.
      *
      * @param node the binary operator
-     * @return nearest node from right
+     * @return true if any right node is on same line as operator
      */
-    private static DetailAST getRightNode(DetailAST node) {
+    private static boolean isRightNodeOnSameLine(DetailAST node) {
         DetailAST result;
         if (node.getLastChild() == null) {
             result = node.getNextSibling();
@@ -275,13 +273,10 @@ public class OperatorWrapCheck extends AbstractCheck {
             result = adjustParens(rightNode, DetailAST::getPreviousSibling);
         }
 
-        if (!TokenUtil.isOfType(result, TokenTypes.ARRAY_INIT, TokenTypes.ANNOTATION_ARRAY_INIT,
-                TokenTypes.SLIST)) {
-            while (result.getFirstChild() != null) {
-                result = result.getFirstChild();
-            }
+        while (result.getFirstChild() != null && !TokenUtil.areOnSameLine(node, result)) {
+            result = result.getFirstChild();
         }
-        return result;
+        return TokenUtil.areOnSameLine(node, result);
     }
 
     /**

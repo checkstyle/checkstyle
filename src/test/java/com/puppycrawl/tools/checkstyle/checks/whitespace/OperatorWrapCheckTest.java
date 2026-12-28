@@ -269,4 +269,14 @@ public class OperatorWrapCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    @Test
+    public void testLambda() throws Exception {
+        final String[] expected = {
+            "28:36: " + getCheckMessage(MSG_LINE_NEW, "->"),
+            "30:25: " + getCheckMessage(MSG_LINE_NEW, "->"),
+            "34:19: " + getCheckMessage(MSG_LINE_NEW, "="),
+        };
+        verifyWithInlineConfigParser(getPath("InputOperatorWrap7.java"), expected);
+    }
+
 }
