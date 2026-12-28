@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
 import org.jspecify.annotations.Nullable;
@@ -97,6 +98,22 @@ public final class JavadocUtil {
     }
 
     /**
+     * Checks whether the given node is a line of a Markdown documentation comment, i.e. a
+     * {@code ///} comment in a position where Javadoc is recognized.
+     *
+     * <p>Like {@code javac}, this includes lines that start with more than three slashes.
+     *
+     * @param ast the AST node to check
+     * @return true if the node is a line of a Markdown documentation comment
+     * @see <a href="https://openjdk.org/jeps/467">JEP 467</a>
+     */
+    public static boolean isMarkdownJavadocComment(DetailAST ast) {
+        return ast.getType() == TokenTypes.SINGLE_LINE_COMMENT
+                && getBlockCommentContent(ast).startsWith("/")
+                && isCorrectJavadocPosition(ast);
+    }
+
+    /**
      * Gets content of block comment.
      *
      * @param blockCommentBegin
@@ -127,13 +144,49 @@ public final class JavadocUtil {
      * @return the attached Javadoc block comment, or {@code null} if none is found
      */
     public static @Nullable DetailAST getAttachedJavadocComment(final DetailAST ast) {
+        return findAttachedComment(ast, JavadocUtil::isJavadocBlockComment);
+    }
+
+    /**
+     * Checks whether the given declaration AST node has a Javadoc comment, either a traditional
+     * block comment or a Markdown documentation comment.
+     *
+     * @param ast the declaration AST node
+     * @return true if a Javadoc comment is attached to the declaration
+     */
+    public static boolean hasAttachedJavadoc(final DetailAST ast) {
+        return findAttachedComment(ast, comment -> {
+            return isJavadocBlockComment(comment) || isMarkdownJavadocComment(comment);
+        }) != null;
+    }
+
+    /**
+     * Finds the first comment that is attached to the given declaration AST node
+     * and matches the given predicate.
+     *
+     * @param ast the declaration AST node
+     * @param predicate the predicate to match
+     * @return the first matching comment, or {@code null} if none is found
+     */
+    private static @Nullable DetailAST findAttachedComment(DetailAST ast,
+            Predicate<DetailAST> predicate) {
         DetailAST result = null;
         DetailAST child = ast.getFirstChild();
         while (result == null && child.getType() != TokenTypes.IDENT) {
-            result = findJavadocComment(child);
+            result = findComment(child, predicate);
             child = child.getNextSibling();
         }
         return result;
+    }
+
+    /**
+     * Checks whether the given node is a traditional Javadoc block comment.
+     *
+     * @param ast the AST node to check
+     * @return true if the node is a traditional Javadoc block comment
+     */
+    private static boolean isJavadocBlockComment(DetailAST ast) {
+        return ast.getType() == TokenTypes.BLOCK_COMMENT_BEGIN && isJavadocComment(ast);
     }
 
     /**
@@ -174,20 +227,21 @@ public final class JavadocUtil {
     }
 
     /**
-     * Finds the first Javadoc block comment under the given AST node.
+     * Finds the first comment under the given AST node that matches the given predicate.
      *
      * @param ast the AST node to search
-     * @return the Javadoc block comment, or {@code null} if none is found
+     * @param predicate the predicate to match
+     * @return the first matching comment, or {@code null} if none is found
      */
-    private static @Nullable DetailAST findJavadocComment(DetailAST ast) {
+    private static @Nullable DetailAST findComment(DetailAST ast, Predicate<DetailAST> predicate) {
         DetailAST result = null;
-        if (ast.getType() == TokenTypes.BLOCK_COMMENT_BEGIN && isJavadocComment(ast)) {
+        if (predicate.test(ast)) {
             result = ast;
         }
         else {
             DetailAST child = ast.getFirstChild();
             while (result == null && child != null) {
-                result = findJavadocComment(child);
+                result = findComment(child, predicate);
                 child = child.getNextSibling();
             }
         }

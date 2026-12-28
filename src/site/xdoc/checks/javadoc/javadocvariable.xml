@@ -45,6 +45,10 @@
         <div>
           Checks that a variable has a Javadoc comment. Ignores <code>serialVersionUID</code> fields.
         </div>
+
+        <p>
+          Markdown documentation comments (<code>///</code>) are accepted as Javadoc comments.
+        </p>
       </subsection>
 
       <subsection name="Properties" id="JavadocVariable_Properties">
