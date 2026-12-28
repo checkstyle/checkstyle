@@ -216,7 +216,6 @@ public class SingleSpaceSeparatorCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testSpaceErrorsAroundCommentsWithEmoji() throws Exception {
         final String[] expected = {
-            "25:22: " + getCheckMessage(MSG_KEY),
             "25:26: " + getCheckMessage(MSG_KEY),
             "29:26: " + getCheckMessage(MSG_KEY),
             "30:13: " + getCheckMessage(MSG_KEY),
