@@ -1253,6 +1253,12 @@ no-error-equalsverifier)
   checkout_from https://github.com/jqno/equalsverifier.git \
     "12352d5f4eeb444b5c703cd856134b3d3""9bd1ce7"
   cd .ci-temp/equalsverifier
+  # JavaNCSS now counts switch rule expressions and yield, so a method in
+  # BuiltinPrefabValueProvider counts 51 against the default maximum of 50.
+  # Raise methodMaximum until equalsverifier updates its own config.
+  sed -i'' 's|<module name="JavaNCSS"/>|<module name="JavaNCSS">\
+            <property name="methodMaximum" value="51"/>\
+        </module>|' build/checkstyle-config.xml
   readarray -t files < <(find . \( -path '*/src/main/java/*.java' \
     -o -path '*/src/test/java/*.java' \))
   java -jar "../../target/checkstyle-${CS_POM_VERSION}-all.jar" \
