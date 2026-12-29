@@ -125,9 +125,8 @@ public final class ParserUtil {
         int lines = initialLinesCnt;
         int columns = initialColumnsCnt;
         boolean foundCr = false;
-        for (int index = 0; index < text.length(); index++) {
-            final char c = text.charAt(index);
-            if (c == '\n') {
+        for (int codePoint : text.codePoints().toArray()) {
+            if (codePoint == '\n') {
                 foundCr = false;
                 lines++;
                 columns = 0;
@@ -138,7 +137,7 @@ public final class ParserUtil {
                     lines++;
                     columns = 0;
                 }
-                if (c == '\r') {
+                if (codePoint == '\r') {
                     foundCr = true;
                 }
                 columns++;

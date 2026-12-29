@@ -162,6 +162,7 @@ public class TrailingCommentCheckTest extends AbstractModuleTestSupport {
             "21:33: " + getCheckMessage(MSG_KEY),
             "25:13: " + getCheckMessage(MSG_KEY),
             "28:16: " + getCheckMessage(MSG_KEY),
+            "29:15: " + getCheckMessage(MSG_KEY),
         };
         verifyWithInlineConfigParser(
             getPath("InputTrailingCommentWithEmoji.java"), expected);
