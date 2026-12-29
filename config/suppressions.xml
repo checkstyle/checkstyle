@@ -152,19 +152,8 @@
   <!-- until https://github.com/checkstyle/checkstyle/issues/5234 -->
   <suppress id="MatchXPathBranchContains" files="/DetailAstImplTest.java"/>
 
-  <!-- prose, paths or escape-heavy data split for line length, a text block does not help -->
-  <suppress id="textBlockForStringLiteralConcatenation" files="/Main.java"/>
-  <suppress id="textBlockForStringLiteralConcatenation" files="/CommitValidationTest.java"/>
-  <suppress id="textBlockForStringLiteralConcatenation"
-            files="/MultiFileRegexpHeaderCheckExamplesTest.java"/>
-  <suppress id="textBlockForStringLiteralConcatenation"
-            files="/MultipleStringLiteralsCheckTest.java"/>
-  <suppress id="textBlockForStringLiteralConcatenation" files="/XdocsPagesTest.java"/>
-  <suppress id="textBlockForStringLiteralConcatenation" files="/XmlLoaderTest.java"/>
   <!-- until https://github.com/checkstyle/checkstyle/issues/21417 -->
   <suppress id="textBlockForStringLiteralConcatenation" files="/MainTest.java"/>
-  <suppress id="textBlockForStringLiteralConcatenation"
-            files="/XpathRegressionCatchParameterNameTest.java"/>
   <suppress id="textBlockForStringLiteralConcatenation"
             files="/XpathRegressionClassHeaderWrapOpenjdkTest.java"/>
   <suppress id="textBlockForStringLiteralConcatenation"
@@ -174,11 +163,7 @@
   <suppress id="textBlockForStringLiteralConcatenation"
             files="/XpathRegressionJavadocEndCommentDelimiterTest.java"/>
   <suppress id="textBlockForStringLiteralConcatenation"
-            files="/XpathRegressionOpenjdkMethodThrowsAlignmentTest.java"/>
-  <suppress id="textBlockForStringLiteralConcatenation"
             files="/XpathRegressionRecordComponentNumberTest.java"/>
-  <suppress id="textBlockForStringLiteralConcatenation"
-            files="/XpathRegressionStaticVariableNameTest.java"/>
   <suppress id="textBlockForStringLiteralConcatenation"
             files="/XpathRegressionStringLiteralEqualityTest.java"/>
   <suppress id="textBlockForStringLiteralConcatenation"
