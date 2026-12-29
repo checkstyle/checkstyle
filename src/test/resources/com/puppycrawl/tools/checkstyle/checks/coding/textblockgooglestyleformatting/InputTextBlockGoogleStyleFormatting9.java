@@ -17,8 +17,9 @@ public class InputTextBlockGoogleStyleFormatting9 {
     //   'Closing quotes (""") of text-block should not be preceded by non'
     //   'Text-block quotes are not vertically aligned'
 
+    // violation 3 lines below 'Opening quotes (""") of text-block must be on the new line'
     @SuppressWarnings({
-    "membername"}) // violation below 'Opening quotes (""") of text-block must be on the new line'
+    "membername"})
     String STRING2 = """
         string""";
     // violation 2 lines above 'Each line of text in the text block must be indented'
@@ -26,10 +27,11 @@ public class InputTextBlockGoogleStyleFormatting9 {
     //   'Closing quotes (""") of text-block should not be preceded by non'
     //   'Text-block quotes are not vertically aligned'
 
+    // violation 5 lines below 'Opening quotes (""") of text-block must be on the new line'
+    // violation 4 lines below 'Each line of text in the text block must be indented'
     @SuppressWarnings({
         "checkstyle:membername"
-    }) // violation 2 lines below 'Opening quotes (""") of text-block must be on the new line'
-    // violation below 'Each line of text in the text block must be indented'
+    })
     String STRING3 = """
         string
         """; // violation 'Text-block quotes are not vertically aligned'
