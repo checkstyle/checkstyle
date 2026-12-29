@@ -61,8 +61,8 @@ public class WriteTagCheckExamplesTest extends AbstractExamplesModuleTestSupport
         final String pattern = "^[1-9\\.]+$";
         final String[] expected = {
             "22:1: " + getCheckMessage(WriteTagCheck.MSG_MISSING_TAG, "@since"),
-            "26: " + getCheckMessage(WriteTagCheck.MSG_TAG_FORMAT, "@since", pattern),
-            "38: " + getCheckMessage(WriteTagCheck.MSG_TAG_FORMAT, "@since", pattern),
+            "26:6: " + getCheckMessage(WriteTagCheck.MSG_TAG_FORMAT, "@since", pattern),
+            "38:6: " + getCheckMessage(WriteTagCheck.MSG_TAG_FORMAT, "@since", pattern),
             "43:3: " + getCheckMessage(WriteTagCheck.MSG_MISSING_TAG, "@since"),
         };
 

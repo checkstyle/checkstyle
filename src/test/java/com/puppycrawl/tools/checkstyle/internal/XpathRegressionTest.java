@@ -80,8 +80,7 @@ public class XpathRegressionTest extends AbstractModuleTestSupport {
                     "PreferCodeOrSnippetJavadocInlineTag",
                     "RequireEmptyLineBeforeBlockTagGroup",
                     "SingleLineJavadoc",
-                    "SummaryJavadoc",
-                    "WriteTag"
+                    "SummaryJavadoc"
     );
 
     // Modules that will never have xpath support ever because they not report violations
