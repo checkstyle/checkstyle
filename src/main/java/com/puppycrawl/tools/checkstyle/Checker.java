@@ -29,8 +29,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.SortedSet;
+import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -51,6 +53,7 @@ import com.puppycrawl.tools.checkstyle.api.FileText;
 import com.puppycrawl.tools.checkstyle.api.Filter;
 import com.puppycrawl.tools.checkstyle.api.FilterSet;
 import com.puppycrawl.tools.checkstyle.api.MessageDispatcher;
+import com.puppycrawl.tools.checkstyle.api.ReportingFilter;
 import com.puppycrawl.tools.checkstyle.api.RootModule;
 import com.puppycrawl.tools.checkstyle.api.SeverityLevel;
 import com.puppycrawl.tools.checkstyle.api.SeverityLevelCounter;
@@ -221,6 +224,7 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
             for (final FileSetCheck fsc : fileSetChecks) {
                 fsc.beginProcessing(charset);
             }
+            beginReportingFilters();
 
             final List<File> targetFiles = files.stream()
                     .filter(file -> CommonUtil.matchesFileExtension(file, fileExtensions))
@@ -232,11 +236,40 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
             fileSetChecks.forEach(FileSetCheck::finishProcessing);
 
             // It may also log!!!
+            finishReportingFilters();
+
+            // It may also log!!!
             fileSetChecks.forEach(FileSetCheck::destroy);
 
             errorCount = counter.getCount();
         }
         return errorCount;
+    }
+
+    /**
+     * Lets the filters that report violations of their own start a new run.
+     */
+    private void beginReportingFilters() {
+        for (final Filter filter : filters.getFilters()) {
+            if (filter instanceof final ReportingFilter reportingFilter) {
+                reportingFilter.beginProcessing();
+            }
+        }
+    }
+
+    /**
+     * Lets the filters that report violations of their own report them,
+     * now that all files are processed. These violations are passed to the
+     * listeners without filtering, so that a filter cannot hide them.
+     */
+    private void finishReportingFilters() {
+        final CollectingMessageDispatcher dispatcher = new CollectingMessageDispatcher();
+        for (final Filter filter : filters.getFilters()) {
+            if (filter instanceof final ReportingFilter reportingFilter) {
+                reportingFilter.finishProcessing(dispatcher);
+            }
+        }
+        dispatcher.fireCollectedErrors();
     }
 
     /**
@@ -693,6 +726,59 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
         @Override
         public void close() {
             fireFileFinished(fileName);
+        }
+
+    }
+
+    /**
+     * Collects the violations reported by filters, so that several filters reporting on
+     * the same file give one audit of that file, and then passes them to the listeners
+     * without passing them through the filters.
+     */
+    private final class CollectingMessageDispatcher implements MessageDispatcher {
+
+        /** The collected violations, by file name. */
+        private final Map<String, SortedSet<Violation>> collected = new TreeMap<>();
+
+        /**
+         * Creates a new {@code CollectingMessageDispatcher} instance.
+         */
+        private CollectingMessageDispatcher() {
+            // no code by default
+        }
+
+        @Override
+        public void fireFileStarted(String fileName) {
+            // the file is started when the collected violations are fired
+        }
+
+        @Override
+        public void fireErrors(String fileName, SortedSet<Violation> errors) {
+            collected.computeIfAbsent(fileName, key -> new TreeSet<>()).addAll(errors);
+        }
+
+        @Override
+        public void fireFileFinished(String fileName) {
+            // the file is finished when the collected violations are fired
+        }
+
+        /**
+         * Passes the collected violations of each file to the listeners, in the order
+         * of the file names.
+         */
+        private void fireCollectedErrors() {
+            for (final Map.Entry<String, SortedSet<Violation>> entry : collected.entrySet()) {
+                final String fileName = entry.getKey();
+                Checker.this.fireFileStarted(fileName);
+                final String stripped = relativizePathWithCatch(fileName);
+                for (final Violation element : entry.getValue()) {
+                    final AuditEvent event = new AuditEvent(Checker.this, stripped, element);
+                    for (final AuditListener listener : listeners) {
+                        listener.addError(event);
+                    }
+                }
+                Checker.this.fireFileFinished(fileName);
+            }
         }
 
     }

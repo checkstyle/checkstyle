@@ -7,7 +7,6 @@ minimum = (default)0
 maximum = (default)0
 fileExtensions = (default)(null)
 
-
 SuppressionSingleFilter
 files = (default)(null)
 checks = (default)(null)
@@ -15,7 +14,8 @@ message = (default)(null)
 id = (default)(null)
 lines = (default)(null)
 columns = 0-50
-
+reportUnused = (default)false
+severity = (default)error
 
 */
 

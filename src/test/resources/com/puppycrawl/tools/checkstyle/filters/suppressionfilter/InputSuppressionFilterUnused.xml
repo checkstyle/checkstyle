@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suppressions PUBLIC
+    "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+    "com/puppycrawl/tools/checkstyle/suppressions_1_2.dtd">
+
+<suppressions>
+  <suppress checks="ConstantNameCheck" files="InputSuppressionFilterUnused.java" lines="21"/>
+  <suppress checks="ConstantName" files="InputSuppressionFilterUnused.java"/>
+  <suppress checks="MemberNameCheck" files="InputSuppressionFilterUnused.java"/>
+  <suppress checks="ConstantNameCheck" files="NoSuchFile.java"/>
+</suppressions>

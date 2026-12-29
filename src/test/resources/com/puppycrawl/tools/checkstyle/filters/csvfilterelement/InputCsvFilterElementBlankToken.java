@@ -7,7 +7,6 @@ minimum = (default)0
 maximum = (default)0
 fileExtensions = (default)(null)
 
-
 com.puppycrawl.tools.checkstyle.filters.SuppressionSingleFilter
 files = InputCsvFilterElementBlankToken
 checks = RegexpSingleline
@@ -15,7 +14,8 @@ message = (default)(null)
 id = (default)(null)
 lines = 26, ,28
 columns = (default)(null)
-
+reportUnused = (default)false
+severity = (default)error
 
 */
 

@@ -7,7 +7,6 @@ minimum = (default)0
 maximum = (default)0
 fileExtensions = (default)(null)
 
-
 SuppressionSingleFilter
 files = InputSuppressionSingleFilter3
 checks = RegexpSingleline
@@ -15,7 +14,8 @@ message = (default)(null)
 id = (default)(null)
 lines = 25
 columns = (default)(null)
-
+reportUnused = (default)false
+severity = (default)error
 
 */
 

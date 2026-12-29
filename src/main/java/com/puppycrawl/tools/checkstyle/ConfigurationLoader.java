@@ -35,6 +35,7 @@ import javax.xml.parsers.ParserConfigurationException;
 
 import org.xml.sax.Attributes;
 import org.xml.sax.InputSource;
+import org.xml.sax.Locator;
 import org.xml.sax.SAXException;
 import org.xml.sax.SAXParseException;
 
@@ -42,6 +43,7 @@ import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
 import com.puppycrawl.tools.checkstyle.api.Configuration;
 import com.puppycrawl.tools.checkstyle.api.SeverityLevel;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * Loads a configuration from a standard configuration XML file.
@@ -345,6 +347,9 @@ public final class ConfigurationLoader {
         /** The Configuration that is being built. */
         private Configuration configuration;
 
+        /** The locator of the document being parsed. */
+        private Locator locator;
+
         /**
          * Creates a new InternalLoader.
          *
@@ -354,6 +359,11 @@ public final class ConfigurationLoader {
         private InternalLoader()
                 throws SAXException, ParserConfigurationException {
             super(ID_TO_RESOURCE_NAME_MAP);
+        }
+
+        @Override
+        public void setDocumentLocator(Locator documentLocator) {
+            locator = documentLocator;
         }
 
         /**
@@ -479,6 +489,23 @@ public final class ConfigurationLoader {
             }
         }
 
+        /**
+         * Creates the configuration of a module element, with the document and the line
+         * where the element is.
+         *
+         * @param attributes the attributes of the module element.
+         * @return the configuration of the module.
+         */
+        private DefaultConfiguration createModuleConfiguration(Attributes attributes) {
+            final String originalName = attributes.getValue(NAME);
+            final String name = threadModeSettings.resolveName(originalName);
+            final DefaultConfiguration conf =
+                new DefaultConfiguration(name, threadModeSettings);
+            final Locator documentLocator = NullUtil.notNull(locator);
+            conf.setLocation(documentLocator.getSystemId(), documentLocator.getLineNumber());
+            return conf;
+        }
+
         @Override
         public void startElement(String uri,
                                  String localName,
@@ -486,11 +513,7 @@ public final class ConfigurationLoader {
                                  Attributes attributes)
                 throws SAXException {
             if (MODULE.equals(qName)) {
-                // create configuration
-                final String originalName = attributes.getValue(NAME);
-                final String name = threadModeSettings.resolveName(originalName);
-                final DefaultConfiguration conf =
-                    new DefaultConfiguration(name, threadModeSettings);
+                final DefaultConfiguration conf = createModuleConfiguration(attributes);
 
                 if (configStack.isEmpty()) {
                     // save top config

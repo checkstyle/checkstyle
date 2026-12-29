@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+
+<!DOCTYPE suppressions PUBLIC
+  "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+  "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+
+<suppressions>
+  <suppress checks="MemberName" files="Example5.java"/>
+  <suppress checks="MagicNumber" files="Example5.java"/>
+  <suppress checks="MissingSwitchDefault" files="Example5.java"/>
+</suppressions>

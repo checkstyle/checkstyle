@@ -147,6 +147,42 @@
           <param name="path"
                  value="resources/com/puppycrawl/tools/checkstyle/filters/suppressionsinglefilter/Example7.java"/>
           <param name="type" value="code"/>
+        </macro><hr class="example-separator"/>
+        <p id="Example8-config">
+          To configure filters to report themselves when they suppress no violation.
+          The second filter suppresses nothing, as no <code>MemberName</code> check is
+          configured, so it is reported at line 9 of the configuration file, the line of
+          its <code>module</code> element:
+        </p>
+        <macro name="example">
+          <param name="path"
+                 value="resources/com/puppycrawl/tools/checkstyle/filters/suppressionsinglefilter/Example8.java"/>
+          <param name="type" value="config"/>
+        </macro>
+        <p id="Example8-code">
+        </p>
+        <macro name="example">
+          <param name="path"
+                 value="resources/com/puppycrawl/tools/checkstyle/filters/suppressionsinglefilter/Example8.java"/>
+          <param name="type" value="code"/>
+        </macro>
+<hr class="example-separator"/>
+        <p id="Example9-config">
+          To report an unused filter with the <code>warning</code> severity, so that it
+          does not fail the build. The first filter suppresses nothing, so it is reported
+          at line 5 of the configuration file as a warning:
+        </p>
+        <macro name="example">
+          <param name="path"
+                 value="resources/com/puppycrawl/tools/checkstyle/filters/suppressionsinglefilter/Example9.java"/>
+          <param name="type" value="config"/>
+        </macro>
+        <p id="Example9-code">
+        </p>
+        <macro name="example">
+          <param name="path"
+                 value="resources/com/puppycrawl/tools/checkstyle/filters/suppressionsinglefilter/Example9.java"/>
+          <param name="type" value="code"/>
         </macro>
       </subsection>
       <subsection name="Use Cases" id="SuppressionSingleFilter_Use_Cases">
@@ -175,6 +211,17 @@
           </li>
         </ul>
       </subsection>
+      <subsection name="Violation Messages" id="SuppressionSingleFilter_Violation_Messages">
+        <macro name="violation-messages">
+          <param name="checkName" value="SuppressionSingleFilter"/>
+        </macro>
+        <p>
+          All messages can be customized if the default message doesn't suit you.
+          Please <a href="../config.html#Custom_messages">see the documentation</a>
+          to learn how to.
+        </p>
+      </subsection>
+
       <subsection name="Fully Qualified Name" id="SuppressionSingleFilter_Fully_Qualified_Name">
         <p> com.puppycrawl.tools.checkstyle.filters.SuppressionSingleFilter</p>
         <p>
