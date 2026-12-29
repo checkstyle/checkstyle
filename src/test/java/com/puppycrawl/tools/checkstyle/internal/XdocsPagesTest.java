@@ -1908,7 +1908,7 @@ public class XdocsPagesTest {
                 final String expectedUrl;
 
                 if ("see the documentation".equals(linkText)) {
-                    expectedUrl = "../../config.html#Custom_messages";
+                    expectedUrl = getConfigPagePath(clss) + "#Custom_messages";
                 }
                 else {
                     final String query = "path:src/main/resources/"
@@ -3406,6 +3406,24 @@ public class XdocsPagesTest {
         }
 
         return found;
+    }
+
+    /**
+     * Gets the relative path of the configuration page from the page of a module.
+     * Check pages are one directory deeper than the pages of filters.
+     *
+     * @param clss the module class.
+     * @return the relative path of the configuration page.
+     */
+    private static String getConfigPagePath(Class<?> clss) {
+        final String path;
+        if (clss.getPackage().getName().startsWith("com.puppycrawl.tools.checkstyle.checks")) {
+            path = "../../config.html";
+        }
+        else {
+            path = "../config.html";
+        }
+        return path;
     }
 
     @FunctionalInterface
