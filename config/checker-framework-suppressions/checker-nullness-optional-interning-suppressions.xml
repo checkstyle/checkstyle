@@ -2966,22 +2966,22 @@
   <checkerFrameworkError unstable="false">
     <fileName>src/main/java/com/puppycrawl/tools/checkstyle/checks/coding/OverloadMethodsDeclarationOrderCheck.java</fileName>
     <specifier>unboxing.of.nullable</specifier>
-    <message>unboxing a possibly-null reference methodIsOrderedMap.get(methodName)</message>
-    <lineContent>final boolean isOrdered = methodIsOrderedMap.get(methodName)</lineContent>
+    <message>unboxing a possibly-null reference methodIsOrderedMap.get(groupKey)</message>
+    <lineContent>final boolean isOrdered = methodIsOrderedMap.get(groupKey)</lineContent>
   </checkerFrameworkError>
 
   <checkerFrameworkError unstable="false">
     <fileName>src/main/java/com/puppycrawl/tools/checkstyle/checks/coding/OverloadMethodsDeclarationOrderCheck.java</fileName>
     <specifier>unboxing.of.nullable</specifier>
-    <message>unboxing a possibly-null reference methodLineNumberMap.get(methodName)</message>
-    <lineContent>methodLineNumberMap.get(methodName);</lineContent>
+    <message>unboxing a possibly-null reference methodLineNumberMap.get(groupKey)</message>
+    <lineContent>final int previousLine = methodLineNumberMap.get(groupKey);</lineContent>
   </checkerFrameworkError>
 
   <checkerFrameworkError unstable="false">
     <fileName>src/main/java/com/puppycrawl/tools/checkstyle/checks/coding/OverloadMethodsDeclarationOrderCheck.java</fileName>
     <specifier>unboxing.of.nullable</specifier>
-    <message>unboxing a possibly-null reference methodParameterCountMap.get(methodName)</message>
-    <lineContent>&amp;&amp; currentParamCount &gt;= methodParameterCountMap.get(methodName);</lineContent>
+    <message>unboxing a possibly-null reference methodParameterCountMap.get(groupKey)</message>
+    <lineContent>&amp;&amp; currentParamCount &gt;= methodParameterCountMap.get(groupKey);</lineContent>
   </checkerFrameworkError>
 
   <checkerFrameworkError unstable="false">
