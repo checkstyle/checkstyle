@@ -151,7 +151,7 @@ public class JavadocRegexpCheck extends AbstractJavadocCheck {
 
         final Pattern regexp = createRegexp();
         if (regexp.matcher(content).find()) {
-            log(rootAst.getLineNumber(), MSG_JAVADOC_REGEXP, regexp.pattern());
+            log(getBlockCommentAst(), MSG_JAVADOC_REGEXP, regexp.pattern());
         }
     }
 
