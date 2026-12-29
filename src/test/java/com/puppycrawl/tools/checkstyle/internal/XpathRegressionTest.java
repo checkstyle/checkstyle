@@ -69,7 +69,6 @@ public class XpathRegressionTest extends AbstractModuleTestSupport {
                     "JavadocNoErrorInThrowsTag",
                     "JavadocParagraph",
                     "JavadocParamOrder",
-                    "JavadocRegexp",
                     "JavadocSeeTagOrder",
                     "JavadocTagContinuationIndentation",
                     "JavadocThrowsOrder",
