@@ -75,7 +75,8 @@
  &lt;td&gt;The finally block counts as 1.&lt;/td&gt;&lt;/tr&gt;
  &lt;tr&gt;&lt;td&gt;&lt;code&gt;synchronized&lt;/code&gt;&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;
  &lt;td&gt;The synchronized statement counts as 1.&lt;/td&gt;&lt;/tr&gt;
- &lt;tr&gt;&lt;td&gt;&lt;code&gt;return&lt;/code&gt;, &lt;code&gt;break&lt;/code&gt;, &lt;code&gt;continue&lt;/code&gt;, &lt;code&gt;throw&lt;/code&gt;&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;
+ &lt;tr&gt;&lt;td&gt;&lt;code&gt;return&lt;/code&gt;, &lt;code&gt;break&lt;/code&gt;, &lt;code&gt;continue&lt;/code&gt;, &lt;code&gt;throw&lt;/code&gt;, &lt;code&gt;yield&lt;/code&gt;&lt;/td&gt;
+ &lt;td&gt;1&lt;/td&gt;
  &lt;td&gt;Each counts as 1.&lt;/td&gt;&lt;/tr&gt;
  &lt;tr&gt;&lt;td&gt;&lt;code&gt;assert&lt;/code&gt;&lt;/td&gt;&lt;td&gt;1&lt;/td&gt;
  &lt;td&gt;Each assert statement counts as 1, with or without a message expression.&lt;/td&gt;&lt;/tr&gt;
