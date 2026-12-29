@@ -106,8 +106,7 @@ public abstract class AbstractSuperCheck extends AbstractCheck {
 
         if (!isSameNameMethod(literalSuperAst)) {
             final DetailAST parent = literalSuperAst.getParent();
-            if (parent.getType() == TokenTypes.METHOD_REF
-                || !hasArguments(parent)) {
+            if (!hasArguments(parent)) {
                 superCall = isSuperCallInOverridingMethod(parent);
             }
         }
@@ -145,7 +144,7 @@ public abstract class AbstractSuperCheck extends AbstractCheck {
      */
     private static boolean hasArguments(DetailAST methodCallDotAst) {
         final DetailAST argumentsList = methodCallDotAst.getNextSibling();
-        return argumentsList.hasChildren();
+        return argumentsList != null && argumentsList.hasChildren();
     }
 
     /**
