@@ -362,7 +362,15 @@ no-error-configurate)
   cd .ci-temp/Configurate
   git fetch --depth 1 origin update-checkstyle-14:update-checkstyle-14
   git checkout update-checkstyle-14
+  # The project downloads everything through repo.stellardrift.ca, which can answer 502
+  # for a file that does not exist. Official repositories go first to avoid this.
   cat >> customConfig.gradle << 'EOF'
+beforeSettings { settings ->
+    settings.pluginManagement.repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
 allprojects {
     tasks.withType(Checkstyle).configureEach {
         javaLauncher = javaToolchains.launcherFor {
