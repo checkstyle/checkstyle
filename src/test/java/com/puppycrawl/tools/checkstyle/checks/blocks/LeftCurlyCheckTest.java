@@ -389,6 +389,7 @@ public class LeftCurlyCheckTest extends AbstractModuleTestSupport {
             "17:17: " + getCheckMessage(MSG_KEY_LINE_BREAK_AFTER, "{", 17),
             "21:44: " + getCheckMessage(MSG_KEY_LINE_BREAK_AFTER, "{", 44),
             "34:20: " + getCheckMessage(MSG_KEY_LINE_BREAK_AFTER, "{", 20),
+            "39:26: " + getCheckMessage(MSG_KEY_LINE_BREAK_AFTER, "{", 26),
         };
         verifyWithInlineConfigParser(
                 getPath("InputLeftCurlyIgnoreEnumsOptFalse.java"), expectedWhileFalse);

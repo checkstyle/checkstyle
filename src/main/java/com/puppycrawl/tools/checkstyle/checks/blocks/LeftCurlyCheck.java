@@ -387,7 +387,7 @@ public class LeftCurlyCheck extends AbstractCheck {
     private boolean hasLineBreakAfter(DetailAST startToken, DetailAST curlyBrace) {
         DetailAST nextToken = curlyBrace.getNextSibling();
         if (curlyBrace.getType() == TokenTypes.OBJBLOCK
-                && (!ignoreEnums || startToken.getType() != TokenTypes.ENUM_DEF)) {
+                && (!ignoreEnums || curlyBrace.getParent().getType() != TokenTypes.ENUM_DEF)) {
             nextToken = NullUtil.notNull(curlyBrace.findFirstToken(TokenTypes.LCURLY))
                     .getNextSibling();
 
