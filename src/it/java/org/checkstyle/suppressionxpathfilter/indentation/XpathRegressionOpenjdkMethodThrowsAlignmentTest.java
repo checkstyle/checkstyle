@@ -51,10 +51,12 @@ public class XpathRegressionOpenjdkMethodThrowsAlignmentTest
                     OpenjdkMethodThrowsAlignmentCheck.MSG_KEY_NOT_ON_NEW_LINE),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathOpenjdkMethodThrowsAlignmentClass']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]"
-                        + "/LITERAL_THROWS[./IDENT[@text='Exception']]"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathOpenjdkMethodThrowsAlignmentClass']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]\
+            /LITERAL_THROWS[./IDENT[@text='Exception']]\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -69,10 +71,12 @@ public class XpathRegressionOpenjdkMethodThrowsAlignmentTest
                     OpenjdkMethodThrowsAlignmentCheck.MSG_KEY_NOT_ON_NEW_LINE),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/INTERFACE_DEF"
-                        + "[./IDENT[@text='InputXpathOpenjdkMethodThrowsAlignmentInterface']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]"
-                        + "/LITERAL_THROWS[./IDENT[@text='Exception']]"
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF\
+            [./IDENT[@text='InputXpathOpenjdkMethodThrowsAlignmentInterface']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]\
+            /LITERAL_THROWS[./IDENT[@text='Exception']]\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -87,10 +91,12 @@ public class XpathRegressionOpenjdkMethodThrowsAlignmentTest
                     OpenjdkMethodThrowsAlignmentCheck.MSG_KEY_NOT_ON_NEW_LINE),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/ENUM_DEF"
-                        + "[./IDENT[@text='InputXpathOpenjdkMethodThrowsAlignmentEnum']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]"
-                        + "/LITERAL_THROWS[./IDENT[@text='Exception']]"
+            """
+            /COMPILATION_UNIT/ENUM_DEF\
+            [./IDENT[@text='InputXpathOpenjdkMethodThrowsAlignmentEnum']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]\
+            /LITERAL_THROWS[./IDENT[@text='Exception']]\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
