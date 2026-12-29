@@ -170,8 +170,6 @@
   <suppress id="textBlockForStringLiteralConcatenation"
             files="/XpathRegressionGoogleNonConstantFieldNameTest.java"/>
   <suppress id="textBlockForStringLiteralConcatenation"
-            files="/XpathRegressionInterfaceTypeParameterNameTest.java"/>
-  <suppress id="textBlockForStringLiteralConcatenation"
             files="/XpathRegressionJavadocEndCommentDelimiterTest.java"/>
   <suppress id="textBlockForStringLiteralConcatenation"
             files="/XpathRegressionOpenjdkMethodThrowsAlignmentTest.java"/>
