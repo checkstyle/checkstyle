@@ -37,11 +37,11 @@ public class JavadocTagContinuationIndentationCheckExamplesTest
     @Test
     public void testExample1() throws Exception {
         final String[] expected = {
-            "25: " + getCheckMessage(MSG_KEY, 4),
-            "42: " + getCheckMessage(MSG_KEY, 4),
-            "43: " + getCheckMessage(MSG_KEY, 4),
-            "44: " + getCheckMessage(MSG_KEY, 4),
-            "45: " + getCheckMessage(MSG_KEY, 4),
+            "25:5: " + getCheckMessage(MSG_KEY, 4),
+            "42:5: " + getCheckMessage(MSG_KEY, 4),
+            "43:5: " + getCheckMessage(MSG_KEY, 4),
+            "44:5: " + getCheckMessage(MSG_KEY, 4),
+            "45:5: " + getCheckMessage(MSG_KEY, 4),
         };
 
         verifyWithInlineConfigParser(getPath("Example1.java"), expected);
@@ -50,10 +50,10 @@ public class JavadocTagContinuationIndentationCheckExamplesTest
     @Test
     public void testExample2() throws Exception {
         final String[] expected = {
-            "44: " + getCheckMessage(MSG_KEY, 2),
-            "45: " + getCheckMessage(MSG_KEY, 2),
-            "46: " + getCheckMessage(MSG_KEY, 2),
-            "47: " + getCheckMessage(MSG_KEY, 2),
+            "44:5: " + getCheckMessage(MSG_KEY, 2),
+            "45:5: " + getCheckMessage(MSG_KEY, 2),
+            "46:5: " + getCheckMessage(MSG_KEY, 2),
+            "47:5: " + getCheckMessage(MSG_KEY, 2),
         };
         verifyWithInlineConfigParser(getPath("Example2.java"), expected);
     }
@@ -62,11 +62,11 @@ public class JavadocTagContinuationIndentationCheckExamplesTest
     public void testExample3() throws Exception {
         final String[] expected = {
             "14: " + getCheckMessage(MSG_KEY_UNCLOSED_HTML_TAG, "a"),
-            "27: " + getCheckMessage(MSG_KEY, 4),
-            "44: " + getCheckMessage(MSG_KEY, 4),
-            "45: " + getCheckMessage(MSG_KEY, 4),
-            "46: " + getCheckMessage(MSG_KEY, 4),
-            "47: " + getCheckMessage(MSG_KEY, 4),
+            "27:5: " + getCheckMessage(MSG_KEY, 4),
+            "44:5: " + getCheckMessage(MSG_KEY, 4),
+            "45:5: " + getCheckMessage(MSG_KEY, 4),
+            "46:5: " + getCheckMessage(MSG_KEY, 4),
+            "47:5: " + getCheckMessage(MSG_KEY, 4),
         };
         verifyWithInlineConfigParser(getPath("Example3.java"), expected);
     }
