@@ -33,4 +33,10 @@ public class InputLeftCurlyIgnoreEnumsOptTrue {
         // violation below ''{' at column 20 should have line break after'
         switch (a) {case 1: ; }
     }
+
+    @Deprecated
+    enum AnnotatedColors { RED, BLUE }
+
+    @Deprecated
+    private enum AnnotatedLanguages { JAVA, PHP }
 }
