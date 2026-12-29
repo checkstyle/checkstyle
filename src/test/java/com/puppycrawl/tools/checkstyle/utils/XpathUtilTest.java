@@ -40,6 +40,9 @@ import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.xpath.AbstractNode;
 import com.puppycrawl.tools.checkstyle.xpath.RootNode;
+import net.sf.saxon.sxpath.XPathEvaluator;
+import net.sf.saxon.sxpath.XPathExpression;
+import net.sf.saxon.trans.XPathException;
 
 public class XpathUtilTest {
 
@@ -201,6 +204,62 @@ public class XpathUtilTest {
         assertWithMessage("Node depth should be 1")
                 .that(children.getFirst().getDepth())
                 .isEqualTo(1);
+    }
+
+    /**
+     * XPath queries must not read files or open connections.
+     */
+    @Test
+    public void testXpathCannotAccessExternalResources() throws IOException {
+        final File secret = new File(tempFolder, "secret.txt");
+        Files.writeString(secret.toPath(), "CANARY-SECRET");
+        final String secretUri = secret.toURI().toString();
+        final List<String> queries = List.of(
+                "contains(unparsed-text('" + secretUri + "'), 'CANARY')",
+                "contains(unparsed-text('http://127.0.0.1:18099/meta'), 'x')",
+                "doc('" + secretUri + "')",
+                "collection('" + tempFolder.toURI() + "')",
+                "json-doc('" + secretUri + "')");
+        for (String query : queries) {
+            final XPathException exc = getExpectedThrowable(XPathException.class, () -> {
+                evaluateXpath(query);
+            });
+            assertWithMessage("External access should be blocked for query: " + query)
+                    .that(exc.getMessage())
+                    .containsMatch("prohibited|disallowed");
+        }
+    }
+
+    /**
+     * XPath queries must not expose environment variables.
+     */
+    @Test
+    public void testXpathCannotAccessEnvironmentVariables() throws XPathException {
+        assertWithMessage("Environment variable should not be visible")
+                .that(evaluateXpath("environment-variable('HOME')"))
+                .containsExactly("");
+        assertWithMessage("No environment variables should be listed")
+                .that(evaluateXpath("count(available-environment-variables())"))
+                .containsExactly("0");
+    }
+
+    /**
+     * Normal XPath functions must keep working with the restricted configuration.
+     */
+    @Test
+    public void testXpathNormalFunctionsStillWork() throws XPathException {
+        assertWithMessage("Normal XPath functions should still work")
+                .that(evaluateXpath("upper-case('abc')"))
+                .containsExactly("ABC");
+    }
+
+    private static List<String> evaluateXpath(String query) throws XPathException {
+        final XPathEvaluator evaluator =
+                new XPathEvaluator(XpathUtil.createSecureConfiguration());
+        final XPathExpression expression = evaluator.createExpression(query);
+        return expression.evaluate(expression.createDynamicContext(null)).stream()
+                .map(Object::toString)
+                .toList();
     }
 
     private static DetailAST createDetailAST(int type) {
