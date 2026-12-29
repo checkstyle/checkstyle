@@ -738,8 +738,6 @@ com.puppycrawl.tools.checkstyle.checks.header.MultiFileRegexpHeaderCheckTest.tes
 com.puppycrawl.tools.checkstyle.checks.header.MultiFileRegexpHeaderCheckTest.testSetHeaderUriNotSupport()
 com.puppycrawl.tools.checkstyle.checks.header.RegexpHeaderCheckTest.testEmptyFilename()
 com.puppycrawl.tools.checkstyle.checks.header.RegexpHeaderCheckTest.testFailureForMultilineRegexp()
-com.puppycrawl.tools.checkstyle.checks.imports.AccessResultTest.testAccessResultValueOf()
-com.puppycrawl.tools.checkstyle.checks.imports.AccessResultTest.testAccessResultValues()
 com.puppycrawl.tools.checkstyle.checks.imports.ClassImportRuleTest.testClassImportRule()
 com.puppycrawl.tools.checkstyle.checks.imports.ClassImportRuleTest.testClassImportRuleRegexp()
 com.puppycrawl.tools.checkstyle.checks.imports.ClassImportRuleTest.testClassImportRuleRegexpSimple()
