@@ -43,9 +43,9 @@ public class JavadocRegexpCheckTest extends AbstractModuleTestSupport {
     public void testIgnoreMarkupTrue() throws Exception {
         final String format = "(^|\\W)(aka|input|e\\.g\\.|viz\\.)(\\W|$)";
         final String[] expected = {
-            "22: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
-            "29: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
-            "36: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "22:5: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "29:5: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "36:5: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
         };
 
         verifyWithInlineConfigParser(
@@ -56,8 +56,8 @@ public class JavadocRegexpCheckTest extends AbstractModuleTestSupport {
     public void testBlockTag() throws Exception {
         final String format = "legacy|external";
         final String[] expected = {
-            "16: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
-            "25: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "16:5: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "25:5: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
         };
 
         verifyWithInlineConfigParser(
@@ -68,8 +68,8 @@ public class JavadocRegexpCheckTest extends AbstractModuleTestSupport {
     public void testInlineTag() throws Exception {
         final String format = "temporary|beta";
         final String[] expected = {
-            "16: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
-            "23: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "16:5: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "23:5: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
         };
 
         verifyWithInlineConfigParser(
@@ -80,8 +80,8 @@ public class JavadocRegexpCheckTest extends AbstractModuleTestSupport {
     public void testSnippetTag() throws Exception {
         final String format = "lang=\"e\\.g\\.\"|forbidden\\s*=";
         final String[] expected = {
-            "16: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
-            "25: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "16:5: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "25:5: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
         };
 
         verifyWithInlineConfigParser(
@@ -92,8 +92,8 @@ public class JavadocRegexpCheckTest extends AbstractModuleTestSupport {
     public void testIgnoreMarkupFalse() throws Exception {
         final String format = "<br\\s*[/]?>|aka";
         final String[] expected = {
-            "16: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
-            "23: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "16:5: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "23:5: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
         };
 
         verifyWithInlineConfigParser(
@@ -110,7 +110,7 @@ public class JavadocRegexpCheckTest extends AbstractModuleTestSupport {
     public void testIgnoreCaseTrue() throws Exception {
         final String format = "AKA";
         final String[] expected = {
-            "16: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "16:5: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
         };
 
         verifyWithInlineConfigParser(
@@ -121,11 +121,24 @@ public class JavadocRegexpCheckTest extends AbstractModuleTestSupport {
     public void testTextSplitAcrossLines() throws Exception {
         final String format = "^first second";
         final String[] expected = {
-            "16: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "16:5: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
         };
 
         verifyWithInlineConfigParser(
                 getPath("InputJavadocRegexpTextSplitAcrossLines.java"), expected);
+    }
+
+    @Test
+    public void testSameLine() throws Exception {
+        final String format = "TODO";
+        final String[] expected = {
+            "18:5: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "18:34: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "20:5: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocRegexpSameLine.java"), expected);
     }
 
     @Test
@@ -139,7 +152,7 @@ public class JavadocRegexpCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testCompactProperties() throws Exception {
         final String[] expected = {
-            "14: " + getCheckMessage(MSG_JAVADOC_REGEXP, "AKA"),
+            "14:1: " + getCheckMessage(MSG_JAVADOC_REGEXP, "AKA"),
         };
         verifyWithInlineConfigParser(getNonCompilablePath(
                 "compact/InputJavadocRegexpCompactProperties.java"),
