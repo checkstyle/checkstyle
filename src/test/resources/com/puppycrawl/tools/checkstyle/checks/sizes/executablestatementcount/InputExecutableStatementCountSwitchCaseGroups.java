@@ -88,4 +88,44 @@ public class InputExecutableStatementCountSwitchCaseGroups {
                 break;
         }
     }
+
+    // violation below 'Executable statement count is 5 (max allowed is 0).'
+    void localTypesUnbraced(int k) {
+        switch (k) {
+            case 1:
+                class LocalClass { }
+                break;
+            case 2:
+                enum LocalEnum { }
+                break;
+            case 3:
+                interface LocalInterface { }
+                break;
+            default:
+                record LocalRecord() { }
+                break;
+        }
+    }
+
+    // violation below 'Executable statement count is 5 (max allowed is 0).'
+    void localTypesBraced(int k) {
+        switch (k) {
+            case 1: {
+                class LocalClass { }
+                break;
+            }
+            case 2: {
+                enum LocalEnum { }
+                break;
+            }
+            case 3: {
+                interface LocalInterface { }
+                break;
+            }
+            default: {
+                record LocalRecord() { }
+                break;
+            }
+        }
+    }
 }

@@ -189,6 +189,8 @@ public final class ExecutableStatementCountCheck extends AbstractCheck {
     /**
      * Count the executable statements directly owned by a switch case group.
      * Braced blocks are skipped here and counted when their inner statement list is visited.
+     * Local type declarations are declarations rather than executable statements, matching
+     * the count of braced blocks where they do not contribute a statement.
      *
      * @param ast the token representing the case group statement list.
      * @return the number of executable statements.
@@ -197,7 +199,8 @@ public final class ExecutableStatementCountCheck extends AbstractCheck {
         int count = 0;
         for (DetailAST child = ast.getFirstChild(); child != null; child = child.getNextSibling()) {
             if (!TokenUtil.isOfType(child, TokenTypes.SEMI, TokenTypes.COMMA,
-                    TokenTypes.SLIST)) {
+                    TokenTypes.SLIST, TokenTypes.CLASS_DEF, TokenTypes.INTERFACE_DEF,
+                    TokenTypes.ENUM_DEF, TokenTypes.RECORD_DEF)) {
                 count++;
             }
         }

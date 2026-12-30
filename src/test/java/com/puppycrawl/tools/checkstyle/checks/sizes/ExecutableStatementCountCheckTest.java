@@ -161,6 +161,8 @@ public class ExecutableStatementCountCheckTest
             "54:5: " + getCheckMessage(MSG_KEY, 8, 0),
             "63:5: " + getCheckMessage(MSG_KEY, 9, 0),
             "77:5: " + getCheckMessage(MSG_KEY, 9, 0),
+            "93:5: " + getCheckMessage(MSG_KEY, 5, 0),
+            "111:5: " + getCheckMessage(MSG_KEY, 5, 0),
         };
         verifyWithInlineConfigParser(
                 getPath("InputExecutableStatementCountSwitchCaseGroups.java"), expected);
