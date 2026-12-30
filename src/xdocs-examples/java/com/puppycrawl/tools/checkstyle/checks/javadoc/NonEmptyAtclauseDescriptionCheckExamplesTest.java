@@ -37,11 +37,11 @@ public class NonEmptyAtclauseDescriptionCheckExamplesTest
     @Test
     public void testExample1() throws Exception {
         final String[] expected = {
-            "17: " + getCheckMessage(MSG_KEY),
-            "18: " + getCheckMessage(MSG_KEY),
-            "19: " + getCheckMessage(MSG_KEY),
-            "20: " + getCheckMessage(MSG_KEY),
-            "21: " + getCheckMessage(MSG_KEY),
+            "17:6: " + getCheckMessage(MSG_KEY),
+            "18:6: " + getCheckMessage(MSG_KEY),
+            "19:6: " + getCheckMessage(MSG_KEY),
+            "20:6: " + getCheckMessage(MSG_KEY),
+            "21:6: " + getCheckMessage(MSG_KEY),
         };
 
         verifyWithInlineConfigParser(getPath("Example1.java"), expected);
@@ -50,8 +50,8 @@ public class NonEmptyAtclauseDescriptionCheckExamplesTest
     @Test
     public void testExample2() throws Exception {
         final String[] expected = {
-            "19: " + getCheckMessage(MSG_KEY),
-            "21: " + getCheckMessage(MSG_KEY),
+            "19:6: " + getCheckMessage(MSG_KEY),
+            "21:6: " + getCheckMessage(MSG_KEY),
         };
 
         verifyWithInlineConfigParser(getPath("Example2.java"), expected);
