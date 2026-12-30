@@ -128,8 +128,6 @@
   <suppress id="violationBetweenAnnotationAndMethod"
             files="[\\/]com[\\/]google[\\/]checkstyle[\\/]test[\\/]chapter4formatting[\\/]rule489textblocks[\\/]InputTextBlocksInAnnotation\.java"/>
   <suppress id="violationBetweenAnnotationAndMethod"
-            files="[\\/]org[\\/]checkstyle[\\/]suppressionxpathfilter[\\/]annotation[\\/]annotationonsameline[\\/]InputXpathAnnotationOnSameLineField\.java"/>
-  <suppress id="violationBetweenAnnotationAndMethod"
             files="[\\/]org[\\/]checkstyle[\\/]suppressionxpathfilter[\\/]annotation[\\/]suppresswarnings[\\/]InputXpathSuppressWarningsEnumConstantDefinition\.java"/>
   <suppress id="violationBetweenAnnotationAndMethod"
             files="[\\/]org[\\/]checkstyle[\\/]suppressionxpathfilter[\\/]annotation[\\/]suppresswarnings[\\/]InputXpathSuppressWarningsVariableDefinition\.java"/>
