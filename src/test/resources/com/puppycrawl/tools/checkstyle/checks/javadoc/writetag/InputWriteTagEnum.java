@@ -21,6 +21,7 @@ public enum InputWriteTagEnum {
     /**
      * doc for THIRD
      */
-    @Deprecated // violation 'Javadoc comment is missing @since tag.'
+    // violation below 'Javadoc comment is missing @since tag.'
+    @Deprecated
     THIRD
 }
