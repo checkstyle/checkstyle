@@ -1288,11 +1288,19 @@ public final class JavaAstVisitor extends JavaLanguageParserBaseVisitor<DetailAs
     public DetailAstImpl visitSwitchBlockStatementGroup(
             JavaLanguageParser.SwitchBlockStatementGroupContext ctx) {
         final DetailAstImpl caseGroup = createImaginary(TokenTypes.CASE_GROUP);
-        processChildren(caseGroup, ctx.switchLabel());
+        processChildren(caseGroup, ctx.switchGroupLabel());
         final DetailAstImpl sList = createImaginary(TokenTypes.SLIST);
         processChildren(sList, ctx.slists);
         caseGroup.addChild(sList);
         return caseGroup;
+    }
+
+    @Override
+    public DetailAstImpl visitSwitchGroupLabel(
+            JavaLanguageParser.SwitchGroupLabelContext ctx) {
+        final DetailAstImpl switchLabel = visit(ctx.switchLabel());
+        switchLabel.addChild(create(ctx.COLON()));
+        return switchLabel;
     }
 
     @Override
@@ -1305,11 +1313,7 @@ public final class JavaAstVisitor extends JavaLanguageParserBaseVisitor<DetailAs
 
     @Override
     public DetailAstImpl visitDefaultLabel(JavaLanguageParser.DefaultLabelContext ctx) {
-        final DetailAstImpl defaultLabel = create(ctx.LITERAL_DEFAULT());
-        if (ctx.COLON() != null) {
-            defaultLabel.addChild(create(ctx.COLON()));
-        }
-        return defaultLabel;
+        return create(ctx.LITERAL_DEFAULT());
     }
 
     @Override
