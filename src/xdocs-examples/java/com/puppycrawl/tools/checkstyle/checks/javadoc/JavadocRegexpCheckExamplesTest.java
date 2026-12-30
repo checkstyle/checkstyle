@@ -43,7 +43,7 @@ public class JavadocRegexpCheckExamplesTest extends AbstractExamplesModuleTestSu
     public void testExample2() throws Exception {
         final String format = "</p>";
         final String[] expected = {
-            "19: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "19:3: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
         };
 
         verifyWithInlineConfigParser(getPath("Example2.java"), expected);
@@ -53,7 +53,7 @@ public class JavadocRegexpCheckExamplesTest extends AbstractExamplesModuleTestSu
     public void testExample3() throws Exception {
         final String format = "(^|\\W)(AKA)(\\W|$)";
         final String[] expected = {
-            "25: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "25:3: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
         };
 
         verifyWithInlineConfigParser(getPath("Example3.java"), expected);
@@ -63,8 +63,8 @@ public class JavadocRegexpCheckExamplesTest extends AbstractExamplesModuleTestSu
     public void testExample4() throws Exception {
         final String format = "aka";
         final String[] expected = {
-            "25: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
-            "31: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "25:3: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
+            "31:3: " + getCheckMessage(MSG_JAVADOC_REGEXP, format),
         };
 
         verifyWithInlineConfigParser(getPath("Example4.java"), expected);
