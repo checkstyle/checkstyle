@@ -22,18 +22,23 @@ public class InputSuppressWarningsHolderAlias2 {
     @SuppressWarnings("Notconstant")
     private static final int b = 0; // violation 'Name 'b' must match pattern'
 
-    @SuppressWarnings("CONSTANT") // filtered violation 'invalid pattern'
+    // filtered violation 2 lines below 'invalid pattern'
+    @SuppressWarnings("CONSTANT")
     private static final int c = 0;
 
-    @SuppressWarnings("CONstant") // filtered violation 'invalid pattern'
+    // filtered violation 2 lines below 'invalid pattern'
+    @SuppressWarnings("CONstant")
     private static final int d = 0;
 
-    @SuppressWarnings("consTant") // filtered violation 'invalid pattern'
+    // filtered violation 2 lines below 'invalid pattern'
+    @SuppressWarnings("consTant")
     private static final int e = 0;
 
-    @SuppressWarnings("cOnStAnT") // filtered violation 'invalid pattern'
+    // filtered violation 2 lines below 'invalid pattern'
+    @SuppressWarnings("cOnStAnT")
     private static final int f = 0;
 
-    @SuppressWarnings("cOnStAnT") // filtered violation 'invalid pattern'
+    // filtered violation 2 lines below 'invalid pattern'
+    @SuppressWarnings("cOnStAnT")
     private static final int g = 0;
 }
