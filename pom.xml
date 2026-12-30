@@ -12,7 +12,7 @@
 
   <groupId>com.puppycrawl.tools</groupId>
   <artifactId>checkstyle</artifactId>
-  <version>14.6.0-SNAPSHOT</version>
+  <version>14.6.1-SNAPSHOT</version>
   <packaging>jar</packaging>
 
   <name>checkstyle</name>
@@ -2197,7 +2197,6 @@
                 <exclude>**/JavadocRegexpCheck.class</exclude>
                 <exclude>**/JavadocTagContinuationIndentationCheck.class</exclude>
                 <exclude>**/JavadocTypeCheck.class</exclude>
-                <exclude>**/MissingDeprecatedCheck.class</exclude>
                 <exclude>**/NonEmptyAtclauseDescriptionCheck.class</exclude>
                 <exclude>**/PreferLiteralJavadocInlineTagCheck.class</exclude>
                 <exclude>**/RequireEmptyLineBeforeBlockTagGroupCheck.class</exclude>

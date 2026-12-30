@@ -49,10 +49,12 @@ public class XpathRegressionJavadocContentLocationTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/INTERFACE_DEF"
-                + "[./IDENT[@text='InputXpathJavadocContentLocationOne']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/TYPE/BLOCK_COMMENT_BEGIN"
-                + "[./COMMENT_CONTENT[@text='* Text.\\n     ']]"
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF\
+            [./IDENT[@text='InputXpathJavadocContentLocationOne']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/TYPE\
+            /BLOCK_COMMENT_BEGIN[./COMMENT_CONTENT[@text='* Text.\\n     ']]\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -69,10 +71,13 @@ public class XpathRegressionJavadocContentLocationTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT"
-                    + "[@text='InputXpathJavadocContentLocationTwo']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/TYPE/BLOCK_COMMENT_BEGIN"
-                    + "[./COMMENT_CONTENT[@text='*\\n     * Text.\\n     ']]"
+            """
+            /COMPILATION_UNIT/INTERFACE_DEF[./IDENT\
+            [@text='InputXpathJavadocContentLocationTwo']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/TYPE\
+            /BLOCK_COMMENT_BEGIN\
+            [./COMMENT_CONTENT[@text='*\\n     * Text.\\n     ']]\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -89,10 +94,12 @@ public class XpathRegressionJavadocContentLocationTest extends AbstractXpathTest
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathJavadocContentLocationField']]"
-                + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='field']]/TYPE"
-                + "/BLOCK_COMMENT_BEGIN[./COMMENT_CONTENT[@text='* Text.\\n     ']]"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathJavadocContentLocationField']]\
+            /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='field']]/TYPE\
+            /BLOCK_COMMENT_BEGIN[./COMMENT_CONTENT[@text='* Text.\\n     ']]\
+            """
         );
 
         verifyXpathWithInlineConfigParser(

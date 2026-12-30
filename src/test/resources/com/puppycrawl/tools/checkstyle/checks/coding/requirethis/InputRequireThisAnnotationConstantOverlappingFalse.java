@@ -16,7 +16,8 @@ public class InputRequireThisAnnotationConstantOverlappingFalse {
 
     final String CONTAINER = "standalone-filecs";
 
-    @MyResourceF(CONTAINER) // violation 'Reference to instance variable 'CONTAINER' needs "this.".'
+    // violation below 'Reference to instance variable 'CONTAINER' needs "this.".'
+    @MyResourceF(CONTAINER)
     Object server;
 
     @TypeAnnotationOF

@@ -10,6 +10,408 @@
 
   <body>
     <!-- placeholder for a new section -->
+    <section name="Release 14.6.0">
+      <div class="releaseDate">28.12.2026</div>
+      <p>New:</p>
+        <ul>
+          <li>
+            EmptyLineSeparatorCheck: add ANNOTATION_FIELD_DEF to report members of annotation types
+            that are not separated by an empty line.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/22409">#22409</a>
+          </li>
+          <li>
+            CLI should allow silent/quite/NOOUTPUT mode in our CLI to let user control output by
+            config.
+            Author: Sarab
+            <a href="https://github.com/checkstyle/checkstyle/issues/4956">#4956</a>
+          </li>
+          <li>
+            Migrate JSR-305 annotations to JSpecify.
+            Author: Sarab
+            <a href="https://github.com/checkstyle/checkstyle/issues/23278">#23278</a>
+          </li>
+        </ul>
+      <p>Bug fixes:</p>
+        <ul>
+          <li>
+            Translation: translation files with script or three-letter language codes are silently
+            ignored, missing keys are never reported.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/22051">#22051</a>
+          </li>
+          <li>
+            RequireThis: Incorrectly locates errors for final instance variable.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/8973">#8973</a>
+          </li>
+          <li>
+            All checks that use `AbstractCheck#getLine()` should check code points instead of
+            characters for spacing.
+            Author: hrushikeshramilla, Ishu Patel, Sarab, jeevan1978, Krish-876
+            <a href="https://github.com/checkstyle/checkstyle/issues/10924">#10924</a>
+          </li>
+          <li>
+            FinalLocalVariable: &quot;return&quot; false negative.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/4226">#4226</a>
+          </li>
+          <li>
+            NeedsBraces: with allowSingleLineStatement should skip single statement Lambdas.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/14898">#14898</a>
+          </li>
+          <li>
+            ExceptionThrowShouldUseContext false-negatives.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/23240">#23240</a>
+          </li>
+          <li>
+            FinalPatternVariable: false negative when a sibling if declares and reassigns a pattern
+            variable with the same name.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/22759">#22759</a>
+          </li>
+          <li>
+            Support additional type bound in TYPECAST.
+            Author: sahitya0xsingh
+            <a href="https://github.com/checkstyle/checkstyle/issues/6361">#6361</a>
+          </li>
+          <li>
+            SummaryJavadoc: investigate methods of check.
+            Author: Aarush Shetty
+            <a href="https://github.com/checkstyle/checkstyle/issues/4799">#4799</a>
+          </li>
+          <li>
+            Indentation: no support for module declarations.
+            Author: sahitya0xsingh
+            <a href="https://github.com/checkstyle/checkstyle/issues/21160">#21160</a>
+          </li>
+          <li>
+            -G and -g do not escape regex metacharacters in the generated files attribute.
+            Author: Arpit Jain
+            <a href="https://github.com/checkstyle/checkstyle/issues/23321">#23321</a>
+          </li>
+          <li>
+            Add checks for Sun Style [8.1 - Blank Lines].
+            Author: hemantch01
+            <a href="https://github.com/checkstyle/checkstyle/issues/22191">#22191</a>
+          </li>
+          <li>
+            Add checks for Sun Style [10.1 - Providing Access to Instance and Class Variables].
+            Author: hemantch01
+            <a href="https://github.com/checkstyle/checkstyle/issues/23466">#23466</a>
+          </li>
+          <li>
+            SuppressWarningsHolder: @SuppressWarnings on the last parameter of a method suppresses
+            violations until the end of the file.
+            Author: Kirtan
+            <a href="https://github.com/checkstyle/checkstyle/issues/22667">#22667</a>
+          </li>
+          <li>
+            ExceptionThrowShouldUseContext: NullPointerException on a catch block inside an
+            annotation type.
+            Author: Ishu Patel, Carbon14-48
+            <a href="https://github.com/checkstyle/checkstyle/issues/22784">#22784</a>
+          </li>
+          <li>
+            Restrict external DTD retrieval to local files unless
+            `checkstyle.enableExternalDtdLoad` is set.
+            Author: Vincent Potucek
+            <a href="https://github.com/checkstyle/checkstyle/issues/23349">#23349</a>
+          </li>
+          <li>
+            SarifLogger emits unparseable JSON when a module id, rule name or file name needs
+            escaping.
+            Author: Arpit Jain
+            <a href="https://github.com/checkstyle/checkstyle/issues/21790">#21790</a>
+          </li>
+          <li>
+            AbstractSuperCheck: NullPointerException when super.clone() or super.finalize() is in a
+            lambda within field initializer or compact constructor.
+            Author: Kirtan
+            <a href="https://github.com/checkstyle/checkstyle/issues/22690">#22690</a>
+          </li>
+          <li>
+            Crash of JavadocSeeTagOrder when `@see` reference has a trailing dot.
+            Author: Carbon14-48
+            <a href="https://github.com/checkstyle/checkstyle/issues/22890">#22890</a>
+          </li>
+          <li>
+            Closing asterisk */ not on its own line not detected for google style.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/18273">#18273</a>
+          </li>
+          <li>
+            FinalLocalVariable: &quot;break&quot; in a loop false negative.
+            Author: Carbon14-48
+            <a href="https://github.com/checkstyle/checkstyle/issues/4228">#4228</a>
+          </li>
+          <li>
+            EqualsAvoidNull: NullPointerException on inherited static field qualified by subclass.
+            Author: Somesh-coding
+            <a href="https://github.com/checkstyle/checkstyle/issues/22925">#22925</a>
+          </li>
+        </ul>
+      <p>Notes:</p>
+        <ul>
+          <li>
+            Javadoc Checks: switch logging to DetailNode.
+            Author: SidheshwarSarangal, sr-harshbamer
+            <a href="https://github.com/checkstyle/checkstyle/issues/5770">#5770</a>
+          </li>
+          <li>
+            XdocsExamplesAstConsistencyTest.testEveryModuleHasDefaultConfigExample for
+            suppresswithplaintextcommentfilter.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/23661">#23661</a>
+          </li>
+          <li>
+            Unnecessary suppressed error(s) found and should be removed.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/23532">#23532</a>
+          </li>
+          <li>
+            Remove from whitelist file odd words that came from test imput files.
+            Author: Arshil Ahmed, Shreyash Neeraj, Krishna Sharma, Yash Bais
+            <a href="https://github.com/checkstyle/checkstyle/issues/5741">#5741</a>
+          </li>
+          <li>
+            Replace multi-line string concatenations with text blocks for better readability.
+            Author: neeraj477, Amogh, DarkKnight765, Kunal Choubey, Lakshya Saxena, Rupesh Kumar,
+            Chloeee-fish, Krishna Sharma, Alden, daixiaoch, Naman Katiyar, Utkarshhh, Karan Bansal,
+            Abhi Jain, Aditya Tulsyan, Nikhil Pandey, Ankita Mukherjee, skourtisstefanos, Sarah
+            Mamdouh, venkat, pavan20004, Barış Şahin, pavan, karthik5366, AVI13-S, Anugrah, muin-s,
+            Anurag tiwari, sr-harshbamer, FrustratedBoy420, Shreyash Neeraj, marioseuagg83, Abhi
+            Gandhi, Priyanka Swain, geoorgeqq, Darshan Udagire, SidheshwarSarangal, tanishqjaryal,
+            Devansh Singh, enessosa, alvin61401-byte, Phú NT, Yash Bais, zainulabideen23,
+            samsaturn007-git, sairajesh15, Faizan Naeem, JuhyunPark1831, pranayanga77
+            <a href="https://github.com/checkstyle/checkstyle/issues/21417">#21417</a>
+          </li>
+          <li>
+            All powermocks or reflection usage should be documented why they can&#39;t be normal
+            tests.
+            Author: Kirtan
+            <a href="https://github.com/checkstyle/checkstyle/issues/4970">#4970</a>
+          </li>
+          <li>
+            Remove `DetailAstImpl.initialize()` and use constructor.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/10557">#10557</a>
+          </li>
+          <li>
+            regression-report.yml has error in dowload phase.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/23249">#23249</a>
+          </li>
+          <li>
+            Fix NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE violations.
+            Author: Ashutosh Panda, Sarab, Yash Bais
+            <a href="https://github.com/checkstyle/checkstyle/issues/23287">#23287</a>
+          </li>
+          <li>
+            Investigate todocheck linter or improve our no-old-refs.sh.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/11311">#11311</a>
+          </li>
+          <li>
+            Extend TokenUtils.isOfType with more overloaded method improve performance.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/11527">#11527</a>
+          </li>
+          <li>
+            Improve Input coverage for flexible constructor bodies (JEP 513) for all Checks.
+            Author: Ashutosh Panda, Naman Katiyar
+            <a href="https://github.com/checkstyle/checkstyle/issues/22768">#22768</a>
+          </li>
+          <li>
+            Proposal : Add test that runs all checks over shared inputs with rare syntax to catch
+            exceptions.
+            Author: Carbon14-48
+            <a href="https://github.com/checkstyle/checkstyle/issues/22790">#22790</a>
+          </li>
+          <li>
+            Problems with json validation during build Job MacOS JDK25 verify.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/23529">#23529</a>
+          </li>
+          <li>
+            execution of codenarc is failing on grapes very often.
+            Author: guptapratykshh
+            <a href="https://github.com/checkstyle/checkstyle/issues/12705">#12705</a>
+          </li>
+          <li>
+            error-prone workflow should use maven warmup shell command.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/23533">#23533</a>
+          </li>
+          <li>
+            Checkstyle GUI show line numbers.
+            Author: guptapratykshh
+            <a href="https://github.com/checkstyle/checkstyle/issues/951">#951</a>
+          </li>
+          <li>
+            Resolving spotbugs violations.
+            Author: guptapratykshh
+            <a href="https://github.com/checkstyle/checkstyle/issues/17933">#17933</a>
+          </li>
+          <li>
+            Feature request: add dark mode support.
+            Author: Kirtan
+            <a href="https://github.com/checkstyle/checkstyle/issues/21434">#21434</a>
+          </li>
+          <li>
+            Input files not run by any test: restore their coverage.
+            Author: tejasng053, SidheshwarSarangal, Ashutosh Panda, Arshil Ahmed, Aadi Patel,
+            anushkagupta200615-jpg, Muntasir Mamun, Naman Katiyar, Yash Bais
+            <a href="https://github.com/checkstyle/checkstyle/issues/22929">#22929</a>
+          </li>
+          <li>
+            Error while execution on equalsverifier.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/23501">#23501</a>
+          </li>
+          <li>
+            Archunit validation that all test methods in test classes should use verify method that
+            valida whole file.
+            Author: Anugrah, SidheshwarSarangal, Ashutosh Panda, Yash Bais
+            <a href="https://github.com/checkstyle/checkstyle/issues/22947">#22947</a>
+          </li>
+          <li>
+            Remove UnmodifiableCollectionUtil and use pitest funmodifiablecollection feature.
+            Author: Carbon14-48
+            <a href="https://github.com/checkstyle/checkstyle/issues/14482">#14482</a>
+          </li>
+          <li>
+            Finnish translations are full of errors.
+            Author: tejasng053, Ahad-Dngwala
+            <a href="https://github.com/checkstyle/checkstyle/issues/12599">#12599</a>
+          </li>
+          <li>
+            Retry on gradle problems to download artifacts.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/23401">#23401</a>
+          </li>
+          <li>
+            Retry on HTTP Status: 429 during pitest build.
+            Author: Ashutosh Panda, Somesh-coding, Yash Bais
+            <a href="https://github.com/checkstyle/checkstyle/issues/23333">#23333</a>
+          </li>
+          <li>
+            Restore and Re-enable Remaining no-error CI Jobs (no-error-configurate,
+            no-error-strata).
+            Author: krish
+            <a href="https://github.com/checkstyle/checkstyle/issues/19767">#19767</a>
+          </li>
+          <li>
+            Remove warning &#39;No SLF4J providers were found&#39; from output.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/23275">#23275</a>
+          </li>
+          <li>
+            Rertry on groovy grape failure to download artifacts.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/23335">#23335</a>
+          </li>
+          <li>
+            Mobile mode of website should show version and date without wrapping.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/23253">#23253</a>
+          </li>
+          <li>
+            Solve fb-contrib errors.
+            Author: Hariom-kr
+            <a href="https://github.com/checkstyle/checkstyle/issues/11140">#11140</a>
+          </li>
+          <li>
+            Indentation: Multiple lambdas as method parameters.
+            Author: SidheshwarSarangal
+            <a href="https://github.com/checkstyle/checkstyle/issues/3182">#3182</a>
+          </li>
+          <li>
+            Use Shellcheck to resolve violations code in Shell Script.
+            Author: SidheshwarSarangal, Kirtan, Arshil Ahmed, Muntasir Mamun
+            <a href="https://github.com/checkstyle/checkstyle/issues/11637">#11637</a>
+          </li>
+          <li>
+            All reflection-based test should be reviewed and changed (or whitelisted).
+            Author: Ahad-Dngwala
+            <a href="https://github.com/checkstyle/checkstyle/issues/11123">#11123</a>
+          </li>
+          <li>
+            validation.sh jdeprscan is failing with error.
+            Author: Ashutosh Panda
+            <a href="https://github.com/checkstyle/checkstyle/issues/22905">#22905</a>
+          </li>
+          <li>
+            Improve code coverage for metadata generator classes.
+            Author: Kirtan
+            <a href="https://github.com/checkstyle/checkstyle/issues/8771">#8771</a>
+          </li>
+          <li>
+            Improve code coverage for GUI classes.
+            Author: tejasng053
+            <a href="https://github.com/checkstyle/checkstyle/issues/11514">#11514</a>
+          </li>
+          <li>
+            Update tests to use embedded configs instead of old style verify.
+            Author: SidheshwarSarangal, Arshil Ahmed, Muntasir Mamun, Yash Bais
+            <a href="https://github.com/checkstyle/checkstyle/issues/21480">#21480</a>
+          </li>
+          <li>
+            Extend violationBetweenAnnotationAndMethod and violationBetweenJavadocAndMethod xpath
+            to catch comments outside MODIFIERS.
+            Author: Kirtan, Arshil Ahmed, Yash Bais
+            <a href="https://github.com/checkstyle/checkstyle/issues/22775">#22775</a>
+          </li>
+          <li>
+            Cover all xml files by xml structure validation.
+            Author: Sarab
+            <a href="https://github.com/checkstyle/checkstyle/issues/2785">#2785</a>
+          </li>
+          <li>
+            reevaluate tokens in google config for GOOGLE_TOKENS_IN_CONFIG_TO_IGNORE.
+            Author: Sarab
+            <a href="https://github.com/checkstyle/checkstyle/issues/4121">#4121</a>
+          </li>
+          <li>
+            Enable and resolve all violations from Proofreading-Grammar inspection.
+            Author: Sahitya0805
+            <a href="https://github.com/checkstyle/checkstyle/issues/11592">#11592</a>
+          </li>
+          <li>
+            Remove warning &#39;sun.misc.Signal is internal proprietary API and may be removed in a
+            future release&#39;.
+            Author: Somesh-coding
+            <a href="https://github.com/checkstyle/checkstyle/issues/23268">#23268</a>
+          </li>
+          <li>
+            Remove warning &quot;encountered a non-critical issue during test discovery&quot;.
+            Author: Somesh-coding
+            <a href="https://github.com/checkstyle/checkstyle/issues/23265">#23265</a>
+          </li>
+          <li>
+            Enforce file size on Java inputs.
+            Author: anushkagupta200615-jpg, Sarab, Roman Ivanov
+            <a href="https://github.com/checkstyle/checkstyle/issues/11163">#11163</a>
+          </li>
+          <li>
+            Indentation: multi-line statement not checked.
+            Author: hrushikeshramilla
+            <a href="https://github.com/checkstyle/checkstyle/issues/3133">#3133</a>
+          </li>
+          <li>
+            fix UnnecessaryInheritDoc Qodana warnings in Javadoc-related source files.
+            Author: Zaheer Ahmad
+            <a href="https://github.com/checkstyle/checkstyle/issues/19895">#19895</a>
+          </li>
+          <li>
+            Enforce beginTree method for all FileStatefulCheck checks.
+            Author: anushkagupta200615-jpg
+            <a href="https://github.com/checkstyle/checkstyle/issues/22175">#22175</a>
+          </li>
+        </ul>
+    </section>
     <section name="Release 14.5.0">
       <div class="releaseDate">29.11.2026</div>
       <p>New:</p>

@@ -45,18 +45,24 @@
     <module name="MatchXpath">
       <property name="id" value="violationBetweenAnnotationAndMethod"/>
       <property name="query"
-                value="//*[self::METHOD_DEF or self::CTOR_DEF
+                value="(//*[self::METHOD_DEF or self::CTOR_DEF
                               or self::COMPACT_CTOR_DEF or self::CLASS_DEF
                               or self::INTERFACE_DEF or self::ENUM_DEF
                               or self::ANNOTATION_DEF or self::RECORD_DEF
                               or self::ANNOTATION_FIELD_DEF
-                              or self::ENUM_CONSTANT_DEF][MODIFIERS/ANNOTATION]/(
+                              or self::ENUM_CONSTANT_DEF or self::VARIABLE_DEF
+                              or self::MODULE_DEF][MODIFIERS/ANNOTATION
+                                                   or ANNOTATIONS/ANNOTATION]/(
                          MODIFIERS/SINGLE_LINE_COMMENT[preceding-sibling::ANNOTATION]
                          | SINGLE_LINE_COMMENT[not(preceding-sibling::IDENT)]
                          | TYPE_PARAMETERS/SINGLE_LINE_COMMENT[
                              not(preceding-sibling::GENERIC_START)]
-                         | TYPE/SINGLE_LINE_COMMENT[not(preceding-sibling::*[
+                         | (TYPE | TYPE//DOT[not(ancestor::TYPE_ARGUMENTS)])
+                           /SINGLE_LINE_COMMENT[not(preceding-sibling::*[
                              not(self::SINGLE_LINE_COMMENT or self::BLOCK_COMMENT_BEGIN)])]
+                       )
+                       | //PACKAGE_DEF[ANNOTATIONS/ANNOTATION]
+                           /preceding-sibling::*[1][self::SINGLE_LINE_COMMENT]
                        )[./COMMENT_CONTENT[contains(@text, 'violation')]]"/>
       <message key="matchxpath.match"
                value="Violation comment must not be placed between an annotation and its target.
@@ -70,8 +76,10 @@ Place it before the annotation block instead."/>
                               or self::INTERFACE_DEF or self::ENUM_DEF
                               or self::ANNOTATION_DEF or self::RECORD_DEF
                               or self::ANNOTATION_FIELD_DEF
-                              or self::ENUM_CONSTANT_DEF]/(
-                         MODIFIERS | TYPE | TYPE_PARAMETERS | self::*[not(MODIFIERS/*)]
+                              or self::ENUM_CONSTANT_DEF or self::VARIABLE_DEF
+                              or self::MODULE_DEF]/(
+                         MODIFIERS | TYPE | TYPE//DOT[not(ancestor::TYPE_ARGUMENTS)]
+                         | TYPE_PARAMETERS | self::*[not(MODIFIERS/*)]
                        )/SINGLE_LINE_COMMENT[
                        ./COMMENT_CONTENT[contains(@text, 'violation')]
                        and not(preceding-sibling::IDENT)

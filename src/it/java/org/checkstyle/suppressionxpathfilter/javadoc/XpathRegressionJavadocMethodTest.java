@@ -21,6 +21,7 @@ package org.checkstyle.suppressionxpathfilter.javadoc;
 
 import static com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocMethodCheck.MSG_EXPECTED_TAG;
 import static com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocMethodCheck.MSG_INVALID_INHERIT_DOC;
+import static com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocMethodCheck.MSG_RETURN_EXPECTED;
 
 import java.util.Collections;
 import java.util.List;
@@ -164,6 +165,68 @@ public class XpathRegressionJavadocMethodTest extends AbstractXpathTestSupport {
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathJavadocMethodFive.java"),
+                expectedXpathQueries,
+                expectedViolation);
+    }
+
+    @Test
+    public void testReturn() throws Exception {
+        final String[] expectedViolation = {
+            "22:5: " + getCheckMessage(JavadocMethodCheck.class, MSG_RETURN_EXPECTED),
+        };
+
+        final List<String> expectedXpathQueries = List.of(
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathJavadocMethodReturn']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='checkReturn']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathJavadocMethodReturn']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='checkReturn']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathJavadocMethodReturn']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='checkReturn']]/MODIFIERS/LITERAL_PUBLIC\
+                """);
+
+        verifyXpathWithInlineConfigParser(
+                getPath("InputXpathJavadocMethodReturn.java"),
+                expectedXpathQueries,
+                expectedViolation);
+    }
+
+    @Test
+    public void testCompactConstructor() throws Exception {
+        final String[] expectedViolation = {
+            "23:9: " + getCheckMessage(JavadocMethodCheck.class, MSG_EXPECTED_TAG,
+                    "@param", "x"),
+        };
+
+        final List<String> expectedXpathQueries = List.of(
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathJavadocMethodCompactConstructor']]\
+                /OBJBLOCK/RECORD_DEF[./IDENT[@text='Point']]\
+                /OBJBLOCK/COMPACT_CTOR_DEF[./IDENT[@text='Point']]\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathJavadocMethodCompactConstructor']]\
+                /OBJBLOCK/RECORD_DEF[./IDENT[@text='Point']]\
+                /OBJBLOCK/COMPACT_CTOR_DEF[./IDENT[@text='Point']]/MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathJavadocMethodCompactConstructor']]\
+                /OBJBLOCK/RECORD_DEF[./IDENT[@text='Point']]\
+                /OBJBLOCK/COMPACT_CTOR_DEF/IDENT[@text='Point']\
+                """);
+
+        verifyXpathWithInlineConfigParser(
+                getPath("InputXpathJavadocMethodCompactConstructor.java"),
                 expectedXpathQueries,
                 expectedViolation);
     }

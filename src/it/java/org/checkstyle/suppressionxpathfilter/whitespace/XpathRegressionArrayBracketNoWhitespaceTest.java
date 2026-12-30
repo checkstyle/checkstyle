@@ -49,9 +49,11 @@ public class XpathRegressionArrayBracketNoWhitespaceTest extends AbstractXpathTe
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathArrayBracketNoWhitespacePreceded']]/OBJBLOCK"
-                + "/VARIABLE_DEF[./IDENT[@text='bad']]/TYPE/ARRAY_DECLARATOR"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathArrayBracketNoWhitespacePreceded']]/OBJBLOCK\
+            /VARIABLE_DEF[./IDENT[@text='bad']]/TYPE/ARRAY_DECLARATOR\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -67,10 +69,12 @@ public class XpathRegressionArrayBracketNoWhitespaceTest extends AbstractXpathTe
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathArrayBracketNoWhitespaceFollowed']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='bad']]/SLIST/VARIABLE_DEF[./IDENT[@text='offsets']]"
-                + "/ASSIGN/EXPR/LITERAL_NEW/ARRAY_DECLARATOR"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathArrayBracketNoWhitespaceFollowed']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='bad']]/SLIST/VARIABLE_DEF[./IDENT[@text='offsets']]\
+            /ASSIGN/EXPR/LITERAL_NEW/ARRAY_DECLARATOR\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -86,10 +90,12 @@ public class XpathRegressionArrayBracketNoWhitespaceTest extends AbstractXpathTe
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathArrayBracketNoWhitespaceNotFollowed']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='bad']]/SLIST/VARIABLE_DEF[./IDENT[@text='total']]"
-                + "/ASSIGN/EXPR/PLUS[./NUM_INT[@text='5']]/INDEX_OP[./IDENT[@text='arr']]/RBRACK"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathArrayBracketNoWhitespaceNotFollowed']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='bad']]/SLIST/VARIABLE_DEF[./IDENT[@text='total']]\
+            /ASSIGN/EXPR/PLUS[./NUM_INT[@text='5']]/INDEX_OP[./IDENT[@text='arr']]/RBRACK\
+            """
         );
 
         verifyXpathWithInlineConfigParser(

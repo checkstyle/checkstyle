@@ -75,7 +75,6 @@ public class XpathRegressionTest extends AbstractModuleTestSupport {
                     "JavadocThrowsOrder",
                     "JavadocType",
                     "JavadocUtilizingTrailingSpace",
-                    "MissingDeprecated",
                     "NonEmptyAtclauseDescription",
                     "PreferLiteralJavadocInlineTag",
                     "PreferCodeOrSnippetJavadocInlineTag",

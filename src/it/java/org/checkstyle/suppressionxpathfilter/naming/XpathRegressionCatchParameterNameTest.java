@@ -53,10 +53,12 @@ public class XpathRegressionCatchParameterNameTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathCatchParameterNameSimple']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]"
-                + "/SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF/IDENT[@text='e1']"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathCatchParameterNameSimple']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]\
+                /SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF/IDENT[@text='e1']\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -101,10 +103,12 @@ public class XpathRegressionCatchParameterNameTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                + "[./IDENT[@text='InputXpathCatchParameterNameStaticInit']]"
-                + "/OBJBLOCK/STATIC_INIT/SLIST"
-                + "/LITERAL_DO/SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF/IDENT[@text='Ex']"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathCatchParameterNameStaticInit']]\
+                /OBJBLOCK/STATIC_INIT/SLIST\
+                /LITERAL_DO/SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF/IDENT[@text='Ex']\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -202,11 +206,13 @@ public class XpathRegressionCatchParameterNameTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/INTERFACE_DEF"
-                + "[./IDENT[@text='InputXpathCatchParameterNameInterface']]"
-                + "/OBJBLOCK/INTERFACE_DEF[./IDENT[@text='InnerInterface']]"
-                + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]"
-                + "/SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF/IDENT[@text='EX']"
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF\
+                [./IDENT[@text='InputXpathCatchParameterNameInterface']]\
+                /OBJBLOCK/INTERFACE_DEF[./IDENT[@text='InnerInterface']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='method']]\
+                /SLIST/LITERAL_TRY/LITERAL_CATCH/PARAMETER_DEF/IDENT[@text='EX']\
+                """
         );
 
         verifyXpathWithInlineConfigParser(

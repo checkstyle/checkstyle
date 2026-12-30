@@ -692,11 +692,78 @@ public class RequireThisCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testFinalInstanceVariable() throws Exception {
         final String[] expected = {
-            "18:9: " + getCheckMessage(MSG_VARIABLE, "y", ""),
-            "19:9: " + getCheckMessage(MSG_VARIABLE, "z", ""),
+            "18:13: " + getCheckMessage(MSG_VARIABLE, "y", ""),
+            "19:13: " + getCheckMessage(MSG_VARIABLE, "z", ""),
         };
         verifyWithInlineConfigParser(
                 getPath("InputRequireThisFinalInstanceVariable.java"), expected);
+    }
+
+    @Test
+    public void testFinalInstanceVariableViolationLocation() throws Exception {
+        final String[] expected = {
+            "18:13: " + getCheckMessage(MSG_VARIABLE, "z", ""),
+            "19:9: " + getCheckMessage(MSG_VARIABLE, "v", ""),
+            "21:17: " + getCheckMessage(MSG_VARIABLE, "y", ""),
+            "35:9: " + getCheckMessage(MSG_VARIABLE, "w", ""),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputRequireThisFinalInstanceVariableViolationLocation.java"), expected);
+    }
+
+    @Test
+    public void testFinalInstanceVariableViolationLocation2() throws Exception {
+        final String[] expected = {
+            "28:13: " + getCheckMessage(MSG_VARIABLE, "b", ""),
+            "29:9: " + getCheckMessage(MSG_VARIABLE, "b", ""),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputRequireThisFinalInstanceVariableViolationLocation2.java"), expected);
+    }
+
+    @Test
+    public void testFinalInstanceVariableViolationLocation3() throws Exception {
+        final String[] expected = {
+            "22:9: " + getCheckMessage(MSG_VARIABLE, "other", ""),
+            "24:9: " + getCheckMessage(MSG_VARIABLE, "helper", ""),
+            "29:17: " + getCheckMessage(MSG_VARIABLE, "g", ""),
+            "32:9: " + getCheckMessage(MSG_VARIABLE, "e", ""),
+            "37:13: " + getCheckMessage(MSG_VARIABLE, "a", ""),
+            "39:17: " + getCheckMessage(MSG_VARIABLE, "d", ""),
+            "41:13: " + getCheckMessage(MSG_VARIABLE, "e", ""),
+            "42:13: " + getCheckMessage(MSG_VARIABLE, "f", ""),
+            "46:9: " + getCheckMessage(MSG_VARIABLE, "other", ""),
+            "46:17: " + getCheckMessage(MSG_VARIABLE, "a", ""),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputRequireThisFinalInstanceVariableViolationLocation3.java"),
+                expected);
+    }
+
+    @Test
+    public void testFinalInstanceVariableViolationLocation4() throws Exception {
+        final String[] expected = {
+            "17:9: " + getCheckMessage(MSG_VARIABLE, "a", ""),
+            "18:21: " + getCheckMessage(MSG_VARIABLE, "a", ""),
+            "27:13: " + getCheckMessage(MSG_VARIABLE, "a", ""),
+            "29:17: " + getCheckMessage(MSG_VARIABLE, "a", ""),
+            "47:13: " + getCheckMessage(MSG_VARIABLE, "a", ""),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputRequireThisFinalInstanceVariableViolationLocation4.java"), expected);
+    }
+
+    @Test
+    public void testFinalInstanceVariableViolationLocation5() throws Exception {
+        final String[] expected = {
+            "19:9: " + getCheckMessage(MSG_VARIABLE, "other", ""),
+            "21:9: " + getCheckMessage(MSG_VARIABLE, "helper", ""),
+            "30:17: " + getCheckMessage(MSG_VARIABLE, "a", ""),
+            "34:13: " + getCheckMessage(MSG_VARIABLE, "other", ""),
+            "41:9: " + getCheckMessage(MSG_VARIABLE, "a", ""),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputRequireThisFinalInstanceVariableViolationLocation5.java"), expected);
     }
 
     @Test
@@ -912,8 +979,8 @@ public class RequireThisCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testAnnotationConstantOverlappingFalse() throws Exception {
         final String[] expected = {
-            "19:18: " + getCheckMessage(MSG_VARIABLE, "CONTAINER", ""),
-            "26:31: " + getCheckMessage(MSG_VARIABLE, "warningsType", ""),
+            "20:18: " + getCheckMessage(MSG_VARIABLE, "CONTAINER", ""),
+            "27:31: " + getCheckMessage(MSG_VARIABLE, "warningsType", ""),
         };
 
         verifyWithInlineConfigParser(
