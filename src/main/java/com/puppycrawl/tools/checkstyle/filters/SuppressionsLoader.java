@@ -128,10 +128,7 @@ public final class SuppressionsLoader extends XmlLoader {
     /** String literal for attribute name. */
     private static final String ATTRIBUTE_NAME_COLUMNS = "columns";
 
-    /**
-     * The filter chain to return in getAFilterChain(),
-     * configured during parsing.
-     */
+    /** The filter chain configured during parsing. */
     private final FilterSet filterChain = new FilterSet();
 
     /**
