@@ -43,6 +43,10 @@ import com.puppycrawl.tools.checkstyle.utils.ScopeUtil;
  * </div>
  *
  * <p>
+ * Markdown documentation comments ({@code ///}) are accepted as Javadoc comments.
+ * </p>
+ *
+ * <p>
  * Javadoc is not required on a method that is tagged with the {@code @Override} annotation.
  * However, under Java 5 it is not possible to mark a method required for an interface (this
  * was <i>corrected</i> under Java 6). Hence, Checkstyle supports using the convention of using
@@ -212,13 +216,12 @@ public class MissingJavadocMethodCheck extends AbstractCheck {
     @Override
     public final void visitToken(DetailAST ast) {
         final Scope theScope = ScopeUtil.getScope(ast);
-        if (shouldCheck(ast, theScope)) {
-            final DetailAST blockCommentNode = JavadocUtil.getAttachedJavadocComment(ast);
-            if (blockCommentNode == null && !isMissingJavadocAllowed(ast)) {
-                final String name = NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT))
-                    .getText();
-                log(ast, MSG_JAVADOC_MISSING, name);
-            }
+        if (shouldCheck(ast, theScope)
+                && !JavadocUtil.hasAttachedJavadoc(ast)
+                && !isMissingJavadocAllowed(ast)) {
+            final String name = NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT))
+                .getText();
+            log(ast, MSG_JAVADOC_MISSING, name);
         }
     }
 

@@ -663,4 +663,15 @@ public class MissingJavadocMethodCheckTest extends AbstractModuleTestSupport {
                 getPath("InputMissingJavadocMethodNewCasesAfterAstMigration.java"), expected);
     }
 
+    @Test
+    public void testMarkdownJavadoc() throws Exception {
+        final String[] expected = {
+            "51:5: " + getCheckMessage(MSG_JAVADOC_MISSING, "regularComment"),
+            "55:5: " + getCheckMessage(MSG_JAVADOC_MISSING, "afterAnnotation"),
+            "61:5: " + getCheckMessage(MSG_JAVADOC_MISSING, "inBody"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputMissingJavadocMethodMarkdown.java"), expected);
+    }
+
 }
