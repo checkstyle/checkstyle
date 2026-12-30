@@ -67,15 +67,15 @@ public class MissingDeprecatedCheckTest extends AbstractModuleTestSupport {
     public void testBadDeprecatedAnnotation() throws Exception {
 
         final String[] expected = {
-            "15: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "20: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "28: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "35: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "40: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "47: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "52: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "60: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "65: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "15:1: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "20:5: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "28:5: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "35:5: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "40:9: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "47:1: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "52:5: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "60:1: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "65:5: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
         };
 
         verifyWithInlineConfigParser(
@@ -89,10 +89,10 @@ public class MissingDeprecatedCheckTest extends AbstractModuleTestSupport {
     public void testBadDeprecatedJavadoc() throws Exception {
 
         final String[] expected = {
-            "30: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "40: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "51: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "59: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "30:9: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "40:1: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "51:1: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "59:5: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
         };
 
         verifyWithInlineConfigParser(
@@ -106,16 +106,16 @@ public class MissingDeprecatedCheckTest extends AbstractModuleTestSupport {
     public void testSpecialCaseDeprecated() throws Exception {
 
         final String[] expected = {
-            "13: " + getCheckMessage(MSG_KEY_JAVADOC_DUPLICATE_TAG, "@deprecated"),
-            "21: " + getCheckMessage(MSG_KEY_JAVADOC_DUPLICATE_TAG, "@deprecated"),
-            "23: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "28: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "41: " + getCheckMessage(MSG_KEY_JAVADOC_DUPLICATE_TAG, "@deprecated"),
-            "50: " + getCheckMessage(MSG_KEY_JAVADOC_DUPLICATE_TAG, "@deprecated"),
-            "59: " + getCheckMessage(MSG_KEY_JAVADOC_DUPLICATE_TAG, "@deprecated"),
-            "95: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "102: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "109: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "13:4: " + getCheckMessage(MSG_KEY_JAVADOC_DUPLICATE_TAG, "@deprecated"),
+            "21:8: " + getCheckMessage(MSG_KEY_JAVADOC_DUPLICATE_TAG, "@deprecated"),
+            "23:5: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "28:5: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "41:8: " + getCheckMessage(MSG_KEY_JAVADOC_DUPLICATE_TAG, "@deprecated"),
+            "50:8: " + getCheckMessage(MSG_KEY_JAVADOC_DUPLICATE_TAG, "@deprecated"),
+            "59:8: " + getCheckMessage(MSG_KEY_JAVADOC_DUPLICATE_TAG, "@deprecated"),
+            "95:5: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "102:5: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "109:14: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
         };
 
         verifyWithInlineConfigParser(
@@ -138,8 +138,8 @@ public class MissingDeprecatedCheckTest extends AbstractModuleTestSupport {
     public void testTwoInJavadocWithoutAnnotation() throws Exception {
 
         final String[] expected = {
-            "18: " + getCheckMessage(MSG_KEY_JAVADOC_DUPLICATE_TAG, "@deprecated"),
-            "22: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "18:3: " + getCheckMessage(MSG_KEY_JAVADOC_DUPLICATE_TAG, "@deprecated"),
+            "22:1: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
         };
 
         verifyWithInlineConfigParser(
@@ -150,7 +150,7 @@ public class MissingDeprecatedCheckTest extends AbstractModuleTestSupport {
     public void testEmptyJavadocLine() throws Exception {
 
         final String[] expected = {
-            "18: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "18:5: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
         };
 
         verifyWithInlineConfigParser(
@@ -161,7 +161,7 @@ public class MissingDeprecatedCheckTest extends AbstractModuleTestSupport {
     public void testPackageInfo() throws Exception {
 
         final String[] expected = {
-            "9: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "9:1: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
         };
 
         verifyWithInlineConfigParser(
@@ -172,7 +172,7 @@ public class MissingDeprecatedCheckTest extends AbstractModuleTestSupport {
     public void testDepPackageInfoBelowComment() throws Exception {
 
         final String[] expected = {
-            "14: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "14:1: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
         };
 
         verifyWithInlineConfigParser(
@@ -192,7 +192,7 @@ public class MissingDeprecatedCheckTest extends AbstractModuleTestSupport {
     public void testModuleInfo() throws Exception {
 
         final String[] expected = {
-            "12: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "12:1: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
         };
 
         verifyWithInlineConfigParser(
@@ -202,11 +202,11 @@ public class MissingDeprecatedCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testCompactSourceFile() throws Exception {
         final String[] expected = {
-            "15: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "30: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "42: " + getCheckMessage(MSG_KEY_JAVADOC_DUPLICATE_TAG, "@deprecated"),
-            "51: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
-            "60: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "15:1: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "30:1: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "42:4: " + getCheckMessage(MSG_KEY_JAVADOC_DUPLICATE_TAG, "@deprecated"),
+            "51:5: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
+            "60:1: " + getCheckMessage(MSG_KEY_ANNOTATION_MISSING_DEPRECATED),
         };
 
         verifyWithInlineConfigParser(

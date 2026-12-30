@@ -979,8 +979,8 @@ public class RequireThisCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testAnnotationConstantOverlappingFalse() throws Exception {
         final String[] expected = {
-            "19:18: " + getCheckMessage(MSG_VARIABLE, "CONTAINER", ""),
-            "26:31: " + getCheckMessage(MSG_VARIABLE, "warningsType", ""),
+            "20:18: " + getCheckMessage(MSG_VARIABLE, "CONTAINER", ""),
+            "27:31: " + getCheckMessage(MSG_VARIABLE, "warningsType", ""),
         };
 
         verifyWithInlineConfigParser(

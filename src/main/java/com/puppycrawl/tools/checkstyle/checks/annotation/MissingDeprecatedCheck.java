@@ -144,7 +144,7 @@ public final class MissingDeprecatedCheck extends AbstractJavadocCheck {
         final boolean containsJavadocTag = containsDeprecatedTag(ast);
 
         if (containsAnnotation ^ containsJavadocTag) {
-            log(parentAst.getLineNo(), MSG_KEY_ANNOTATION_MISSING_DEPRECATED);
+            log(parentAst, MSG_KEY_ANNOTATION_MISSING_DEPRECATED);
         }
     }
 
@@ -162,7 +162,7 @@ public final class MissingDeprecatedCheck extends AbstractJavadocCheck {
                     && node.getFirstChild().getType()
                             == JavadocCommentsTokenTypes.DEPRECATED_BLOCK_TAG) {
                 if (found) {
-                    log(node.getLineNumber(), MSG_KEY_JAVADOC_DUPLICATE_TAG,
+                    log(node, MSG_KEY_JAVADOC_DUPLICATE_TAG,
                             JavadocTagInfo.DEPRECATED.getText());
                 }
                 found = true;

@@ -51,11 +51,11 @@ public class XpathRegressionStaticVariableNameTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text"
-                        + "='InputXpathStaticVariableName']]"
-                        + "/OBJBLOCK/VARIABLE_DEF/IDENT[@text='NUM2']"
-
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+                @text='InputXpathStaticVariableName']]\
+                /OBJBLOCK/VARIABLE_DEF/IDENT[@text='NUM2']\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathStaticVariableName.java"),
@@ -73,12 +73,13 @@ public class XpathRegressionStaticVariableNameTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text"
-                        + "='InputXpathStaticVariableNameInnerClassField']]"
-                        + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='outerMethod']]"
-                        + "/SLIST/CLASS_DEF[./IDENT[@text='MyLocalClass']]"
-                        + "/OBJBLOCK/VARIABLE_DEF/IDENT[@text='NUM3']"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+                @text='InputXpathStaticVariableNameInnerClassField']]\
+                /OBJBLOCK/METHOD_DEF[./IDENT[@text='outerMethod']]\
+                /SLIST/CLASS_DEF[./IDENT[@text='MyLocalClass']]\
+                /OBJBLOCK/VARIABLE_DEF/IDENT[@text='NUM3']\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathStaticVariableNameInnerClassField.java"),
@@ -96,10 +97,11 @@ public class XpathRegressionStaticVariableNameTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT"
-                        + "/CLASS_DEF[./IDENT[@text"
-                        + "='InputXpathStaticVariableNameNoAccessModifier']]"
-                        + "/OBJBLOCK/VARIABLE_DEF/IDENT[@text='NUM3']"
+                """
+                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+                @text='InputXpathStaticVariableNameNoAccessModifier']]\
+                /OBJBLOCK/VARIABLE_DEF/IDENT[@text='NUM3']\
+                """
         );
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathStaticVariableNameNoAccessModifier.java"),
