@@ -139,4 +139,21 @@ public class InnerAssignmentCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    @Test
+    public void testSwitchRuleNoBraces() throws Exception {
+        final String[] expected = {
+            "17:34: " + getCheckMessage(MSG_KEY),
+            "22:34: " + getCheckMessage(MSG_KEY),
+            "28:34: " + getCheckMessage(MSG_KEY),
+            "34:34: " + getCheckMessage(MSG_KEY),
+            "40:34: " + getCheckMessage(MSG_KEY),
+            "47:34: " + getCheckMessage(MSG_KEY),
+            "51:16: " + getCheckMessage(MSG_KEY),
+            "55:25: " + getCheckMessage(MSG_KEY),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputInnerAssignmentSwitchRuleNoBraces.java"),
+                expected);
+    }
+
 }
