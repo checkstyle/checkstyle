@@ -18,5 +18,5 @@ class Boolean{}
 class Integer{}
 
 class Input2 {
-	String a = new String(); // violation 'Instantiation of java.lang.String'
+        String a = new String(); // violation 'Instantiation of java.lang.String'
 }

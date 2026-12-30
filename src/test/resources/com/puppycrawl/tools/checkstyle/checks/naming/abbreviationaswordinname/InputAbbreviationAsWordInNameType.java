@@ -54,13 +54,13 @@ abstract class AbstractClassName31 {
 abstract class Class3Factory {
     // violation below 'Abbreviation in name 'WellNamedFACTORY''
     class WellNamedFACTORY {
-    	// violation below 'Abbreviation in name 'systematicMETHODName''
-    	public void systematicMETHODName() {
-    		// violation below 'Abbreviation in name 'systematicVARIABLEName''
-    		int systematicVARIABLEName = 2;
-    		// violation below 'Abbreviation in name 'SYSTEMATICVariableName''
-    		int SYSTEMATICVariableName = 1;
-    	}
+        // violation below 'Abbreviation in name 'systematicMETHODName''
+        public void systematicMETHODName() {
+                // violation below 'Abbreviation in name 'systematicVARIABLEName''
+                int systematicVARIABLEName = 2;
+                // violation below 'Abbreviation in name 'SYSTEMATICVariableName''
+                int SYSTEMATICVariableName = 1;
+        }
     }
 }
 
@@ -77,34 +77,34 @@ interface BadNameForInterface
 }
 
 abstract class NonAAAAbstractClassName21 {
-	// violation below 'Abbreviation in name 'serialNUMBER''
-	public int serialNUMBER = 6;
-	public final int serial1NUMBER = 6;
-	private static int serial2NUMBER = 6;
-	private static final int serial3NUMBER = 6;
+        // violation below 'Abbreviation in name 'serialNUMBER''
+        public int serialNUMBER = 6;
+        public final int serial1NUMBER = 6;
+        private static int serial2NUMBER = 6;
+        private static final int serial3NUMBER = 6;
 }
 
 interface Interface1 {
 
-	String PARAMETER = "value"; // in interface this is final/static
+        String PARAMETER = "value"; // in interface this is final/static
 
 }
 
 interface Interface2 {
 
-	static String PARAMETER = "value"; // in interface this is final/static
+        static String PARAMETER = "value"; // in interface this is final/static
 
 }
 
 interface Interface3 {
 
-	final String PARAMETER = "value"; // in interface this is final/static
+        final String PARAMETER = "value"; // in interface this is final/static
 
 }
 
 interface Interface4 {
 
-	final static String PARAMETER = "value"; // in interface this is final/static
+        final static String PARAMETER = "value"; // in interface this is final/static
 
 }
 
