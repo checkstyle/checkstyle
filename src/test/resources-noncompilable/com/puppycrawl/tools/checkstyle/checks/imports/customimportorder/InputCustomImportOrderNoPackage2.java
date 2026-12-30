@@ -27,7 +27,7 @@ import java.util.NoSuchElementException;
 import javax.accessibility.Accessible;
 
 
-import org.apache.commons.beanutils.converters.ArrayConverter; // violation 'Extra separation in import group before .*'
+import org.apache.commons.beanutils2.converters.ArrayConverter; // violation 'Extra separation in import group before .*'
 
 class InputCustomImportOrderNoPackage2 {
 
