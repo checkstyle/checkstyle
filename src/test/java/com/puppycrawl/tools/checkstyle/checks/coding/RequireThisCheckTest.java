@@ -349,6 +349,13 @@ public class RequireThisCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Sends an {@code ENUM} node to {@code visitToken} and verifies no violations are recorded.
+     *
+     * <p>A normal Input file cannot trigger this because Checkstyle only forwards registered
+     * tokens to {@code RequireThisCheck}. Since {@code ENUM} never arrives during standard
+     * traversal, the {@code default} branch stays unreachable without a direct unit test.
+     */
     @Test
     public void testDefaultSwitch() {
         final RequireThisCheck check = new RequireThisCheck();
