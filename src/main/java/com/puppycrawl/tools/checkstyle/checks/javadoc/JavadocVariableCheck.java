@@ -37,6 +37,10 @@ import com.puppycrawl.tools.checkstyle.utils.ScopeUtil;
  * Checks that a variable has a Javadoc comment. Ignores {@code serialVersionUID} fields.
  * </div>
  *
+ * <p>
+ * Markdown documentation comments ({@code ///}) are accepted as Javadoc comments.
+ * </p>
+ *
  * @since 3.0
  */
 @StatelessCheck
@@ -130,13 +134,10 @@ public class JavadocVariableCheck extends AbstractCheck {
 
     @Override
     public void visitToken(DetailAST ast) {
-        if (shouldCheck(ast)) {
-            final DetailAST blockCommentNode = JavadocUtil.getAttachedJavadocComment(ast);
-            if (blockCommentNode == null) {
-                final String name = NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT))
-                    .getText();
-                log(ast, MSG_JAVADOC_MISSING, name);
-            }
+        if (shouldCheck(ast) && !JavadocUtil.hasAttachedJavadoc(ast)) {
+            final String name = NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT))
+                .getText();
+            log(ast, MSG_JAVADOC_MISSING, name);
         }
     }
 
