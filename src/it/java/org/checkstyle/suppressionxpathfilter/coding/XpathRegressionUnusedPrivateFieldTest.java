@@ -48,9 +48,11 @@ public class XpathRegressionUnusedPrivateFieldTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = List.of(
-               "/COMPILATION_UNIT/CLASS_DEF"
-                      + "[./IDENT[@text='InputXpathUnusedPrivateFieldOne']]"
-                      + "/OBJBLOCK/VARIABLE_DEF/IDENT[@text='unused']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUnusedPrivateFieldOne']]\
+            /OBJBLOCK/VARIABLE_DEF/IDENT[@text='unused']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -67,10 +69,12 @@ public class XpathRegressionUnusedPrivateFieldTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = List.of(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                       + "[./IDENT[@text='InputXpathUnusedPrivateFieldTwo']]"
-                       + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]"
-                       + "/OBJBLOCK/VARIABLE_DEF/IDENT[@text='unused']"
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputXpathUnusedPrivateFieldTwo']]\
+            /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
+            /OBJBLOCK/VARIABLE_DEF/IDENT[@text='unused']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -87,9 +91,11 @@ public class XpathRegressionUnusedPrivateFieldTest extends AbstractXpathTestSupp
         };
 
         final List<String> expectedXpathQueries = List.of(
-               "/COMPILATION_UNIT/ENUM_DEF"
-                      + "[./IDENT[@text='InputXpathUnusedPrivateFieldThree']]"
-                      + "/OBJBLOCK/VARIABLE_DEF/IDENT[@text='unused']"
+            """
+            /COMPILATION_UNIT/ENUM_DEF\
+            [./IDENT[@text='InputXpathUnusedPrivateFieldThree']]\
+            /OBJBLOCK/VARIABLE_DEF/IDENT[@text='unused']\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
