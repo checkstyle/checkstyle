@@ -171,8 +171,6 @@
   <suppress id="textBlockForStringLiteralConcatenation"
             files="/XpathRegressionUnnecessaryPermitsClauseTest.java"/>
   <suppress id="textBlockForStringLiteralConcatenation"
-            files="/XpathRegressionUnusedPrivateFieldTest.java"/>
-  <suppress id="textBlockForStringLiteralConcatenation"
             files="/XpathRegressionUseEnhancedSwitchTest.java"/>
   <suppress id="textBlockForStringLiteralConcatenation"
             files="/XpathRegressionWhitespaceAfterTest.java"/>
