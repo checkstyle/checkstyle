@@ -21,8 +21,8 @@ ignoreAnnotationCanonicalNames = Deprecated
 package org.checkstyle.suppressionxpathfilter.design.visibilitymodifier;
 
 public class InputXpathVisibilityModifierAnnotation {
+    // violation 2 lines below 'Variable 'annotatedString' must be private'
     @java.lang.Deprecated
-    // violation below 'Variable 'annotatedString' must be private and have accessor methods.'
     String annotatedString; // warn
 
     @Deprecated
