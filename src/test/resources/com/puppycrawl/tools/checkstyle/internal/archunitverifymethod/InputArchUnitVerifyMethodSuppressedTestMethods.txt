@@ -461,7 +461,6 @@ com.puppycrawl.tools.checkstyle.api.AbstractViolationReporterTest.testGetMessage
 com.puppycrawl.tools.checkstyle.api.AbstractViolationReporterTest.testGetMessageBundleWithoutPackage()
 com.puppycrawl.tools.checkstyle.api.AbstractViolationReporterTest.testSetSeverity()
 com.puppycrawl.tools.checkstyle.api.AbstractViolationReporterTest.testSeverity()
-com.puppycrawl.tools.checkstyle.api.ApiUtilTest.testIsProperUtilsClass()
 com.puppycrawl.tools.checkstyle.api.AuditEventTest.test()
 com.puppycrawl.tools.checkstyle.api.AuditEventTest.testFullConstructor()
 com.puppycrawl.tools.checkstyle.api.AuditEventTest.testNoSource()

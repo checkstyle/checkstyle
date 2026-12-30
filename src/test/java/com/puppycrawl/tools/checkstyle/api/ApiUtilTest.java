@@ -26,6 +26,13 @@ import org.junit.jupiter.api.Test;
 
 public class ApiUtilTest {
 
+    /**
+     * Tests that {@link ApiUtil} has a private constructor and is a proper utility class.
+     * A verify method cannot be used here because this test inspects the class constructor
+     * via reflection rather than executing a check on input files.
+     *
+     * @throws ReflectiveOperationException if constructor inspection fails.
+     */
     @Test
     public void testIsProperUtilsClass() throws ReflectiveOperationException {
         assertWithMessage("Constructor must be private")
