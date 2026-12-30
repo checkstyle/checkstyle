@@ -30,6 +30,7 @@
               <li><a href="#Example8-config" class="toc-sublink">Allow empty catch bodies</a></li>
               <li><a href="#Example9-config" class="toc-sublink">Ignore the colon</a></li>
               <li><a href="#Example10-config" class="toc-sublink">Allow empty switch block statements</a></li>
+              <li><a href="#Example11-config" class="toc-sublink">Enforce whitespace around array initializers</a></li>
             </ul>
           </li>
           <li>
@@ -164,6 +165,13 @@ try {
               <td>5.8</td>
             </tr>
             <tr>
+              <td><a id="enforceWhitespaceAroundArrayInit"/><a href="#enforceWhitespaceAroundArrayInit">enforceWhitespaceAroundArrayInit</a></td>
+              <td>Enforce whitespace after the opening brace and before the closing brace of array initializers.</td>
+              <td><a href="../../property-types.html#boolean">boolean</a></td>
+              <td><code>false</code></td>
+              <td>14.4.0</td>
+            </tr>
+            <tr>
               <td><a id="ignoreEnhancedForColon"/><a href="#ignoreEnhancedForColon">ignoreEnhancedForColon</a></td>
               <td>Ignore whitespace around colon in <a href="https://docs.oracle.com/javase/specs/jls/se11/html/jls-14.html#jls-14.14.2">
  enhanced for</a> loop.</td>
@@ -179,6 +187,8 @@ try {
                     ASSIGN</a>
                 , <a href="../../apidocs/com/puppycrawl/tools/checkstyle/api/TokenTypes.html#ARRAY_INIT">
                     ARRAY_INIT</a>
+                , <a href="../../apidocs/com/puppycrawl/tools/checkstyle/api/TokenTypes.html#ANNOTATION_ARRAY_INIT">
+                    ANNOTATION_ARRAY_INIT</a>
                 , <a href="../../apidocs/com/puppycrawl/tools/checkstyle/api/TokenTypes.html#BAND">
                     BAND</a>
                 , <a href="../../apidocs/com/puppycrawl/tools/checkstyle/api/TokenTypes.html#BAND_ASSIGN">
@@ -294,6 +304,10 @@ try {
               <td>
                 <a href="../../apidocs/com/puppycrawl/tools/checkstyle/api/TokenTypes.html#ASSIGN">
                     ASSIGN</a>
+                , <a href="../../apidocs/com/puppycrawl/tools/checkstyle/api/TokenTypes.html#ARRAY_INIT">
+                    ARRAY_INIT</a>
+                , <a href="../../apidocs/com/puppycrawl/tools/checkstyle/api/TokenTypes.html#ANNOTATION_ARRAY_INIT">
+                    ANNOTATION_ARRAY_INIT</a>
                 , <a href="../../apidocs/com/puppycrawl/tools/checkstyle/api/TokenTypes.html#BAND">
                     BAND</a>
                 , <a href="../../apidocs/com/puppycrawl/tools/checkstyle/api/TokenTypes.html#BAND_ASSIGN">
@@ -836,6 +850,57 @@ class Example10 {
       // ok, allowEmptySwitchBlockStatements is true
     }
   }
+  void myFunction(){ }
+  // violation above ''{' is not preceded with whitespace'
+}
+</code></pre></div>
+        <hr class="example-separator"/>
+        <p id="Example11-config">
+          To configure the check to enforce whitespace around array initializers:
+        </p>
+        <div class="wrapper"><pre class="prettyprint"><code class="language-xml">
+&lt;module name="Checker"&gt;
+  &lt;module name="TreeWalker"&gt;
+    &lt;module name="WhitespaceAround"&gt;
+      &lt;property name="enforceWhitespaceAroundArrayInit" value="true"/&gt;
+    &lt;/module&gt;
+  &lt;/module&gt;
+&lt;/module&gt;
+</code></pre></div>
+        <p id="Example11-code">Example:</p>
+        <div class="wrapper"><pre class="prettyprint"><code class="language-java">
+class Example11 {
+  interface Empty{ }
+  // violation above ''{' is not preceded with whitespace'
+  public Example11() {}
+  // 2 violations above:
+  //  ''{' is not followed by whitespace'
+  //  ''}' is not preceded with whitespace'
+  int y = 0;
+  void example() {
+    Runnable noop = () -&gt;{ };
+    // 2 violations above:
+    //  ''-&gt;' is not followed by whitespace'
+    //  ''{' is not preceded with whitespace'
+    try { }
+    catch (Exception e){ } // violation ''{' is not preceded with whitespace'
+    // 2 violations 3 lines below:
+    //  ''{' is not followed by whitespace'
+    //  ''}' is not preceded with whitespace'
+    char[] vowels = {'a', 'e', 'i', 'o', 'u'};
+    for (char item: vowels) { }
+    for (int i = 0; i &lt; 10; i++){ }
+    // violation above ''{' is not preceded with whitespace'
+    switch (y) {
+      case 1:{ }
+      // violation above ''{' is not preceded with whitespace'
+    }
+  }
+  // 2 violations 3 lines below:
+  //  ''{' is not followed by whitespace'
+  //  ''}' is not preceded with whitespace'
+  @SuppressWarnings({"unchecked"})
+  void annotated() { }
   void myFunction(){ }
   // violation above ''{' is not preceded with whitespace'
 }
