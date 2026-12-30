@@ -398,6 +398,20 @@ public class EqualsAvoidNullCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testEqualsAvoidNullCompactSourceFileThis() throws Exception {
+        final String[] expected = {
+            "14:21: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
+            "15:31: " + getCheckMessage(MSG_EQUALS_IGNORE_CASE_AVOID_NULL),
+            "21:17: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
+            "22:22: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
+        };
+
+        verifyWithInlineConfigParser(
+                getNonCompilablePath("compact/InputEqualsAvoidNullCompactSourceFileThis.java"),
+                expected);
+    }
+
+    @Test
     public void testEqualsAvoidNullCompactSourceFileProperties() throws Exception {
         final String[] expected = {
             "13:16: " + getCheckMessage(MSG_EQUALS_AVOID_NULL),
