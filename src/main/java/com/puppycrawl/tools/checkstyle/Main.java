@@ -673,10 +673,14 @@ public final class Main {
      * @noinspectionreason LocalCanBeFinal - usage of picocli requires
      *      suppression of above inspections
      */
-    @Command(name = "checkstyle", description = "Checkstyle verifies that the specified "
-            + "source code files adhere to the specified rules. By default, violations are "
-            + "reported to standard out in plain format. Checkstyle requires a configuration "
-            + "XML file that configures the checks to apply.",
+    @Command(name = "checkstyle",
+            description =
+                """
+                Checkstyle verifies that the specified source code files adhere to the \
+                specified rules. By default, violations are reported to standard out in plain \
+                format. Checkstyle requires a configuration XML file that configures the checks \
+                to apply.\
+                """,
             mixinStandardHelpOptions = true)
     private static final class CliOptions {
 
@@ -729,15 +733,18 @@ public final class Main {
 
         /** LineNo and columnNo for the suppression. */
         @Option(names = "-s",
-                description = "Prints xpath suppressions at the file's line and column position. "
-                        + "Argument is the line and column number (separated by a : ) in the file "
-                        + "that the suppression should be generated for. The option cannot be used "
-                        + "with other options and requires exactly one file to run on to be "
-                        + "specified. Note that the generated result will have few queries, joined "
-                        + "by pipe(|). Together they will match all AST nodes on "
-                        + "specified line and column. You need to choose only one and recheck "
-                        + "that it works. Usage of all of them is also ok, but might result in "
-                        + "undesirable matching and suppress other issues.")
+                description =
+                    """
+                    Prints xpath suppressions at the file's line and column position. \
+                    Argument is the line and column number (separated by a : ) in the file \
+                    that the suppression should be generated for. The option cannot be used \
+                    with other options and requires exactly one file to run on to be \
+                    specified. Note that the generated result will have few queries, joined \
+                    by pipe(|). Together they will match all AST nodes on \
+                    specified line and column. You need to choose only one and recheck \
+                    that it works. Usage of all of them is also ok, but might result in \
+                    undesirable matching and suppress other issues.\
+                    """)
         private String suppressionLineColumnNumber;
 
         /**
@@ -754,21 +761,27 @@ public final class Main {
 
         /** Switch whether to generate xpath suppressions file or not. */
         @Option(names = {"-g", "--generate-xpath-suppression"},
-                description = "Generates an output xpath suppression XML to use to suppress all "
-                        + "violations from user's config. Instead of printing every violation, "
-                        + "all violations will be caught and single suppressions xml file will "
-                        + "be printed out. Used only with -c option. Output "
-                        + "location can be specified with -o option.")
+                description =
+                    """
+                    Generates an output xpath suppression XML to use to suppress all \
+                    violations from user's config. Instead of printing every violation, \
+                    all violations will be caught and single suppressions xml file will \
+                    be printed out. Used only with -c option. Output \
+                    location can be specified with -o option.\
+                    """)
         private boolean generateXpathSuppressionsFile;
 
         /** Switch whether to generate check and file suppressions file or not. */
         @Option(names = {"-G", "--generate-checks-and-files-suppression"},
-                description = "Generates an output suppression XML that will have suppress "
-                        + "elements with \"checks\" and \"files\" attributes only to use to "
-                        + "suppress all violations from user's config. Instead of printing every "
-                        + "violation, all violations will be caught and single suppressions xml "
-                        + "file will be printed out. Used only with -c option. Output "
-                        + "location can be specified with -o option.")
+                description =
+                    """
+                    Generates an output suppression XML that will have suppress \
+                    elements with "checks" and "files" attributes only to use to \
+                    suppress all violations from user's config. Instead of printing every \
+                    violation, all violations will be caught and single suppressions xml \
+                    file will be printed out. Used only with -c option. Output \
+                    location can be specified with -o option.\
+                    """)
         private boolean generateCheckAndFileSuppressionsFile;
 
         /**
@@ -779,11 +792,13 @@ public final class Main {
          *      reflection to manage such fields
          */
         @Option(names = "-f",
-                description = "Specifies the output format. Valid values: "
-                + "${COMPLETION-CANDIDATES}. The none format suppresses normal CLI output while "
-                + "preserving the process exit code. Operational failure diagnostics remain "
-                + "visible. "
-                + "Defaults to ${DEFAULT-VALUE}.")
+                description =
+                    """
+                    Specifies the output format. Valid values: \
+                    ${COMPLETION-CANDIDATES}. The none format suppresses normal CLI output while \
+                    preserving the process exit code. Operational failure diagnostics remain \
+                    visible. Defaults to ${DEFAULT-VALUE}.\
+                    """)
         private OutputFormat format = DEFAULT_OUTPUT_FORMAT;
 
         /** Option that controls whether to print the AST of the file. */
@@ -802,11 +817,14 @@ public final class Main {
 
         /** Option that controls whether to print the parse tree of the javadoc comment. */
         @Option(names = {"-j", "--javadocTree"},
-                description = "This option is used to print the Parse Tree of the Javadoc comment."
-                        + " The file has to contain only Javadoc comment content "
-                        + "excluding '/**' and '*/' at the beginning and at the end respectively. "
-                        + "It can only be used on a single file and cannot be combined "
-                        + "with other options.")
+                description =
+                    """
+                    This option is used to print the Parse Tree of the Javadoc comment. \
+                    The file has to contain only Javadoc comment content \
+                    excluding '/**' and '*/' at the beginning and at the end respectively. \
+                    It can only be used on a single file and cannot be combined \
+                    with other options.\
+                    """)
         private boolean printJavadocTree;
 
         /** Option that controls whether to print the full AST of the file. */

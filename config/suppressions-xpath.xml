@@ -37,4 +37,33 @@
           files="IndentLevel.java"
           checks="ConstructorsDeclarationGroupingCheck"
           query="//CTOR_DEF[./IDENT[@text='IndentLevel']][./MODIFIERS/LITERAL_PRIVATE]"/>
+
+  <!-- single line commit message, its length is what is tested -->
+  <suppress-xpath
+          files="[\\/]CommitValidationTest\.java"
+          id="textBlockForStringLiteralConcatenation"
+          query="//METHOD_DEF[./IDENT[@text='testCommitMessage']]//STRING_LITERAL"/>
+  <!-- comma separated list of two long paths -->
+  <suppress-xpath
+          files="[\\/]MultiFileRegexpHeaderCheckExamplesTest\.java"
+          id="textBlockForStringLiteralConcatenation"
+          query="//METHOD_DEF[./IDENT[@text='testExample2' or @text='testExample3']]
+                 //STRING_LITERAL"/>
+  <!-- escape sequences of a single line string, a text block does not make it readable -->
+  <suppress-xpath
+          files="[\\/]MultipleStringLiteralsCheckTest\.java"
+          id="textBlockForStringLiteralConcatenation"
+          query="//METHOD_DEF[./IDENT[@text='testMultipleStringLiteralsTextBlocks1']]
+                 //STRING_LITERAL"/>
+  <!-- single line messages split for line length -->
+  <suppress-xpath
+          files="[\\/]XdocsPagesTest\.java"
+          id="textBlockForStringLiteralConcatenation"
+          query="//METHOD_DEF[./IDENT[@text='validateTocExtractableDescriptions']]
+                 //STRING_LITERAL"/>
+  <suppress-xpath
+          files="[\\/]XmlLoaderTest\.java"
+          id="textBlockForStringLiteralConcatenation"
+          query="//METHOD_DEF[./IDENT[@text='testParseRejectsNetworkPathDtdByDefault']]
+                 //STRING_LITERAL"/>
 </suppressions>
