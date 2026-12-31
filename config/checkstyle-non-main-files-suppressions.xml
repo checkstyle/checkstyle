@@ -172,6 +172,8 @@
   <suppress id="numberOfTestCasesInXpath"
          files="src/it/java/org/checkstyle/base/.*" />
   <suppress id="numberOfTestCasesInXpath"
+         files="src/it/java/org/checkstyle/packaging/.*" />
+  <suppress id="numberOfTestCasesInXpath"
          files="src/it/resources/.*" />
   <suppress id="numberOfTestCasesInXpath"
          files="src/it/resources-noncompilable/.*" />
