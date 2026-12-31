@@ -2043,6 +2043,9 @@
                 <exclude>openrewrite-recipes-checkstyle.properties</exclude>
                 <exclude>org.eclipse.jdt.core.prefs</exclude>
                 <exclude>pitest-suppressions/**</exclude>
+                <exclude>pmd-main.xml</exclude>
+                <exclude>pmd-test.xml</exclude>
+                <exclude>pmd.xml</exclude>
                 <exclude>search-index-schema.json</exclude>
                 <exclude>projects-to-test/**</exclude>
                 <exclude>qodana.yml</exclude>
@@ -2078,6 +2081,16 @@
                 <include>**/*.xml</include>
               </includes>
               <systemId>config/error-prone-suppressions.xsd</systemId>
+            </validationSet>
+            <validationSet>
+              <validating>true</validating>
+              <dir>config</dir>
+              <includes>
+                <include>pmd-main.xml</include>
+                <include>pmd-test.xml</include>
+                <include>pmd.xml</include>
+              </includes>
+              <systemId>config/pmd-ruleset-2.0.0.xsd</systemId>
             </validationSet>
             <validationSet>
               <validating>true</validating>
