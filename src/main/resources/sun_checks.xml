@@ -204,6 +204,10 @@
     <!-- Miscellaneous other checks.                   -->
     <!-- See https://checkstyle.org/checks/misc/index.html -->
     <module name="ArrayTypeStyle"/>
+    <module name="CommentsIndentation">
+      <!-- Single-line '//' comments are covered by Sun rule 5.1.4. -->
+      <property name="tokens" value="BLOCK_COMMENT_BEGIN"/>
+    </module>
     <module name="DescendantToken">
       <!-- At most three variables in the initialization or update clause
        of a for statement. -->
