@@ -34,6 +34,7 @@ import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.Scope;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.JavadocUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.ScopeUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
@@ -248,8 +249,10 @@ public class DesignForExtensionCheck extends AbstractCheck {
                 && !ScopeUtil.isInRecordBlock(ast)) {
             final DetailAST classDef = getNearestClassOrEnumDefinition(ast);
             if (canBeSubclassed(classDef)) {
-                final String className = classDef.findFirstToken(TokenTypes.IDENT).getText();
-                final String methodName = ast.findFirstToken(TokenTypes.IDENT).getText();
+                final String className =
+                        NullUtil.notNull(classDef.findFirstToken(TokenTypes.IDENT)).getText();
+                final String methodName =
+                        NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT)).getText();
                 log(ast, MSG_KEY, className, methodName);
             }
         }
@@ -333,7 +336,7 @@ public class DesignForExtensionCheck extends AbstractCheck {
      * @return true if a methods is native.
      */
     private static boolean isNativeMethod(DetailAST ast) {
-        final DetailAST mods = ast.findFirstToken(TokenTypes.MODIFIERS);
+        final DetailAST mods = NullUtil.notNull(ast.findFirstToken(TokenTypes.MODIFIERS));
         return mods.findFirstToken(TokenTypes.LITERAL_NATIVE) != null;
     }
 
@@ -346,7 +349,8 @@ public class DesignForExtensionCheck extends AbstractCheck {
      */
     private static boolean hasEmptyImplementation(DetailAST ast) {
         boolean hasEmptyBody = true;
-        final DetailAST methodImplOpenBrace = ast.findFirstToken(TokenTypes.SLIST);
+        final DetailAST methodImplOpenBrace =
+                NullUtil.notNull(ast.findFirstToken(TokenTypes.SLIST));
         final DetailAST methodImplCloseBrace = methodImplOpenBrace.getLastChild();
         final Predicate<DetailAST> predicate = currentNode -> {
             return currentNode != methodImplCloseBrace
@@ -390,7 +394,8 @@ public class DesignForExtensionCheck extends AbstractCheck {
      * @return true if a method has any of ignored annotations.
      */
     private static boolean hasIgnoredAnnotation(DetailAST methodDef, Set<String> annotations) {
-        final DetailAST modifiers = methodDef.findFirstToken(TokenTypes.MODIFIERS);
+        final DetailAST modifiers =
+                NullUtil.notNull(methodDef.findFirstToken(TokenTypes.MODIFIERS));
         final Optional<DetailAST> annotation = TokenUtil.findFirstTokenByPredicate(modifiers,
             currentToken -> {
                 return currentToken.getType() == TokenTypes.ANNOTATION
@@ -408,7 +413,7 @@ public class DesignForExtensionCheck extends AbstractCheck {
     private static String getAnnotationName(DetailAST annotation) {
         final DetailAST dotAst = annotation.findFirstToken(TokenTypes.DOT);
         final DetailAST parent = Objects.requireNonNullElse(dotAst, annotation);
-        return parent.findFirstToken(TokenTypes.IDENT).getText();
+        return NullUtil.notNull(parent.findFirstToken(TokenTypes.IDENT)).getText();
     }
 
     /**
@@ -448,7 +453,7 @@ public class DesignForExtensionCheck extends AbstractCheck {
      */
     private static boolean hasDefaultOrExplicitNonPrivateCtor(DetailAST classDef) {
         // check if subclassing is prevented by having only private ctors
-        final DetailAST objBlock = classDef.findFirstToken(TokenTypes.OBJBLOCK);
+        final DetailAST objBlock = NullUtil.notNull(classDef.findFirstToken(TokenTypes.OBJBLOCK));
 
         boolean hasDefaultConstructor = true;
         boolean hasExplicitNonPrivateCtor = false;
@@ -460,7 +465,7 @@ public class DesignForExtensionCheck extends AbstractCheck {
                 hasDefaultConstructor = false;
 
                 final DetailAST ctorMods =
-                        candidate.findFirstToken(TokenTypes.MODIFIERS);
+                        NullUtil.notNull(candidate.findFirstToken(TokenTypes.MODIFIERS));
                 if (ctorMods.findFirstToken(TokenTypes.LITERAL_PRIVATE) == null) {
                     hasExplicitNonPrivateCtor = true;
                     break;
