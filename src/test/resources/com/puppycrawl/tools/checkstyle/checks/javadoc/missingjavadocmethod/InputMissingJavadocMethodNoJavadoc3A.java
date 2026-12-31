@@ -35,10 +35,10 @@ public class InputMissingJavadocMethodNoJavadoc3A //comment test
         int i3;
         private int i4;
 
-        public void foo1() {}
+        public void foo1() {} // violation 'Missing a Javadoc comment.'
         protected void foo2() {}
-        void foo3() {}
-        private void foo4() {}
+        void foo3() {} // violation 'Missing a Javadoc comment.'
+        private void foo4() {} // violation 'Missing a Javadoc comment.'
     }
 
     class PackageInner {
