@@ -47,6 +47,10 @@ public class FileImportControlTest {
             new PkgImportRule(true, false, "org.apache.commons", false, false));
     }
 
+    /**
+     * Tests how a node of the import control tree is located, without running the check. A verify
+     * method is not used, as an input file cannot show the lookup of a single node.
+     */
     @Test
     public void testLocateFinest() {
         assertWithMessage("Unexpected response")
