@@ -415,6 +415,57 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testUnusedPrivateFieldLocalDeclarationNameCollision() throws Exception {
+        final String[] expected = {
+            "14:17: " + getCheckMessage(MSG_PRIVATE_FIELD, "lambdaParam"),
+            "16:20: " + getCheckMessage(MSG_PRIVATE_FIELD, "patternVar"),
+            "18:17: " + getCheckMessage(MSG_PRIVATE_FIELD, "component"),
+            "20:17: " + getCheckMessage(MSG_PRIVATE_FIELD, "CONSTANT"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnusedPrivateFieldLocalDeclarationNameCollision.java"), expected);
+    }
+
+    @Test
+    public void testUnusedPrivateFieldShadowedReads() throws Exception {
+        final String[] expected = {
+            "15:17: " + getCheckMessage(MSG_PRIVATE_FIELD, "lambdaParam"),
+            "17:20: " + getCheckMessage(MSG_PRIVATE_FIELD, "lambdaCall"),
+            "19:20: " + getCheckMessage(MSG_PRIVATE_FIELD, "patternVar"),
+            "21:20: " + getCheckMessage(MSG_PRIVATE_FIELD, "second"),
+            "23:20: " + getCheckMessage(MSG_PRIVATE_FIELD, "looped"),
+            "25:20: " + getCheckMessage(MSG_PRIVATE_FIELD, "switched"),
+            "27:17: " + getCheckMessage(MSG_PRIVATE_FIELD, "left"),
+            "29:24: " + getCheckMessage(MSG_PRIVATE_FIELD, "component"),
+            "31:24: " + getCheckMessage(MSG_PRIVATE_FIELD, "CONSTANT"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnusedPrivateFieldShadowedReads.java"), expected);
+    }
+
+    @Test
+    public void testUnusedPrivateFieldReadsOutsideScope() throws Exception {
+        final String[] expected = {
+            "34:17: " + getCheckMessage(MSG_PRIVATE_FIELD, "shadowed"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnusedPrivateFieldReadsOutsideScope.java"), expected);
+    }
+
+    @Test
+    public void testUnusedPrivateFieldMemberNames() throws Exception {
+        final String[] expected = {
+            "12:17: " + getCheckMessage(MSG_PRIVATE_FIELD,
+                    "InputUnusedPrivateFieldMemberNames"),
+            "14:17: " + getCheckMessage(MSG_PRIVATE_FIELD, "value"),
+            "16:17: " + getCheckMessage(MSG_PRIVATE_FIELD, "T"),
+            "18:17: " + getCheckMessage(MSG_PRIVATE_FIELD, "Compact"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnusedPrivateFieldMemberNames.java"), expected);
+    }
+
+    @Test
     public void testUnusedPrivateFieldForCatchScope() throws Exception {
         final String[] expected = {
             "38:17: " + getCheckMessage(MSG_PRIVATE_FIELD, "unused"),
