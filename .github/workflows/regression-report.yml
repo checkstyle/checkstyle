@@ -246,21 +246,29 @@ jobs:
             # it from test-configs by hand. The list comes from the
             # GitHub CLI, so no checkout is needed for this, and it also
             # works on PRs whose branch predates the git-changed-check
-            # task in .ci/validation.sh. The first Check.java in the
-            # list wins, same as in the git-changed-check task.
+            # task in .ci/validation.sh. The first production Check.java
+            # under the checks package that the PR does not delete wins,
+            # same as in the git-changed-check task: test fixtures,
+            # deleted Checks and the Abstract*Check base classes are
+            # skipped, a renamed Check gives its new name.
             PR_NUMBER="${PULL_REQUEST_URL##*/}"
             CHANGED_FILES=$(gh api \
               "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/files" \
-              --paginate --jq '.[].filename') || {
+              --paginate \
+              --jq '.[] | select(.status != "removed") | .filename') || {
               echo "Failed to get the list of changed files of the PR." >&2
               exit 1
             }
+            CHECKS_DIR='src/main/java/com/puppycrawl/tools/checkstyle/checks'
             CHANGED_CHECK=$(printf '%s\n' "$CHANGED_FILES" \
-              | grep -o '[A-Za-z0-9]*Check\.java' | head -1) || true
+              | grep -E "^${CHECKS_DIR}/(.+/)?[A-Za-z0-9]+Check\.java$" \
+              | grep -v '/Abstract[A-Za-z0-9]*Check\.java$' \
+              | head -1) || true
             if [ -z "$CHANGED_CHECK" ]; then
               echo "Failed to detect the changed Check from the PR diff." >&2
               exit 1
             fi
+            CHANGED_CHECK="${CHANGED_CHECK##*/}"
             CHANGED_CHECK="${CHANGED_CHECK%.java}"
             echo "Changed Check from PR diff: $CHANGED_CHECK"
             ./.ci/append-to-github-output.sh "mode" "existing_config_bundle"
