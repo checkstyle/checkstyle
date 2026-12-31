@@ -17,6 +17,9 @@
 
 
   <!--  Intentional suppressions for testing -->
+  <!-- Exercise a single-line comment that ends at EOF. -->
+  <suppress checks="NewlineAtEndOfFile"
+            files="/whitespaceafter/InputWhitespaceAfter(AllSlashesComment|OrdinaryCommentEof)\.java"/>
   <suppress checks="NewlineAtEndOfFile"
             files="/checks/newlineatendoffile/InputNewlineAtEndOfFileNoNewlineLfCrCrlf.java"/>
   <suppress checks="NewlineAtEndOfFile"
