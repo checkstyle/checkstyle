@@ -195,6 +195,42 @@ public class SuppressFilterElementTest extends AbstractModuleTestSupport {
                 violationMessages, removeSuppressed(violationMessages, suppressedMessages));
     }
 
+    /**
+     * Direct unit test: when both line and column are configured, only an event
+     * matching both is suppressed. No input file or verify method is involved,
+     * as the decision is checked on synthetic audit events.
+     */
+    @Test
+    public void testDecideByLineAndColumnBothConfigured() {
+        final SuppressFilterElement myFilter =
+                new SuppressFilterElement("Test", null, null, null, "10", "5");
+
+        final Violation exactViolation =
+                new Violation(10, 5, "", "", null, null, getClass(), null);
+        assertWithMessage("Line and column both match, event should be suppressed")
+                .that(myFilter.accept(new AuditEvent(this, "FirstTest.java", exactViolation)))
+                .isFalse();
+
+        final Violation lineOnlyViolation =
+                new Violation(10, 99, "", "", null, null, getClass(), null);
+        assertWithMessage("Only line matches, event should not be suppressed")
+                .that(myFilter.accept(new AuditEvent(this, "FirstTest.java", lineOnlyViolation)))
+                .isTrue();
+
+        final Violation columnOnlyViolation =
+                new Violation(99, 5, "", "", null, null, getClass(), null);
+        assertWithMessage("Only column matches, event should not be suppressed")
+                .that(myFilter.accept(
+                        new AuditEvent(this, "FirstTest.java", columnOnlyViolation)))
+                .isTrue();
+
+        final Violation neitherViolation =
+                new Violation(99, 99, "", "", null, null, getClass(), null);
+        assertWithMessage("Neither line nor column matches, event should not be suppressed")
+                .that(myFilter.accept(new AuditEvent(this, "FirstTest.java", neitherViolation)))
+                .isTrue();
+    }
+
     @Test
     public void testDecideDefault() {
         final AuditEvent ev = new AuditEvent(this, "Test.java");
