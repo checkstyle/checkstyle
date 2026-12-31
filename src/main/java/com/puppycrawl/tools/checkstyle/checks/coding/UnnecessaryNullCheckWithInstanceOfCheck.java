@@ -86,7 +86,7 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
         Optional<DetailAST> result = Optional.empty();
         if (topLevelExpr.getType() == TokenTypes.LAND) {
             result = findRedundantNullCheck(topLevelExpr, instanceOfNode)
-                    .map(DetailAST::getFirstChild);
+                    .map(UnnecessaryNullCheckWithInstanceOfCheck::getUnwrappedFirstChild);
         }
         return result;
     }
@@ -284,13 +284,17 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
     }
 
     /**
-     * Checks if the given AST node is a null literal.
+     * Returns the first child of the node, skipping any leading {@code LPAREN} tokens.
      *
-     * @param node AST node to check
-     * @return true if the node is a null literal, false otherwise
+     * @param node the AST node whose first non-parenthesis child to find
+     * @return the first non-{@code LPAREN} child node
      */
-    private static boolean isNullLiteral(DetailAST node) {
-        return node.getType() == TokenTypes.LITERAL_NULL;
+    private static DetailAST getUnwrappedFirstChild(DetailAST node) {
+        DetailAST child = node.getFirstChild();
+        while (child.getType() == TokenTypes.LPAREN) {
+            child = child.getNextSibling();
+        }
+        return child;
     }
 
     /**
@@ -305,8 +309,7 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
 
         final DetailAST nullCheckIdent = nullCheckNode.findFirstToken(TokenTypes.IDENT);
         return nullCheckIdent != null
-                && (isNullLiteral(nullCheckNode.getFirstChild().getNextSibling())
-                    || isNullLiteral(nullCheckNode.getFirstChild()))
+                && nullCheckNode.findFirstToken(TokenTypes.LITERAL_NULL) != null
                 && instanceOfIdent.getText().equals(nullCheckIdent.getText());
     }
 
