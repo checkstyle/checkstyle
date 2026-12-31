@@ -62,7 +62,8 @@ public class XpathRegressionUseEnhancedSwitchTest
                 UseEnhancedSwitchCheck.MSG_KEY),
         };
 
-        final String exprXpathQuery = """
+        final String exprXpathQuery = 
+            """
             /COMPILATION_UNIT\
             /CLASS_DEF[./IDENT[@text='InputXpathUseEnhancedSwitchExpressions']]/OBJBLOCK\
             /METHOD_DEF[./IDENT[@text='test']]/SLIST/VARIABLE_DEF[./IDENT[@text='id']]/ASSIGN\
