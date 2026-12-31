@@ -42,6 +42,7 @@ import java.io.Serial;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -349,15 +350,11 @@ public class CheckerTest extends AbstractModuleTestSupport {
         final DebugAuditAdapter auditAdapter = new DebugAuditAdapter();
         checker.addListener(auditAdapter);
 
-        final List<File> files = new ArrayList<>();
-        final File file = new File("file.pdf");
-        files.add(file);
-        final File otherFile = new File("file.java");
-        files.add(otherFile);
+        final List<Path> files = List.of(Path.of("file.pdf"), Path.of("file.java"));
         final String[] fileExtensions = {"java", "xml", "properties"};
         checker.setFileExtensions(fileExtensions);
         checker.setCacheFile(createTempFile("junit").getPath());
-        final int counter = checker.process(files);
+        final int counter = checker.processPaths(files);
 
         // comparing to 1 as there is only one legal file in input
         final int numLegalFiles = 1;
