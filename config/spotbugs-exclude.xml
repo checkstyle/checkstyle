@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<FindBugsFilter>
+<FindBugsFilter xmlns="https://github.com/spotbugs/filter/4.10.0">
   <Match>
     <!-- That code is auto generated -->
     <Package name="~com\.puppycrawl\.tools\.checkstyle\.grammar.*" />
@@ -374,9 +374,7 @@
   </Match>
   <Match>
     <!-- Swing TreeModel API requires passing 'this' as event source -->
-    <Or>
-      <Class name="com.puppycrawl.tools.checkstyle.gui.ParseTreeTableModel"/>
-    </Or>
+    <Class name="com.puppycrawl.tools.checkstyle.gui.ParseTreeTableModel"/>
     <Bug pattern="SPP_PASSING_THIS_AS_PARM"/>
   </Match>
   <Match>
@@ -546,15 +544,11 @@
     <Or>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.annotation.AnnotationUseStyleCheck"/>
-        <Or>
-          <Method name="logCommaViolation"/>
-        </Or>
+        <Method name="logCommaViolation"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.annotation.MissingOverrideCheck"/>
-        <Or>
-          <Method name="containsInheritDocTag"/>
-        </Or>
+        <Method name="containsInheritDocTag"/>
       </And>
       <And>
         <Class
@@ -569,9 +563,7 @@
         <Class
           name=
           "com.puppycrawl.tools.checkstyle.checks.annotation.OpenjdkAnnotationLocationCheck"/>
-        <Or>
-          <Method name="getTargetName"/>
-        </Or>
+        <Method name="getTargetName"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.annotation.SuppressWarningsCheck"/>
@@ -582,15 +574,11 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.blocks.EmptyBlockCheck"/>
-        <Or>
-          <Method name="hasText"/>
-        </Or>
+        <Method name="hasText"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.blocks.NeedBracesCheck"/>
-        <Or>
-          <Method name="isSingleLineIf"/>
-        </Or>
+        <Method name="isSingleLineIf"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.AbstractSuperCheck"/>
@@ -601,25 +589,19 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.ArrayTrailingCommaCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class
           name=
           "com.puppycrawl.tools.checkstyle.checks.coding.AvoidNoArgumentSuperConstructorCallCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class
           name=
           "com.puppycrawl.tools.checkstyle.checks.coding.ConstructorsDeclarationGroupingCheck"/>
-        <Or>
-          <Method name="getChildList"/>
-        </Or>
+        <Method name="getChildList"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.DeclarationOrderCheck"/>
@@ -694,21 +676,15 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.IllegalCatchCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.IllegalInstantiationCheck"/>
-        <Or>
-          <Method name="processClassDef"/>
-        </Or>
+        <Method name="processClassDef"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.IllegalThrowsCheck"/>
-        <Or>
-          <Method name="isIgnorableMethod"/>
-        </Or>
+        <Method name="isIgnorableMethod"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.IllegalTypeCheck"/>
@@ -726,9 +702,7 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.MissingCtorCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.ModifiedControlVariableCheck"/>
@@ -740,9 +714,7 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.NoArrayTrailingCommaCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="~.*\.checks\.coding\.NoCauseGetMessageInExceptionConstructorCheck"/>
@@ -753,21 +725,15 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.NoCloneCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.NoEnumTrailingCommaCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.NoFinalizerCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class
@@ -787,15 +753,11 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.RedundantThisCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.RequireThisCheck"/>
-        <Or>
-          <Method name="collectMethodDeclarations"/>
-        </Or>
+        <Method name="collectMethodDeclarations"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.RequireThisCheck$ClassFrame"/>
@@ -807,41 +769,29 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.ReturnCountCheck"/>
-        <Or>
-          <Method name="visitMethodDef"/>
-        </Or>
+        <Method name="visitMethodDef"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.UnnecessaryParenthesesCheck"/>
-        <Or>
-          <Method name="isLambdaSingleParameterSurrounded"/>
-        </Or>
+        <Method name="isLambdaSingleParameterSurrounded"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.UnnecessaryPermitsClauseCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="~.*\.checks\.coding\.UnnecessarySemicolonAfterTypeMemberDeclarationCheck"/>
-        <Or>
-          <Method name="checkTypeDefinition"/>
-        </Or>
+        <Method name="checkTypeDefinition"/>
       </And>
       <And>
         <Class
           name=
           "com.puppycrawl.tools.checkstyle.checks.coding.UnnecessarySemicolonInEnumerationCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="~.*\.coding\.UnusedCatchParameterShouldBeUnnamedCheck\$CatchParameterDetails"/>
-        <Or>
-          <Method name="&lt;init&gt;"/>
-        </Or>
+        <Method name="&lt;init&gt;"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.UnusedLocalVariableCheck"/>
@@ -872,9 +822,7 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.coding.UseEnhancedSwitchCheck"/>
-        <Or>
-          <Method name="allCaseGroupsTerminate"/>
-        </Or>
+        <Method name="allCaseGroupsTerminate"/>
       </And>
       <And>
         <Class
@@ -908,9 +856,7 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.design.FinalClassCheck$ClassDesc"/>
-        <Or>
-          <Method name="&lt;init&gt;"/>
-        </Or>
+        <Method name="&lt;init&gt;"/>
       </And>
       <And>
         <Class
@@ -925,15 +871,11 @@
         <Class
           name=
           "com.puppycrawl.tools.checkstyle.checks.design.HideUtilityClassConstructorCheck$Details"/>
-        <Or>
-          <Method name="invoke"/>
-        </Or>
+        <Method name="invoke"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.design.InterfaceIsTypeCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.design.MutableExceptionCheck"/>
@@ -953,9 +895,7 @@
         <Class
           name=
           "com.puppycrawl.tools.checkstyle.checks.design.SealedShouldHavePermitsListCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.design.ThrowsCountCheck"/>
@@ -984,9 +924,7 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.imports.ImportOrderCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.BlockParentHandler"/>
@@ -997,9 +935,7 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.CatchHandler"/>
-        <Or>
-          <Method name="checkCondExpr"/>
-        </Or>
+        <Method name="checkCondExpr"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.ClassDefHandler"/>
@@ -1015,21 +951,15 @@
         <Class
           name=
           "com.puppycrawl.tools.checkstyle.checks.indentation.ClassHeaderWrapOpenjdkCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.DoWhileHandler"/>
-        <Or>
-          <Method name="checkWhileExpr"/>
-        </Or>
+        <Method name="checkWhileExpr"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.IfHandler"/>
-        <Or>
-          <Method name="checkCondExpr"/>
-        </Or>
+        <Method name="checkCondExpr"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.MemberDefHandler"/>
@@ -1059,33 +989,23 @@
         <Class
           name=
           "com.puppycrawl.tools.checkstyle.checks.indentation.OpenjdkMethodThrowsAlignmentCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.SwitchHandler"/>
-        <Or>
-          <Method name="checkSwitchExpr"/>
-        </Or>
+        <Method name="checkSwitchExpr"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.SynchronizedHandler"/>
-        <Or>
-          <Method name="checkSynchronizedExpr"/>
-        </Or>
+        <Method name="checkSynchronizedExpr"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.indentation.TryHandler"/>
-        <Or>
-          <Method name="checkTryResources"/>
-        </Or>
+        <Method name="checkTryResources"/>
       </And>
       <And>
         <Class name="~.*\.checks\.javadoc\.InappropriateJavadocBlockTagsOnTypeCheck"/>
-        <Or>
-          <Method name="visitJavadocToken"/>
-        </Or>
+        <Method name="visitJavadocToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocMethodCheck"/>
@@ -1098,21 +1018,15 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocSeeTagOrderCheck"/>
-        <Or>
-          <Method name="findEnclosingTypeName"/>
-        </Or>
+        <Method name="findEnclosingTypeName"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$14"/>
-        <Or>
-          <Method name="isValidOn"/>
-        </Or>
+        <Method name="isValidOn"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocTagInfo$6"/>
-        <Or>
-          <Method name="isValidOn"/>
-        </Or>
+        <Method name="isValidOn"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.javadoc.MissingJavadocMethodCheck"/>
@@ -1124,21 +1038,15 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.metrics.AbstractClassCouplingCheck"/>
-        <Or>
-          <Method name="visitClassDef"/>
-        </Or>
+        <Method name="visitClassDef"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.metrics.NPathComplexityCheck"/>
-        <Or>
-          <Method name="visitConditional"/>
-        </Or>
+        <Method name="visitConditional"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.modifier.ModifierOrderCheck"/>
-        <Or>
-          <Method name="isAnnotationOnType"/>
-        </Or>
+        <Method name="isAnnotationOnType"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.modifier.RedundantModifierCheck"/>
@@ -1155,21 +1063,15 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.modules.ModuleDirectiveOrderCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.naming.AbbreviationAsWordInNameCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.naming.AbstractAccessControlNameCheck"/>
-        <Or>
-          <Method name="mustCheckName"/>
-        </Or>
+        <Method name="mustCheckName"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.naming.AbstractClassNameCheck"/>
@@ -1180,75 +1082,51 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.naming.AbstractNameCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.naming.ConstantNameCheck"/>
-        <Or>
-          <Method name="mustCheckName"/>
-        </Or>
+        <Method name="mustCheckName"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.naming.LambdaParameterNameCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.naming.LocalVariableNameCheck"/>
-        <Or>
-          <Method name="mustCheckName"/>
-        </Or>
+        <Method name="mustCheckName"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.naming.MemberNameCheck"/>
-        <Or>
-          <Method name="mustCheckName"/>
-        </Or>
+        <Method name="mustCheckName"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.naming.StaticVariableNameCheck"/>
-        <Or>
-          <Method name="mustCheckName"/>
-        </Or>
+        <Method name="mustCheckName"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.OuterTypeFilenameCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.sizes.AnonInnerLengthCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.sizes.MethodLengthCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.sizes.ParameterNumberCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.sizes.RecordComponentNumberCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck"/>
-        <Or>
-          <Method name="isTwoPrecedingPreviousLinesFromCommentEmpty"/>
-        </Or>
+        <Method name="isTwoPrecedingPreviousLinesFromCommentEmpty"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.whitespace.NoWhitespaceAfterCheck"/>
@@ -1261,15 +1139,11 @@
         <Class
           name=
           "com.puppycrawl.tools.checkstyle.checks.whitespace.OpenjdkMethodParameterAlignmentCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.whitespace.OperatorWrapCheck"/>
-        <Or>
-          <Method name="getRightNode"/>
-        </Or>
+        <Method name="getRightNode"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.whitespace.ParenPadCheck"/>
@@ -1285,9 +1159,7 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.whitespace.TypeBodyPaddingCheck"/>
-        <Or>
-          <Method name="visitToken"/>
-        </Or>
+        <Method name="visitToken"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.whitespace.WhitespaceAfterCheck"/>
@@ -1298,9 +1170,7 @@
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.JavaAstVisitor"/>
-        <Or>
-          <Method name="visitLastFormalParameter"/>
-        </Or>
+        <Method name="visitLastFormalParameter"/>
       </And>
       <And>
         <Class name="com.puppycrawl.tools.checkstyle.JavadocPropertiesGenerator"/>
