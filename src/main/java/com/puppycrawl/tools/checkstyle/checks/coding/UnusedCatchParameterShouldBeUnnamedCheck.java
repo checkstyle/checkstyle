@@ -155,8 +155,22 @@ public class UnusedCatchParameterShouldBeUnnamedCheck extends AbstractCheck {
     private static boolean isCatchParameterIdentifierCandidate(DetailAST identifierAst) {
         // we should ignore the ident if it is in the exception declaration
         return identifierAst.getParent().getParent().getType() != TokenTypes.LITERAL_CATCH
+            && !isMethodReferenceName(identifierAst)
             && (!TokenUtil.isOfType(identifierAst.getParent(), INVALID_CATCH_PARAM_IDENT_PARENTS)
                  || isMethodInvocation(identifierAst));
+    }
+
+    /**
+     * Check if the given {@link TokenTypes#IDENT} is the name of the method
+     * in a method reference, e.g. {@code e} in {@code this::e}.
+     *
+     * @param identAst token representing {@code TokenTypes#IDENT}
+     * @return true if the given {@code TokenTypes#IDENT} is the method name of a method reference.
+     */
+    private static boolean isMethodReferenceName(DetailAST identAst) {
+        final DetailAST parent = identAst.getParent();
+        return parent.getType() == TokenTypes.METHOD_REF
+                && identAst.equals(parent.getLastChild());
     }
 
     /**
