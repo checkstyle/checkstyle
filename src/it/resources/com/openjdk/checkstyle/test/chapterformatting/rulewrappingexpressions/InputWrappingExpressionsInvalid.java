@@ -43,4 +43,11 @@ public class InputWrappingExpressionsInvalid {
             return "any";
         }
     }
+
+    public void lambdaTest() {
+        Runnable r = () -> // violation ''->' should be on a new line.'
+        { // violation ''{' at column 9 should be on the previous line.'
+            int a = 1;
+        };
+    }
 }

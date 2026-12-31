@@ -39,4 +39,10 @@ public class InputWrappingExpressionsValid {
         c
                 <<= 1;
     }
+
+    public void lambdaTest() {
+        Runnable r = () -> {
+            int a = 1;
+        };
+    }
 }
