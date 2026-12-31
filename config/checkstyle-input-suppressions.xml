@@ -118,8 +118,6 @@
   <suppress id="violationBetweenAnnotationAndMethod"
             files="[\\/]checks[\\/]suppresswarningsholder[\\/]InputSuppressWarningsHolderAlias2\.java"/>
   <suppress id="violationBetweenAnnotationAndMethod"
-            files="[\\/]checks[\\/]suppresswarningsholder[\\/]InputSuppressWarningsHolderAlias4\.java"/>
-  <suppress id="violationBetweenAnnotationAndMethod"
             files="[\\/]checks[\\/]suppresswarningsholder[\\/]InputSuppressWarningsHolderWithAndWithoutCheckSuffixDifferentCases\.java"/>
   <suppress id="violationBetweenAnnotationAndMethod"
             files="[\\/]com[\\/]google[\\/]checkstyle[\\/]test[\\/]chapter4formatting[\\/]rule4854fieldannotations[\\/]InputFieldAnnotations\.java"/>
