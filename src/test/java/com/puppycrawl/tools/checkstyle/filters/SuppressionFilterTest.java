@@ -30,6 +30,8 @@ import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URI;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
 
@@ -38,6 +40,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
 import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
+import com.puppycrawl.tools.checkstyle.TreeWalker;
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
 import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
 import com.puppycrawl.tools.checkstyle.api.SeverityLevel;
@@ -162,6 +165,46 @@ public class SuppressionFilterTest extends AbstractModuleTestSupport {
         assertWithMessage("Should except event when suppression file url does not exist")
                 .that(filter.accept(ev))
                 .isTrue();
+    }
+
+    @Test
+    public void testUseCacheLocalFileExternalResourceContentChanges() throws Exception {
+        final String header =
+                """
+                <?xml version="1.0"?>
+                <!DOCTYPE suppressions PUBLIC
+                    "-//Checkstyle//DTD SuppressionFilter Configuration 1.0//EN"
+                    "https://checkstyle.org/dtds/suppressions_1_0.dtd">
+                <suppressions>
+                """;
+        final String footer = "</suppressions>\n";
+        final File suppressionsFile = new File(temporaryFolder, "suppressions.xml");
+        final Path suppressionsPath = suppressionsFile.toPath();
+        Files.writeString(suppressionsPath,
+                header + "<suppress checks=\".*\" files=\".*\"/>\n" + footer);
+
+        final DefaultConfiguration filterConfig = createModuleConfig(SuppressionFilter.class);
+        filterConfig.addProperty("file", suppressionsFile.getPath());
+
+        final DefaultConfiguration treeWalkerConfig = createModuleConfig(TreeWalker.class);
+        treeWalkerConfig.addChild(createModuleConfig(ConstantNameCheck.class));
+
+        final DefaultConfiguration checkerConfig = createRootConfig(treeWalkerConfig);
+        checkerConfig.addChild(filterConfig);
+        final File cacheFile = new File(temporaryFolder, "cache");
+        checkerConfig.addProperty("cacheFile", cacheFile.getPath());
+
+        final String inputPath = getPath("InputSuppressionFilter7.java");
+        verify(createChecker(checkerConfig), inputPath);
+
+        Files.writeString(suppressionsPath, header + footer);
+
+        final String pattern = "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$";
+        final String[] expected = {
+            "19:29: " + getCheckMessage(ConstantNameCheck.class,
+                    MSG_INVALID_PATTERN, "bad_name", pattern),
+        };
+        verify(createChecker(checkerConfig), inputPath, expected);
     }
 
     @Test
