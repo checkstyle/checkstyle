@@ -1,7 +1,7 @@
 /*
 UnusedPrivateField
 ignoreAnnotationCanonicalNames = (default)java.io.Serial
-ignoredFieldPattern = (default)serialVersionUID
+ignoredFieldPattern = (default)serialVersionUID|serialPersistentFields
 
 */
 

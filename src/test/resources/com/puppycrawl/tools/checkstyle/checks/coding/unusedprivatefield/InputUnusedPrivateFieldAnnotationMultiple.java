@@ -1,7 +1,7 @@
 /*
 UnusedPrivateField
 ignoreAnnotationCanonicalNames= Getter,InputUnusedPrivateFieldAnnotationMultiple.Setter
-ignoredFieldPattern = (default)serialVersionUID
+ignoredFieldPattern = (default)serialVersionUID|serialPersistentFields
 
 */
 
