@@ -453,8 +453,32 @@
                     5.1.1 Block Comments
                   </a>
                 </td>
-                <td>???</td>
-                <td/>
+                <td>
+                  <span class="wrapper inline">
+                    <img src="images/ok_blue.png" alt=""/>
+                  </span>
+                  <a href="checks/misc/commentsindentation.html#CommentsIndentation">
+                    CommentsIndentation
+                  </a>
+                  (<a href="https://github.com/search?q=path%3Asrc%2Fmain%2Fresources%20path%3A**%2Fsun_checks.xml+repo%3Acheckstyle%2Fcheckstyle+CommentsIndentation">
+                    config
+                  </a>)
+                  <br />
+                  <br />
+                  <span class="wrapper inline">
+                    <img src="images/ban_red.png" alt=""/>
+                  </span>
+                  Only block comment indentation is enforced. Checkstyle does
+                  not require a blank line before a block comment, does not
+                  enforce leading asterisks in Sun style, and cannot verify the
+                  purpose of a comment or <code>/*-</code> formatting
+                  preservation for <code>indent(1)</code>.
+                </td>
+                <td>
+                  <a href="https://github.com/checkstyle/checkstyle/tree/master/src/it/resources/com/sun/checkstyle/test/chapter5comments/rule511blockcomments">
+                    samples
+                  </a>
+                </td>
               </tr>
               <tr>
                 <td>
