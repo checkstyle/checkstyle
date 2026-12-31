@@ -38,11 +38,9 @@ open module com.puppycrawl.tools.checkstyle {
     // Token / Parser appear in public signatures (CheckstyleParserErrorStrategy, JavadocNodeImpl).
     requires transitive org.antlr.antlr4.runtime;
     requires org.apache.commons.beanutils;
+    // Required by the automatic commons-beanutils module at runtime.
     requires org.apache.commons.logging;
     requires com.google.common;
-    // org.reflections is an automatic module and cannot declare its own runtime dependency
-    // on SLF4J; without this the JVM never resolves org.slf4j and metadata scanning
-    // (XmlMetaReader, used for SARIF output) fails with NoClassDefFoundError.
     requires org.reflections;
     requires org.slf4j;
     // AbstractNode in the exported xpath package implements Saxon's NodeInfo,
