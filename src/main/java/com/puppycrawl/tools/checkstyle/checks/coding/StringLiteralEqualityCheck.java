@@ -19,6 +19,9 @@
 
 package com.puppycrawl.tools.checkstyle.checks.coding;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+
 import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
@@ -96,16 +99,22 @@ public class StringLiteralEqualityCheck extends AbstractCheck {
      * @return {@code true} if string literal or text block literals are concatenated
      */
     private static boolean hasStringLiteralChild(DetailAST ast) {
-        DetailAST currentAst = ast;
         boolean result = false;
-        while (currentAst != null) {
-            if (currentAst.findFirstToken(TokenTypes.STRING_LITERAL) == null
-                    && currentAst.findFirstToken(TokenTypes.TEXT_BLOCK_LITERAL_BEGIN) == null) {
-                currentAst = currentAst.findFirstToken(TokenTypes.PLUS);
-            }
-            else {
+        final Deque<DetailAST> nodes = new ArrayDeque<>();
+        nodes.push(ast);
+        while (!nodes.isEmpty()) {
+            final DetailAST currentAst = nodes.pop();
+            if (currentAst.findFirstToken(TokenTypes.STRING_LITERAL) != null
+                    || currentAst.findFirstToken(TokenTypes.TEXT_BLOCK_LITERAL_BEGIN) != null) {
                 result = true;
                 break;
+            }
+            DetailAST child = currentAst.getFirstChild();
+            while (child != null) {
+                if (child.getType() == TokenTypes.PLUS) {
+                    nodes.push(child);
+                }
+                child = child.getNextSibling();
             }
         }
         return result;
