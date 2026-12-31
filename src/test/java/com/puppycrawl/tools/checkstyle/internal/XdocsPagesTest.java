@@ -196,7 +196,6 @@ public class XdocsPagesTest {
             "HideUtilityClassConstructor",
             "IllegalImport",
             "IllegalInstantiation",
-            "InnerAssignment",
             "InterfaceIsType",
             "JavadocMethod",
             "JavadocPackage",
