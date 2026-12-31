@@ -83,6 +83,9 @@
             <property default-value="false" name="allowEmptyTypes" type="boolean">
                <description>Allow empty class, interface and enum bodies.</description>
             </property>
+            <property default-value="true" name="allowMultipleWhitespaces" type="boolean">
+               <description>Allow multiple whitespace characters between tokens on one line.</description>
+            </property>
             <property default-value="true" name="ignoreEnhancedForColon" type="boolean">
                <description>Ignore whitespace around colon in &lt;a href="https://docs.oracle.com/javase/specs/jls/se11/html/jls-14.html#jls-14.14.2"&gt;
  enhanced for&lt;/a&gt; loop.</description>
@@ -95,6 +98,7 @@
             </property>
          </properties>
          <message-keys>
+            <message-key key="single.space.separator"/>
             <message-key key="ws.notFollowed"/>
             <message-key key="ws.notPreceded"/>
          </message-keys>

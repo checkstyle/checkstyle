@@ -1,7 +1,7 @@
 /*
 WhitespaceAfter
+allowMultipleWhitespaces = (default)true
 tokens = DO_WHILE
-
 
 */
 

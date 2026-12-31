@@ -1,5 +1,6 @@
 /*
 WhitespaceAround
+allowMultipleWhitespaces = (default)true
 allowEmptyConstructors = (default)false
 allowEmptyMethods = (default)false
 allowEmptyTypes = (default)false
@@ -9,7 +10,6 @@ allowEmptyCatches = (default)false
 allowEmptySwitchBlockStatements = (default)false
 ignoreEnhancedForColon = (default)true
 tokens = ELLIPSIS
-
 
 */
 

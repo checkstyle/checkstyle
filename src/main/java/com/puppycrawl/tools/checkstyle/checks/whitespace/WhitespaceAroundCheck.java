@@ -97,6 +97,9 @@ public class WhitespaceAroundCheck extends AbstractCheck {
      */
     public static final String MSG_WS_NOT_FOLLOWED = "ws.notFollowed";
 
+    /** Message key for adjacent tokens separated by multiple whitespace characters. */
+    public static final String MSG_SINGLE_SPACE = "single.space.separator";
+
     /** Allow empty constructor bodies. */
     private boolean allowEmptyConstructors;
     /** Allow empty method bodies. */
@@ -118,11 +121,24 @@ public class WhitespaceAroundCheck extends AbstractCheck {
      */
     private boolean ignoreEnhancedForColon = true;
 
+    /** Allow multiple whitespace characters between a configured token and its neighbors. */
+    private boolean allowMultipleWhitespaces = true;
+
     /**
      * Creates a new {@code WhitespaceAroundCheck} instance.
      */
     public WhitespaceAroundCheck() {
         // no code by default
+    }
+
+    /**
+     * Setter to allow multiple whitespace characters between tokens on one line.
+     *
+     * @param allow whether multiple whitespace characters are permitted
+     * @since 14.6.0
+     */
+    public void setAllowMultipleWhitespaces(boolean allow) {
+        allowMultipleWhitespaces = allow;
     }
 
     @Override
@@ -341,15 +357,50 @@ public class WhitespaceAroundCheck extends AbstractCheck {
             final int before = ast.getColumnNo() - 1;
             final int after = ast.getColumnNo() + ast.getText().length();
 
-            if (before >= 0 && shouldCheckSeparationFromPreviousToken(ast)
-                        && !CommonUtil.isCodePointWhitespace(line, before)) {
+            checkPreviousToken(ast, line, before);
+            checkNextToken(ast, line, after);
+        }
+    }
+
+    /**
+     * Checks the separator before the current token.
+     *
+     * @param ast current token
+     * @param line Unicode code points on the line
+     * @param before index before the current token
+     */
+    private void checkPreviousToken(DetailAST ast, int[] line, int before) {
+        if (before >= 0 && shouldCheckSeparationFromPreviousToken(ast)) {
+            if (CommonUtil.isCodePointWhitespace(line, before)) {
+                if (!allowMultipleWhitespaces
+                        && CommonUtil.hasMultipleSeparatingWhitespaces(line, before, false)) {
+                    log(ast, MSG_SINGLE_SPACE);
+                }
+            }
+            else {
                 log(ast, MSG_WS_NOT_PRECEDED, ast.getText());
             }
+        }
+    }
 
-            if (after < line.length) {
-                final char nextChar = Character.toChars(line[after])[0];
-                if (shouldCheckSeparationFromNextToken(ast, nextChar)
-                        && !Character.isWhitespace(nextChar)) {
+    /**
+     * Checks the separator after the current token.
+     *
+     * @param ast current token
+     * @param line Unicode code points on the line
+     * @param after index after the current token
+     */
+    private void checkNextToken(DetailAST ast, int[] line, int after) {
+        if (after < line.length) {
+            final char next = Character.toChars(line[after])[0];
+            if (shouldCheckSeparationFromNextToken(ast, next)) {
+                if (Character.isWhitespace(next)) {
+                    if (!allowMultipleWhitespaces
+                            && CommonUtil.hasMultipleSeparatingWhitespaces(line, after, true)) {
+                        log(ast, MSG_SINGLE_SPACE);
+                    }
+                }
+                else {
                     log(ast, MSG_WS_NOT_FOLLOWED, ast.getText());
                 }
             }

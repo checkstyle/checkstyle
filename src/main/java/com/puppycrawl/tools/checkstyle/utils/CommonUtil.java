@@ -611,4 +611,27 @@ public final class CommonUtil {
         return Character.isWhitespace(character);
     }
 
+    /**
+     * Checks for more than one whitespace character between tokens on one line.
+     *
+     * @param line Unicode code points on the line
+     * @param start code point immediately next to the token
+     * @param forward whether to examine the text after the token
+     * @return whether multiple whitespace characters separate the tokens
+     */
+    public static boolean hasMultipleSeparatingWhitespaces(int[] line, int start, boolean forward) {
+        final int step;
+        if (forward) {
+            step = 1;
+        }
+        else {
+            step = -1;
+        }
+        int end = start;
+        while (end >= 0 && end < line.length && Character.isWhitespace(line[end])) {
+            end += step;
+        }
+        return end >= 0 && end < line.length && Math.abs(end - start) > 1;
+    }
+
 }

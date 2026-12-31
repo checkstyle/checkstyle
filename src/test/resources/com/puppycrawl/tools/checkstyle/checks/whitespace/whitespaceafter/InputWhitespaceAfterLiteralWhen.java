@@ -1,9 +1,9 @@
 /*
 WhitespaceAfter
+allowMultipleWhitespaces = (default)true
 tokens = LITERAL_WHEN
 
 */
-
 
 package com.puppycrawl.tools.checkstyle.checks.whitespace.whitespaceafter;
 

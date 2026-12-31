@@ -30,6 +30,7 @@
               <li><a href="#Example8-config" class="toc-sublink">Allow empty catch bodies</a></li>
               <li><a href="#Example9-config" class="toc-sublink">Ignore the colon</a></li>
               <li><a href="#Example10-config" class="toc-sublink">Allow empty switch block statements</a></li>
+              <li><a href="#Example11-config" class="toc-sublink">To require a single whitespace character around configured tokens on the same line</a></li>
             </ul>
           </li>
           <li>
@@ -162,6 +163,13 @@ try {
               <td><a href="../../property-types.html#boolean">boolean</a></td>
               <td><code>false</code></td>
               <td>5.8</td>
+            </tr>
+            <tr>
+              <td><a id="allowMultipleWhitespaces"/><a href="#allowMultipleWhitespaces">allowMultipleWhitespaces</a></td>
+              <td>Allow multiple whitespace characters between tokens on one line.</td>
+              <td><a href="../../property-types.html#boolean">boolean</a></td>
+              <td><code>true</code></td>
+              <td>14.6.0</td>
             </tr>
             <tr>
               <td><a id="ignoreEnhancedForColon"/><a href="#ignoreEnhancedForColon">ignoreEnhancedForColon</a></td>
@@ -839,6 +847,50 @@ class Example10 {
   void myFunction(){ }
   // violation above ''{' is not preceded with whitespace'
 }
+</code></pre></div><hr class="example-separator"/>
+
+        <p id="Example11-config">
+          To require a single whitespace character around configured tokens on the same line:
+        </p>
+        <div class="wrapper"><pre class="prettyprint"><code class="language-xml">
+&lt;module name="Checker"&gt;
+  &lt;module name="TreeWalker"&gt;
+    &lt;module name="WhitespaceAround"&gt;
+      &lt;property name="allowMultipleWhitespaces" value="false"/&gt;
+    &lt;/module&gt;
+  &lt;/module&gt;
+&lt;/module&gt;
+</code></pre></div>
+        <p id="Example11-code">Example:</p>
+        <div class="wrapper"><pre class="prettyprint"><code class="language-java">
+class Example11 {
+  interface Empty{ }
+  // violation above ''{' is not preceded with whitespace'
+  public Example11() {}
+  // 2 violations above:
+  //  ''{' is not followed by whitespace'
+  //  ''}' is not preceded with whitespace'
+  int y  = 0; // violation 'Use a single space'
+  void example() {
+    Runnable noop = () -&gt;{ };
+    // 2 violations above:
+    //  ''-&gt;' is not followed by whitespace'
+    //  ''{' is not preceded with whitespace'
+    try { }
+    catch (Exception e){ }
+    // violation above ''{' is not preceded with whitespace'
+    char[] vowels = {'a', 'e', 'i', 'o', 'u'};
+    for (char item: vowels) { }
+    for (int i = 0; i &lt; 10; i++){ }
+    // violation above ''{' is not preceded with whitespace'
+    switch (y) {
+      case 1:{ }
+      // violation above ''{' is not preceded with whitespace'
+    }
+  }
+  void myFunction(){ }
+  // violation above ''{' is not preceded with whitespace'
+}
 </code></pre></div>
       </subsection>
 
@@ -926,6 +978,11 @@ class UseCase1 {
 
       <subsection name="Violation Messages" id="WhitespaceAround_Violation_Messages">
         <ul>
+          <li>
+            <a href="https://github.com/search?q=path%3Asrc%2Fmain%2Fresources%2Fcom%2Fpuppycrawl%2Ftools%2Fcheckstyle%2Fchecks%2Fwhitespace+path%3A**%2Fmessages*.properties+repo%3Acheckstyle%2Fcheckstyle+%22single.space.separator%22">
+              single.space.separator
+            </a>
+          </li>
           <li>
             <a href="https://github.com/search?q=path%3Asrc%2Fmain%2Fresources%2Fcom%2Fpuppycrawl%2Ftools%2Fcheckstyle%2Fchecks%2Fwhitespace+path%3A**%2Fmessages*.properties+repo%3Acheckstyle%2Fcheckstyle+%22ws.notFollowed%22">
               ws.notFollowed

@@ -12,6 +12,9 @@
  EmptyForIteratorPad&lt;/a&gt; to validate empty for iterators.
  &lt;/div&gt;</description>
          <properties>
+            <property default-value="true" name="allowMultipleWhitespaces" type="boolean">
+               <description>Allow multiple whitespace characters between tokens on one line.</description>
+            </property>
             <property default-value="COMMA,SEMI,TYPECAST,LITERAL_IF,LITERAL_ELSE,LITERAL_WHILE,LITERAL_DO,LITERAL_FOR,LITERAL_FINALLY,LITERAL_RETURN,LITERAL_YIELD,LITERAL_CATCH,DO_WHILE,ELLIPSIS,LITERAL_SWITCH,LITERAL_SYNCHRONIZED,LITERAL_TRY,LITERAL_CASE,LAMBDA,LITERAL_WHEN"
                       name="tokens"
                       type="java.lang.String[]"
@@ -20,6 +23,7 @@
             </property>
          </properties>
          <message-keys>
+            <message-key key="single.space.separator"/>
             <message-key key="ws.notFollowed"/>
             <message-key key="ws.typeCast"/>
          </message-keys>

@@ -19,6 +19,7 @@
 
 package com.puppycrawl.tools.checkstyle.checks.whitespace;
 
+import static com.puppycrawl.tools.checkstyle.checks.whitespace.WhitespaceAfterCheck.MSG_SINGLE_SPACE;
 import static com.puppycrawl.tools.checkstyle.checks.whitespace.WhitespaceAfterCheck.MSG_WS_NOT_FOLLOWED;
 
 import org.junit.jupiter.api.Test;
@@ -56,6 +57,23 @@ public class WhitespaceAfterExamplesTest extends AbstractExamplesModuleTestSuppo
         };
 
         verifyWithInlineConfigParser(getPath("Example2.java"), expected);
+    }
+
+    @Test
+    public void testExample3() throws Exception {
+        final String[] expected = {
+            "20:12: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ";"),
+            "23:23: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "if"),
+            "25:13: " + getCheckMessage(MSG_SINGLE_SPACE),
+            "26:13: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, ","),
+            "29:5: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "for"),
+            "32:5: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "try"),
+            "35:12: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "catch"),
+            "41:5: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "return"),
+            "46:21: " + getCheckMessage(MSG_WS_NOT_FOLLOWED, "yield"),
+        };
+
+        verifyWithInlineConfigParser(getPath("Example3.java"), expected);
     }
 
 }
