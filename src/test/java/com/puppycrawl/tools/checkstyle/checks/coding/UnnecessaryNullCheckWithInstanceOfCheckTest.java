@@ -275,6 +275,21 @@ public class UnnecessaryNullCheckWithInstanceOfCheckTest extends AbstractModuleT
     }
 
     @Test
+    public void testThisField() throws Exception {
+        final String[] expected = {
+            "17:13: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "21:13: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "25:43: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "29:13: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "33:13: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "37:13: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnnecessaryNullCheckWithInstanceOfThisField.java"),
+                expected);
+    }
+
+    @Test
     public void testCompactSourceFile() throws Exception {
         final String[] expected = {
             "12:9: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
