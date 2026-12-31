@@ -246,6 +246,17 @@ public class MissingJavadocMethodCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testRecordCtorInEnumScopeIsPackage() throws Exception {
+        final String[] expected = {
+            "26:9: " + getCheckMessage(MSG_JAVADOC_MISSING, "InEnum"),
+            "54:17: " + getCheckMessage(MSG_JAVADOC_MISSING, "InNestedEnum"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputMissingJavadocMethodRecordCtorInEnumScopeIsPackage.java"),
+                expected);
+    }
+
+    @Test
     public void testScopeAnonInnerPrivate() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
         verifyWithInlineConfigParser(

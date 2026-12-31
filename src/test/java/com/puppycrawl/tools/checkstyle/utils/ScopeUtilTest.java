@@ -107,6 +107,10 @@ public class ScopeUtilTest extends AbstractModuleTestSupport {
                 .isFalse();
         assertWithMessage("Should return false when passed is not enum")
                 .that(ScopeUtil.isInEnumBlock(
+                        getNode(TokenTypes.ENUM_DEF, TokenTypes.RECORD_DEF, TokenTypes.MODIFIERS)))
+                .isFalse();
+        assertWithMessage("Should return false when passed is not enum")
+                .that(ScopeUtil.isInEnumBlock(
                         getNode(TokenTypes.ENUM_DEF, TokenTypes.LITERAL_NEW, TokenTypes.IDENT)))
                 .isFalse();
         assertWithMessage("Should return false when passed is not expected")
