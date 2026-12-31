@@ -231,20 +231,7 @@ public final class ScopeUtil {
      * @return a {@code boolean} value
      */
     public static boolean isInEnumBlock(DetailAST node) {
-        boolean returnValue = false;
-
-        // Loop up looking for a containing interface block
-        for (DetailAST token = node.getParent();
-             token != null; token = token.getParent()) {
-            if (TokenUtil.isOfType(token, TokenTypes.INTERFACE_DEF,
-                TokenTypes.ANNOTATION_DEF, TokenTypes.CLASS_DEF,
-                TokenTypes.LITERAL_NEW, TokenTypes.ENUM_DEF)) {
-                returnValue = token.getType() == TokenTypes.ENUM_DEF;
-                break;
-            }
-        }
-
-        return returnValue;
+        return isInBlockOf(node, TokenTypes.ENUM_DEF);
     }
 
     /**
