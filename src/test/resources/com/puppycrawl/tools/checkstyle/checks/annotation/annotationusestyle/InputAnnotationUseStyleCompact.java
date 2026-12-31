@@ -75,7 +75,8 @@ enum E5 {
 class Closing5 {
     static final String UN_U = "UN_U";
 
-    @SuppressWarnings(value = UN_U) // violation 'Annotation style must be 'COMPACT''
+    // violation below 'Annotation style must be 'COMPACT''
+    @SuppressWarnings(value = UN_U)
     int d;
 }
 
