@@ -800,6 +800,9 @@ public class GeneratedJavaTokenTypesTest {
         assertWithMessage(message)
             .that(JavaLanguageLexer.WITH)
             .isEqualTo(246);
+        assertWithMessage(message)
+            .that(JavaLanguageLexer.LITERAL_VALUE)
+            .isEqualTo(247);
 
         final Set<String> modeNames = Set.of(JavaLanguageLexer.modeNames);
         final Set<String> channelNames = Set.of(JavaLanguageLexer.channelNames);
@@ -817,7 +820,7 @@ public class GeneratedJavaTokenTypesTest {
                         + " 'GeneratedJavaTokenTypesTest' and verified"
                         + " that their old numbering didn't change")
             .that(tokenCount)
-            .isEqualTo(246);
+            .isEqualTo(247);
     }
 
     /**

@@ -160,7 +160,7 @@ public class IllegalTokenTextCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testAcceptableTokensMakeSense() {
-        final int expectedTokenTypesTotalNumber = 203;
+        final int expectedTokenTypesTotalNumber = 204;
         assertWithMessage("Total number of TokenTypes has changed, acceptable tokens in"
                 + " IllegalTokenTextCheck need to be reconsidered.")
             .that(TokenUtil.getTokenTypesTotalNumber())

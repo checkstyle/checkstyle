@@ -224,7 +224,7 @@ public class TokenUtilTest {
 
         assertWithMessage("Invalid token total number")
             .that(tokenTypesTotalNumber)
-            .isEqualTo(203);
+            .isEqualTo(204);
     }
 
     @Test
@@ -234,10 +234,10 @@ public class TokenUtilTest {
 
         assertWithMessage("Invalid token length")
             .that(allTokenIds.length)
-            .isEqualTo(203);
+            .isEqualTo(204);
         assertWithMessage("invalid sum")
             .that(sum)
-            .isEqualTo(23139);
+            .isEqualTo(23386);
     }
 
     @Test
