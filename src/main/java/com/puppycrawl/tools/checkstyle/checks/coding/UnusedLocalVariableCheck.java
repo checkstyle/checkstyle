@@ -933,10 +933,39 @@ public class UnusedLocalVariableCheck extends AbstractCheck {
         final DetailAST result;
         final DetailAST parentAst = variableDef.getParent();
         if (TokenUtil.isOfType(parentAst, TokenTypes.SLIST, TokenTypes.OBJBLOCK)) {
-            result = parentAst;
+            if (parentAst.getParent().getType() == TokenTypes.CASE_GROUP) {
+                result = findLastStatementListOfSwitchBlock(parentAst);
+            }
+            else {
+                result = parentAst;
+            }
         }
         else {
             result = parentAst.getParent();
+        }
+        return result;
+    }
+
+    /**
+     * Find the last statement list of the switch block that contains the given
+     * statement list of a case group. A local variable declared in a case group
+     * is in scope in all the following case groups of the same switch block, so
+     * the statement list of the last case group is used as its scope.
+     *
+     * @param caseGroupStatementList ast of type {@link TokenTypes#SLIST}
+     *     whose parent is of type {@link TokenTypes#CASE_GROUP}
+     * @return the last ast of type {@code TokenTypes#SLIST} in the switch block
+     */
+    private static DetailAST findLastStatementListOfSwitchBlock(
+            DetailAST caseGroupStatementList) {
+        DetailAST result = caseGroupStatementList;
+        DetailAST sibling = caseGroupStatementList.getParent().getNextSibling();
+        while (sibling != null) {
+            final DetailAST statementList = sibling.findFirstToken(TokenTypes.SLIST);
+            if (statementList != null) {
+                result = statementList;
+            }
+            sibling = sibling.getNextSibling();
         }
         return result;
     }
