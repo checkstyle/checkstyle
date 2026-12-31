@@ -1,4 +1,4 @@
-<!--xml
+/*xml
 <module name="Checker">
   <property name="fileExtensions" value="xml"/>
 
@@ -24,7 +24,7 @@
   </module>
 
 </module>
--->
+*/
 <!--xdoc section - start-->
 <project>
   <p>Examples:</p>
