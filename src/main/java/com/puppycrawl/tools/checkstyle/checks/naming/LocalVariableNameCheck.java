@@ -21,6 +21,7 @@ package com.puppycrawl.tools.checkstyle.checks.naming;
 
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.ScopeUtil;
 
 /**
@@ -91,11 +92,13 @@ public class LocalVariableNameCheck extends AbstractNameCheck {
     protected final boolean mustCheckName(DetailAST ast) {
         final boolean result;
         if (allowOneCharVarInForLoop && isForLoopVariable(ast)) {
-            final String variableName = ast.findFirstToken(TokenTypes.IDENT).getText();
+            final String variableName = NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT))
+                    .getText();
             result = variableName.length() != 1;
         }
         else {
-            final DetailAST modifiersAST = ast.findFirstToken(TokenTypes.MODIFIERS);
+            final DetailAST modifiersAST =
+                NullUtil.notNull(ast.findFirstToken(TokenTypes.MODIFIERS));
             final boolean isFinal = modifiersAST.findFirstToken(TokenTypes.FINAL) != null;
             result = !isFinal && ScopeUtil.isLocalVariableDef(ast);
         }
