@@ -118,6 +118,17 @@ public class HideUtilityClassConstructorCheckTest
     }
 
     @Test
+    public void testSealedClass() throws Exception {
+        final String[] expected = {
+            "9:1: " + getCheckMessage(MSG_KEY),
+            "32:1: " + getCheckMessage(MSG_KEY),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputHideUtilityClassConstructorSealed.java"),
+                expected);
+    }
+
+    @Test
     public void testEmptyClassWithOnlyPrivateFields() throws Exception {
         final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
         verifyWithInlineConfigParser(
