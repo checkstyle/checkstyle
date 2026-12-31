@@ -31,6 +31,7 @@ import com.puppycrawl.tools.checkstyle.FileStatefulCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
@@ -223,7 +224,8 @@ public class RedundantThisCheck extends AbstractCheck {
                         new RedundantUsage(literalThis, statement, MSG_KEY_METHOD, name));
                 }
             }
-            else if (isShadowedByLocalName(name)) {
+            else if (isShadowedByLocalName(name)
+                    || isIllegalForwardReference(literalThis, name)) {
                 if (statement != null) {
                     requiredStatements.add(statement);
                 }
@@ -316,6 +318,73 @@ public class RedundantThisCheck extends AbstractCheck {
                 result = true;
                 break;
             }
+        }
+        return result;
+    }
+
+    /**
+     * Checks whether dropping {@code this} would turn the field access into an illegal forward
+     * reference. Inside a field initializer or an instance initializer, a field declared later
+     * in the same class can only be read through {@code this}; a simple name is allowed only as
+     * the target of a plain assignment.
+     *
+     * @param literalThis the {@code LITERAL_THIS} token
+     * @param name the field name following "this"
+     * @return {@code true} if {@code this} is required to read a field declared later
+     */
+    private static boolean isIllegalForwardReference(DetailAST literalThis, String name) {
+        final DetailAST dot = literalThis.getParent();
+        final DetailAST dotParent = dot.getParent();
+        boolean result = false;
+        if (dotParent.getType() != TokenTypes.ASSIGN
+                || dot.getPreviousSibling() != null) {
+            final DetailAST member = findEnclosingMember(dot);
+            if (TokenUtil.isOfType(member, TokenTypes.VARIABLE_DEF, TokenTypes.INSTANCE_INIT)) {
+                result = isInstanceFieldDeclaredFrom(member, name);
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Finds the class member (a direct child of an {@code OBJBLOCK}) that encloses the given
+     * node. Members of nested and anonymous classes are found first, since their own
+     * {@code OBJBLOCK} is closer to the node.
+     *
+     * @param node the node
+     * @return the enclosing member, or the root of the tree if there is no enclosing
+     *     {@code OBJBLOCK} (for example, in a compact source file)
+     */
+    private static DetailAST findEnclosingMember(DetailAST node) {
+        DetailAST member = node;
+        while (member.getParent() != null
+                && member.getParent().getType() != TokenTypes.OBJBLOCK) {
+            member = member.getParent();
+        }
+        return member;
+    }
+
+    /**
+     * Checks whether an instance field with the given name is declared by the
+     * given member or by a member that follows it in the same class.
+     *
+     * @param member the member to start from
+     * @param name the field name
+     * @return {@code true} if such a field is declared at or after the member
+     */
+    private static boolean isInstanceFieldDeclaredFrom(DetailAST member, String name) {
+        boolean result = false;
+        DetailAST sibling = member;
+        while (sibling != null && !result) {
+            if (sibling.getType() == TokenTypes.VARIABLE_DEF) {
+                final DetailAST ident =
+                        NullUtil.notNull(sibling.findFirstToken(TokenTypes.IDENT));
+                final DetailAST modifiers =
+                        NullUtil.notNull(sibling.findFirstToken(TokenTypes.MODIFIERS));
+                result = name.equals(ident.getText())
+                        && modifiers.findFirstToken(TokenTypes.LITERAL_STATIC) == null;
+            }
+            sibling = sibling.getNextSibling();
         }
         return result;
     }
