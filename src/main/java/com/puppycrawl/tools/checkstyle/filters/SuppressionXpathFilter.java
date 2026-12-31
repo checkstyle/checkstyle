@@ -301,7 +301,14 @@ public class SuppressionXpathFilter extends AbstractAutomaticBean implements
 
     @Override
     public Set<String> getExternalResourceLocations() {
-        return Set.of(file);
+        final Set<String> result;
+        if (file == null) {
+            result = Set.of();
+        }
+        else {
+            result = Set.of(file);
+        }
+        return result;
     }
 
     @Override

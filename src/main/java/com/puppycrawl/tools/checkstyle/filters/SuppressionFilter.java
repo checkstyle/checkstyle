@@ -185,7 +185,14 @@ public class SuppressionFilter
 
     @Override
     public Set<String> getExternalResourceLocations() {
-        return UnmodifiableCollectionUtil.singleton(file);
+        final Set<String> result;
+        if (file == null) {
+            result = Set.of();
+        }
+        else {
+            result = UnmodifiableCollectionUtil.singleton(file);
+        }
+        return result;
     }
 
 }
