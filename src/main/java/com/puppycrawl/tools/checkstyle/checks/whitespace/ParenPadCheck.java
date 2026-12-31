@@ -24,6 +24,7 @@ import java.util.BitSet;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
@@ -101,7 +102,7 @@ public class ParenPadCheck extends AbstractParenPadCheck {
         switch (ast.getType()) {
             case TokenTypes.METHOD_CALL -> {
                 processLeft(ast);
-                processRight(ast.findFirstToken(TokenTypes.RPAREN));
+                processRight(NullUtil.notNull(ast.findFirstToken(TokenTypes.RPAREN)));
             }
 
             case TokenTypes.DOT, TokenTypes.EXPR, TokenTypes.QUESTION -> processExpression(ast);
@@ -117,8 +118,8 @@ public class ParenPadCheck extends AbstractParenPadCheck {
             case TokenTypes.RESOURCE_SPECIFICATION -> visitResourceSpecification(ast);
 
             default -> {
-                processLeft(ast.findFirstToken(TokenTypes.LPAREN));
-                processRight(ast.findFirstToken(TokenTypes.RPAREN));
+                processLeft(NullUtil.notNull(ast.findFirstToken(TokenTypes.LPAREN)));
+                processRight(NullUtil.notNull(ast.findFirstToken(TokenTypes.RPAREN)));
             }
         }
     }
@@ -135,7 +136,7 @@ public class ParenPadCheck extends AbstractParenPadCheck {
         final DetailAST parenAst = ast.findFirstToken(TokenTypes.LPAREN);
         if (parenAst != null) {
             processLeft(parenAst);
-            processRight(ast.findFirstToken(TokenTypes.RPAREN));
+            processRight(NullUtil.notNull(ast.findFirstToken(TokenTypes.RPAREN)));
         }
     }
 
@@ -145,8 +146,8 @@ public class ParenPadCheck extends AbstractParenPadCheck {
      * @param ast the token to check.
      */
     private void visitResourceSpecification(DetailAST ast) {
-        processLeft(ast.findFirstToken(TokenTypes.LPAREN));
-        final DetailAST rparen = ast.findFirstToken(TokenTypes.RPAREN);
+        processLeft(NullUtil.notNull(ast.findFirstToken(TokenTypes.LPAREN)));
+        final DetailAST rparen = NullUtil.notNull(ast.findFirstToken(TokenTypes.RPAREN));
         if (!hasPrecedingSemiColon(rparen)) {
             processRight(rparen);
         }
@@ -168,11 +169,11 @@ public class ParenPadCheck extends AbstractParenPadCheck {
      * @param ast the token to check.
      */
     private void visitLiteralFor(DetailAST ast) {
-        final DetailAST lparen = ast.findFirstToken(TokenTypes.LPAREN);
+        final DetailAST lparen = NullUtil.notNull(ast.findFirstToken(TokenTypes.LPAREN));
         if (!isPrecedingEmptyForInit(lparen)) {
             processLeft(lparen);
         }
-        final DetailAST rparen = ast.findFirstToken(TokenTypes.RPAREN);
+        final DetailAST rparen = NullUtil.notNull(ast.findFirstToken(TokenTypes.RPAREN));
         if (!isFollowsEmptyForIterator(rparen)) {
             processRight(rparen);
         }
@@ -259,7 +260,8 @@ public class ParenPadCheck extends AbstractParenPadCheck {
     private static boolean isInTypecast(DetailAST ast) {
         boolean result = false;
         if (ast.getParent().getType() == TokenTypes.TYPECAST) {
-            final DetailAST firstRparen = ast.getParent().findFirstToken(TokenTypes.RPAREN);
+            final DetailAST firstRparen =
+                    NullUtil.notNull(ast.getParent().findFirstToken(TokenTypes.RPAREN));
             if (TokenUtil.areOnSameLine(firstRparen, ast)
                     && firstRparen.getColumnNo() == ast.getColumnNo()) {
                 result = true;
@@ -280,7 +282,7 @@ public class ParenPadCheck extends AbstractParenPadCheck {
         // Only traditional for statements are examined, not for-each statements
         if (parent.findFirstToken(TokenTypes.FOR_EACH_CLAUSE) == null) {
             final DetailAST forIterator =
-                parent.findFirstToken(TokenTypes.FOR_ITERATOR);
+                NullUtil.notNull(parent.findFirstToken(TokenTypes.FOR_ITERATOR));
             result = !forIterator.hasChildren();
         }
         return result;
@@ -298,7 +300,7 @@ public class ParenPadCheck extends AbstractParenPadCheck {
         // Only traditional for statements are examined, not for-each statements
         if (parent.findFirstToken(TokenTypes.FOR_EACH_CLAUSE) == null) {
             final DetailAST forIterator =
-                    parent.findFirstToken(TokenTypes.FOR_INIT);
+                    NullUtil.notNull(parent.findFirstToken(TokenTypes.FOR_INIT));
             result = !forIterator.hasChildren();
         }
         return result;

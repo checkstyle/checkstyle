@@ -1272,18 +1272,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.whitespace.ParenPadCheck"/>
-        <Or>
-          <Method name="isFollowsEmptyForIterator"/>
-          <Method name="isInTypecast"/>
-          <Method name="isPrecedingEmptyForInit"/>
-          <Method name="visitLiteralFor"/>
-          <Method name="visitResourceSpecification"/>
-          <Method name="visitToken"/>
-          <Method name="visitTokenWithOptionalParentheses"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.whitespace.TypeBodyPaddingCheck"/>
         <Or>
           <Method name="visitToken"/>
