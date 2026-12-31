@@ -163,6 +163,10 @@ test)
   -DargLine='-Xms1g -Xmx2g'
   ;;
 
+test-small-stack)
+  ./mvnw -e --no-transfer-progress clean test -Dsurefire.options=-Xss512k
+  ;;
+
 test-de)
   ./mvnw -e --no-transfer-progress clean integration-test failsafe:verify \
     -Dsurefire.options='-Duser.language=de -Duser.country=DE -Xms1g -Xmx2g'

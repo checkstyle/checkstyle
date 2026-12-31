@@ -35,6 +35,11 @@ strategy:
       image: 'ubuntu-24.04'
       cmd: "./.ci/validation.sh test"
 
+    # unit tests with a smaller JVM stack (openjdk21)
+    'test-small-stack':
+      image: 'ubuntu-24.04'
+      cmd: "./.ci/validation.sh test-small-stack"
+
     # unit tests in German locale (openjdk21)
     'test-de':
       image: 'ubuntu-24.04'
