@@ -718,7 +718,6 @@ com.puppycrawl.tools.checkstyle.checks.header.HeaderCheckTest.testEmptyFilename(
 com.puppycrawl.tools.checkstyle.checks.header.HeaderCheckTest.testExternalResource()
 com.puppycrawl.tools.checkstyle.checks.header.HeaderCheckTest.testInvalidCharset()
 com.puppycrawl.tools.checkstyle.checks.header.HeaderCheckTest.testIoExceptionWhenLoadingHeader()
-com.puppycrawl.tools.checkstyle.checks.header.HeaderCheckTest.testIoExceptionWhenLoadingHeaderFile()
 com.puppycrawl.tools.checkstyle.checks.header.HeaderCheckTest.testLoadHeaderFileTwice()
 com.puppycrawl.tools.checkstyle.checks.header.HeaderCheckTest.testNonExistentHeaderFile()
 com.puppycrawl.tools.checkstyle.checks.header.HeaderCheckTest.testNullFilename()
