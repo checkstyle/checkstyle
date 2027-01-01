@@ -388,10 +388,7 @@ public class UnnecessaryFullyQualifiedTypeCheck extends AbstractCheck {
         if (!unqualifiedResolvedToReference && simpleReferences.contains(simpleName)) {
             identities.add(UNQUALIFIED_MARKER + simpleName);
         }
-        final String onDemandFullName = resolveViaOnDemandImport(simpleName);
-        if (onDemandFullName != null) {
-            identities.add(onDemandFullName);
-        }
+        addOnDemandIdentities(simpleName, identities);
     }
 
     /**
@@ -409,31 +406,28 @@ public class UnnecessaryFullyQualifiedTypeCheck extends AbstractCheck {
     }
 
     /**
-     * Resolves a simple name against the file's on-demand imports, returning the
-     * fully qualified name of the class it resolves to, if any. Resolution is
-     * attempted only against classes reachable on this check's own class loader,
-     * so it is reliable for JDK packages but cannot detect collisions caused by
-     * third-party or project-local on-demand imports.
+     * Adds an identity for each package imported on-demand that contains a type
+     * with the given simple name. Every such package contributes its own identity:
+     * if more than one on-demand import brings the same simple name into scope,
+     * an unqualified reference by that name would be ambiguous, so qualification
+     * is required. Resolution is attempted only against classes reachable on this
+     * check's own class loader, so it is reliable for JDK packages but cannot
+     * detect collisions caused by third-party or project-local on-demand imports.
      *
      * @param simpleName the simple name to look for
-     * @return the fully qualified name the simple name resolves to via an
-     *     on-demand import, or {@code null} if none of the on-demand imported
-     *     packages contain a class of that name
+     * @param identities the identity set to add to
      */
-    private @Nullable String resolveViaOnDemandImport(String simpleName) {
-        String resolved = null;
+    private void addOnDemandIdentities(String simpleName, Set<String> identities) {
         for (String onDemandPackage : onDemandImportPackages) {
             try {
                 final String candidate = onDemandPackage + DOT + simpleName;
                 Class.forName(candidate, false, null);
-                resolved = candidate;
-                break;
+                identities.add(candidate);
             }
             catch (ClassNotFoundException | LinkageError ignored) {
                 // this package does not contain a class of this name; keep checking
             }
         }
-        return resolved;
     }
 
     /**
