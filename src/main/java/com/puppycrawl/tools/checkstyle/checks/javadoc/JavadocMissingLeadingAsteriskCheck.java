@@ -77,7 +77,7 @@ public class JavadocMissingLeadingAsteriskCheck extends AbstractJavadocCheck {
 
             if (nextSibling != null && !isLeadingAsterisk(nextSibling)
                         && !isLastLine(nextSibling)) {
-                log(nextSibling.getLineNumber(), MSG_MISSING_ASTERISK);
+                log(nextSibling, MSG_MISSING_ASTERISK);
             }
         }
     }
