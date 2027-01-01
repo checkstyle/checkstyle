@@ -62,18 +62,18 @@ public class JavadocMissingLeadingAsteriskCheckTest extends AbstractModuleTestSu
     @Test
     public void testIncorrect() throws Exception {
         final String[] expected = {
-            "13: " + getCheckMessage(MSG_MISSING_ASTERISK),
-            "19: " + getCheckMessage(MSG_MISSING_ASTERISK),
-            "27: " + getCheckMessage(MSG_MISSING_ASTERISK),
-            "34: " + getCheckMessage(MSG_MISSING_ASTERISK),
-            "40: " + getCheckMessage(MSG_MISSING_ASTERISK),
-            "41: " + getCheckMessage(MSG_MISSING_ASTERISK),
-            "47: " + getCheckMessage(MSG_MISSING_ASTERISK),
-            "53: " + getCheckMessage(MSG_MISSING_ASTERISK),
-            "61: " + getCheckMessage(MSG_MISSING_ASTERISK),
-            "73: " + getCheckMessage(MSG_MISSING_ASTERISK),
-            "74: " + getCheckMessage(MSG_MISSING_ASTERISK),
-            "75: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "13:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "19:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "27:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "34:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "40:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "41:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "47:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "53:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "61:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "73:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "74:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "75:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
         };
         verifyWithInlineConfigParser(
                 getPath("InputJavadocMissingLeadingAsteriskIncorrect.java"), expected);
@@ -82,10 +82,10 @@ public class JavadocMissingLeadingAsteriskCheckTest extends AbstractModuleTestSu
     @Test
     public void testCompactSourceFile() throws Exception {
         final String[] expected = {
-            "12: " + getCheckMessage(MSG_MISSING_ASTERISK),
-            "28: " + getCheckMessage(MSG_MISSING_ASTERISK),
-            "34: " + getCheckMessage(MSG_MISSING_ASTERISK),
-            "46: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "12:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "28:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "34:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "46:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
         };
         verifyWithInlineConfigParser(
                 getNonCompilablePath(

@@ -36,9 +36,9 @@ public class JavadocMissingLeadingAsteriskCheckExamplesTest
     @Test
     public void testExample1() throws Exception {
         final String[] expected = {
-            "34: " + getCheckMessage(MSG_MISSING_ASTERISK),
-            "39: " + getCheckMessage(MSG_MISSING_ASTERISK),
-            "45: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "34:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "39:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
+            "45:1: " + getCheckMessage(MSG_MISSING_ASTERISK),
         };
 
         verifyWithInlineConfigParser(getPath("Example1.java"), expected);
