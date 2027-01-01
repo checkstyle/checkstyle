@@ -7527,24 +7527,6 @@
   </checkerFrameworkError>
 
   <checkerFrameworkError unstable="false">
-    <fileName>src/main/java/com/puppycrawl/tools/checkstyle/checks/sizes/ParameterNumberCheck.java</fileName>
-    <specifier>argument</specifier>
-    <message>incompatible argument for parameter ast of AbstractCheck.log.</message>
-    <lineContent>log(name, MSG_KEY, max, count);</lineContent>
-    <details>
-      found   : @Initialized @Nullable DetailAST
-      required: @Initialized @NonNull DetailAST
-    </details>
-  </checkerFrameworkError>
-
-  <checkerFrameworkError unstable="false">
-    <fileName>src/main/java/com/puppycrawl/tools/checkstyle/checks/sizes/ParameterNumberCheck.java</fileName>
-    <specifier>dereference.of.nullable</specifier>
-    <message>dereference of possibly-null reference params</message>
-    <lineContent>final int count = params.getChildCount(TokenTypes.PARAMETER_DEF);</lineContent>
-  </checkerFrameworkError>
-
-  <checkerFrameworkError unstable="false">
     <fileName>src/main/java/com/puppycrawl/tools/checkstyle/checks/sizes/RecordComponentNumberCheck.java</fileName>
     <specifier>argument</specifier>
     <message>incompatible argument for parameter recordComponents of RecordComponentNumberCheck.countComponents.</message>
