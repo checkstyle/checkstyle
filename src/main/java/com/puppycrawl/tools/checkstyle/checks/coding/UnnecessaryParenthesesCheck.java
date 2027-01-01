@@ -22,6 +22,7 @@ package com.puppycrawl.tools.checkstyle.checks.coding;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 import com.puppycrawl.tools.checkstyle.FileStatefulCheck;
@@ -526,7 +527,7 @@ public class UnnecessaryParenthesesCheck extends AbstractCheck {
      * @param ast the {@code DetailAST} to check if it is surrounded by unnecessary parentheses.
      * @return {@code true} if the expression is surrounded by unnecessary parentheses.
      */
-    private static boolean unnecessaryParenAroundOperators(DetailAST ast) {
+    private boolean unnecessaryParenAroundOperators(DetailAST ast) {
         final int type = ast.getType();
         final boolean isConditionalOrRelational = TokenUtil.isOfType(type, CONDITIONAL_OPERATOR)
                         || TokenUtil.isOfType(type, RELATIONAL_OPERATOR);
@@ -539,13 +540,34 @@ public class UnnecessaryParenthesesCheck extends AbstractCheck {
             hasUnnecessaryParentheses = checkBitwiseBinaryOperator(ast);
         }
         else if (TokenUtil.isOfType(type, ARRAY_AND_FIELD_ACCESS)) {
-            hasUnnecessaryParentheses = isNotFirstArgOfTernary(getSelfOrParentMethodCall(ast));
+            final DetailAST selfOrParentMethodCall = getSelfOrParentMethodCall(ast);
+            hasUnnecessaryParentheses = isNotFirstArgOfTernary(selfOrParentMethodCall)
+                    && !isReportedByParent(selfOrParentMethodCall);
         }
         else {
             hasUnnecessaryParentheses = TokenUtil.isOfType(type, UNARY_AND_POSTFIX)
                     && isBitWiseBinaryOrConditionalOrRelationalOperator(ast.getParent().getType());
         }
         return hasUnnecessaryParentheses;
+    }
+
+    /**
+     * Checks whether the parentheses around the given node are the outermost parentheses
+     * of an expression or of an assignment right-hand side. Those parentheses are already
+     * reported by {@code checkExpression} or by the assignment check in {@code visitToken},
+     * if the token of the parent is configured.
+     *
+     * @param ast node surrounded by parentheses
+     * @return whether the parentheses around the node are reported for the parent
+     */
+    private boolean isReportedByParent(DetailAST ast) {
+        final int parentType = ast.getParent().getType();
+        final Set<String> tokenNames = getTokenNames();
+        return (parentType == TokenTypes.EXPR || TokenUtil.isOfType(parentType, ASSIGNMENTS))
+                // nothing follows the closing parenthesis
+                && ast.getNextSibling().getNextSibling() == null
+                && (tokenNames.isEmpty()
+                    || tokenNames.contains(TokenUtil.getTokenName(parentType)));
     }
 
     /**

@@ -460,6 +460,43 @@ public class UnnecessaryParenthesesCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testWholeExpressionAccess() throws Exception {
+        final String[] expected = {
+            "26:25: " + getCheckMessage(MSG_ASSIGN),
+            "28:13: " + getCheckMessage(MSG_EXPR),
+            "30:18: " + getCheckMessage(MSG_ASSIGN),
+            "33:14: " + getCheckMessage(MSG_EXPR),
+            "35:15: " + getCheckMessage(MSG_ASSIGN),
+            "37:14: " + getCheckMessage(MSG_ASSIGN),
+            "39:15: " + getCheckMessage(MSG_ASSIGN),
+            "43:14: " + getCheckMessage(MSG_ASSIGN),
+            "43:17: " + getCheckMessage(MSG_EXPR),
+            "45:16: " + getCheckMessage(MSG_EXPR),
+            "47:9: " + getCheckMessage(MSG_EXPR),
+            "49:9: " + getCheckMessage(MSG_EXPR),
+            "53:9: " + getCheckMessage(MSG_EXPR),
+            "53:21: " + getCheckMessage(MSG_ASSIGN),
+            "55:16: " + getCheckMessage(MSG_RETURN),
+            "61:32: " + getCheckMessage(MSG_EXPR),
+        };
+        verifyWithInlineConfigParser(
+            getPath("InputUnnecessaryParenthesesWholeExpressionAccess.java"), expected);
+    }
+
+    @Test
+    public void testWholeExpressionAccessTokens() throws Exception {
+        final String[] expected = {
+            "20:26: " + getCheckMessage(MSG_EXPR),
+            "22:14: " + getCheckMessage(MSG_ASSIGN),
+            "24:18: " + getCheckMessage(MSG_EXPR),
+            "26:14: " + getCheckMessage(MSG_EXPR),
+            "28:16: " + getCheckMessage(MSG_EXPR),
+        };
+        verifyWithInlineConfigParser(
+            getPath("InputUnnecessaryParenthesesWholeExpressionAccessTokens.java"), expected);
+    }
+
+    @Test
     public void testConstructor() throws Exception {
         final String[] expected = new String[0];
         verifyWithInlineConfigParser(
