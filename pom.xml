@@ -472,7 +472,7 @@
     <dependency>
       <groupId>org.eclipse.jgit</groupId>
       <artifactId>org.eclipse.jgit</artifactId>
-      <version>7.8.1.202611041320-r</version>
+      <version>8.0.0.202612020050-r</version>
       <scope>test</scope>
     </dependency>
     <dependency>
