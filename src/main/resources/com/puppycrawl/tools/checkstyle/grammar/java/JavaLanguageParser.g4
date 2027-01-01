@@ -602,7 +602,7 @@ switchExpressionOrStatement
 
 switchBlock
     : switchLabeledRule+                                                   #switchRules
-    | groups+=switchBlockStatementGroup* emptyLabels+=switchLabel*         #switchBlocks
+    | groups+=switchBlockStatementGroup* emptyLabels+=switchGroupLabel*    #switchBlocks
     ;
 
 switchLabeledRule
@@ -670,15 +670,21 @@ fieldAccessNoIdent
 
 /**
  * Matches cases then statements, both of which are mandatory.
- * To handle empty cases at the end, we add switchLabel* to statement.
+ * To handle empty cases at the end, we add switchGroupLabel* to statement.
  */
 switchBlockStatementGroup
-    : switchLabel+ slists+=blockStatement+
+    : switchGroupLabel+ slists+=blockStatement+
+    ;
+
+// The colon must be mandatory here. If a statement could directly follow a case constant,
+// the parser would have to look ahead without limit at every method call and assignment.
+switchGroupLabel
+    : switchLabel COLON
     ;
 
 switchLabel
-    : LITERAL_CASE caseConstants COLON?                                   #caseLabel
-    | LITERAL_DEFAULT COLON?                                              #defaultLabel
+    : LITERAL_CASE caseConstants                                          #caseLabel
+    | LITERAL_DEFAULT                                                     #defaultLabel
     ;
 
 caseConstants
