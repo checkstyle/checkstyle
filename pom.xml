@@ -212,7 +212,7 @@
     <slf4j.version>2.0.20</slf4j.version>
     <saxon.version>13.1</saxon.version>
     <checkstyle.plugin.version>3.6.0</checkstyle.plugin.version>
-    <checkstyle-files-generator.version>1.0.4</checkstyle-files-generator.version>
+    <checkstyle-files-generator.version>1.0.5</checkstyle-files-generator.version>
     <sevntu.checkstyle.plugin.version>1.45.0</sevntu.checkstyle.plugin.version>
     <sevntu-checkstyle-check.checkstyle.version>
       14.2.0
