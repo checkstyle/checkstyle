@@ -36,6 +36,7 @@ import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.CheckUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.ScopeUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
@@ -593,7 +594,8 @@ public class RequireThisCheck extends AbstractCheck {
     private static void collectMethodDeclarations(Deque<AbstractFrame> frameStack,
                                                   DetailAST ast, AbstractFrame frame) {
         final DetailAST methodFrameNameIdent = ast.findFirstToken(TokenTypes.IDENT);
-        final DetailAST mods = ast.findFirstToken(TokenTypes.MODIFIERS);
+        // The AST visitor creates MODIFIERS even for a method without modifiers.
+        final DetailAST mods = NullUtil.notNull(ast.findFirstToken(TokenTypes.MODIFIERS));
         if (mods.findFirstToken(TokenTypes.LITERAL_STATIC) == null) {
             ((ClassFrame) frame).addInstanceMethod(methodFrameNameIdent);
         }
