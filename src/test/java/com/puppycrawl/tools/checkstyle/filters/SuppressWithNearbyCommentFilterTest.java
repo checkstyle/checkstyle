@@ -31,8 +31,6 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
-import com.puppycrawl.tools.checkstyle.DefaultConfiguration;
-import com.puppycrawl.tools.checkstyle.TreeWalker;
 import com.puppycrawl.tools.checkstyle.TreeWalkerAuditEvent;
 import com.puppycrawl.tools.checkstyle.api.CheckstyleException;
 import com.puppycrawl.tools.checkstyle.api.FileContents;
@@ -382,6 +380,11 @@ public class SuppressWithNearbyCommentFilterTest
             .isEqualTo(expected);
     }
 
+    /**
+     * {@link #verifySuppressedWithParser(String, String...)} does not invoke
+     * {@code Tag#equals(Object)} or {@code Tag#hashCode()}.
+     * Direct {@code EqualsVerifier} assertion is required to verify the contract.
+     */
     @Test
     public void testEqualsAndHashCodeOfTagClass() {
         final SuppressWithNearbyCommentFilter filter = new SuppressWithNearbyCommentFilter();
@@ -410,21 +413,17 @@ public class SuppressWithNearbyCommentFilterTest
 
     @Test
     public void testInvalidInfluenceFormat() {
-        final DefaultConfiguration treeWalkerConfig =
-            createModuleConfig(TreeWalker.class);
-        final DefaultConfiguration filterConfig =
-            createModuleConfig(SuppressWithNearbyCommentFilter.class);
-        filterConfig.addProperty("influenceFormat", "a");
-        final DefaultConfiguration checkConfig =
-            createModuleConfig(MemberNameCheck.class);
-        treeWalkerConfig.addChild(filterConfig);
-        treeWalkerConfig.addChild(checkConfig);
-
+        final String[] expectedMessages = {
+            "27:16: " + getCheckMessage(MemberNameCheck.class,
+                    MSG_INVALID_PATTERN, "NUM1", "^[a-z][a-zA-Z0-9]*$"),
+        };
         final CheckstyleException exc = getExpectedThrowable(
                 CheckstyleException.class,
                 () -> {
-                    execute(treeWalkerConfig, getPath(
-                            "InputSuppressWithNearbyCommentFilterByCheckAndInfluence.java"));
+                    verifyFilterWithInlineConfigParser(
+                            getPath("InputSuppressWithNearbyCommentFilterInvalidInfluenceFormat"
+                                    + ".java"),
+                            expectedMessages, CommonUtil.EMPTY_STRING_ARRAY);
                 });
         final String expected =
             """
@@ -473,21 +472,16 @@ public class SuppressWithNearbyCommentFilterTest
 
     @Test
     public void testInvalidCheckFormat() {
-        final DefaultConfiguration treeWalkerConfig =
-            createModuleConfig(TreeWalker.class);
-        final DefaultConfiguration filterConfig =
-            createModuleConfig(SuppressWithNearbyCommentFilter.class);
-        filterConfig.addProperty("checkFormat", "a[l");
-        final DefaultConfiguration checkConfig =
-            createModuleConfig(MemberNameCheck.class);
-        treeWalkerConfig.addChild(filterConfig);
-        treeWalkerConfig.addChild(checkConfig);
-
+        final String[] expectedMessages = {
+            "27:16: " + getCheckMessage(MemberNameCheck.class,
+                    MSG_INVALID_PATTERN, "NUM1", "^[a-z][a-zA-Z0-9]*$"),
+        };
         final CheckstyleException exc = getExpectedThrowable(
                 CheckstyleException.class,
                 () -> {
-                    execute(treeWalkerConfig, getPath(
-                            "InputSuppressWithNearbyCommentFilterByCheckAndInfluence.java"));
+                    verifyFilterWithInlineConfigParser(
+                            getPath("InputSuppressWithNearbyCommentFilterInvalidCheckFormat.java"),
+                            expectedMessages, CommonUtil.EMPTY_STRING_ARRAY);
                 });
         final IllegalArgumentException cause = (IllegalArgumentException) exc.getCause();
         assertWithMessage("Invalid exception message")
@@ -496,6 +490,10 @@ public class SuppressWithNearbyCommentFilterTest
             .isEqualTo("unable to parse expanded comment a[l");
     }
 
+    /**
+     * {@link #verifySuppressedWithParser(String, String...)} never passes a {@code null}
+     * violation in {@link TreeWalkerAuditEvent}. Direct {@code accept} call is required.
+     */
     @Test
     public void testAcceptNullViolation() {
         final SuppressWithNearbyCommentFilter filter = new SuppressWithNearbyCommentFilter();
@@ -509,6 +507,10 @@ public class SuppressWithNearbyCommentFilterTest
                 .isTrue();
     }
 
+    /**
+     * {@link #verifySuppressedWithParser(String, String...)} never passes {@code null}
+     * {@link FileContents} in {@link TreeWalkerAuditEvent}. Direct {@code accept} is required.
+     */
     @Test
     public void testAcceptNullFileContents() {
         final SuppressWithNearbyCommentFilter filter = new SuppressWithNearbyCommentFilter();
@@ -520,6 +522,10 @@ public class SuppressWithNearbyCommentFilterTest
                 .isTrue();
     }
 
+    /**
+     * {@link #verifySuppressedWithParser(String, String...)} does not invoke
+     * {@code Tag#toString()}. Direct assertion is required to kill the mutation.
+     */
     @Test
     public void testToStringOfTagClass() {
         final SuppressWithNearbyCommentFilter filter = new SuppressWithNearbyCommentFilter();
@@ -536,6 +542,10 @@ public class SuppressWithNearbyCommentFilterTest
             .isEqualTo(expected);
     }
 
+    /**
+     * {@link #verifySuppressedWithParser(String, String...)} does not invoke
+     * {@code Tag#toString()}. Direct assertion is required to kill the mutation.
+     */
     @Test
     public void testToStringOfTagClassWithId() {
         final SuppressWithNearbyCommentFilter filter = new SuppressWithNearbyCommentFilter();
@@ -811,6 +821,10 @@ public class SuppressWithNearbyCommentFilterTest
             expectedViolationMessages, suppressedViolationMessages);
     }
 
+    /**
+     * {@link #verifySuppressedWithParser(String, String...)} does not expose the internal
+     * {@code tags} list across runs. Reflection is required to verify that tags are cleared.
+     */
     @Test
     public void testTagsAreClearedEachRun() {
         final SuppressWithNearbyCommentFilter suppressionCommentFilter =
