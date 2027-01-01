@@ -211,23 +211,23 @@ public class IllegalBlockTagCheck extends AbstractJavadocCheck {
      * @return the Javadoc block comment if found, or null
      */
     private static @Nullable DetailAST findJavadoc(DetailAST ast) {
-        DetailAST cmt = ast.findFirstToken(TokenTypes.BLOCK_COMMENT_BEGIN);
-        if (cmt == null) {
+        DetailAST blockComment = ast.findFirstToken(TokenTypes.BLOCK_COMMENT_BEGIN);
+        if (blockComment == null) {
             final DetailAST modifiers = ast.findFirstToken(TokenTypes.MODIFIERS);
             final DetailAST type = ast.findFirstToken(TokenTypes.TYPE);
 
             if (modifiers != null) {
                 final DetailAST annotation = modifiers.findFirstToken(TokenTypes.ANNOTATION);
-                cmt = modifiers.findFirstToken(TokenTypes.BLOCK_COMMENT_BEGIN);
+                blockComment = modifiers.findFirstToken(TokenTypes.BLOCK_COMMENT_BEGIN);
                 if (annotation != null) {
-                    cmt = annotation.findFirstToken(TokenTypes.BLOCK_COMMENT_BEGIN);
+                    blockComment = annotation.findFirstToken(TokenTypes.BLOCK_COMMENT_BEGIN);
                 }
             }
-            if (cmt == null && type != null) {
-                cmt = type.findFirstToken(TokenTypes.BLOCK_COMMENT_BEGIN);
+            if (blockComment == null && type != null) {
+                blockComment = type.findFirstToken(TokenTypes.BLOCK_COMMENT_BEGIN);
             }
         }
-        return cmt;
+        return blockComment;
     }
 
 }
