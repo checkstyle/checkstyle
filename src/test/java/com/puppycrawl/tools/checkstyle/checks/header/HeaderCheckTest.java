@@ -208,6 +208,13 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
                                 + "Configure either 'header' or 'headerFile'.");
     }
 
+    /**
+     * Checks that {@code loadHeaderFile} wraps an I/O failure for an invalid URI.
+     * Cannot use {@code verify} because {@code verify} resolves {@code headerFile} via
+     * {@code CommonUtil.getUriByFilename} and fails before {@code loadHeaderFile} is reached,
+     * whereas this test sets a {@code test://bad} {@link URI} directly and invokes
+     * {@code loadHeaderFile} via reflection.
+     */
     @Test
     public void testIoExceptionWhenLoadingHeaderFile() throws Exception {
         final HeaderCheck check = new HeaderCheck();
