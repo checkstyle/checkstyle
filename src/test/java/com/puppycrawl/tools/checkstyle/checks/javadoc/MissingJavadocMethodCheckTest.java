@@ -579,6 +579,11 @@ public class MissingJavadocMethodCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    /**
+     * Verifies the {@code public static} helper
+     * {@link MissingJavadocMethodCheck#isGetterMethod} directly. A verify method is not used,
+     * as it only asserts reported violations, not the boolean return value of the helper.
+     */
     @Test
     public void testIsGetterMethod() throws Exception {
         final Path testFile = Path.of(getPath("InputMissingJavadocMethodSetterGetter3.java"));
@@ -594,6 +599,11 @@ public class MissingJavadocMethodCheckTest extends AbstractModuleTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Verifies the {@code public static} helper
+     * {@link MissingJavadocMethodCheck#isSetterMethod} directly. A verify method is not used,
+     * as it only asserts reported violations, not the boolean return value of the helper.
+     */
     @Test
     public void testIsSetterMethod() throws Exception {
         final Path testFile = Path.of(getPath("InputMissingJavadocMethodSetterGetter3.java"));
