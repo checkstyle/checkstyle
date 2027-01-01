@@ -54,6 +54,13 @@ public class CommentsTest extends AbstractTreeTestSupport {
     }
 
     @Test
+    public void testBlockCommentsWithEmoji() throws Exception {
+        verifyAst(getPath("InputBlockCommentsWithEmojiAst.txt"),
+                    getPath("InputBlockCommentsWithEmoji.java"),
+                JavaParser.Options.WITH_COMMENTS);
+    }
+
+    @Test
     public void testInputFullOfSinglelineComments() throws Exception {
         verifyAst(getPath("InputFullOfSinglelineCommentsAst.txt"),
                     getPath("InputFullOfSinglelineComments.java"),
