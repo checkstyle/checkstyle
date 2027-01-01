@@ -68,7 +68,7 @@ public class XpathRegressionBlockCommentEndPositionTest extends AbstractXpathTes
     public void testTwo() throws Exception {
 
         final String[] expectedViolation = {
-            "12:14: " + getCheckMessage(BlockCommentEndPositionCheck.class,
+            "13:14: " + getCheckMessage(BlockCommentEndPositionCheck.class,
                     BlockCommentEndPositionCheck.MSG_BLOCK_COMMENT_END),
         };
 
@@ -92,7 +92,7 @@ public class XpathRegressionBlockCommentEndPositionTest extends AbstractXpathTes
     public void testThree() throws Exception {
 
         final String[] expectedViolation = {
-            "13:14: " + getCheckMessage(BlockCommentEndPositionCheck.class,
+            "14:14: " + getCheckMessage(BlockCommentEndPositionCheck.class,
                     BlockCommentEndPositionCheck.MSG_BLOCK_COMMENT_END),
         };
 
