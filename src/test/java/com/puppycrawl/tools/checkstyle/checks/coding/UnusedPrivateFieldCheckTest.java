@@ -70,6 +70,7 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
             TokenTypes.CTOR_DEF,
             TokenTypes.LAMBDA,
             TokenTypes.LITERAL_FOR,
+            TokenTypes.FOR_EACH_CLAUSE,
             TokenTypes.LITERAL_CATCH,
         };
         assertWithMessage("Required tokens are invalid")
@@ -100,6 +101,7 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
             TokenTypes.CTOR_DEF,
             TokenTypes.LAMBDA,
             TokenTypes.LITERAL_FOR,
+            TokenTypes.FOR_EACH_CLAUSE,
             TokenTypes.LITERAL_CATCH,
         };
         assertWithMessage("Acceptable tokens are invalid")
@@ -576,6 +578,17 @@ class UnusedPrivateFieldCheckTest extends AbstractModuleTestSupport {
         assertWithMessage("ignoreAnnotationShortNames should start empty")
                 .that(shortNames)
                 .isEmpty();
+    }
+
+    @Test
+    public void testSameNamedTypes() throws Exception {
+        final String[] expected = {
+            "15:25: " + getCheckMessage(MSG_PRIVATE_FIELD, "unused"),
+            "16:25: " + getCheckMessage(MSG_PRIVATE_FIELD, "node"),
+            "45:21: " + getCheckMessage(MSG_PRIVATE_FIELD, "total"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnusedPrivateFieldSameNamedTypes.java"), expected);
     }
 
     @Test
