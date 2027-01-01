@@ -20,6 +20,7 @@
 package com.puppycrawl.tools.checkstyle.checks.javadoc;
 
 import static com.google.common.truth.Truth.assertWithMessage;
+import static com.puppycrawl.tools.checkstyle.checks.javadoc.AbstractJavadocCheck.MSG_KEY_UNCLOSED_HTML_TAG;
 import static com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck.MSG_LINE_BEFORE;
 import static com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck.MSG_MISPLACED_TAG;
 import static com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParagraphCheck.MSG_PRECEDED_BLOCK_TAG;
@@ -190,6 +191,17 @@ public class JavadocParagraphCheckTest extends AbstractModuleTestSupport {
 
         verifyWithInlineConfigParser(
                 getPath("InputJavadocParagraphCheck1.java"), expected);
+    }
+
+    @Test
+    public void testNonTightHtml() throws Exception {
+        final String[] expected = {
+            "16: " + getCheckMessage(MSG_KEY_UNCLOSED_HTML_TAG, "p"),
+            "17:4: " + getCheckMessage(MSG_LINE_BEFORE),
+            "24:8: " + getCheckMessage(MSG_LINE_BEFORE),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocParagraphNonTightHtml.java"), expected);
     }
 
     @Test
