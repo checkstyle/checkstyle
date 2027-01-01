@@ -133,6 +133,8 @@ public class EqualsAvoidNullCheck extends AbstractCheck {
     @Override
     public void beginTree(DetailAST rootAST) {
         currentFrame = new FieldFrame(null);
+        // fields of a compact source file belong to the root frame
+        currentFrame.setClassOrEnumOrRecordDef(true);
     }
 
     @Override
