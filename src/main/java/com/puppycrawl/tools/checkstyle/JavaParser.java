@@ -85,6 +85,8 @@ public final class JavaParser {
         final CharStream codePointCharStream = CharStreams.fromString(fullText);
         final JavaLanguageLexer lexer = new JavaLanguageLexer(codePointCharStream, true);
         lexer.setCommentListener(contents);
+        lexer.removeErrorListeners();
+        lexer.addErrorListener(new CheckstyleErrorListener());
 
         final CommonTokenStream tokenStream = new CommonTokenStream(lexer);
         final JavaLanguageParser parser =
@@ -93,9 +95,10 @@ public final class JavaParser {
         parser.removeErrorListeners();
         parser.addErrorListener(new CheckstyleErrorListener());
 
-        final JavaLanguageParser.CompilationUnitContext compilationUnit;
         try {
-            compilationUnit = parser.compilationUnit();
+            final JavaLanguageParser.CompilationUnitContext compilationUnit =
+                    parser.compilationUnit();
+            return new JavaAstVisitor(tokenStream).visit(compilationUnit);
         }
         catch (IllegalStateException exc) {
             final String exceptionMsg = String.format(Locale.ROOT,
@@ -103,8 +106,6 @@ public final class JavaParser {
                 exc.getClass().getSimpleName(), contents.getFileName());
             throw new CheckstyleException(exceptionMsg, exc);
         }
-
-        return new JavaAstVisitor(tokenStream).visit(compilationUnit);
     }
 
     /**
