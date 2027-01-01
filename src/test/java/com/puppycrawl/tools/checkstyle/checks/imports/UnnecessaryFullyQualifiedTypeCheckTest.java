@@ -153,6 +153,17 @@ public class UnnecessaryFullyQualifiedTypeCheckTest extends AbstractModuleTestSu
     }
 
     @Test
+    public void testExplicitImportWithAmbiguousOnDemandImports() throws Exception {
+        final String[] expected = {
+            "19:22: " + getCheckMessage(MSG_KEY, "java.util.List"),
+        };
+        verifyWithInlineConfigParser(
+                getPath(
+                    "InputUnnecessaryFullyQualifiedTypeExplicitImportWithAmbiguousOnDemand.java"),
+                expected);
+    }
+
+    @Test
     public void testTypeUseAnnotationEmbeddedInQualifiedName() throws Exception {
         final String[] expected = {
             "19:22: " + getCheckMessage(MSG_KEY, "java.lang.String"),
