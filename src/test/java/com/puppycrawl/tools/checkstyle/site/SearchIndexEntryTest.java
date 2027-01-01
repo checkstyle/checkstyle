@@ -26,17 +26,18 @@ import org.junit.jupiter.api.Test;
 public class SearchIndexEntryTest {
 
     /**
-     * Tests the site serializer directly because no Checkstyle module generates this JSON.
+     * Tests the site code directly because no Checkstyle module generates this JSON.
      */
     @Test
     public void testControlCharacters() {
         final StringBuilder title = new StringBuilder();
-        for (char ch = 0; ch < ' '; ch++) {
-            title.append(ch);
+        for (char code = 0; code < ' '; code++) {
+            title.append(code);
         }
         final SearchIndexEntry entry = new SearchIndexEntry(title.toString(), "", "", "",
                 "", "", "", 1);
-        final String expected = """
+        final String expected =
+                """
                 {"title":"\\u0000\\u0001\\u0002\\u0003\\u0004\\u0005\\u0006\\u0007\
                 \\b\\t\\n\\u000b\\f\\r\\u000e\\u000f\
                 \\u0010\\u0011\\u0012\\u0013\\u0014\\u0015\\u0016\\u0017\
