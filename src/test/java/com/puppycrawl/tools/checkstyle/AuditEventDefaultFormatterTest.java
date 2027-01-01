@@ -30,6 +30,11 @@ import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 
 public class AuditEventDefaultFormatterTest {
 
+    /**
+     * Cannot use a verify method with an input file here because this test
+     * only checks how {@link AuditEventDefaultFormatter} formats a single
+     * mocked violation into a string. It does not run a Check on a Java file.
+     */
     @Test
     public void testFormatFullyQualifiedModuleNameContainsCheckSuffix() {
         final Violation violation = new Violation(1, 1, null, null, null,
@@ -45,6 +50,11 @@ public class AuditEventDefaultFormatterTest {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Cannot use a verify method with an input file here because this test
+     * only checks how {@link AuditEventDefaultFormatter} formats a single
+     * mocked violation into a string. It does not run a Check on a Java file.
+     */
     @Test
     public void testFormatFullyQualifiedModuleNameDoesNotContainCheckSuffix() {
         final Violation violation = new Violation(1, 1, null, null, null,
@@ -60,6 +70,11 @@ public class AuditEventDefaultFormatterTest {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Cannot use a verify method with an input file here because this test
+     * only checks how {@link AuditEventDefaultFormatter} formats a single
+     * mocked violation into a string. It does not run a Check on a Java file.
+     */
     @Test
     public void testFormatModuleWithModuleId() {
         final Violation violation = new Violation(1, 1, null, null, null,
@@ -74,6 +89,11 @@ public class AuditEventDefaultFormatterTest {
                 .isEqualTo(expected);
     }
 
+    /**
+     * Cannot use a verify method with an input file here because this test
+     * invokes the internal {@code initStringBuilderWithOptimalBuffer} helper
+     * directly via reflection to check the resulting {@link StringBuilder} capacity.
+     */
     @Test
     public void testCalculateBufferLength() throws Exception {
         final Violation violation = new Violation(1, 1,
