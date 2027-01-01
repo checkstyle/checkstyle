@@ -487,8 +487,7 @@ public class UnusedLocalVariableCheck extends AbstractCheck {
      */
     private static boolean isInsideLocalAnonInnerClass(DetailAST literalNewAst) {
         boolean result = false;
-        final DetailAST lastChild = literalNewAst.getLastChild();
-        if (lastChild != null && lastChild.getType() == TokenTypes.OBJBLOCK) {
+        if (CheckUtil.isAnonymousClassDef(literalNewAst)) {
             DetailAST currentAst = literalNewAst;
             while (currentAst != null
                     && !TokenUtil.isTypeDeclaration(currentAst.getType())) {
