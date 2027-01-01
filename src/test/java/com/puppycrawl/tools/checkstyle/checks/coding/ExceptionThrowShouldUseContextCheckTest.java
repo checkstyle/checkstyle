@@ -172,6 +172,36 @@ public class ExceptionThrowShouldUseContextCheckTest extends AbstractModuleTestS
     }
 
     @Test
+    public void testRecordComponents() throws Exception {
+        final String[] expected = {
+            "28:13: " + getCheckMessage(MSG_KEY),
+            "38:13: " + getCheckMessage(MSG_KEY),
+            "86:17: " + getCheckMessage(MSG_KEY),
+            "104:25: " + getCheckMessage(MSG_KEY),
+            "108:25: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextRecordComponents.java"),
+                expected);
+    }
+
+    @Test
+    public void testRecordComponentsNested() throws Exception {
+        final String[] expected = {
+            "61:25: " + getCheckMessage(MSG_KEY),
+            "65:25: " + getCheckMessage(MSG_KEY),
+            "74:21: " + getCheckMessage(MSG_KEY),
+            "88:21: " + getCheckMessage(MSG_KEY),
+            "92:21: " + getCheckMessage(MSG_KEY),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputExceptionThrowShouldUseContextRecordComponents2.java"),
+                expected);
+    }
+
+    @Test
     public void testAnnotation() throws Exception {
         final String[] expected = {
             "19:13: " + getCheckMessage(MSG_KEY),
