@@ -213,6 +213,8 @@
              files="src/test/resources/.*/regexpmultiline/InputRegexpMultilineMinimum\.txt"/>
   <suppress id="noEmptyFile"
              files="src/test/resources/.*/regexpmultiline/InputRegexpMultilineMinimumCustomMessage\.txt"/>
+  <suppress id="noEmptyFile"
+             files="src/test/resources/.*/regexpheader/InputRegexpHeaderMultiFileEmpty\.header"/>
   <!-- can be empty until new modern syntax started to be used -->
   <suppress id="noEmptyFile"
             files="config/google-java-format/excluded/noncompilable-input-paths\.txt"/>

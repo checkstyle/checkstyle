@@ -128,10 +128,13 @@ public class RegexpHeaderCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testEmptyFilename() {
-        final DefaultConfiguration checkConfig = createModuleConfig(RegexpHeaderCheck.class);
-        checkConfig.addProperty("headerFile", "");
         final CheckstyleException exc =
-                getExpectedThrowable(CheckstyleException.class, () -> createChecker(checkConfig));
+                getExpectedThrowable(CheckstyleException.class,
+                        () -> {
+                            verifyWithInlineConfigParser(
+                                    getPath("InputRegexpHeaderEmptyFilename.java"),
+                                    CommonUtil.EMPTY_STRING_ARRAY);
+                        });
         assertWithMessage("Invalid exception message")
                 .that(exc.getMessage())
                 .isEqualTo("cannot initialize module"
@@ -193,11 +196,13 @@ public class RegexpHeaderCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testFailureForMultilineRegexp() {
-        final DefaultConfiguration checkConfig =
-                createModuleConfig(RegexpHeaderCheck.class);
-        checkConfig.addProperty("header", "^(.*\\n.*)");
         final CheckstyleException exc =
-                getExpectedThrowable(CheckstyleException.class, () -> createChecker(checkConfig));
+                getExpectedThrowable(CheckstyleException.class,
+                        () -> {
+                            verifyWithInlineConfigParser(
+                                    getPath("InputRegexpHeaderMultilineFailure.java"),
+                                    CommonUtil.EMPTY_STRING_ARRAY);
+                        });
         assertWithMessage("Invalid exception message")
                 .that(exc.getMessage())
                 .isEqualTo("cannot initialize module"
