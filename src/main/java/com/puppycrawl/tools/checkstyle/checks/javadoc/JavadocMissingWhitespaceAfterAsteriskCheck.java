@@ -62,8 +62,8 @@ public class JavadocMissingWhitespaceAfterAsteriskCheck extends AbstractJavadocC
     }
 
     @Override
-    public void visitJavadocToken(DetailNode detailNode) {
-        final DetailNode nextNode = resolveNextNode(detailNode);
+    public void visitJavadocToken(DetailNode ast) {
+        final DetailNode nextNode = resolveNextNode(ast);
 
         if (nextNode != null) {
             final String text = nextNode.getText();

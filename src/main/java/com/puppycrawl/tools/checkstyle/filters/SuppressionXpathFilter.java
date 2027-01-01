@@ -288,10 +288,10 @@ public class SuppressionXpathFilter extends AbstractAutomaticBean implements
     }
 
     @Override
-    public boolean accept(TreeWalkerAuditEvent treeWalkerAuditEvent) {
+    public boolean accept(TreeWalkerAuditEvent event) {
         boolean result = true;
         for (TreeWalkerFilter filter : filters) {
-            if (!filter.accept(treeWalkerAuditEvent)) {
+            if (!filter.accept(event)) {
                 result = false;
                 break;
             }

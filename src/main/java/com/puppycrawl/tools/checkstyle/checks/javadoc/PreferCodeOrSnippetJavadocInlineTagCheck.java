@@ -104,15 +104,15 @@ public class PreferCodeOrSnippetJavadocInlineTagCheck extends AbstractJavadocChe
     }
 
     @Override
-    public void visitJavadocToken(DetailNode node) {
-        if (isCodeOrPreTag(node) && isCompleteTag(node) && !isNested(node)) {
-            final List<DetailNode> textNodes = collectTextNodes(node);
+    public void visitJavadocToken(DetailNode ast) {
+        if (isCodeOrPreTag(ast) && isCompleteTag(ast) && !isNested(ast)) {
+            final List<DetailNode> textNodes = collectTextNodes(ast);
 
-            if (isSingleLineTag(node) && containsBalancedBraces(textNodes)) {
-                log(node, MSG_KEY_SINGLE_LINE, getHtmlTagName(node));
+            if (isSingleLineTag(ast) && containsBalancedBraces(textNodes)) {
+                log(ast, MSG_KEY_SINGLE_LINE, getHtmlTagName(ast));
             }
             else if (isConvertableInInlineTag(textNodes)) {
-                log(node, MSG_KEY_MULTI_LINE, getHtmlTagName(node));
+                log(ast, MSG_KEY_MULTI_LINE, getHtmlTagName(ast));
             }
         }
     }

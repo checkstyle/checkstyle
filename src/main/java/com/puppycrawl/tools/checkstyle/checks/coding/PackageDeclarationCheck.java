@@ -111,18 +111,18 @@ public final class PackageDeclarationCheck extends AbstractCheck {
     }
 
     @Override
-    public void beginTree(DetailAST ast) {
+    public void beginTree(DetailAST rootAST) {
         defined = false;
-        isCompactSourceFile = ast != null
-                && ast.getType() == TokenTypes.COMPACT_COMPILATION_UNIT;
-        isModularCompilationUnit = ast != null
-                && ast.findFirstToken(TokenTypes.MODULE_DEF) != null;
+        isCompactSourceFile = rootAST != null
+                && rootAST.getType() == TokenTypes.COMPACT_COMPILATION_UNIT;
+        isModularCompilationUnit = rootAST != null
+                && rootAST.findFirstToken(TokenTypes.MODULE_DEF) != null;
     }
 
     @Override
-    public void finishTree(DetailAST ast) {
-        if (!defined && !isCompactSourceFile && !isModularCompilationUnit && ast != null) {
-            log(ast, MSG_KEY_MISSING);
+    public void finishTree(DetailAST rootAST) {
+        if (!defined && !isCompactSourceFile && !isModularCompilationUnit && rootAST != null) {
+            log(rootAST, MSG_KEY_MISSING);
         }
     }
 

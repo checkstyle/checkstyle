@@ -83,8 +83,8 @@ public class NoEnumTrailingCommaCheck extends AbstractCheck {
     }
 
     @Override
-    public void visitToken(DetailAST detailAST) {
-        final DetailAST enumBlock = detailAST.findFirstToken(TokenTypes.OBJBLOCK);
+    public void visitToken(DetailAST ast) {
+        final DetailAST enumBlock = ast.findFirstToken(TokenTypes.OBJBLOCK);
         TokenUtil.findFirstTokenByPredicate(enumBlock,
             node -> TokenUtil.isOfType(node, TokenTypes.SEMI, TokenTypes.RCURLY))
             .map(DetailAST::getPreviousSibling)

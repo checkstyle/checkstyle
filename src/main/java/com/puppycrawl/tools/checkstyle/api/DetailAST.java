@@ -41,10 +41,10 @@ public interface DetailAST {
     /**
      * Returns the number of direct child tokens that have the specified type.
      *
-     * @param type the token type to match
+     * @param tokenType the token type to match
      * @return the number of matching token
      */
-    int getChildCount(int type);
+    int getChildCount(int tokenType);
 
     /**
      * Returns the parent token.
@@ -91,7 +91,7 @@ public interface DetailAST {
     /**
      * Checks if this branch of the parse tree contains a token of the provided type.
      *
-     * @param type a TokenType
+     * @param tokenType a TokenType
      * @return true if and only if this branch (including this node)
      *     contains a token of type {@code type}.
      * @deprecated
@@ -106,7 +106,7 @@ public interface DetailAST {
      *      for more details.
      */
     @Deprecated(since = "8.43")
-    boolean branchContains(int type);
+    boolean branchContains(int tokenType);
 
     /**
      * Returns the previous sibling or null if no such sibling exists.
@@ -118,11 +118,11 @@ public interface DetailAST {
     /**
      * Returns the first child token that makes a specified type.
      *
-     * @param type the token type to match
+     * @param tokenType the token type to match
      * @return the matching token, or null if no match
      */
     @Nullable
-    DetailAST findFirstToken(int type);
+    DetailAST findFirstToken(int tokenType);
 
     /**
      * Get the next sibling in line after this one.

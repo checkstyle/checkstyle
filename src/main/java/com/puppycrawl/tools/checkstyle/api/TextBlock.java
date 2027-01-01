@@ -69,13 +69,13 @@ public interface TextBlock {
     /**
      * Checks if this comment intersects with a specified part of the file.
      *
-     * @param startLineNo the starting line number in the file
-     * @param startColNo the starting column number in the file
-     * @param endLineNo the ending line number in the file
-     * @param endColNo the ending column number in the file
+     * @param startLine the starting line number in the file
+     * @param startCol the starting column number in the file
+     * @param endLine the ending line number in the file
+     * @param endCol the ending column number in the file
      * @return true if the positions intersects with this comment.
      */
-    boolean intersects(int startLineNo, int startColNo,
-                       int endLineNo, int endColNo);
+    boolean intersects(int startLine, int startCol,
+                       int endLine, int endCol);
 
 }

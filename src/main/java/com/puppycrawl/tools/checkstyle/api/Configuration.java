@@ -42,14 +42,14 @@ public interface Configuration extends Serializable {
     /**
      * The attribute value for an attribute name.
      *
-     * @param name the attribute name
+     * @param attributeName the attribute name
      * @return the value that is associated with name
      * @throws CheckstyleException if name is not a valid attribute name
      * @deprecated This shall be removed in future releases. Please use
      *      {@code getProperty(String name)} instead.
      */
     @Deprecated(since = "8.45")
-    String getAttribute(String name) throws CheckstyleException;
+    String getAttribute(String attributeName) throws CheckstyleException;
 
     /**
      * The set of property names.
@@ -61,11 +61,11 @@ public interface Configuration extends Serializable {
     /**
      * The property value for property name.
      *
-     * @param name the property name
+     * @param propertyName the property name
      * @return the value that is associated with name
      * @throws CheckstyleException if name is not a valid property name
      */
-    String getProperty(String name) throws CheckstyleException;
+    String getProperty(String propertyName) throws CheckstyleException;
 
     /**
      * The set of child configurations.

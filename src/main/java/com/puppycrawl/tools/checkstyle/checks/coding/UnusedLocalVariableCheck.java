@@ -287,7 +287,7 @@ public class UnusedLocalVariableCheck extends AbstractCheck {
     }
 
     @Override
-    public void beginTree(DetailAST root) {
+    public void beginTree(DetailAST rootAST) {
         variables.clear();
         typeDeclarations.clear();
         typeDeclAstToTypeDeclDesc.clear();

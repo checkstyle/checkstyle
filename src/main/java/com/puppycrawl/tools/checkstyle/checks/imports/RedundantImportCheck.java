@@ -78,7 +78,7 @@ public class RedundantImportCheck extends AbstractCheck {
     }
 
     @Override
-    public void beginTree(DetailAST aRootAST) {
+    public void beginTree(DetailAST rootAST) {
         pkgName = null;
         imports.clear();
         staticAndModuleImports.clear();

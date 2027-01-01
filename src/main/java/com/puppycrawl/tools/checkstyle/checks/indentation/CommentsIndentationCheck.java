@@ -89,13 +89,13 @@ public class CommentsIndentationCheck extends AbstractCheck {
     }
 
     @Override
-    public void visitToken(DetailAST commentAst) {
-        switch (commentAst.getType()) {
+    public void visitToken(DetailAST ast) {
+        switch (ast.getType()) {
             case TokenTypes.SINGLE_LINE_COMMENT, TokenTypes.BLOCK_COMMENT_BEGIN ->
-                visitComment(commentAst);
+                visitComment(ast);
 
             default -> {
-                final String exceptionMsg = "Unexpected token type: " + commentAst.getText();
+                final String exceptionMsg = "Unexpected token type: " + ast.getText();
                 throw new IllegalArgumentException(exceptionMsg);
             }
         }

@@ -3556,10 +3556,9 @@
     <option name="m_ignoreForPropertySetters" value="true"/>
     <option name="m_ignoreForAbstractMethods" value="false"/>
   </inspection_tool>
-  <!-- disabled until #12286 -->
-  <inspection_tool class="ParameterNameDiffersFromOverriddenParameter" enabled="false"
+  <inspection_tool class="ParameterNameDiffersFromOverriddenParameter" enabled="true"
                    level="WARNING" enabled_by_default="true">
-    <scope name="Production" level="WARNING" enabled="false">
+    <scope name="Production" level="WARNING" enabled="true">
       <option name="m_ignoreSingleCharacterNames" value="false"/>
       <option name="m_ignoreOverridesOfLibraryMethods" value="true"/>
     </scope>

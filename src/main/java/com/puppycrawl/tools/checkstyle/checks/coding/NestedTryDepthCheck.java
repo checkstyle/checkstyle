@@ -82,15 +82,15 @@ public final class NestedTryDepthCheck extends AbstractCheck {
     }
 
     @Override
-    public void visitToken(DetailAST literalTry) {
+    public void visitToken(DetailAST ast) {
         if (depth > max) {
-            log(literalTry, MSG_KEY, depth, max);
+            log(ast, MSG_KEY, depth, max);
         }
         ++depth;
     }
 
     @Override
-    public void leaveToken(DetailAST literalTry) {
+    public void leaveToken(DetailAST ast) {
         --depth;
     }
 

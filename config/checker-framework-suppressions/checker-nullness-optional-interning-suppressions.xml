@@ -6805,7 +6805,7 @@
     <fileName>src/main/java/com/puppycrawl/tools/checkstyle/checks/javadoc/PreferCodeOrSnippetJavadocInlineTagCheck.java</fileName>
     <specifier>argument</specifier>
     <message>incompatible argument for parameter args of AbstractJavadocCheck.log.</message>
-    <lineContent>log(node, MSG_KEY_MULTI_LINE, getHtmlTagName(node));</lineContent>
+    <lineContent>log(ast, MSG_KEY_MULTI_LINE, getHtmlTagName(ast));</lineContent>
     <details>
       found   : @Initialized @Nullable String
       required: @Initialized @NonNull Object
@@ -6816,7 +6816,7 @@
     <fileName>src/main/java/com/puppycrawl/tools/checkstyle/checks/javadoc/PreferCodeOrSnippetJavadocInlineTagCheck.java</fileName>
     <specifier>argument</specifier>
     <message>incompatible argument for parameter args of AbstractJavadocCheck.log.</message>
-    <lineContent>log(node, MSG_KEY_SINGLE_LINE, getHtmlTagName(node));</lineContent>
+    <lineContent>log(ast, MSG_KEY_SINGLE_LINE, getHtmlTagName(ast));</lineContent>
     <details>
       found   : @Initialized @Nullable String
       required: @Initialized @NonNull Object

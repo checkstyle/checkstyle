@@ -81,8 +81,8 @@ public class NoArrayTrailingCommaCheck extends AbstractCheck {
     }
 
     @Override
-    public void visitToken(DetailAST arrayInit) {
-        final DetailAST rcurly = arrayInit.findFirstToken(TokenTypes.RCURLY);
+    public void visitToken(DetailAST ast) {
+        final DetailAST rcurly = ast.findFirstToken(TokenTypes.RCURLY);
         final DetailAST previousSibling = rcurly.getPreviousSibling();
         if (previousSibling != null && previousSibling.getType() == TokenTypes.COMMA) {
             log(previousSibling, MSG_KEY);

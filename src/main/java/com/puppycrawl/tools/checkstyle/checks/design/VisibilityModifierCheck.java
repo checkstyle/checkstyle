@@ -306,7 +306,7 @@ public class VisibilityModifierCheck extends AbstractCheck {
     }
 
     @Override
-    public void beginTree(DetailAST rootAst) {
+    public void beginTree(DetailAST rootAST) {
         immutableClassShortNames = getClassShortNames(immutableClassCanonicalNames);
         ignoreAnnotationShortNames = getClassShortNames(ignoreAnnotationCanonicalNames);
     }

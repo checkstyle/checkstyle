@@ -86,17 +86,17 @@ public class OuterTypeNumberCheck extends AbstractCheck {
     }
 
     @Override
-    public void beginTree(DetailAST ast) {
+    public void beginTree(DetailAST rootAST) {
         currentDepth = 0;
         outerNum = 0;
-        isCompactSourceFile = ast != null
-                && ast.getType() == TokenTypes.COMPACT_COMPILATION_UNIT;
+        isCompactSourceFile = rootAST != null
+                && rootAST.getType() == TokenTypes.COMPACT_COMPILATION_UNIT;
     }
 
     @Override
-    public void finishTree(DetailAST ast) {
+    public void finishTree(DetailAST rootAST) {
         if (!isCompactSourceFile && max < outerNum) {
-            log(ast, MSG_KEY, outerNum, max);
+            log(rootAST, MSG_KEY, outerNum, max);
         }
     }
 

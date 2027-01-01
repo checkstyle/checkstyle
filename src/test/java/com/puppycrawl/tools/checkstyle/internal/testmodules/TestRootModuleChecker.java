@@ -33,14 +33,14 @@ public class TestRootModuleChecker implements RootModule {
 
     private static boolean processed;
     private static List<File> filesToCheck;
-    private static Configuration config;
+    private static Configuration savedConfig;
     private static boolean destroyed;
     private static String property;
 
     @Override
-    public void configure(Configuration configuration) throws CheckstyleException {
-        config = configuration;
-        property = configuration.getProperty("property");
+    public void configure(Configuration config) throws CheckstyleException {
+        savedConfig = config;
+        property = config.getProperty("property");
     }
 
     @Override
@@ -81,7 +81,7 @@ public class TestRootModuleChecker implements RootModule {
         processed = false;
         destroyed = false;
         filesToCheck = null;
-        config = null;
+        savedConfig = null;
         property = null;
     }
 
@@ -90,7 +90,7 @@ public class TestRootModuleChecker implements RootModule {
     }
 
     public static Configuration getConfig() {
-        return config;
+        return savedConfig;
     }
 
 }

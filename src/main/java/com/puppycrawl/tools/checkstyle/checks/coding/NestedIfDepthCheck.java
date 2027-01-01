@@ -82,18 +82,18 @@ public final class NestedIfDepthCheck extends AbstractCheck {
     }
 
     @Override
-    public void visitToken(DetailAST literalIf) {
-        if (!isElseIf(literalIf)) {
+    public void visitToken(DetailAST ast) {
+        if (!isElseIf(ast)) {
             if (depth > max) {
-                log(literalIf, MSG_KEY, depth, max);
+                log(ast, MSG_KEY, depth, max);
             }
             ++depth;
         }
     }
 
     @Override
-    public void leaveToken(DetailAST literalIf) {
-        if (!isElseIf(literalIf)) {
+    public void leaveToken(DetailAST ast) {
+        if (!isElseIf(ast)) {
             --depth;
         }
     }

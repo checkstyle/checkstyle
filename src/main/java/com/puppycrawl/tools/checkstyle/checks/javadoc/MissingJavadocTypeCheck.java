@@ -116,14 +116,14 @@ public final class MissingJavadocTypeCheck extends AbstractJavadocCheck {
     }
 
     @Override
-    public void visitJavadocToken(DetailNode node) {
+    public void visitJavadocToken(DetailNode ast) {
         // no-op
     }
 
     @Override
-    public void beginTree(DetailAST node) {
+    public void beginTree(DetailAST rootAST) {
         javadocComments.clear();
-        collectCommentNodes(node);
+        collectCommentNodes(rootAST);
     }
 
     /**
