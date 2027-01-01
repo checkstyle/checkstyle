@@ -155,6 +155,18 @@ public class GoogleRightCurlyCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testSwitchExpressionField() throws Exception {
+        final String[] expected = {
+            "30:5: " + getCheckMessage(MSG_KEY_LINE_ALONE, "}", 5),
+            "35:29: " + getCheckMessage(MSG_KEY_LINE_ALONE, "}", 29),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputGoogleRightCurlySwitchExpressionField.java"),
+                expected);
+    }
+
+    @Test
     public void testTypesRightCurly() throws Exception {
         final String[] expected = {
             "12:21: " + getCheckMessage(MSG_KEY_LINE_ALONE, "}", 21),
