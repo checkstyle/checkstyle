@@ -21,6 +21,7 @@ package com.puppycrawl.tools.checkstyle.checks.coding;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -30,6 +31,7 @@ import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
@@ -62,6 +64,17 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
         TokenTypes.SL_ASSIGN, TokenTypes.BAND_ASSIGN, TokenTypes.BXOR_ASSIGN,
         TokenTypes.BOR_ASSIGN, TokenTypes.INC, TokenTypes.POST_INC, TokenTypes.DEC,
         TokenTypes.POST_DEC);
+
+    /** Nested control-flow token types that scope an inner {@code break}. */
+    private static final Set<Integer> NESTED_CONTROL_FLOW_TOKENS = Set.of(
+            TokenTypes.LITERAL_WHILE,
+            TokenTypes.LITERAL_FOR,
+            TokenTypes.LITERAL_DO,
+            TokenTypes.LITERAL_SWITCH,
+            TokenTypes.LAMBDA,
+            TokenTypes.CLASS_DEF,
+            TokenTypes.METHOD_DEF
+    );
 
     /**
      * Creates a new {@code PatternVariableAssignmentCheck} instance.
@@ -160,7 +173,7 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
         if (scopeRoot != null) {
 
             final List<DetailAST> branches =
-                    expandReassignmentScopes(scopeRoot);
+                    expandReassignmentScopes(ast, scopeRoot);
 
             for (DetailAST branch : branches) {
                 for (DetailAST expressionBranch = branch;
@@ -281,7 +294,8 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
      *
      * <p>
      * The scope is determined by locating the closest enclosing conditional
-     * structure such as {@code if}, {@code else}, or ternary operator.
+     * structure such as {@code if}, {@code else}, ternary operator, or loop
+     * whose condition declares the pattern variable.
      * </p>
      *
      * @param ast the AST node to start searching from
@@ -297,14 +311,187 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
 
             final int type = node.getType();
 
-            if (type == TokenTypes.LITERAL_IF
-                    || type == TokenTypes.LITERAL_ELSE
-                    || type == TokenTypes.QUESTION) {
+            if (type == TokenTypes.LITERAL_FOR && !isInForCondition(ast, node)) {
+                // Pattern variables introduced in FOR_INIT or FOR_ITERATOR are
+                // not governed by the loop condition's flow scope.
+                break;
+            }
+            else if (isConditionalScopeRoot(type)) {
                 result = node;
             }
         }
 
         return result;
+    }
+
+    /**
+     * Checks whether the given token type is a conditional or loop construct
+     * that may declare a pattern variable in its condition.
+     *
+     * @param type token type
+     * @return {@code true} if the token introduces a conditional scope
+     */
+    private static boolean isConditionalScopeRoot(int type) {
+        return type == TokenTypes.LITERAL_IF
+                || type == TokenTypes.LITERAL_ELSE
+                || type == TokenTypes.QUESTION
+                || type == TokenTypes.LITERAL_WHILE
+                || type == TokenTypes.LITERAL_FOR
+                || type == TokenTypes.LITERAL_DO;
+    }
+
+    /**
+     * Checks whether the instanceof expression is inside the condition of a
+     * for loop, rather than its initializer or iterator.
+     *
+     * @param ast the AST node of the instanceof expression
+     * @param forNode the enclosing for loop AST node
+     * @return {@code true} if the instanceof expression is in FOR_CONDITION
+     */
+    private static boolean isInForCondition(DetailAST ast, DetailAST forNode) {
+        DetailAST child = ast;
+        while (child.getParent() != forNode) {
+            child = child.getParent();
+        }
+        return child.getType() == TokenTypes.FOR_CONDITION;
+    }
+
+    /**
+     * Evaluates JLS flow-scoping for a pattern variable declared inside a loop's
+     * condition expression.
+     *
+     * @param instanceofAst the {@code LITERAL_INSTANCEOF} AST node
+     * @param loopNode the enclosing {@code while}, {@code for}, or {@code do} AST node
+     * @return a two-element boolean array {@code [inScopeWhenTrue, inScopeWhenFalse]}
+     */
+    private static boolean[] evaluateLoopConditionScope(
+            DetailAST instanceofAst, DetailAST loopNode) {
+        final DetailAST conditionExpr = getLoopConditionExpr(loopNode);
+        boolean inWhenTrue = true;
+        boolean inWhenFalse = false;
+
+        for (DetailAST node = instanceofAst.getParent();
+             node != conditionExpr;
+             node = node.getParent()) {
+            final int type = node.getType();
+            if (type == TokenTypes.LNOT) {
+                final boolean previousTrue = inWhenTrue;
+                inWhenTrue = inWhenFalse;
+                inWhenFalse = previousTrue;
+            }
+            else if (type == TokenTypes.LAND) {
+                inWhenFalse = false;
+            }
+            else if (type == TokenTypes.LOR) {
+                inWhenTrue = false;
+            }
+            else {
+                inWhenTrue = false;
+                inWhenFalse = false;
+                break;
+            }
+        }
+
+        return new boolean[] {inWhenTrue, inWhenFalse};
+    }
+
+    /**
+     * Returns the condition {@code EXPR} node of a {@code while}, {@code for},
+     * or {@code do} loop.
+     *
+     * @param loopNode the loop AST node
+     * @return the condition expression AST node
+     */
+    private static DetailAST getLoopConditionExpr(DetailAST loopNode) {
+        final DetailAST condition;
+        if (loopNode.getType() == TokenTypes.LITERAL_FOR) {
+            final DetailAST forCondition =
+                    NullUtil.notNull(loopNode.findFirstToken(TokenTypes.FOR_CONDITION));
+            condition = NullUtil.notNull(forCondition.findFirstToken(TokenTypes.EXPR));
+        }
+        else {
+            condition = NullUtil.notNull(loopNode.findFirstToken(TokenTypes.EXPR));
+        }
+        return condition;
+    }
+
+    /**
+     * Returns {@code true} if the given loop body contains a {@code break}
+     * statement that can exit the loop without falling through the condition.
+     *
+     * @param loopNode the loop AST node
+     * @return {@code true} if a break targets or exits the loop
+     */
+    private static boolean hasBreakTargetingLoop(DetailAST loopNode) {
+        final DetailAST body = getLoopBody(loopNode);
+        return body.getType() == TokenTypes.LITERAL_BREAK
+                || !NESTED_CONTROL_FLOW_TOKENS.contains(body.getType())
+                && containsBreak(body, Set.of());
+    }
+
+    /**
+     * Recursively checks whether an AST subtree contains a {@code break}
+     * statement that exits the enclosing loop, before hitting a nested
+     * control-flow boundary. A {@code break} carrying a label that targets
+     * an inner labeled statement (for example, a labeled block) does not
+     * exit the loop and is ignored.
+     *
+     * @param node the AST node to inspect
+     * @param ignoredLabels labels of inner labeled statements in scope
+     * @return {@code true} if a loop-exiting break is found
+     */
+    private static boolean containsBreak(DetailAST node, Set<String> ignoredLabels) {
+        boolean found = false;
+        for (DetailAST child = node.getFirstChild();
+             child != null && !found;
+             child = child.getNextSibling()) {
+            final int type = child.getType();
+            if (type == TokenTypes.LITERAL_BREAK) {
+                found = isLoopExitingBreak(child, ignoredLabels);
+            }
+            else if (type == TokenTypes.LABELED_STAT) {
+                final Set<String> labels = new HashSet<>(ignoredLabels);
+                labels.add(NullUtil.notNull(child.findFirstToken(TokenTypes.IDENT)).getText());
+                found = containsBreak(child, labels);
+            }
+            else if (!NESTED_CONTROL_FLOW_TOKENS.contains(type)) {
+                found = containsBreak(child, ignoredLabels);
+            }
+        }
+        return found;
+    }
+
+    /**
+     * Checks whether a {@code break} statement exits the enclosing loop,
+     * as opposed to targeting an inner labeled statement.
+     *
+     * @param breakNode the {@code LITERAL_BREAK} AST node
+     * @param ignoredLabels labels of inner labeled statements in scope
+     * @return {@code true} if the break is unlabeled or targets another label
+     */
+    private static boolean isLoopExitingBreak(DetailAST breakNode, Set<String> ignoredLabels) {
+        final DetailAST labelIdent = breakNode.findFirstToken(TokenTypes.IDENT);
+        return labelIdent == null || !ignoredLabels.contains(labelIdent.getText());
+    }
+
+    /**
+     * Returns the body AST node of a {@code while}, {@code for}, or {@code do} loop.
+     *
+     * @param loopNode the loop AST node
+     * @return the loop body AST node
+     */
+    private static DetailAST getLoopBody(DetailAST loopNode) {
+        final DetailAST body;
+        if (loopNode.getType() == TokenTypes.LITERAL_DO) {
+            body = NullUtil.notNull(loopNode.getFirstChild());
+        }
+        else {
+            body = TokenUtil.findFirstTokenByPredicate(loopNode,
+                    node -> node.getType() == TokenTypes.RPAREN)
+                    .map(DetailAST::getNextSibling)
+                    .orElse(loopNode);
+        }
+        return body;
     }
 
     /**
@@ -316,33 +503,85 @@ public class PatternVariableAssignmentCheck extends AbstractCheck {
      * treated as the reassignment scope. For {@code if} / {@code else}
      * statements, the method includes the statement list and any
      * subsequent statements where the pattern variable remains in scope.
+     * For loops, the body (and {@code for} iterator) is included when the
+     * condition introduces the pattern variable when true (excluding
+     * {@code do-while}), and statements after the loop are included when the
+     * condition introduces it when false and the loop has no {@code break}.
      * </p>
      *
+     * @param instanceofAst the {@code LITERAL_INSTANCEOF} AST node
      * @param scopeRoot the root AST node of the reassignment scope
      * @return list of AST branches that may contain reassignments
      */
     private static List<DetailAST> expandReassignmentScopes(
-            DetailAST scopeRoot) {
+            DetailAST instanceofAst, DetailAST scopeRoot) {
 
         final List<DetailAST> branches = new ArrayList<>();
+        final int type = scopeRoot.getType();
 
-        addBodyBranch(branches, scopeRoot);
-        branches.addAll(getStatementsInExtendedScope(scopeRoot));
+        if (isLoopToken(type)) {
+            addLoopBranches(branches, instanceofAst, scopeRoot);
+        }
+        else {
+            addBodyBranch(branches, scopeRoot);
+            if (type == TokenTypes.LITERAL_IF || type == TokenTypes.LITERAL_ELSE) {
+                branches.addAll(getStatementsInExtendedScope(scopeRoot));
+            }
+        }
 
         return branches;
     }
 
     /**
-     * Adds the body branch of a conditional (if/else) to the list.
+     * Checks whether the given token type is a loop construct.
+     *
+     * @param type token type
+     * @return {@code true} if the token is {@code while}, {@code for}, or {@code do}
+     */
+    private static boolean isLoopToken(int type) {
+        return type == TokenTypes.LITERAL_WHILE
+                || type == TokenTypes.LITERAL_FOR
+                || type == TokenTypes.LITERAL_DO;
+    }
+
+    /**
+     * Adds the loop branches (body and/or post-loop statements) in which the
+     * pattern variable is in flow scope, based on the loop condition.
+     *
+     * @param branches collection to add the branches to
+     * @param instanceofAst the {@code LITERAL_INSTANCEOF} AST node
+     * @param scopeRoot the loop AST node
+     */
+    private static void addLoopBranches(Collection<DetailAST> branches,
+            DetailAST instanceofAst, DetailAST scopeRoot) {
+        final int type = scopeRoot.getType();
+        final boolean[] scope = evaluateLoopConditionScope(instanceofAst, scopeRoot);
+        final boolean inBody = type != TokenTypes.LITERAL_DO && scope[0];
+        final boolean afterLoop = scope[1] && !hasBreakTargetingLoop(scopeRoot);
+        if (inBody) {
+            branches.add(getLoopBody(scopeRoot));
+            if (type == TokenTypes.LITERAL_FOR) {
+                branches.add(NullUtil.notNull(
+                        scopeRoot.findFirstToken(TokenTypes.FOR_ITERATOR)));
+            }
+        }
+        if (afterLoop) {
+            branches.addAll(getStatementsInExtendedScope(scopeRoot));
+        }
+    }
+
+    /**
+     * Adds the body branch of a conditional (if/else/ternary) to the list.
      * For braced blocks, adds the SLIST. For unbraced statements,
      * adds the single statement directly.
      *
      * @param branches collection to add the body branch to
-     * @param scopeRoot the if/else AST node
+     * @param scopeRoot the if/else/ternary AST node
      */
     private static void addBodyBranch(Collection<DetailAST> branches,
             DetailAST scopeRoot) {
-        if (scopeRoot.getType() == TokenTypes.LITERAL_IF) {
+        final int type = scopeRoot.getType();
+        if (type == TokenTypes.LITERAL_IF) {
             final DetailAST body = TokenUtil.findFirstTokenByPredicate(scopeRoot,
                     node -> node.getType() == TokenTypes.RPAREN)
                     .map(DetailAST::getNextSibling)
