@@ -142,6 +142,11 @@ public class IllegalTokenTextCheckTest extends AbstractModuleTestSupport {
                 getPath("InputIllegalTokenTextCheckCommentToken.java"), expected);
     }
 
+    /**
+     * Reads the internal state of a plain check instance, as a configuration does not guarantee the
+     * order in which properties are set. A verify method is not used, as an input file cannot
+     * show the order of setters.
+     */
     @Test
     public void testOrderOfProperties() {
         // pure class must be used as configuration doesn't guarantee order of
@@ -158,6 +163,10 @@ public class IllegalTokenTextCheckTest extends AbstractModuleTestSupport {
             .isEqualTo("test");
     }
 
+    /**
+     * Guards the acceptable tokens of the check against new token types. A verify method is not
+     * used, as the test does not process an input file.
+     */
     @Test
     public void testAcceptableTokensMakeSense() {
         final int expectedTokenTypesTotalNumber = 203;
