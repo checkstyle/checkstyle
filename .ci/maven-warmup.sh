@@ -80,6 +80,12 @@ for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
     if [ -n "${!WRAPPER_REPO_URL_VAR:-}" ] && [ -n "${GITHUB_ENV:-}" ]; then
       echo "${WRAPPER_REPO_URL_VAR}=${!WRAPPER_REPO_URL_VAR}" >> "${GITHUB_ENV}"
     fi
+    # "mvn" of GitHub runners is older than Maven of the wrapper and does not understand how
+    # the wrapper tracks the origin of cached files. It asks Maven Central for each of them
+    # again, which often ends in HTTP 429. Files without tracking are accepted by both.
+    if [ -n "${GITHUB_ACTIONS:-}" ]; then
+      find ~/.m2/repository -name _remote.repositories -delete
+    fi
     exit 0
   fi
   if [ -z "${MIRROR_ENABLED}" ]; then
