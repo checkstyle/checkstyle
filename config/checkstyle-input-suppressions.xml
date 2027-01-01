@@ -136,10 +136,6 @@
   <suppress id="violationBetweenAnnotationAndMethod"
             files="[\\/]org[\\/]checkstyle[\\/]suppressionxpathfilter[\\/]design[\\/]visibilitymodifier[\\/]InputXpathVisibilityModifierAnnotation\.java"/>
   <suppress id="violationBetweenJavadocAndMethod"
-            files="[\\/]org[\\/]checkstyle[\\/]suppressionxpathfilter[\\/]javadoc[\\/]blockcommentendposition[\\/]InputXpathBlockCommentEndPositionThree\.java"/>
-  <suppress id="violationBetweenJavadocAndMethod"
-            files="[\\/]org[\\/]checkstyle[\\/]suppressionxpathfilter[\\/]javadoc[\\/]blockcommentendposition[\\/]InputXpathBlockCommentEndPositionTwo\.java"/>
-  <suppress id="violationBetweenJavadocAndMethod"
             files="[\\/]org[\\/]checkstyle[\\/]suppressionxpathfilter[\\/]javadoc[\\/]javadocendcommentdelimiter[\\/]InputXpathJavadocEndCommentDelimiterField\.java"/>
 
 </suppressions>
