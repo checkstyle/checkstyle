@@ -163,9 +163,6 @@ public final class NPathComplexityCheck extends AbstractCheck {
     /** Specify the maximum threshold allowed. */
     private int max = DEFAULT_MAX;
 
-    /** True, when branch is visited, but not leaved. */
-    private boolean branchVisited;
-
     /**
      * Creates a new {@code NPathComplexityCheck} instance.
      */
@@ -215,6 +212,7 @@ public final class NPathComplexityCheck extends AbstractCheck {
             TokenTypes.COMPACT_CTOR_DEF,
             TokenTypes.SWITCH_RULE,
             TokenTypes.LITERAL_WHEN,
+            TokenTypes.OBJBLOCK,
         };
     }
 
@@ -225,7 +223,6 @@ public final class NPathComplexityCheck extends AbstractCheck {
         afterValues.clear();
         processingTokenEnd.reset();
         currentRangeValue = INITIAL_VALUE;
-        branchVisited = false;
     }
 
     @Override
@@ -243,18 +240,15 @@ public final class NPathComplexityCheck extends AbstractCheck {
 
             case TokenTypes.CASE_GROUP -> {
                 final int caseNumber = countCaseTokens(ast);
-                branchVisited = true;
                 pushValue(caseNumber);
             }
 
             case TokenTypes.SWITCH_RULE -> {
                 final int caseConstantNumber = countCaseConstants(ast);
-                branchVisited = true;
                 pushValue(caseConstantNumber);
             }
 
             case TokenTypes.LITERAL_ELSE -> {
-                branchVisited = true;
                 if (currentRangeValue.equals(BigInteger.ZERO)) {
                     currentRangeValue = BigInteger.ONE;
                 }
@@ -269,7 +263,8 @@ public final class NPathComplexityCheck extends AbstractCheck {
                  TokenTypes.METHOD_DEF,
                  TokenTypes.INSTANCE_INIT,
                  TokenTypes.STATIC_INIT,
-                 TokenTypes.COMPACT_CTOR_DEF -> pushValue(0);
+                 TokenTypes.COMPACT_CTOR_DEF,
+                 TokenTypes.OBJBLOCK -> pushValue(0);
 
             default -> {
                 // do nothing
@@ -294,20 +289,19 @@ public final class NPathComplexityCheck extends AbstractCheck {
 
             case TokenTypes.LITERAL_CATCH -> leaveAddingConditional();
 
-            case TokenTypes.LITERAL_DEFAULT -> leaveBranch();
-
-            case TokenTypes.LITERAL_ELSE,
+            case TokenTypes.LITERAL_DEFAULT,
+                 TokenTypes.LITERAL_ELSE,
                  TokenTypes.CASE_GROUP,
-                 TokenTypes.SWITCH_RULE -> {
-                leaveBranch();
-                branchVisited = false;
-            }
+                 TokenTypes.SWITCH_RULE -> leaveBranch(ast);
 
             case TokenTypes.CTOR_DEF,
                  TokenTypes.METHOD_DEF,
                  TokenTypes.INSTANCE_INIT,
                  TokenTypes.STATIC_INIT,
                  TokenTypes.COMPACT_CTOR_DEF -> leaveMethodDef(ast);
+
+            // body of a nested type does not change the value of the outer method
+            case TokenTypes.OBJBLOCK -> currentRangeValue = popValue().rangeValue();
 
             default -> {
                 // do nothing
@@ -396,12 +390,18 @@ public final class NPathComplexityCheck extends AbstractCheck {
         currentRangeValue = currentRangeValue.add(expressionValue).multiply(basicRangeValue);
     }
 
-    /** Leaves else, default or case group tokens. */
-    private void leaveBranch() {
+    /**
+     * Leaves else, default or case group tokens.
+     *
+     * @param ast token to leave.
+     */
+    private void leaveBranch(DetailAST ast) {
         final Values valuePair = popValue();
         final BigInteger basicRangeValue = valuePair.rangeValue();
         final BigInteger expressionValue = valuePair.expressionValue();
-        if (branchVisited && currentRangeValue.equals(BigInteger.ZERO)) {
+        // 'default' modifier of an interface method is not a branch
+        if (currentRangeValue.equals(BigInteger.ZERO)
+                && ast.getParent().getType() != TokenTypes.MODIFIERS) {
             currentRangeValue = BigInteger.ONE;
         }
         currentRangeValue = currentRangeValue.subtract(BigInteger.ONE)
@@ -420,7 +420,6 @@ public final class NPathComplexityCheck extends AbstractCheck {
             log(ast, MSG_KEY, currentRangeValue, bigIntegerMax);
         }
         popValue();
-        currentRangeValue = INITIAL_VALUE;
     }
 
     /** Leaves catch. */
