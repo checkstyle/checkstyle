@@ -87,10 +87,12 @@ public class XpathRegressionWhitespaceAfterTest extends AbstractXpathTestSupport
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT["
-                + "@text='InputXpathWhitespaceAfterIfBlock']]/OBJBLOCK"
-                + "/METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_IF"
-                + "[./SLIST/EXPR/METHOD_CALL/DOT/IDENT[@text='println']]"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
+            @text='InputXpathWhitespaceAfterIfBlock']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='test']]/SLIST/LITERAL_IF\
+            [./SLIST/EXPR/METHOD_CALL/DOT/IDENT[@text='println']]\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
