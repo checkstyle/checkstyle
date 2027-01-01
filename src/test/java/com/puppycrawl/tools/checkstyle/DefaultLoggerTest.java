@@ -24,7 +24,6 @@ import static org.junit.jupiter.api.Assumptions.assumeFalse;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import java.util.Locale;
@@ -36,6 +35,7 @@ import org.junit.jupiter.api.Test;
 import com.puppycrawl.tools.checkstyle.AbstractAutomaticBean.OutputStreamOptions;
 import com.puppycrawl.tools.checkstyle.api.AuditEvent;
 import com.puppycrawl.tools.checkstyle.api.AutomaticBean;
+import com.puppycrawl.tools.checkstyle.internal.utils.CloseAndFlushTestByteArrayOutputStream;
 import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 
 public class DefaultLoggerTest extends AbstractModuleTestSupport {
@@ -134,38 +134,42 @@ public class DefaultLoggerTest extends AbstractModuleTestSupport {
                 dl, outputStream);
     }
 
-    /**
-     * We keep this test for 100% coverage. Until #12873.
-     * Test not updated because relies on deprecated AutomaticBean and verifies only correct field
-     * mapping.
-     */
     @Test
-    public void testOldCtorWithTwoParametersCloseStreamOptions() {
-        final OutputStream infoStream = new ByteArrayOutputStream();
-        final DefaultLogger dl = new DefaultLogger(infoStream,
-                AutomaticBean.OutputStreamOptions.CLOSE);
-        final boolean closeInfo = TestUtil.getInternalState(dl, "closeInfo", Boolean.class);
+    public void testOldCtorWithTwoParametersCloseStreamOptions() throws Exception {
+        final String inputFile = "InputDefaultLoggerTestSingleError.java";
+        final String expectedOutputFile = "ExpectedDefaultLoggerOutputSingleError.txt";
 
-        assertWithMessage("closeInfo should be true")
-                .that(closeInfo)
-                .isTrue();
+        try (CloseAndFlushTestByteArrayOutputStream outputStream =
+                new CloseAndFlushTestByteArrayOutputStream()) {
+            final DefaultLogger dl = new DefaultLogger(outputStream,
+                    AutomaticBean.OutputStreamOptions.CLOSE);
+
+            verifyWithInlineConfigParserAndDefaultLogger(
+                    getPath(inputFile), getPath(expectedOutputFile), dl, outputStream);
+
+            assertWithMessage("Logger should close the stream once")
+                    .that(outputStream.getCloseCount())
+                    .isEqualTo(1);
+        }
     }
 
-    /**
-     * We keep this test for 100% coverage. Until #12873.
-     * Test not updated because relies on deprecated AutomaticBean and verifies only correct field
-     * mapping.
-     */
     @Test
-    public void testOldCtorWithTwoParametersNoneStreamOptions() {
-        final OutputStream infoStream = new ByteArrayOutputStream();
-        final DefaultLogger dl = new DefaultLogger(infoStream,
-                AutomaticBean.OutputStreamOptions.NONE);
-        final boolean closeInfo = TestUtil.getInternalState(dl, "closeInfo", Boolean.class);
+    public void testOldCtorWithTwoParametersNoneStreamOptions() throws Exception {
+        final String inputFile = "InputDefaultLoggerTestSingleError.java";
+        final String expectedOutputFile = "ExpectedDefaultLoggerOutputSingleError.txt";
 
-        assertWithMessage("closeInfo should be false")
-                .that(closeInfo)
-                .isFalse();
+        try (CloseAndFlushTestByteArrayOutputStream outputStream =
+                new CloseAndFlushTestByteArrayOutputStream()) {
+            final DefaultLogger dl = new DefaultLogger(outputStream,
+                    AutomaticBean.OutputStreamOptions.NONE);
+
+            verifyWithInlineConfigParserAndDefaultLogger(
+                    getPath(inputFile), getPath(expectedOutputFile), dl, outputStream);
+
+            assertWithMessage("Logger should leave the stream open")
+                    .that(outputStream.getCloseCount())
+                    .isEqualTo(0);
+        }
     }
 
     /**
