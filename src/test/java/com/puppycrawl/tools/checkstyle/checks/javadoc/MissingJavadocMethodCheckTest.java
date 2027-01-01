@@ -340,6 +340,9 @@ public class MissingJavadocMethodCheckTest extends AbstractModuleTestSupport {
             "27:5: " + getCheckMessage(MSG_JAVADOC_MISSING, "foo1"),
             "29:5: " + getCheckMessage(MSG_JAVADOC_MISSING, "foo3"),
             "30:5: " + getCheckMessage(MSG_JAVADOC_MISSING, "foo4"),
+            "38:9: " + getCheckMessage(MSG_JAVADOC_MISSING, "foo1"),
+            "40:9: " + getCheckMessage(MSG_JAVADOC_MISSING, "foo3"),
+            "41:9: " + getCheckMessage(MSG_JAVADOC_MISSING, "foo4"),
             "50:9: " + getCheckMessage(MSG_JAVADOC_MISSING, "foo1"),
             "52:9: " + getCheckMessage(MSG_JAVADOC_MISSING, "foo3"),
             "53:9: " + getCheckMessage(MSG_JAVADOC_MISSING, "foo4"),
@@ -373,6 +376,17 @@ public class MissingJavadocMethodCheckTest extends AbstractModuleTestSupport {
         };
         verifyWithInlineConfigParser(
                 getPath("InputMissingJavadocMethodNoJavadoc3B.java"), expected);
+    }
+
+    @Test
+    public void testExcludeScopePublic() throws Exception {
+        final String[] expected = {
+            "20:5: " + getCheckMessage(MSG_JAVADOC_MISSING, "protectedMethod"),
+            "22:5: " + getCheckMessage(MSG_JAVADOC_MISSING, "packageMethod"),
+            "24:5: " + getCheckMessage(MSG_JAVADOC_MISSING, "privateMethod"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputMissingJavadocMethodExcludeScopePublic.java"), expected);
     }
 
     @Test

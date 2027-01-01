@@ -297,7 +297,6 @@ public class MissingJavadocMethodCheck extends AbstractCheck {
         return ScopeUtil.getSurroundingScope(ast)
             .map(surroundingScope -> {
                 return nodeScope != excludeScope
-                    && surroundingScope != excludeScope
                     && nodeScope.isIn(scope)
                     && surroundingScope.isIn(scope);
             })
