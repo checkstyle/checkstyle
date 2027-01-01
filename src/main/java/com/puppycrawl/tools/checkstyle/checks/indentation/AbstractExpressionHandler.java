@@ -536,6 +536,16 @@ public abstract class AbstractExpressionHandler {
     }
 
     /**
+     * Checks whether the given node is checked by its own handler.
+     *
+     * @param ast the node to examine
+     * @return true if a handler exists for the type of the node
+     */
+    protected final boolean hasOwnHandler(DetailAST ast) {
+        return context.getHandlerFactory().isHandledType(ast.getType());
+    }
+
+    /**
      * Accessor for the indentation context.
      *
      * @return the indentation context
