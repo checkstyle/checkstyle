@@ -85,7 +85,7 @@ public class XpathRegressionJavadocEndCommentDelimiterTest extends AbstractXpath
     @Test
     public void testFieldJavadocEndCommentDelimiter() throws Exception {
         final String[] expectedViolation = {
-            "11:15: " + getCheckMessage(JavadocEndCommentDelimiterCheck.class,
+            "12:15: " + getCheckMessage(JavadocEndCommentDelimiterCheck.class,
                     JavadocEndCommentDelimiterCheck.MSG_KEY),
         };
 
