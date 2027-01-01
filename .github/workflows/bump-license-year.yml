@@ -26,7 +26,8 @@ jobs:
       - name: Checkout the latest code
         uses: actions/checkout@v7
         with:
-          persist-credentials: false
+          # this workflow pushes a commit to master
+          persist-credentials: true
 
       - name: Set Current Year
         run: |
