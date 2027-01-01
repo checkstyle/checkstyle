@@ -532,4 +532,14 @@ public class MissingJavadocTypeCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    @Test
+    public void testMarkdownJavadoc() throws Exception {
+        final String[] expected = {
+            "34:5: " + getCheckMessage(MSG_JAVADOC_MISSING, "RegularComment"),
+            "38:5: " + getCheckMessage(MSG_JAVADOC_MISSING, "AfterAnnotation"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputMissingJavadocTypeMarkdown.java"), expected);
+    }
+
 }

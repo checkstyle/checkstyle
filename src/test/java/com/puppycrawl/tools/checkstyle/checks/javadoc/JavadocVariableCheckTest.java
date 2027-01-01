@@ -473,4 +473,14 @@ public class JavadocVariableCheckTest extends AbstractModuleTestSupport {
                 expected);
     }
 
+    @Test
+    public void testMarkdownJavadoc() throws Exception {
+        final String[] expected = {
+            "26:5: " + getCheckMessage(MSG_JAVADOC_MISSING, "regularComment"),
+            "33:9: " + getCheckMessage(MSG_JAVADOC_MISSING, "REGULAR_COMMENT"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocVariableMarkdown.java"), expected);
+    }
+
 }

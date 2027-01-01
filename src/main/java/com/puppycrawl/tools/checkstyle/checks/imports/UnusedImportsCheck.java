@@ -68,6 +68,7 @@ import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
  * {@code java.util.Set} would be considered referenced with the Javadoc
  * comment {@code {@link Set}}. The alternative to avoid introducing a compile-time
  * dependency would be to write the Javadoc comment as {@code {@link Set}}.
+ * Markdown documentation comments ({@code ///}) are processed as well.
  * </li>
  * </ul>
  *
@@ -226,6 +227,7 @@ public class UnusedImportsCheck extends AbstractJavadocCheck {
             TokenTypes.SLIST,
             // Javadoc
             TokenTypes.BLOCK_COMMENT_BEGIN,
+            TokenTypes.SINGLE_LINE_COMMENT,
         };
     }
 
@@ -239,6 +241,11 @@ public class UnusedImportsCheck extends AbstractJavadocCheck {
             case TokenTypes.BLOCK_COMMENT_BEGIN -> {
                 if (processJavadoc) {
                     super.visitToken(ast);
+                }
+            }
+            case TokenTypes.SINGLE_LINE_COMMENT -> {
+                if (processJavadoc) {
+                    processMarkdownJavadoc(ast);
                 }
             }
             default -> throw new IllegalArgumentException("Unknown token type " + ast);
@@ -400,6 +407,41 @@ public class UnusedImportsCheck extends AbstractJavadocCheck {
         if (ident != null) {
             currentFrame.addReferencedType(ident.getText());
         }
+    }
+
+    /**
+     * Collects references made by a Markdown documentation comment. Each line of the comment is
+     * a separate node, so the whole comment is processed when its first line is visited.
+     *
+     * @param comment the single-line comment node to process
+     */
+    private void processMarkdownJavadoc(DetailAST comment) {
+        if (JavadocUtil.isMarkdownJavadocComment(comment) && !isContinuation(comment)) {
+            final StringBuilder text = new StringBuilder(256);
+            DetailAST line = comment;
+            do {
+                text.append(JavadocUtil.getJavadocCommentContent(line).stripTrailing())
+                    .append('\n');
+                line = line.getNextSibling();
+            } while (isContinuation(line));
+            MarkdownReferences.findReferencedTypes(text.toString())
+                .forEach(currentFrame::addReferencedType);
+        }
+    }
+
+    /**
+     * Checks whether the given node continues a Markdown documentation comment from the
+     * previous line. Comments that are separated by an empty line are independent.
+     *
+     * @param ast the node to check
+     * @return true if the node and the node on the previous line belong to the same comment
+     */
+    private static boolean isContinuation(DetailAST ast) {
+        final DetailAST previous = ast.getPreviousSibling();
+        return previous != null
+            && previous.getLineNo() == ast.getLineNo() - 1
+            && JavadocUtil.isMarkdownJavadocComment(previous)
+            && JavadocUtil.isMarkdownJavadocComment(ast);
     }
 
     /**

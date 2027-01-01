@@ -42,6 +42,10 @@ import com.puppycrawl.tools.checkstyle.utils.ScopeUtil;
  * {@code Scope} constants.
  * </div>
  *
+ * <p>
+ * Markdown documentation comments ({@code ///}) are accepted as Javadoc comments.
+ * </p>
+ *
  * @since 8.20
  */
 @FileStatefulCheck
@@ -137,7 +141,8 @@ public final class MissingJavadocTypeCheck extends AbstractJavadocCheck {
         DetailAST current = ast;
         while (current != null) {
             if (current.getType() == TokenTypes.BLOCK_COMMENT_BEGIN
-                    && JavadocUtil.isJavadocComment(current)) {
+                    && JavadocUtil.isJavadocComment(current)
+                    || JavadocUtil.isMarkdownJavadocComment(current)) {
                 javadocComments.add(current);
             }
             if (current.getFirstChild() != null) {
