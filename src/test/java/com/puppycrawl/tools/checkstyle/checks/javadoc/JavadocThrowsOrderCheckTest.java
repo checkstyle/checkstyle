@@ -19,6 +19,8 @@
 
 package com.puppycrawl.tools.checkstyle.checks.javadoc;
 
+import static com.puppycrawl.tools.checkstyle.checks.javadoc.AbstractJavadocCheck.MSG_KEY_UNCLOSED_HTML_TAG;
+
 import org.junit.jupiter.api.Test;
 
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
@@ -57,6 +59,18 @@ public class JavadocThrowsOrderCheckTest extends AbstractModuleTestSupport {
 
         verifyWithInlineConfigParser(
                 getPath("InputJavadocThrowsOrderIncorrect.java"), expected);
+    }
+
+    @Test
+    public void testNonTightHtml() throws Exception {
+        final String[] expected = {
+            "16: " + getCheckMessage(MSG_KEY_UNCLOSED_HTML_TAG, "p"),
+            "19:8: " + getCheckMessage(MSG_KEY, "throws",
+                    "IllegalArgumentException", "NullPointerException"),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocThrowsOrderNonTightHtml.java"), expected);
     }
 
     @Test
