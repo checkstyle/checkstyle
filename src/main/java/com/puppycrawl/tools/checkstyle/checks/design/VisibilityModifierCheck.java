@@ -539,8 +539,10 @@ public class VisibilityModifierCheck extends AbstractCheck {
      */
     private boolean isImmutableField(DetailAST variableDef) {
         boolean result = false;
-        if (isFinalField(variableDef)) {
-            final DetailAST type = variableDef.findFirstToken(TokenTypes.TYPE);
+        final DetailAST type = variableDef.findFirstToken(TokenTypes.TYPE);
+        // elements of an array can always be changed
+        final boolean isArray = type.findFirstToken(TokenTypes.ARRAY_DECLARATOR) != null;
+        if (!isArray && isFinalField(variableDef)) {
             final boolean isCanonicalName = isCanonicalName(type);
             final String typeName = getCanonicalName(type);
             if (immutableClassShortNames.contains(typeName)
