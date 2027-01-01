@@ -147,7 +147,6 @@ public class AllChecksTest extends AbstractModuleTestSupport {
             .collect(Collectors.toUnmodifiableSet()));
         CHECKSTYLE_TOKENS_IN_CONFIG_TO_IGNORE.put("WhitespaceAround", Stream.of(
                 // we prefer no spaces on one side or both for these tokens
-                "ARRAY_INIT",
                 "ELLIPSIS",
                 // these are covered by GenericWhitespaceCheck
                 "WILDCARD_TYPE", "GENERIC_END", "GENERIC_START")
@@ -193,7 +192,7 @@ public class AllChecksTest extends AbstractModuleTestSupport {
                 .collect(Collectors.toUnmodifiableSet()));
         GOOGLE_TOKENS_IN_CONFIG_TO_IGNORE.put("WhitespaceAround", Stream.of(
                 //  allowed via '4.8.3 Arrays'
-                "ARRAY_INIT",
+                "ARRAY_INIT", "ANNOTATION_ARRAY_INIT",
                 //  '...' is almost same as '[]' by meaning
                 "ELLIPSIS",
                 // google prefers no spaces on one side or both for these tokens
