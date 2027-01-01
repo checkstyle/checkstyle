@@ -936,13 +936,6 @@
         </Or>
       </And>
       <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.design.MutableExceptionCheck"/>
-        <Or>
-          <Method name="isNamedAsException"/>
-          <Method name="visitVariableDef"/>
-        </Or>
-      </And>
-      <And>
         <Class name="com.puppycrawl.tools.checkstyle.checks.design.OneTopLevelClassCheck"/>
         <Or>
           <Method name="isPublic"/>
@@ -955,14 +948,6 @@
           "com.puppycrawl.tools.checkstyle.checks.design.SealedShouldHavePermitsListCheck"/>
         <Or>
           <Method name="visitToken"/>
-        </Or>
-      </And>
-      <And>
-        <Class name="com.puppycrawl.tools.checkstyle.checks.design.ThrowsCountCheck"/>
-        <Or>
-          <Method name="getAnnotationName"/>
-          <Method name="isInPrivateMethod"/>
-          <Method name="isOverriding"/>
         </Or>
       </And>
       <And>
