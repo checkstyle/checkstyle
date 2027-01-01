@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<!-- The parent in pom.xml has no site descriptor. Without "override" Maven asks Maven Central
+     for it in every build, and the build fails if the host is not reachable. -->
 <site xmlns="http://maven.apache.org/SITE/2.0.0"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="http://maven.apache.org/SITE/2.0.0
-                          https://maven.apache.org/xsd/site-2.0.0.xsd">
+                          https://maven.apache.org/xsd/site-2.0.0.xsd"
+      combine.self="override">
 
   <skin>
     <groupId>org.apache.maven.skins</groupId>
