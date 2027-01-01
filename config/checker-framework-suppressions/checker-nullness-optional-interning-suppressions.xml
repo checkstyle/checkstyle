@@ -3917,6 +3917,17 @@
   <checkerFrameworkError unstable="false">
     <fileName>src/main/java/com/puppycrawl/tools/checkstyle/checks/coding/UnusedPrivateFieldCheck.java</fileName>
     <specifier>argument</specifier>
+    <message>incompatible argument for parameter arg1 of Map.put.</message>
+    <lineContent>lambdaScope.put(paramIdent.getText(), null);</lineContent>
+    <details>
+      found   : null (NullType)
+      required: @Initialized @NonNull String
+    </details>
+  </checkerFrameworkError>
+
+  <checkerFrameworkError unstable="false">
+    <fileName>src/main/java/com/puppycrawl/tools/checkstyle/checks/coding/UnusedPrivateFieldCheck.java</fileName>
+    <specifier>argument</specifier>
     <message>incompatible argument for parameter arg0 of Map.put.</message>
     <lineContent>privateFieldsByType.put(enclosingTypeNames.peek(), classFields);</lineContent>
     <details>
