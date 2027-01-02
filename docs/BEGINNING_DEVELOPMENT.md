@@ -35,6 +35,12 @@ all needed artifacts. From the repository root folder, run:
 ./mvnw install
 ```
 
+On Windows, run the Maven wrapper batch script instead:
+
+```bat
+mvnw.cmd install
+```
+
 ## Starting Development
 
 Here you can find instructions about importing and debugging the project for IDEs:
