@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 
 import org.jspecify.annotations.Nullable;
@@ -32,6 +33,7 @@ import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.NullUtil;
+import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
  * <div>
@@ -280,15 +282,28 @@ public class FinalPatternVariableCheck extends AbstractCheck {
         DetailAST matchedAssignToken = null;
 
         for (int assignType : ASSIGN_TOKEN_TYPES) {
-            final DetailAST assignToken =
-                    preAssignBranch.findFirstToken(assignType);
-            if (assignToken != null) {
-                matchedAssignToken = assignToken;
+            final Optional<DetailAST> assignToken =
+                    TokenUtil.findFirstTokenByPredicate(preAssignBranch,
+                            token -> token.getType() == assignType
+                                    && !isAnnotationMemberValue(token));
+            if (assignToken.isPresent()) {
+                matchedAssignToken = assignToken.get();
                 break;
             }
         }
 
         return matchedAssignToken;
+    }
+
+    /**
+     * Checks whether the given ASSIGN token is part of an annotation member value pair,
+     * such as {@code @SuppressWarnings(value = "unused")}.
+     *
+     * @param assignToken ASSIGN token to check.
+     * @return true if the ASSIGN token belongs to an annotation.
+     */
+    private static boolean isAnnotationMemberValue(final DetailAST assignToken) {
+        return assignToken.getParent().getType() == TokenTypes.ANNOTATION_MEMBER_VALUE_PAIR;
     }
 
     /**
