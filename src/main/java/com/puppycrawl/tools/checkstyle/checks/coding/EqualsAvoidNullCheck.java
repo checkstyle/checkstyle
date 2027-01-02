@@ -218,7 +218,7 @@ public class EqualsAvoidNullCheck extends AbstractCheck {
 
     /**
      * Process CLASS_DEF, METHOD_DEF, LITERAL_IF, LITERAL_FOR, LITERAL_WHILE, LITERAL_DO,
-     * LITERAL_CATCH, LITERAL_TRY, CTOR_DEF, ENUM_DEF, ENUM_CONSTANT_DEF.
+     * LITERAL_CATCH, LITERAL_TRY, CTOR_DEF, ENUM_DEF, ENUM_CONSTANT_DEF, OBJBLOCK.
      *
      * @param ast processed ast.
      */
@@ -228,6 +228,18 @@ public class EqualsAvoidNullCheck extends AbstractCheck {
         if (astTypeIsClassOrEnumOrRecordDef(astType)) {
             frame.setClassOrEnumOrRecordDef(true);
             frame.setFrameName(TokenUtil.getIdent(ast).getText());
+        }
+        else if (ast.getParent().getType() == TokenTypes.INTERFACE_DEF
+                || ast.getParent().getType() == TokenTypes.ANNOTATION_DEF) {
+            frame.setClassOrEnumOrRecordDef(true);
+            frame.setFrameName(TokenUtil.getIdent(ast.getParent()).getText());
+        }
+        else if (ast.getParent().getType() == TokenTypes.LITERAL_NEW) {
+            frame.setClassOrEnumOrRecordDef(true);
+        }
+        else if (ast.getParent().getType() == TokenTypes.ENUM_CONSTANT_DEF) {
+            frame.setClassOrEnumOrRecordDef(true);
+            frame.setEnumConstantBody(true);
         }
         currentFrame.addChild(frame);
         currentFrame = frame;
@@ -424,7 +436,11 @@ public class EqualsAvoidNullCheck extends AbstractCheck {
      */
     private boolean isStringFieldOrVariableFromThisInstance(DetailAST objCalledOn) {
         final String name = objCalledOn.getText();
-        final DetailAST field = getObjectFrame(currentFrame).findField(name);
+        final FieldFrame objectFrame = getObjectFrame(currentFrame);
+        DetailAST field = objectFrame.findField(name);
+        if (field == null && objectFrame.isEnumConstantBody()) {
+            field = getObjectFrame(objectFrame.getParent()).findField(name);
+        }
         return field != null && STRING.equals(getFieldType(field));
     }
 
@@ -454,10 +470,12 @@ public class EqualsAvoidNullCheck extends AbstractCheck {
     }
 
     /**
-     * Get the nearest parent frame which is CLASS_DEF, ENUM_DEF or ENUM_CONST_DEF.
+     * Get the nearest parent frame which is CLASS_DEF, ENUM_DEF, ENUM_CONST_DEF,
+     * RECORD_DEF, or INTERFACE_DEF OBJBLOCK.
      *
      * @param frame to start the search from.
-     * @return the nearest parent frame which is CLASS_DEF, ENUM_DEF or ENUM_CONST_DEF.
+     * @return the nearest parent frame which is CLASS_DEF, ENUM_DEF, ENUM_CONST_DEF,
+     *     RECORD_DEF, or INTERFACE_DEF OBJBLOCK.
      */
     private static FieldFrame getObjectFrame(FieldFrame frame) {
         FieldFrame objectFrame = frame;
@@ -515,8 +533,14 @@ public class EqualsAvoidNullCheck extends AbstractCheck {
         /** Name of the class, enum or enum constant declaration. */
         private String frameName;
 
-        /** Whether the frame is CLASS_DEF, ENUM_DEF, ENUM_CONST_DEF, or RECORD_DEF. */
+        /**
+         * Whether the frame is CLASS_DEF, ENUM_DEF, ENUM_CONST_DEF, RECORD_DEF,
+         * or INTERFACE_DEF OBJBLOCK.
+         */
         private boolean classOrEnumOrRecordDef;
+
+        /** Whether the frame is an ENUM_CONSTANT_DEF OBJBLOCK. */
+        private boolean enumConstantBody;
 
         /**
          * Creates new frame.
@@ -525,6 +549,24 @@ public class EqualsAvoidNullCheck extends AbstractCheck {
          */
         private FieldFrame(FieldFrame parent) {
             this.parent = parent;
+        }
+
+        /**
+         * Set whether this frame is an enum constant body.
+         *
+         * @param enumConstantBody value to set.
+         */
+        /* package */ void setEnumConstantBody(boolean enumConstantBody) {
+            this.enumConstantBody = enumConstantBody;
+        }
+
+        /**
+         * Whether this frame is an enum constant body.
+         *
+         * @return true if this frame is an enum constant body.
+         */
+        /* package */ boolean isEnumConstantBody() {
+            return enumConstantBody;
         }
 
         /**
