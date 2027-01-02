@@ -314,4 +314,55 @@ public class JavaAstVisitorTest extends AbstractModuleTestSupport {
                 .isNotNull();
     }
 
+    /**
+     * Verifies that {@link JavaAstVisitor#visitLastFormalParameter} throws an
+     * {@link IllegalStateException} when a varargs parameter uses {@code this} as its declarator.
+     */
+    @Test
+    public void testVarargsReceiverParameterThrows() {
+        final CharStream codePointCharStream =
+                CharStreams.fromString("class Test { void m(Object... this) { } }");
+        final JavaLanguageLexer lexer = new JavaLanguageLexer(codePointCharStream, true);
+        final CommonTokenStream tokenStream = new CommonTokenStream(lexer);
+        final JavaLanguageParser parser = new JavaLanguageParser(tokenStream);
+        final JavaLanguageParser.CompilationUnitContext compilationUnit = parser.compilationUnit();
+        final JavaAstVisitor visitor = new JavaAstVisitor(tokenStream);
+
+        final IllegalStateException exception = TestUtil.getExpectedThrowable(
+                IllegalStateException.class,
+                () -> visitor.visit(compilationUnit));
+
+        assertWithMessage("Exception message should include varargs parameter context.")
+                .that(exception.getMessage())
+                .isEqualTo("Varargs parameter is missing identifier: Object...this");
+    }
+
+    /**
+     * Verifies that {@link JavaAstVisitor#visitLastFormalParameter} attaches trailing array
+     * declarators to the parameter {@code TYPE} node.
+     */
+    @Test
+    public void testVarargsWithArrayDeclarator() {
+        final CharStream codePointCharStream =
+                CharStreams.fromString("class Test { void m(int... a[]) { } }");
+        final JavaLanguageLexer lexer = new JavaLanguageLexer(codePointCharStream, true);
+        final CommonTokenStream tokenStream = new CommonTokenStream(lexer);
+        final JavaLanguageParser parser = new JavaLanguageParser(tokenStream);
+        final JavaLanguageParser.CompilationUnitContext compilationUnit = parser.compilationUnit();
+
+        final DetailAST root = new JavaAstVisitor(tokenStream).visit(compilationUnit);
+        final DetailAST parameterDef = root.findFirstToken(TokenTypes.CLASS_DEF)
+                .findFirstToken(TokenTypes.OBJBLOCK)
+                .findFirstToken(TokenTypes.METHOD_DEF)
+                .findFirstToken(TokenTypes.PARAMETERS)
+                .findFirstToken(TokenTypes.PARAMETER_DEF);
+        final DetailAST arrayDeclarator = parameterDef
+                .findFirstToken(TokenTypes.TYPE)
+                .findFirstToken(TokenTypes.ARRAY_DECLARATOR);
+
+        assertWithMessage("Trailing array declarator should be attached to TYPE.")
+                .that(arrayDeclarator)
+                .isNotNull();
+    }
+
 }

@@ -746,11 +746,19 @@ public final class JavaAstVisitor extends JavaLanguageParserBaseVisitor<DetailAs
             JavaLanguageParser.LastFormalParameterContext ctx) {
         final DetailAstImpl parameterDef =
                 createImaginary(TokenTypes.PARAMETER_DEF);
-        parameterDef.addChild(visit(ctx.variableDeclaratorId()));
-        final DetailAstImpl ident = (DetailAstImpl) parameterDef.findFirstToken(TokenTypes.IDENT);
-        ident.addPreviousSibling(create(ctx.ELLIPSIS()));
+        final JavaLanguageParser.VariableDeclaratorIdContext varDeclId =
+                ctx.variableDeclaratorId();
+        parameterDef.addChild(createModifiers(varDeclId.mods));
+        final DetailAstImpl type = visit(varDeclId.type);
+        parameterDef.addChild(type);
+        if (varDeclId.LITERAL_THIS() != null) {
+            throw new IllegalStateException(
+                    "Varargs parameter is missing identifier: " + ctx.getText());
+        }
+        parameterDef.addChild(create(ctx.ELLIPSIS()));
+        parameterDef.addChild(visit(varDeclId.qualifiedName()));
+        varDeclId.arrayDeclarator().forEach(child -> type.addChild(visit(child)));
         // We attach annotations on ellipses in varargs to the 'TYPE' ast
-        final DetailAstImpl type = (DetailAstImpl) parameterDef.findFirstToken(TokenTypes.TYPE);
         type.addChild(visit(ctx.annotations()));
         return parameterDef;
     }
