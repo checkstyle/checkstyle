@@ -307,8 +307,6 @@ com.puppycrawl.tools.checkstyle.PackageObjectFactoryTest.testJoinPackageNamesWit
 com.puppycrawl.tools.checkstyle.PackageObjectFactoryTest.testMakeCheckFromName()
 com.puppycrawl.tools.checkstyle.PackageObjectFactoryTest.testMakeObjectFromName()
 com.puppycrawl.tools.checkstyle.PackageObjectFactoryTest.testNameToFullModuleNameMap()
-com.puppycrawl.tools.checkstyle.PropertiesExpanderTest.testCtorException()
-com.puppycrawl.tools.checkstyle.PropertiesExpanderTest.testDefaultProperties()
 com.puppycrawl.tools.checkstyle.PropertyCacheFileTest.testCacheDirectoryDoesNotExistAndShouldBeCreated()
 com.puppycrawl.tools.checkstyle.PropertyCacheFileTest.testCacheRemainsWhenExternalResourceTheSame()
 com.puppycrawl.tools.checkstyle.PropertyCacheFileTest.testChangeInConfig()
