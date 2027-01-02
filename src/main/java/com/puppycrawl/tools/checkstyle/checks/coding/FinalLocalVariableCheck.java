@@ -20,10 +20,12 @@
 package com.puppycrawl.tools.checkstyle.checks.coding;
 
 import java.util.ArrayDeque;
+import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -32,6 +34,7 @@ import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.CheckUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.ScopeUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
@@ -92,6 +95,21 @@ public class FinalLocalVariableCheck extends AbstractCheck {
      * Try types.
      */
     private static final BitSet TRY_TYPES = TokenUtil.asBitSet(TokenTypes.LITERAL_TRY);
+
+    /** Branch of a conditional expression: the condition itself. */
+    private static final int QUESTION_CONDITION_BRANCH = 0;
+
+    /** Branch of a conditional expression: the branch taken when the condition is true. */
+    private static final int QUESTION_THEN_BRANCH = 1;
+
+    /** Branch of a conditional expression: the branch taken when the condition is false. */
+    private static final int QUESTION_ELSE_BRANCH = 2;
+
+    /** Branch of an if statement: the branch taken when the condition is true. */
+    private static final int IF_THEN_BRANCH = 1;
+
+    /** Branch of an if statement: the branch taken when the condition is false. */
+    private static final int IF_ELSE_BRANCH = 2;
 
     /** Scope Deque. */
     private final Deque<ScopeData> scopeStack = new ArrayDeque<>();
@@ -342,20 +360,282 @@ public class FinalLocalVariableCheck extends AbstractCheck {
      * @param candidate final local variable candidate.
      */
     private static void determineAssignmentConditions(DetailAST ident,
-                                                      FinalVariableCandidate candidate) {
+                                               FinalVariableCandidate candidate) {
         if (candidate.assigned) {
-            final int[] blockTypes = {
-                TokenTypes.LITERAL_ELSE,
-                TokenTypes.CASE_GROUP,
-                TokenTypes.SWITCH_RULE,
-            };
-            if (!isInSpecificCodeBlocks(ident, blockTypes)) {
+            if (isMutuallyExclusiveWithPreviousAssignments(ident, candidate)) {
+                // There is no block boundary inside an expression that would put the
+                // variable back into the uninitialized variables of its scope the way
+                // leaving a branch block does, so it is restored here.
+                candidate.scopeData.uninitializedVariables.add(candidate.variableIdent);
+            }
+            else {
                 candidate.alreadyAssigned = true;
             }
         }
         else {
             candidate.assigned = true;
         }
+        candidate.assignments.add(ident);
+    }
+
+    /**
+     * Checks whether every previous assignment of the same variable is mutually
+     * exclusive with this assignment, so the variable is still assigned only once
+     * on every execution path. Assignments in opposite branches of the same
+     * conditional expression, in the then and else branches of the same if
+     * statement, or in different rules or case groups of the same switch are
+     * mutually exclusive. A previous assignment anywhere else, for example before
+     * the if statement or switch, runs on the same path as this assignment and
+     * is not excused by an assignment in an opposite branch.
+     *
+     * @param ident identifier.
+     * @param candidate final local variable candidate.
+     * @return true if there is at least one previous assignment and every
+     *     previous assignment is mutually exclusive with this assignment.
+     */
+    private static boolean isMutuallyExclusiveWithPreviousAssignments(DetailAST ident,
+            FinalVariableCandidate candidate) {
+        return !candidate.assignments.isEmpty()
+            && candidate.assignments.stream()
+                .allMatch(previous -> isMutuallyExclusive(ident, previous));
+    }
+
+    /**
+     * Checks whether two assignments of the same variable cannot both run on
+     * the same execution path.
+     *
+     * @param ident identifier of the current assignment.
+     * @param previous identifier of a previous assignment.
+     * @return true if the assignments are mutually exclusive.
+     */
+    private static boolean isMutuallyExclusive(DetailAST ident, DetailAST previous) {
+        return isInOppositeQuestionBranches(ident, previous)
+            || isInOppositeIfBranches(ident, previous)
+            || isInDifferentSwitchBranches(ident, previous)
+            || isPreviousAssignmentBeforeAbruptExit(ident, previous);
+    }
+
+    /**
+     * Checks whether two assignments sit in opposite branches of one conditional expression.
+     *
+     * @param ident identifier of the current assignment.
+     * @param previous identifier of a previous assignment.
+     * @return true if both assignments are in opposite branches of one conditional expression.
+     */
+    private static boolean isInOppositeQuestionBranches(DetailAST ident, DetailAST previous) {
+        final Map<DetailAST, Integer> branches = new HashMap<>();
+        for (DetailAST token = ident; token != null; token = token.getParent()) {
+            if (token.getType() == TokenTypes.QUESTION) {
+                branches.put(token, getQuestionBranch(token, ident));
+            }
+        }
+        boolean result = false;
+        for (DetailAST token = previous; token != null && !result;
+                token = token.getParent()) {
+            final Integer branch = branches.get(token);
+            if (branch != null) {
+                final int otherBranch = getQuestionBranch(token, previous);
+                // The branches are opposite exactly when one of them is the then
+                // branch and the other one is the else branch, which is when the
+                // two branch constants add up to the sum of both of them.
+                result = branch + otherBranch == QUESTION_THEN_BRANCH + QUESTION_ELSE_BRANCH;
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Checks whether two assignments sit in the then and else branches of one if statement.
+     * An assignment in the condition of the if statement runs before either branch, so it is
+     * not mutually exclusive with an assignment in a branch.
+     *
+     * @param ident identifier of the current assignment.
+     * @param previous identifier of a previous assignment.
+     * @return true if both assignments are in opposite branches of one if statement.
+     */
+    private static boolean isInOppositeIfBranches(DetailAST ident, DetailAST previous) {
+        final Map<DetailAST, Integer> branches = new HashMap<>();
+        for (DetailAST token = ident; token != null; token = token.getParent()) {
+            if (token.getType() == TokenTypes.LITERAL_IF) {
+                branches.put(token, getIfBranch(token, ident));
+            }
+        }
+        boolean result = false;
+        for (DetailAST token = previous; token != null && !result;
+                token = token.getParent()) {
+            final Integer branch = branches.get(token);
+            if (branch != null) {
+                final int otherBranch = getIfBranch(token, previous);
+                result = branch + otherBranch == IF_THEN_BRANCH + IF_ELSE_BRANCH;
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Determines the branch of an if statement a node sits in. A node inside
+     * the else part is in the else branch, a node inside the then block is in
+     * the then branch, and any other node is in the condition.
+     *
+     * @param ifAst LITERAL_IF token.
+     * @param node node inside the if statement.
+     * @return the branch constant for the node.
+     */
+    private static int getIfBranch(DetailAST ifAst, DetailAST node) {
+        DetailAST child = node;
+        while (child.getParent() != ifAst) {
+            child = child.getParent();
+        }
+        int branch = QUESTION_CONDITION_BRANCH;
+        if (child.getType() == TokenTypes.LITERAL_ELSE) {
+            branch = IF_ELSE_BRANCH;
+        }
+        else if (child.getType() == TokenTypes.SLIST) {
+            branch = IF_THEN_BRANCH;
+        }
+        return branch;
+    }
+
+    /**
+     * Checks whether two assignments sit in different rules or case groups of one switch.
+     * An assignment in the selector of the switch runs before any rule or case group, so it
+     * is not mutually exclusive with an assignment inside one of them.
+     *
+     * @param ident identifier of the current assignment.
+     * @param previous identifier of a previous assignment.
+     * @return true if both assignments are in different branches of one switch.
+     */
+    private static boolean isInDifferentSwitchBranches(DetailAST ident, DetailAST previous) {
+        final Map<DetailAST, Optional<DetailAST>> branches = new HashMap<>();
+        for (DetailAST token = ident; token != null; token = token.getParent()) {
+            if (token.getType() == TokenTypes.LITERAL_SWITCH) {
+                branches.put(token, Optional.ofNullable(getSwitchBranch(token, ident)));
+            }
+        }
+        boolean result = false;
+        for (DetailAST token = previous; token != null && !result;
+                token = token.getParent()) {
+            final Optional<DetailAST> branch = branches.get(token);
+            if (branch != null) {
+                final DetailAST otherBranch = getSwitchBranch(token, previous);
+                result = branch.isPresent() && otherBranch != null
+                        && branch.orElseThrow() != otherBranch;
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Checks whether a previous assignment sits in a block that exits with a
+     * break, return or throw after the assignment, so the previous assignment
+     * cannot reach this assignment. A break only excuses an assignment that
+     * is still inside the switch or loop the break exits, as an assignment
+     * after that switch or loop runs on the same path as the previous one.
+     * A return or throw does not excuse an assignment in a catch or finally
+     * block, as those blocks still run after it.
+     *
+     * @param ident identifier of the current assignment.
+     * @param previous identifier of a previous assignment.
+     * @return true if the previous assignment cannot reach this assignment.
+     */
+    private static boolean isPreviousAssignmentBeforeAbruptExit(DetailAST ident,
+            DetailAST previous) {
+        boolean result = false;
+        for (DetailAST token = previous; token != null && !result; token = token.getParent()) {
+            if (token.getType() == TokenTypes.SLIST && !isInside(ident, token)) {
+                DetailAST child = previous;
+                while (child.getParent() != token) {
+                    child = child.getParent();
+                }
+                for (DetailAST sibling = child.getNextSibling();
+                        sibling != null && !result; sibling = sibling.getNextSibling()) {
+                    if (sibling.getType() == TokenTypes.LITERAL_BREAK) {
+                        result = isInside(ident, getBreakTarget(sibling));
+                    }
+                    else if (TokenUtil.isOfType(sibling, TokenTypes.LITERAL_RETURN,
+                            TokenTypes.LITERAL_THROW)) {
+                        result = !isInSpecificCodeBlocks(ident, TokenTypes.LITERAL_CATCH,
+                                TokenTypes.LITERAL_FINALLY);
+                    }
+                }
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Determines the switch or loop a break statement exits.
+     *
+     * @param breakAst LITERAL_BREAK token.
+     * @return the switch or loop token the break exits, or null if there is none.
+     */
+    private static DetailAST getBreakTarget(DetailAST breakAst) {
+        DetailAST result = null;
+        for (DetailAST token = breakAst.getParent(); token != null && result == null;
+                token = token.getParent()) {
+            if (TokenUtil.isOfType(token, TokenTypes.LITERAL_SWITCH, TokenTypes.LITERAL_FOR,
+                    TokenTypes.LITERAL_WHILE, TokenTypes.LITERAL_DO)) {
+                result = token;
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Checks whether a node sits inside an ancestor token.
+     *
+     * @param node node to check.
+     * @param ancestor ancestor token, or null.
+     * @return true if the node sits inside the ancestor token.
+     */
+    private static boolean isInside(DetailAST node, DetailAST ancestor) {
+        boolean result = false;
+        for (DetailAST token = node; token != null && !result; token = token.getParent()) {
+            result = token == ancestor;
+        }
+        return result;
+    }
+
+    /**
+     * Determines the rule or case group of a switch a node sits in.
+     *
+     * @param switchAst LITERAL_SWITCH token.
+     * @param node node inside the switch.
+     * @return the SWITCH_RULE or CASE_GROUP token containing the node, or null
+     *     if the node is not inside a rule or case group of this switch.
+     */
+    private static DetailAST getSwitchBranch(DetailAST switchAst, DetailAST node) {
+        DetailAST result = null;
+        for (DetailAST token = node; token != switchAst; token = token.getParent()) {
+            if (TokenUtil.isOfType(token, TokenTypes.SWITCH_RULE, TokenTypes.CASE_GROUP)
+                    && token.getParent() == switchAst) {
+                result = token;
+            }
+        }
+        return result;
+    }
+
+    /**
+     * Determines the branch of a conditional expression a node sits in. A node before the QUESTION
+     * token in the source is in the condition, a node after the COLON token in the source is in the
+     * else branch, and any other node is in the then branch. The source positions decide, as
+     * wrapping parentheses around an assignment in the condition sit as siblings of the assignment,
+     * so the assignment is not the first child of the QUESTION token there.
+     *
+     * @param question QUESTION token.
+     * @param node node inside the conditional expression.
+     * @return the branch constant for the node.
+     */
+    private static int getQuestionBranch(DetailAST question, DetailAST node) {
+        int branch = QUESTION_THEN_BRANCH;
+        if (CheckUtil.isBeforeInSource(node, question)) {
+            branch = QUESTION_CONDITION_BRANCH;
+        }
+        else if (CheckUtil.isBeforeInSource(
+                NullUtil.notNull(question.findFirstToken(TokenTypes.COLON)), node)) {
+            branch = QUESTION_ELSE_BRANCH;
+        }
+        return branch;
     }
 
     /**
@@ -528,7 +808,7 @@ public class FinalLocalVariableCheck extends AbstractCheck {
     private void insertParameter(DetailAST ast) {
         final Map<String, FinalVariableCandidate> scope = scopeStack.peek().scope;
         final DetailAST astNode = TokenUtil.getIdent(ast);
-        scope.put(astNode.getText(), new FinalVariableCandidate(astNode));
+        scope.put(astNode.getText(), new FinalVariableCandidate(astNode, scopeStack.peek()));
     }
 
     /**
@@ -539,7 +819,8 @@ public class FinalLocalVariableCheck extends AbstractCheck {
     private void insertVariable(DetailAST variableAst) {
         final Map<String, FinalVariableCandidate> scope = scopeStack.peek().scope;
         final DetailAST astNode = TokenUtil.getIdent(variableAst);
-        final FinalVariableCandidate candidate = new FinalVariableCandidate(astNode);
+        final FinalVariableCandidate candidate =
+                new FinalVariableCandidate(astNode, scopeStack.peek());
         // for-each variables are implicitly assigned
         candidate.assigned = variableAst.getParent().getType() == TokenTypes.FOR_EACH_CLAUSE;
         scope.put(astNode.getText(), candidate);
@@ -901,6 +1182,7 @@ public class FinalLocalVariableCheck extends AbstractCheck {
         private void restore() {
             unassigned.forEach((candidate, data) -> {
                 candidate.assigned = false;
+                candidate.assignments.clear();
                 if (!data.uninitializedVariables.contains(candidate.variableIdent)) {
                     data.uninitializedVariables.add(candidate.variableIdent);
                 }
@@ -961,6 +1243,10 @@ public class FinalLocalVariableCheck extends AbstractCheck {
 
         /** Identifier token. */
         private final DetailAST variableIdent;
+        /** Scope the variable is declared in. */
+        private final ScopeData scopeData;
+        /** Identifiers of assignments of the variable, in source order. */
+        private final List<DetailAST> assignments = new ArrayList<>();
         /** Whether the variable is assigned. */
         private boolean assigned;
         /** Whether the variable is already assigned. */
@@ -970,9 +1256,11 @@ public class FinalLocalVariableCheck extends AbstractCheck {
          * Creates new instance.
          *
          * @param variableIdent variable identifier.
+         * @param scopeData scope the variable is declared in.
          */
-        private FinalVariableCandidate(DetailAST variableIdent) {
+        private FinalVariableCandidate(DetailAST variableIdent, ScopeData scopeData) {
             this.variableIdent = variableIdent;
+            this.scopeData = scopeData;
         }
 
     }
