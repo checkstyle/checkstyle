@@ -24,6 +24,7 @@ import static com.puppycrawl.tools.checkstyle.checks.annotation.SuppressWarnings
 import org.junit.jupiter.api.Test;
 
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
+import com.puppycrawl.tools.checkstyle.checks.coding.EmptyStatementCheck;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 
 public class SuppressWarningsCheckTest extends AbstractModuleTestSupport {
@@ -1140,6 +1141,30 @@ public class SuppressWarningsCheckTest extends AbstractModuleTestSupport {
 
         verifyWithInlineConfigParser(
                 getPath("InputSuppressWarningsValuePair.java"), expected);
+    }
+
+    @Test
+    public void testTextBlocks() throws Exception {
+        final String forbidden = getCheckMessage(MSG_KEY_SUPPRESSED_WARNING_NOT_ALLOWED, "all");
+        final String empty =
+                getCheckMessage(EmptyStatementCheck.class, EmptyStatementCheck.MSG_KEY);
+        final String[] expected = {
+            "26:5: " + forbidden,
+            "33:44: " + forbidden,
+            "40:32: " + forbidden,
+            "41:21: " + forbidden,
+            "49:9: " + empty,
+            "54:9: " + empty,
+            "58:23: " + forbidden,
+            "64:50: " + forbidden,
+            "71:5: " + forbidden,
+            "84:9: " + empty,
+            "91:9: " + empty,
+            "99:9: " + empty,
+            "106:9: " + empty,
+        };
+
+        verifyWithInlineConfigParser(getPath("InputSuppressWarningsTextBlocks.java"), expected);
     }
 
     @Test
