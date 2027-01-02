@@ -17,9 +17,9 @@ public class InputSingleLineJavadocAndInvalidJavadocPosition {
   void foo2() {}
 
   // 3 violations 4 lines below:
-  //  'Javadoc tag '@throws' should be preceded with an empty line.'
   //  'Single-line Javadoc comment should be multi-line.'
   //  'Summary javadoc is missing.'
+  //  'Javadoc tag '@throws' should be preceded with an empty line.'
   /** @throws CheckstyleException if a problem occurs */
   void foo3() {}
 
@@ -37,9 +37,9 @@ public class InputSingleLineJavadocAndInvalidJavadocPosition {
   void foo6() {}
 
   // 3 violations 4 lines below:
-  //  'Javadoc tag '@inheritDoc' should be preceded with an empty line.'
   //  'Single-line Javadoc comment should be multi-line.'
   //  'Summary javadoc is missing.'
+  //  'Javadoc tag '@inheritDoc' should be preceded with an empty line.'
   /** @inheritDoc */
   void foo7() {}
 
@@ -47,9 +47,9 @@ public class InputSingleLineJavadocAndInvalidJavadocPosition {
   void foo8() {}
 
   // 3 violations 4 lines below:
-  //  'Javadoc tag '@customTag' should be preceded with an empty line.'
   //  'Single-line Javadoc comment should be multi-line.'
   //  'Summary javadoc is missing.'
+  //  'Javadoc tag '@customTag' should be preceded with an empty line.'
   /** @customTag */
   void bar() {}
 
@@ -63,9 +63,9 @@ public class InputSingleLineJavadocAndInvalidJavadocPosition {
   void bar2() {}
 
   // 3 violations 4 lines below:
-  //  'Javadoc tag '@customTag' should be preceded with an empty line.'
   //  'Single-line Javadoc comment should be multi-line.'
   //  'Summary javadoc is missing.'
+  //  'Javadoc tag '@customTag' should be preceded with an empty line.'
   /** @customTag <a> href="https://github.com/checkstyle/checkstyle/"</a>text */
   void bar3() {}
 
@@ -73,9 +73,9 @@ public class InputSingleLineJavadocAndInvalidJavadocPosition {
   void bar4() {}
 
   // 3 violations 4 lines below:
-  //  'Javadoc tag '@return' should be preceded with an empty line.'
   //  'Single-line Javadoc comment should be multi-line.'
   //  'Summary javadoc is missing.'
+  //  'Javadoc tag '@return' should be preceded with an empty line.'
   /** @return in single line javadoc */
   int bar5() {
     return 0;

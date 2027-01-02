@@ -34,7 +34,7 @@ public class RequireEmptyLineBeforeBlockTagGroupCheckExamplesTest
     @Test
     public void testExample1() throws Exception {
         final String[] expected = {
-            "22: " + getCheckMessage(
+            "22:6: " + getCheckMessage(
                    RequireEmptyLineBeforeBlockTagGroupCheck.MSG_JAVADOC_TAG_LINE_BEFORE, "@return"),
         };
 
