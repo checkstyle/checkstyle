@@ -2189,7 +2189,6 @@
                 <!-- until https://github.com/checkstyle/checkstyle/issues/5770 -->
                 <exclude>**/AbstractJavadocCheck.class</exclude>
                 <exclude>**/AtclauseOrderCheck.class</exclude>
-                <exclude>**/JavadocBlockTagLocationCheck.class</exclude>
                 <exclude>**/JavadocMethodCheck.class</exclude>
                 <exclude>**/JavadocMissingLeadingAsteriskCheck.class</exclude>
                 <exclude>**/JavadocMissingWhitespaceAfterAsteriskCheck.class</exclude>

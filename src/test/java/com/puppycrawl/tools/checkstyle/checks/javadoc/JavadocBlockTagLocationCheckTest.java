@@ -79,13 +79,13 @@ public class JavadocBlockTagLocationCheckTest extends AbstractModuleTestSupport 
     @Test
     public void testIncorrect() throws Exception {
         final String[] expected = {
-            "23: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "author"),
-            "24: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "since"),
-            "25: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "param"),
-            "27: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "throws"),
-            "28: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "see"),
-            "29: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "return"),
-            "29: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "throws"),
+            "23:7: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "author"),
+            "24:19: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "since"),
+            "25:21: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "param"),
+            "27:7: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "throws"),
+            "28:1: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "see"),
+            "29:7: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "return"),
+            "29:7: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "throws"),
         };
         verifyWithInlineConfigParser(
                 getPath("InputJavadocBlockTagLocationIncorrect.java"), expected);
@@ -94,12 +94,12 @@ public class JavadocBlockTagLocationCheckTest extends AbstractModuleTestSupport 
     @Test
     public void testCustomTags() throws Exception {
         final String[] expected = {
-            "21: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "apiNote"),
-            "21: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "implNote"),
-            "21: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "implSpec"),
-            "23: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "apiNote"),
-            "24: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "implNote"),
-            "25: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "implSpec"),
+            "21:7: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "apiNote"),
+            "21:7: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "implNote"),
+            "21:7: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "implSpec"),
+            "23:7: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "apiNote"),
+            "24:7: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "implNote"),
+            "25:7: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "implSpec"),
         };
         verifyWithInlineConfigParser(
                 getPath("InputJavadocBlockTagLocationCustomTags.java"), expected);
@@ -108,13 +108,13 @@ public class JavadocBlockTagLocationCheckTest extends AbstractModuleTestSupport 
     @Test
     public void testCompactSourceFile() throws Exception {
         final String[] expected = {
-            "21: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "author"),
-            "22: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "since"),
-            "23: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "param"),
-            "25: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "throws"),
-            "26: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "see"),
-            "27: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "return"),
-            "27: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "throws"),
+            "21:3: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "author"),
+            "22:15: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "since"),
+            "23:17: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "param"),
+            "25:3: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "throws"),
+            "26:1: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "see"),
+            "27:3: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "return"),
+            "27:3: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "throws"),
         };
         verifyWithInlineConfigParser(
                 getNonCompilablePath("compact/InputJavadocBlockTagLocationCompactSourceFile.java"),
@@ -124,12 +124,12 @@ public class JavadocBlockTagLocationCheckTest extends AbstractModuleTestSupport 
     @Test
     public void testCompactSourceFileCustomTags() throws Exception {
         final String[] expected = {
-            "19: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "apiNote"),
-            "19: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "implNote"),
-            "19: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "implSpec"),
-            "21: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "apiNote"),
-            "22: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "implNote"),
-            "23: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "implSpec"),
+            "19:3: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "apiNote"),
+            "19:3: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "implNote"),
+            "19:3: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "implSpec"),
+            "21:3: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "apiNote"),
+            "22:3: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "implNote"),
+            "23:3: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "implSpec"),
         };
         verifyWithInlineConfigParser(
                 getNonCompilablePath("compact/InputJavadocBlockTagLocationCompactCustomTags.java"),

@@ -35,7 +35,7 @@ public class JavadocBlockTagLocationCheckExamplesTest extends AbstractExamplesMo
     @Test
     public void testExample1() throws Exception {
         final String[] expected = {
-            "17: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "version"),
+            "17:5: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "version"),
         };
 
         verifyWithInlineConfigParser(getPath("Example1.java"), expected);
@@ -51,8 +51,8 @@ public class JavadocBlockTagLocationCheckExamplesTest extends AbstractExamplesMo
     @Test
     public void testUseCase1() throws Exception {
         final String[] expected = {
-            "25: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "version"),
-            "30: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "noinspection"),
+            "25:5: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "version"),
+            "30:5: " + getCheckMessage(MSG_BLOCK_TAG_LOCATION, "noinspection"),
         };
 
         verifyWithInlineConfigParser(getPath("UseCase1.java"), expected);

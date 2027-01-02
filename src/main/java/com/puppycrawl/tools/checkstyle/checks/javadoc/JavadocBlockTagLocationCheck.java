@@ -155,7 +155,7 @@ public class JavadocBlockTagLocationCheck extends AbstractJavadocCheck {
             while (tagMatcher.find()) {
                 final String tagName = tagMatcher.group(1);
                 if (tags.contains(tagName)) {
-                    log(ast.getLineNumber(), MSG_BLOCK_TAG_LOCATION, tagName);
+                    log(ast, MSG_BLOCK_TAG_LOCATION, tagName);
                 }
             }
         }
