@@ -20,6 +20,7 @@
 package com.puppycrawl.tools.checkstyle.checks.javadoc;
 
 import static com.google.common.truth.Truth.assertWithMessage;
+import static com.puppycrawl.tools.checkstyle.checks.javadoc.AbstractJavadocCheck.MSG_KEY_UNCLOSED_HTML_TAG;
 import static com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocMissingWhitespaceAfterAsteriskCheck.MSG_KEY;
 
 import org.junit.jupiter.api.Test;
@@ -103,6 +104,26 @@ public class JavadocMissingWhitespaceAfterAsteriskCheckTest
         };
         verifyWithInlineConfigParser(
                 getPath("InputJavadocMissingWhitespaceAfterAsteriskInvalid.java"), expected);
+    }
+
+    @Test
+    public void testNonTightHtmlViolation() throws Exception {
+        final String[] expected = {
+            "12:4: " + getCheckMessage(MSG_KEY),
+            "13: " + getCheckMessage(MSG_KEY_UNCLOSED_HTML_TAG, "p"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocMissingWhitespaceAfterAsteriskNonTightHtml.java"), expected);
+    }
+
+    @Test
+    public void testNonTightHtmlDefault() throws Exception {
+        final String[] expected = {
+            "11:4: " + getCheckMessage(MSG_KEY),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocMissingWhitespaceAfterAsteriskNonTightHtmlDefault.java"),
+                expected);
     }
 
     @Test
