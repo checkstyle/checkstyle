@@ -133,8 +133,6 @@
             files="[\\/]org[\\/]checkstyle[\\/]suppressionxpathfilter[\\/]annotation[\\/]suppresswarnings[\\/]InputXpathSuppressWarningsEnumConstantDefinition\.java"/>
   <suppress id="violationBetweenAnnotationAndMethod"
             files="[\\/]org[\\/]checkstyle[\\/]suppressionxpathfilter[\\/]annotation[\\/]suppresswarnings[\\/]InputXpathSuppressWarningsVariableDefinition\.java"/>
-  <suppress id="violationBetweenAnnotationAndMethod"
-            files="[\\/]org[\\/]checkstyle[\\/]suppressionxpathfilter[\\/]design[\\/]visibilitymodifier[\\/]InputXpathVisibilityModifierAnnotation\.java"/>
   <suppress id="violationBetweenJavadocAndMethod"
             files="[\\/]org[\\/]checkstyle[\\/]suppressionxpathfilter[\\/]javadoc[\\/]blockcommentendposition[\\/]InputXpathBlockCommentEndPositionThree\.java"/>
   <suppress id="violationBetweenJavadocAndMethod"
