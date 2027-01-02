@@ -19,6 +19,8 @@
 
 package com.puppycrawl.tools.checkstyle.site;
 
+import java.util.Locale;
+
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -48,6 +50,11 @@ public record SearchIndexEntry(String title, String url, String category,
 
     static {
         JSON_ESCAPES = new String[ASCII_MAX];
+        for (int code = 0; code < ' '; code++) {
+            JSON_ESCAPES[code] = String.format(Locale.ROOT, "\\u%04x", code);
+        }
+        JSON_ESCAPES['\b'] = "\\b";
+        JSON_ESCAPES['\f'] = "\\f";
         JSON_ESCAPES['\\'] = "\\\\";
         JSON_ESCAPES['\"'] = "\\\"";
         JSON_ESCAPES['\n'] = "\\n";
