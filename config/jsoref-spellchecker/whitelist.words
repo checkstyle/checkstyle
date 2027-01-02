@@ -258,6 +258,7 @@ daniilyar
 Dantlr
 Darguments
 DArray
+Dartifact
 Datasource
 Datatables
 datatransfer
@@ -317,6 +318,7 @@ dirname
 Djacoco
 Djapicmp
 Djdepend
+Dline
 Dlinkcheck
 Dlychee
 DMail
@@ -336,6 +338,7 @@ donotignoreexceptions
 Dorg
 DOTALL
 doubletag
+Doutput
 downloader
 doxia
 Dpi
