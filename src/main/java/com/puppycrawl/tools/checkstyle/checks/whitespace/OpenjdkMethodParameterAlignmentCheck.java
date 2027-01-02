@@ -20,6 +20,7 @@
 package com.puppycrawl.tools.checkstyle.checks.whitespace;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.SequencedCollection;
@@ -30,7 +31,6 @@ import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.CheckUtil;
-import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
@@ -259,16 +259,28 @@ public class OpenjdkMethodParameterAlignmentCheck extends AbstractCheck {
     }
 
     /**
-     * Returns the column the given token starts in, counting the tabs that precede it on its
-     * line as the configured tab width. Alignment is what the reader sees, so a declaration
-     * indented with tabs has to be measured the same way an editor renders it.
+     * Returns the column the given token starts in, counting tabs as the configured tab width
+     * and each Unicode code point as one column. Alignment is what the reader sees, so a
+     * declaration indented with tabs or preceded by supplementary characters has to be measured
+     * in expanded code-point columns.
      *
      * @param ast the token to locate
      * @return the column of the token, with preceding tabs expanded
      */
     private int expandedColumnNo(DetailAST ast) {
-        return CommonUtil.lengthExpandedTabs(
-                getLine(ast.getLineNo() - 1), ast.getColumnNo(), getTabWidth());
+        final int[] prefixCodePoints =
+                Arrays.copyOfRange(getLineCodePoints(ast.getLineNo() - 1), 0, ast.getColumnNo());
+        final int tabWidth = getTabWidth();
+        int column = 0;
+        for (int codePoint : prefixCodePoints) {
+            if (codePoint == '\t') {
+                column = (column / tabWidth + 1) * tabWidth;
+            }
+            else {
+                column++;
+            }
+        }
+        return column;
     }
 
 }
