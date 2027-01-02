@@ -265,8 +265,11 @@ public abstract class AbstractModuleTestSupport extends AbstractPathTestSupport 
                 InlineConfigParser.parseWithXmlHeader(filePath);
         final Configuration xmlConfig =
                 testInputConfiguration.xmlConfiguration();
-        verifyViolations(xmlConfig, filePath, testInputConfiguration.violations());
-        verify(xmlConfig, filePath, expected);
+        final List<String> actualViolations = getActualViolationsForFile(xmlConfig, filePath);
+        verifyViolations(filePath, testInputConfiguration.violations(), actualViolations);
+        assertWithMessage("Violations for %s differ.", filePath)
+            .that(actualViolations)
+            .containsExactlyElementsIn(expected);
     }
 
     /**
@@ -315,8 +318,7 @@ public abstract class AbstractModuleTestSupport extends AbstractPathTestSupport 
 
     /**
      * Performs verification of multiple files with their given file paths using the configuration
-     * specified in the first file. Also performs verification of the configuration specified in
-     * each input file.
+     * specified in the first file. Verifies the inline violations of every file in the joint run.
      *
      * @param filePaths paths of files to verify
      * @param expectedViolations expected messages for each file
@@ -331,33 +333,19 @@ public abstract class AbstractModuleTestSupport extends AbstractPathTestSupport 
         assertWithMessage("Expected violations must be supplied for every input file")
                 .that(expectedViolations)
                 .hasSize(filePaths.size());
-        final TestInputConfiguration firstTestInputConfiguration =
-                InlineConfigParser.parse(filePaths.getFirst());
-        final DefaultConfiguration parsedConfig =
-                firstTestInputConfiguration.createConfiguration();
-        final File[] inputs = new File[filePaths.size()];
         final ImmutableMap.Builder<String, List<String>> expectedViolationsByFile =
                 ImmutableMap.builder();
-
         for (int index = 0; index < filePaths.size(); index++) {
-            final String filePath = filePaths.get(index);
-            final TestInputConfiguration testInputConfiguration =
-                    InlineConfigParser.parse(filePath);
-            final DefaultConfiguration inputConfig =
-                    testInputConfiguration.createConfiguration();
-            verifyViolations(inputConfig, filePath, testInputConfiguration.violations());
-            inputs[index] = new File(filePath);
-            expectedViolationsByFile.put(filePath, expectedViolations.get(index));
+            expectedViolationsByFile.put(filePaths.get(index), expectedViolations.get(index));
         }
 
-        verify(createChecker(parsedConfig), inputs, expectedViolationsByFile.buildOrThrow());
+        verifyFilesWithInlineConfigParser(filePaths, expectedViolationsByFile.buildOrThrow());
     }
 
     /**
-     * Performs verification of two files with their given file paths using specified
-     * configuration of one file only. Also performs verification of the config specified
-     * in the input file. This method needs to be implemented when two given files need to be
-     * checked through a single check only.
+     * Performs verification of two files using the configuration specified in the first file.
+     * Verifies inline violations for both files in the joint run and expects messages only
+     * for the first file.
      *
      * @param filePath1 file path of first file to verify
      * @param filePath2 file path of second file to verify
@@ -368,30 +356,18 @@ public abstract class AbstractModuleTestSupport extends AbstractPathTestSupport 
                                                       String filePath2,
                                                       String... expected)
             throws Exception {
-        final TestInputConfiguration testInputConfiguration1 =
-                InlineConfigParser.parse(filePath1);
-        final DefaultConfiguration parsedConfig =
-                testInputConfiguration1.createConfiguration();
-        final TestInputConfiguration testInputConfiguration2 =
-                InlineConfigParser.parse(filePath2);
-        verifyViolations(parsedConfig, filePath1, testInputConfiguration1.violations());
-        verifyViolations(parsedConfig, filePath2, testInputConfiguration2.violations());
-        verify(createChecker(parsedConfig),
-                new File[] {new File(filePath1), new File(filePath2)},
-                filePath1,
-                expected);
+        verifyFilesWithInlineConfigParser(List.of(filePath1, filePath2),
+                ImmutableMap.of(filePath1, Arrays.asList(expected)));
     }
 
     /**
-     * Performs verification of two files with their given file paths.
-     * using specified configuration of one file only. Also performs
-     * verification of the config specified in the input file. This method
-     * needs to be implemented when two given files need to be checked through a single check only.
+     * Performs verification of two files using the configuration specified in the first file.
+     * Verifies the inline violations of both files in the joint run.
      *
      * @param filePath1 file path of first file to verify
-     * @param filePath2 file path of first file to verify
-     * @param expectedFromFile1 list of expected message
-     * @param expectedFromFile2 list of expected message
+     * @param filePath2 file path of second file to verify
+     * @param expectedFromFile1 list of expected messages for the first file
+     * @param expectedFromFile2 list of expected messages for the second file
      * @throws Exception if exception occurs during verification process
      */
     protected final void verifyWithInlineConfigParser(String filePath1,
@@ -399,16 +375,46 @@ public abstract class AbstractModuleTestSupport extends AbstractPathTestSupport 
                                                       List<String> expectedFromFile1,
                                                       List<String> expectedFromFile2)
             throws Exception {
-        final TestInputConfiguration testInputConfiguration = InlineConfigParser.parse(filePath1);
-        final DefaultConfiguration parsedConfig = testInputConfiguration.createConfiguration();
-        final TestInputConfiguration testInputConfiguration2 = InlineConfigParser.parse(filePath2);
-        final DefaultConfiguration parsedConfig2 = testInputConfiguration.createConfiguration();
-        final File[] inputs = {new File(filePath1), new File(filePath2)};
-        verifyViolations(parsedConfig, filePath1, testInputConfiguration.violations());
-        verifyViolations(parsedConfig2, filePath2, testInputConfiguration2.violations());
-        verify(createChecker(parsedConfig), inputs, ImmutableMap.of(
-            filePath1, expectedFromFile1,
-            filePath2, expectedFromFile2));
+        verifyWithInlineConfigParser(List.of(filePath1, filePath2),
+                List.of(expectedFromFile1, expectedFromFile2));
+    }
+
+    /**
+     * Verifies all files in a single Checker run using the first file's configuration.
+     *
+     * @param filePaths paths of files to verify
+     * @param expectedViolations expected messages by file path
+     * @throws Exception if exception occurs during verification process
+     */
+    private void verifyFilesWithInlineConfigParser(List<String> filePaths,
+                                                   Map<String, List<String>> expectedViolations)
+            throws Exception {
+        final TestInputConfiguration firstTestInputConfiguration =
+                InlineConfigParser.parse(filePaths.getFirst());
+        final DefaultConfiguration parsedConfig = firstTestInputConfiguration.createConfiguration();
+        final Map<String, List<TestInputViolation>> inputViolations = new HashMap<>();
+        for (int index = 0; index < filePaths.size(); index++) {
+            final String filePath = filePaths.get(index);
+            final TestInputConfiguration testInputConfiguration;
+            if (index == 0) {
+                testInputConfiguration = firstTestInputConfiguration;
+            }
+            else {
+                testInputConfiguration = InlineConfigParser.parse(filePath);
+            }
+            // Repeated paths produce the inline violations once per occurrence.
+            inputViolations.computeIfAbsent(filePath, key -> new ArrayList<>())
+                    .addAll(testInputConfiguration.violations());
+        }
+
+        final List<File> inputs = filePaths.stream().map(File::new).toList();
+        final Map<String, List<String>> actualViolations =
+                getActualViolationsForFiles(parsedConfig, inputs);
+        inputViolations.forEach((filePath, violations) -> {
+            verifyViolations(filePath, violations,
+                    actualViolations.getOrDefault(filePath, List.of()));
+        });
+        verifyActualViolations(actualViolations, expectedViolations);
     }
 
     /**
@@ -440,25 +446,6 @@ public abstract class AbstractModuleTestSupport extends AbstractPathTestSupport 
         assertWithMessage("Violations for %s differ.", targetFile)
                 .that(actualViolations)
                 .containsExactlyElementsIn(expected);
-    }
-
-    /**
-     * Performs verification of the file with the given file path using specified configuration
-     * and the array expected messages. Also performs verification of the config specified in
-     * input file
-     *
-     * @param filePath file path to verify.
-     * @param expected an array of expected messages.
-     * @throws Exception if exception occurs during verification process.
-     */
-    protected void verifyWithInlineConfigParserTwice(String filePath, String... expected)
-            throws Exception {
-        final TestInputConfiguration testInputConfiguration =
-                InlineConfigParser.parse(filePath);
-        final DefaultConfiguration parsedConfig =
-                testInputConfiguration.createConfiguration();
-        verifyViolations(parsedConfig, filePath, testInputConfiguration.violations());
-        verify(parsedConfig, filePath, expected);
     }
 
     /**
@@ -614,20 +601,7 @@ public abstract class AbstractModuleTestSupport extends AbstractPathTestSupport 
         Collections.addAll(theFiles, processedFiles);
         checker.process(theFiles);
 
-        // process each of the lines
-        final Map<String, List<String>> actualViolations = getActualViolations();
-        final Map<String, List<String>> realExpectedViolations =
-                Maps.filterValues(expectedViolations, input -> !input.isEmpty());
-
-        assertWithMessage("Files with expected violations and actual violations differ.")
-            .that(actualViolations.keySet())
-            .isEqualTo(realExpectedViolations.keySet());
-
-        realExpectedViolations.forEach((fileName, violationList) -> {
-            assertWithMessage("Violations for %s differ.", fileName)
-                .that(actualViolations.get(fileName))
-                .containsExactlyElementsIn(violationList);
-        });
+        verifyActualViolations(getActualViolations(), expectedViolations);
 
         checker.destroy();
     }
@@ -673,6 +647,28 @@ public abstract class AbstractModuleTestSupport extends AbstractPathTestSupport 
         final Map<String, List<String>> expectedViolations = new HashMap<>();
         expectedViolations.put(messageFileName, Arrays.asList(expected));
         verify(checker, processedFiles, expectedViolations);
+    }
+
+    /**
+     * Verifies the files with violations and the exact messages reported for each file.
+     *
+     * @param actualViolations actual violations by file path
+     * @param expectedViolations expected violations by file path
+     */
+    private static void verifyActualViolations(Map<String, List<String>> actualViolations,
+                                               Map<String, List<String>> expectedViolations) {
+        final Map<String, List<String>> realExpectedViolations =
+                Maps.filterValues(expectedViolations, input -> !input.isEmpty());
+
+        assertWithMessage("Files with expected violations and actual violations differ.")
+            .that(actualViolations.keySet())
+            .isEqualTo(realExpectedViolations.keySet());
+
+        realExpectedViolations.forEach((fileName, violationList) -> {
+            assertWithMessage("Violations for %s differ.", fileName)
+                .that(actualViolations.get(fileName))
+                .containsExactlyElementsIn(violationList);
+        });
     }
 
     /**
@@ -868,15 +864,39 @@ public abstract class AbstractModuleTestSupport extends AbstractPathTestSupport 
     private List<String> getActualViolationsForFile(Configuration config,
                                                     String file)
             throws Exception {
+        final Map<String, List<String>> actualViolations =
+                getActualViolationsForFiles(config, List.of(new File(file)));
+        final List<String> expectedFiles;
+        if (actualViolations.containsKey(file)) {
+            expectedFiles = List.of(file);
+        }
+        else {
+            expectedFiles = List.of();
+        }
+        assertWithMessage("Files with expected violations and actual violations differ.")
+                .that(actualViolations.keySet())
+                .containsExactlyElementsIn(expectedFiles);
+        return actualViolations.getOrDefault(file, List.of());
+    }
+
+    /**
+     * Runs the given configuration on the files and returns the violations by file path.
+     *
+     * @param config check configuration
+     * @param files input files
+     * @return actual violations by file path
+     * @throws Exception if exception occurs during verification process
+     */
+    private Map<String, List<String>> getActualViolationsForFiles(Configuration config,
+                                                                  List<File> files)
+            throws Exception {
         stream.flush();
         stream.reset();
-        final List<File> files = Collections.singletonList(new File(file));
         final Checker checker = createChecker(config);
         checker.process(files);
-        final Map<String, List<String>> actualViolations =
-                getActualViolations();
+        final Map<String, List<String>> actualViolations = getActualViolations();
         checker.destroy();
-        return actualViolations.getOrDefault(file, new ArrayList<>());
+        return actualViolations;
     }
 
     /**
