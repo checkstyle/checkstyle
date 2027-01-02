@@ -43,6 +43,12 @@
         </p>
 
         <p>
+          The check does not report a case when a later case or <code>default</code> branch has a
+          non-empty body, because moving the condition into a <code>when</code> guard would let the
+          matched value fall through to that branch when the guard is false.
+        </p>
+
+        <p>
           See the <a href="https://docs.oracle.com/javase/specs/jls/se22/html/jls-14.html#jls-Guard">
           Java Language Specification</a> for more information about guarded case labels.
         </p>

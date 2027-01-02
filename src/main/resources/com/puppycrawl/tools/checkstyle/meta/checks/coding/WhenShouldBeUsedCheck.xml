@@ -17,6 +17,12 @@
  &lt;/p&gt;
 
  &lt;p&gt;
+ The check does not report a case when a later case or &lt;code&gt;default&lt;/code&gt; branch has a
+ non-empty body, because moving the condition into a &lt;code&gt;when&lt;/code&gt; guard would let the
+ matched value fall through to that branch when the guard is false.
+ &lt;/p&gt;
+
+ &lt;p&gt;
  See the &lt;a href="https://docs.oracle.com/javase/specs/jls/se22/html/jls-14.html#jls-Guard"&gt;
  Java Language Specification&lt;/a&gt; for more information about guarded case labels.
  &lt;/p&gt;

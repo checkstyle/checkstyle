@@ -14,7 +14,7 @@ void main() {
 
 String describe(Object value) {
     switch (value) {
-        case Point(int x, int y) -> { // violation ''when' expression should be used'
+        case Point(int x, int y) -> { // ok, the default branch has non-empty body
             if (x == y) {
                 return "diagonal";
             }

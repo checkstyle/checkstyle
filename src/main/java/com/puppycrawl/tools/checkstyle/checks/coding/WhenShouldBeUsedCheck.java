@@ -44,6 +44,12 @@ import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
  * </p>
  *
  * <p>
+ * The check does not report a case when a later case or {@code default} branch has a
+ * non-empty body, because moving the condition into a {@code when} guard would let the
+ * matched value fall through to that branch when the guard is false.
+ * </p>
+ *
+ * <p>
  * See the <a href="https://docs.oracle.com/javase/specs/jls/se22/html/jls-14.html#jls-Guard">
  * Java Language Specification</a> for more information about guarded case labels.
  * </p>
@@ -104,7 +110,8 @@ public class WhenShouldBeUsedCheck extends AbstractCheck {
                     .filter(WhenShouldBeUsedCheck::isSingleIfWithNoElse)
                     .count() == 1;
 
-            if (hasAcceptableStatementsOnly && hasSingleIfWithNoElse) {
+            if (hasAcceptableStatementsOnly && hasSingleIfWithNoElse
+                    && !isFollowedByNonEmptyRule(ast)) {
                 log(ast, MSG_KEY);
             }
         }
@@ -166,6 +173,50 @@ public class WhenShouldBeUsedCheck extends AbstractCheck {
         return caseAST.findFirstToken(TokenTypes.PATTERN_VARIABLE_DEF) != null
                 || caseAST.findFirstToken(TokenTypes.RECORD_PATTERN_DEF) != null
                 || caseAST.findFirstToken(TokenTypes.PATTERN_DEF) != null;
+    }
+
+    /**
+     * Check if the case is followed by a switch rule with a non-empty body.
+     * Such a rule may receive the matched value when the condition is moved
+     * into a {@code when} guard and that guard evaluates to false.
+     *
+     * @param caseAST the AST node representing {@code LITERAL_CASE}
+     * @return true if a following switch rule has a non-empty body, false otherwise
+     */
+    private static boolean isFollowedByNonEmptyRule(DetailAST caseAST) {
+        boolean result = false;
+        DetailAST nextRule = caseAST.getParent().getNextSibling();
+        while (nextRule.getType() == TokenTypes.SWITCH_RULE) {
+            if (hasNonEmptyBody(nextRule)) {
+                result = true;
+                break;
+            }
+            nextRule = nextRule.getNextSibling();
+        }
+        return result;
+    }
+
+    /**
+     * Check if the switch rule has a non-empty body.
+     *
+     * @param switchRule the AST node representing {@code SWITCH_RULE}
+     * @return true if the rule has a non-empty body, false otherwise
+     */
+    private static boolean hasNonEmptyBody(DetailAST switchRule) {
+        final DetailAST block = switchRule.findFirstToken(TokenTypes.SLIST);
+        boolean result = true;
+        if (block != null) {
+            result = false;
+            DetailAST child = block.getFirstChild();
+            while (child != null) {
+                if (!TokenUtil.isOfType(child, TokenTypes.RCURLY, TokenTypes.EMPTY_STAT)) {
+                    result = true;
+                    break;
+                }
+                child = child.getNextSibling();
+            }
+        }
+        return result;
     }
 
     /**

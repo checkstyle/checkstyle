@@ -62,8 +62,6 @@ public class WhenShouldBeUsedCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testSwitchRule() throws Exception {
         final String[] expected = {
-            "13:13: " + getCheckMessage(MSG_KEY),
-            "18:13: " + getCheckMessage(MSG_KEY),
             "82:13: " + getCheckMessage(MSG_KEY),
             "96:13: " + getCheckMessage(MSG_KEY),
             "105:13: " + getCheckMessage(MSG_KEY),
@@ -92,9 +90,7 @@ public class WhenShouldBeUsedCheckTest extends AbstractModuleTestSupport {
 
     @Test
     public void testWhenShouldBeUsedCompactSourceFileDefault() throws Exception {
-        final String[] expected = {
-            "17:9: " + getCheckMessage(MSG_KEY),
-        };
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
         verifyWithInlineConfigParser(
                 getNonCompilablePath("compact/InputWhenShouldBeUsedCompactSourceFileDefault.java"),
                 expected);
