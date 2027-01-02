@@ -116,8 +116,8 @@ public abstract class AbstractFileSetCheck
     }
 
     @Override
-    public final void setMessageDispatcher(MessageDispatcher messageDispatcher) {
-        this.messageDispatcher = messageDispatcher;
+    public final void setMessageDispatcher(MessageDispatcher dispatcher) {
+        this.messageDispatcher = dispatcher;
     }
 
     /**

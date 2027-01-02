@@ -168,8 +168,8 @@ public class SuppressionXpathSingleFilter extends AbstractAutomaticBean implemen
     }
 
     @Override
-    public boolean accept(TreeWalkerAuditEvent treeWalkerAuditEvent) {
-        return xpathFilter.accept(treeWalkerAuditEvent);
+    public boolean accept(TreeWalkerAuditEvent event) {
+        return xpathFilter.accept(event);
     }
 
 }

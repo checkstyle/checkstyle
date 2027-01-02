@@ -37,7 +37,7 @@ public final class TestLoggingReporter extends AbstractViolationReporter {
     }
 
     @Override
-    public void log(int line, int col, String key, Object... args) {
+    public void log(int lineNo, int colNo, String key, Object... args) {
         logCount++;
     }
 

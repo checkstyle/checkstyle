@@ -96,9 +96,9 @@ public final class IllegalCatchCheck extends AbstractCheck {
     }
 
     @Override
-    public void visitToken(DetailAST detailAST) {
+    public void visitToken(DetailAST ast) {
         final DetailAST parameterDef =
-            detailAST.findFirstToken(TokenTypes.PARAMETER_DEF);
+            ast.findFirstToken(TokenTypes.PARAMETER_DEF);
         final DetailAST excTypeParent =
                 parameterDef.findFirstToken(TokenTypes.TYPE);
 
@@ -107,7 +107,7 @@ public final class IllegalCatchCheck extends AbstractCheck {
             final FullIdent ident = FullIdent.createFullIdent(currentNode);
             final String identText = ident.getText();
             if (illegalClassNames.contains(identText)) {
-                log(detailAST, MSG_KEY, identText);
+                log(ast, MSG_KEY, identText);
             }
             currentNode = currentNode.getNextSibling();
         }

@@ -79,8 +79,8 @@ public class NoCodeInFileCheck extends AbstractCheck {
     }
 
     @Override
-    public void finishTree(DetailAST ast) {
-        if (ast == null) {
+    public void finishTree(DetailAST rootAST) {
+        if (rootAST == null) {
             log(DEFAULT_LINE_NUMBER, MSG_KEY_NO_CODE);
         }
     }

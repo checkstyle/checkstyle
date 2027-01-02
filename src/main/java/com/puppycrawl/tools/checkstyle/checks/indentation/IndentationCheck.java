@@ -261,7 +261,7 @@ public class IndentationCheck extends AbstractCheck {
     }
 
     @Override
-    public void beginTree(DetailAST ast) {
+    public void beginTree(DetailAST rootAST) {
         clearState();
         final LineWrappingHandler lineWrappingHandler = new LineWrappingHandler();
         context = new IndentationContext(

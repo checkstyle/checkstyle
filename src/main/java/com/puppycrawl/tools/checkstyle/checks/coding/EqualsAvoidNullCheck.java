@@ -187,7 +187,7 @@ public class EqualsAvoidNullCheck extends AbstractCheck {
     }
 
     @Override
-    public void finishTree(DetailAST ast) {
+    public void finishTree(DetailAST rootAST) {
         traverseFieldFrameTree(currentFrame);
     }
 

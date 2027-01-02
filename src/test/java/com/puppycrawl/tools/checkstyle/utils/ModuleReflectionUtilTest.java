@@ -338,7 +338,7 @@ public class ModuleReflectionUtilTest {
         }
 
         @Override
-        public boolean accept(TreeWalkerAuditEvent treeWalkerAuditEvent) {
+        public boolean accept(TreeWalkerAuditEvent event) {
             return false;
         }
 

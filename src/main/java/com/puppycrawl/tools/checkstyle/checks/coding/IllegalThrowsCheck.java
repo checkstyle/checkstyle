@@ -102,11 +102,11 @@ public final class IllegalThrowsCheck extends AbstractCheck {
     }
 
     @Override
-    public void visitToken(DetailAST detailAST) {
-        final DetailAST methodDef = detailAST.getParent();
+    public void visitToken(DetailAST ast) {
+        final DetailAST methodDef = ast.getParent();
         // Check if the method with the given name should be ignored.
         if (!isIgnorableMethod(methodDef)) {
-            DetailAST token = detailAST.getFirstChild();
+            DetailAST token = ast.getFirstChild();
             while (token != null) {
                 final FullIdent ident = FullIdent.createFullIdent(token);
                 final String identText = ident.getText();

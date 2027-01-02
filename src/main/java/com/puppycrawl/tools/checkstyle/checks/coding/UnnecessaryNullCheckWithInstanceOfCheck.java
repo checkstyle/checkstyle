@@ -69,8 +69,8 @@ public class UnnecessaryNullCheckWithInstanceOfCheck extends AbstractCheck {
     }
 
     @Override
-    public void visitToken(DetailAST instanceofNode) {
-        findUnnecessaryNullCheck(instanceofNode)
+    public void visitToken(DetailAST ast) {
+        findUnnecessaryNullCheck(ast)
                 .ifPresent(violationNode -> log(violationNode, MSG_UNNECESSARY_NULLCHECK));
     }
 

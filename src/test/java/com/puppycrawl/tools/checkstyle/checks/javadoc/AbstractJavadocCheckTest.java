@@ -578,7 +578,7 @@ public class AbstractJavadocCheckTest extends AbstractModuleTestSupport {
         }
 
         @Override
-        public void finishJavadocTree(DetailNode ast) {
+        public void finishJavadocTree(DetailNode rootAst) {
             if (visitCount != leaveCount) {
                 throw new IllegalStateException("mismatch in visitCount and leaveCount");
             }

@@ -177,7 +177,7 @@ public abstract class AbstractClassCouplingCheck extends AbstractCheck {
     }
 
     @Override
-    public final void beginTree(DetailAST ast) {
+    public final void beginTree(DetailAST rootAST) {
         importedClassPackages.clear();
         classesContexts.clear();
         classesContexts.push(new ClassContext("", null));

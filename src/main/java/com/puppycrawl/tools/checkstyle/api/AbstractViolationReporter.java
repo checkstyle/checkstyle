@@ -172,8 +172,8 @@ public abstract class AbstractViolationReporter extends AbstractAutomaticBean {
     /**
      * Log a message that has column information.
      *
-     * @param line the line number where the audit event was found
-     * @param col the column number where the audit event was found
+     * @param lineNo the line number where the audit event was found
+     * @param colNo the column number where the audit event was found
      * @param key the message that describes the audit event
      * @param args the details of the message
      *
@@ -181,7 +181,7 @@ public abstract class AbstractViolationReporter extends AbstractAutomaticBean {
      */
     // -@cs[CustomDeclarationOrder] CustomDeclarationOrder does not treat groups of
     // overloaded methods. See https://github.com/sevntu-checkstyle/sevntu.checkstyle/issues/414
-    public abstract void log(int line, int col, String key,
+    public abstract void log(int lineNo, int colNo, String key,
             Object... args);
 
 }

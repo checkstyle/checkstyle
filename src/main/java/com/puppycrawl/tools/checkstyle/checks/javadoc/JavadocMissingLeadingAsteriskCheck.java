@@ -71,9 +71,9 @@ public class JavadocMissingLeadingAsteriskCheck extends AbstractJavadocCheck {
     }
 
     @Override
-    public void visitJavadocToken(DetailNode detailNode) {
-        if (!isInsideHtmlComment(detailNode)) {
-            final DetailNode nextSibling = detailNode.getNextSibling();
+    public void visitJavadocToken(DetailNode ast) {
+        if (!isInsideHtmlComment(ast)) {
+            final DetailNode nextSibling = ast.getNextSibling();
 
             if (nextSibling != null && !isLeadingAsterisk(nextSibling)
                         && !isLastLine(nextSibling)) {

@@ -70,8 +70,8 @@ public class OneTopLevelClassCheck extends AbstractCheck {
     }
 
     @Override
-    public void visitToken(DetailAST compilationUnit) {
-        DetailAST currentNode = compilationUnit.getFirstChild();
+    public void visitToken(DetailAST ast) {
+        DetailAST currentNode = ast.getFirstChild();
 
         boolean publicTypeFound = false;
         DetailAST firstType = null;

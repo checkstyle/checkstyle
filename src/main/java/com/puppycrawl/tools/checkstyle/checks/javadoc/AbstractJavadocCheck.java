@@ -299,16 +299,16 @@ public abstract class AbstractJavadocCheck extends AbstractCheck {
     }
 
     @Override
-    public void visitToken(DetailAST blockCommentNode) {
-        if (JavadocUtil.isJavadocComment(blockCommentNode)) {
+    public void visitToken(DetailAST ast) {
+        if (JavadocUtil.isJavadocComment(ast)) {
             // store as field, to share with child Checks
-            context.get().blockCommentAst = blockCommentNode;
+            context.get().blockCommentAst = ast;
 
-            final int treeCacheKey = blockCommentNode.getLineNo();
+            final int treeCacheKey = ast.getLineNo();
 
             final ParseStatus result = TREE_CACHE.get()
                     .computeIfAbsent(treeCacheKey, lineNumber -> {
-                        return context.get().parser.parseJavadocComment(blockCommentNode);
+                        return context.get().parser.parseJavadocComment(ast);
                     });
 
             if (result.getParseErrorMessage() == null) {

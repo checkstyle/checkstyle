@@ -145,17 +145,17 @@ public class RequireEmptyLineBeforeBlockTagGroupCheck extends AbstractJavadocChe
     /**
      * Logs when there is no empty line before the tag.
      *
-     * @param tagNode the at tag node to check for an empty space before it.
+     * @param ast the at tag node to check for an empty space before it.
      */
     @Override
-    public void visitJavadocToken(DetailNode tagNode) {
+    public void visitJavadocToken(DetailNode ast) {
         // No need to filter token because overridden getDefaultJavadocTokens ensures that we only
         // receive JAVADOC_BLOCK_TAG DetailNode.
-        if (!isAnotherTagBefore(tagNode)
-                && !isOnlyTagInWholeJavadoc(tagNode)
-                && hasInsufficientConsecutiveNewlines(tagNode)) {
-            final String tagName = JavadocUtil.getTagName(tagNode);
-            log(tagNode.getLineNumber(),
+        if (!isAnotherTagBefore(ast)
+                && !isOnlyTagInWholeJavadoc(ast)
+                && hasInsufficientConsecutiveNewlines(ast)) {
+            final String tagName = JavadocUtil.getTagName(ast);
+            log(ast.getLineNumber(),
                     MSG_JAVADOC_TAG_LINE_BEFORE,
                     "@" + tagName);
         }
