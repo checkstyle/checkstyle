@@ -27,6 +27,7 @@ import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.AnnotationUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * <div>
@@ -111,10 +112,10 @@ public class ParameterNumberCheck extends AbstractCheck {
 
     @Override
     public void visitToken(DetailAST ast) {
-        final DetailAST params = ast.findFirstToken(TokenTypes.PARAMETERS);
+        final DetailAST params = NullUtil.notNull(ast.findFirstToken(TokenTypes.PARAMETERS));
         final int count = params.getChildCount(TokenTypes.PARAMETER_DEF);
         if (count > max && !shouldIgnoreNumberOfParameters(ast)) {
-            final DetailAST name = ast.findFirstToken(TokenTypes.IDENT);
+            final DetailAST name = NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT));
             log(name, MSG_KEY, max, count);
         }
     }
