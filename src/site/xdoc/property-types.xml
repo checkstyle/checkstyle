@@ -677,6 +677,19 @@ public void method();
         describes the valid options:
       </p>
 
+      <p>
+        The options can be matched to named
+        <a href="https://en.wikipedia.org/wiki/Indentation_style">indentation styles</a>:
+        <code>eol</code> is the placement used by the
+        <a href="https://en.wikipedia.org/wiki/Indentation_style#Java">Java</a>
+        style and for control statements in the
+        <a href="https://en.wikipedia.org/wiki/Indentation_style#K&amp;R">K&amp;R</a> and
+        <a href="https://en.wikipedia.org/wiki/Indentation_style#Stroustrup">Stroustrup</a>
+        styles, and
+        <code>nl</code> is the placement used by the
+        <a href="https://en.wikipedia.org/wiki/Indentation_style#Allman">Allman</a> style.
+      </p>
+
       <div class="wrapper">
         <table summary="left curly options">
           <tr>
@@ -980,6 +993,21 @@ import module java.sql;
         For right curly brace of expression blocks please follow issue
         <a href="https://github.com/checkstyle/checkstyle/issues/5945">#5945</a>. The following
         table describes the valid options:
+      </p>
+
+      <p>
+        The options can be matched to named
+        <a href="https://en.wikipedia.org/wiki/Indentation_style">indentation styles</a>:
+        <code>same</code> is the placement used by the
+        <a href="https://en.wikipedia.org/wiki/Indentation_style#K&amp;R">K&amp;R</a> and
+        <a href="https://en.wikipedia.org/wiki/Indentation_style#Java">Java</a>
+        styles, where the closing brace is followed by
+        <code>else</code> on the same line, and
+        <code>alone</code> is the placement used by the
+        <a href="https://en.wikipedia.org/wiki/Indentation_style#Stroustrup">Stroustrup</a> and
+        <a href="https://en.wikipedia.org/wiki/Indentation_style#Allman">Allman</a>
+        styles, where <code>else</code> starts
+        on the next line.
       </p>
 
       <div class="wrapper">
