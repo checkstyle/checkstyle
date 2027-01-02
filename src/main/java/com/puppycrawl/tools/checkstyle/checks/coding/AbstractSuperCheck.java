@@ -192,10 +192,9 @@ public abstract class AbstractSuperCheck extends AbstractCheck {
                 && !ScopeUtil.isInInterfaceOrAnnotationBlock(ast)) {
             final DetailAST nameAST = ast.findFirstToken(TokenTypes.IDENT);
             final String name = nameAST.getText();
-            final DetailAST modifiersAST = ast.findFirstToken(TokenTypes.MODIFIERS);
 
             if (getMethodName().equals(name)
-                    && modifiersAST.findFirstToken(TokenTypes.LITERAL_NATIVE) == null) {
+                    && ast.findFirstToken(TokenTypes.SLIST) != null) {
                 final DetailAST params = ast.findFirstToken(TokenTypes.PARAMETERS);
                 overridingMethod = !params.hasChildren();
             }
