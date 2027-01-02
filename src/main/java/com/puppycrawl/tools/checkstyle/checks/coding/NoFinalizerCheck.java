@@ -23,6 +23,7 @@ import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 
 /**
  * <div>
@@ -76,11 +77,11 @@ public class NoFinalizerCheck extends AbstractCheck {
 
     @Override
     public void visitToken(DetailAST ast) {
-        final DetailAST mid = ast.findFirstToken(TokenTypes.IDENT);
+        final DetailAST mid = NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT));
         final String name = mid.getText();
 
         if ("finalize".equals(name)) {
-            final DetailAST params = ast.findFirstToken(TokenTypes.PARAMETERS);
+            final DetailAST params = NullUtil.notNull(ast.findFirstToken(TokenTypes.PARAMETERS));
             final boolean hasEmptyParamList =
                 params.findFirstToken(TokenTypes.PARAMETER_DEF) == null;
 
