@@ -741,6 +741,12 @@ public class ConfigurationLoaderTest extends AbstractPathTestSupport {
             .isEqualTo(1);
     }
 
+    /**
+     * Tests exception handling when reading an ignored module's attribute fails.
+     * {@code DefaultConfiguration} construction is mocked because a real instance
+     * never throws {@code CheckstyleException} for a property returned by
+     * {@code getPropertyNames()}.
+     */
     @Test
     public void testConfigWithIgnoreExceptionalAttributes() {
         try (MockedConstruction<DefaultConfiguration> mocked = mockConstruction(

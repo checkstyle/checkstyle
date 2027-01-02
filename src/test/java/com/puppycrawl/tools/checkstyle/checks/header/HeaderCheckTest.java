@@ -314,6 +314,12 @@ public class HeaderCheckTest extends AbstractModuleTestSupport {
             .isEqualTo(uri.toASCIIString());
     }
 
+    /**
+     * Tests exception handling when reading an inline header fails with an
+     * {@code IOException}. {@code LineNumberReader} construction is mocked because
+     * {@code setHeader} reads from an in-memory {@code StringReader} that does not
+     * throw {@code IOException} on {@code readLine()}.
+     */
     @Test
     public void testIoExceptionWhenLoadingHeader() {
         final HeaderCheck check = new HeaderCheck();

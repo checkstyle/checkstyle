@@ -619,6 +619,14 @@ public class CommonUtilTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Tests exception handling when converting a resource URL to a URI fails.
+     * {@code URL} and {@code CommonUtil.getCheckstyleResource} are mocked because
+     * {@code URL} is final and classpath resources cannot reliably trigger
+     * {@code URISyntaxException} in a normal test.
+     *
+     * @throws Exception if an unexpected error occurs.
+     */
     @Test
     public void testLoadSuppressionsUriSyntaxException() throws Exception {
         final URL configUrl = mock();

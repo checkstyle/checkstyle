@@ -479,6 +479,11 @@ public class PropertyCacheFileTest extends AbstractPathTestSupport {
                 .isFalse();
     }
 
+    /**
+     * Tests exception handling when SHA-1 is unavailable. {@code MessageDigest} is
+     * mocked because every compliant JVM provides SHA-1, so
+     * {@code MessageDigest.getInstance("SHA-1")} cannot fail in a normal test.
+     */
     @Test
     public void testExceptionNoSuchAlgorithmException() {
         final Configuration config = new DefaultConfiguration("myName");
