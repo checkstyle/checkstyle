@@ -398,6 +398,42 @@ public class DetailAstImplTest extends AbstractModuleTestSupport {
                 .isTrue();
     }
 
+    /**
+     * A verify method is not possible, because no check uses {@code branchContains}.
+     */
+    @Test
+    public void testAddFirstChildAfterBranchContains() {
+        final DetailAstImpl root = createToken(null, TokenTypes.CLASS_DEF);
+        assertWithMessage("Branch should not contain the token yet")
+                .that(root.branchContains(TokenTypes.MODIFIERS))
+                .isFalse();
+
+        createToken(root, TokenTypes.MODIFIERS);
+
+        assertWithMessage("Branch should contain the token of the new child")
+                .that(root.branchContains(TokenTypes.MODIFIERS))
+                .isTrue();
+    }
+
+    /**
+     * A verify method is not possible, because the violations do not show how many parents
+     * have been visited. So the cache is set and compared directly.
+     */
+    @Test
+    public void testClearBranchTokenTypesStopsAtEmptyCache() {
+        final DetailAstImpl root = createToken(null, TokenTypes.CLASS_DEF);
+        final DetailAstImpl child = createToken(root, TokenTypes.MODIFIERS);
+        final BitSet bitSet = new BitSet();
+        TestUtil.setInternalState(root, "branchTokenTypes", bitSet);
+
+        createToken(child, TokenTypes.LITERAL_PUBLIC);
+
+        final BitSet actual = TestUtil.getInternalState(root, "branchTokenTypes", BitSet.class);
+        assertWithMessage("Parents of a token without the cache should not be visited")
+                .that(actual)
+                .isSameInstanceAs(bitSet);
+    }
+
     @Test
     public void testClearChildCountCache() {
         final DetailAstImpl parent = new DetailAstImpl();
