@@ -593,7 +593,8 @@ public class RequireThisCheck extends AbstractCheck {
     private static void collectMethodDeclarations(Deque<AbstractFrame> frameStack,
                                                   DetailAST ast, AbstractFrame frame) {
         final DetailAST methodFrameNameIdent = ast.findFirstToken(TokenTypes.IDENT);
-        final DetailAST mods = ast.findFirstToken(TokenTypes.MODIFIERS);
+        // MODIFIERS is the first child of METHOD_DEF, even when it is empty.
+        final DetailAST mods = ast.getFirstChild();
         if (mods.findFirstToken(TokenTypes.LITERAL_STATIC) == null) {
             ((ClassFrame) frame).addInstanceMethod(methodFrameNameIdent);
         }
