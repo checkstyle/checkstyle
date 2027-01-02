@@ -33,6 +33,7 @@ import com.puppycrawl.tools.checkstyle.api.DetailNode;
 import com.puppycrawl.tools.checkstyle.api.JavadocCommentsTokenTypes;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.JavadocUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
@@ -164,7 +165,9 @@ public class JavadocSeeTagOrderCheck extends AbstractJavadocCheck {
         }
         String result = "";
         if (current != null) {
-            result = current.findFirstToken(TokenTypes.IDENT).getText();
+            final DetailAST ident =
+                    NullUtil.notNull(current.findFirstToken(TokenTypes.IDENT));
+            result = ident.getText();
         }
         return result;
     }
