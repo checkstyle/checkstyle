@@ -19,6 +19,7 @@
 
 package com.puppycrawl.tools.checkstyle.checks.javadoc;
 
+import static com.puppycrawl.tools.checkstyle.checks.javadoc.AbstractJavadocCheck.MSG_KEY_UNCLOSED_HTML_TAG;
 import static com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocParamOrderCheck.MSG_KEY;
 
 import org.junit.jupiter.api.Test;
@@ -56,6 +57,17 @@ public class JavadocParamOrderCheckTest extends AbstractModuleTestSupport {
 
         verifyWithInlineConfigParser(
                 getPath("InputJavadocParamOrderSupplemental.java"), expected);
+    }
+
+    @Test
+    public void testNonTightHtmlWithOutOfOrderParameters() throws Exception {
+        final String[] expected = {
+            "14: " + getCheckMessage(MSG_KEY_UNCLOSED_HTML_TAG, "p"),
+            "17:8: " + getCheckMessage(MSG_KEY, "first"),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputJavadocParamOrderNonTightHtml.java"), expected);
     }
 
     @Test
