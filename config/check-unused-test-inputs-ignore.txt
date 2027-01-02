@@ -1,11 +1,6 @@
 # Input files that are not directly referenced by test classes.
 # Remove entries as test coverage is restored in #22929.
 
-# Remaining unused inputs from issue #22929
-InputHiddenField8Enum
-InputHiddenField8NothingHidden
-InputHiddenField8PropertySetter
-
 # Dynamic suppression filter loop inputs
 InputSuppressionXpathFilter1
 InputSuppressionXpathFilter2
@@ -19,6 +14,4 @@ InputVisibilityModifierLocalAnnotations
 
 # Google and OpenJDK integration test inputs
 InputFormattedEmptyLineSeparator3
-InputMultilineStatementsCorrect
 InputOpenjdkAnnotationLocationPackage
-InputXpathInappropriateJavadocBlockTagsOnType
