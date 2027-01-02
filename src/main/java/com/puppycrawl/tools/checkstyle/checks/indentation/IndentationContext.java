@@ -54,8 +54,8 @@ public final class IndentationContext {
     private final boolean forceStrictCondition;
     /** Tab width used for expanded-tabs column calculations. */
     private final int indentationTabWidth;
-    /** Provides a source line by zero-based index. */
-    private final IntFunction<String> lineProvider;
+    /** Provides code points for a source line by zero-based index. */
+    private final IntFunction<int[]> lineProvider;
     /** Factory that creates handlers for AST nodes. */
     private final HandlerFactory handlerFactory;
     /** Shared line-wrapping handler used by expression handlers. */
@@ -74,7 +74,7 @@ public final class IndentationContext {
      * @param lineWrappingIndentation line-wrapping indent property
      * @param forceStrictCondition    force-strict-condition property
      * @param indentationTabWidth     tab width for expanded-tabs math
-     * @param lineProvider            zero-based source line accessor
+     * @param lineProvider            zero-based source code point accessor
      * @param handlerFactory          factory for AST handlers
      * @param lineWrappingHandler     shared line-wrapping handler
      * @param logger                  sink for violations
@@ -84,7 +84,7 @@ public final class IndentationContext {
                        int throwsIndent,
                        int arrayInitIndent, int lineWrappingIndentation,
                        boolean forceStrictCondition, int indentationTabWidth,
-                       IntFunction<String> lineProvider, HandlerFactory handlerFactory,
+                       IntFunction<int[]> lineProvider, HandlerFactory handlerFactory,
                        LineWrappingHandler lineWrappingHandler, IndentationLogger logger) {
         this.basicOffset = basicOffset;
         this.braceAdjustment = braceAdjustment;
@@ -173,12 +173,12 @@ public final class IndentationContext {
     }
 
     /**
-     * Get a source line by zero-based index.
+     * Get the code points of a source line by zero-based index.
      *
      * @param lineIndex zero-based line index
-     * @return the source line
+     * @return the source line code points
      */
-    /* package */ String getLine(int lineIndex) {
+    /* package */ int[] getLine(int lineIndex) {
         return lineProvider.apply(lineIndex);
     }
 

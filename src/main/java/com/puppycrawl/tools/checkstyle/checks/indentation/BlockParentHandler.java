@@ -21,6 +21,7 @@ package com.puppycrawl.tools.checkstyle.checks.indentation;
 
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
@@ -328,6 +329,43 @@ public class BlockParentHandler extends AbstractExpressionHandler {
                     curlyIndent().getFirstIndentLevel() + getBasicOffset());
         }
         return indentLevel;
+    }
+
+    /**
+     * Gets the allowed indentation for array initializer elements.
+     *
+     * @param alignWithBraceOnOwnLine whether to allow continuation indentation from an
+     *        opening brace on a line by itself
+     * @return the allowed indentation
+     */
+    /* package */ final IndentLevel getArrayChildrenExpectedIndent(
+            boolean alignWithBraceOnOwnLine) {
+        final IndentationContext context = getContext();
+        final int wrappingIndent = context.getLineWrappingIndentation();
+        IndentLevel expectedIndent = new IndentLevel(getIndent(), context.getArrayInitIndent(),
+                wrappingIndent);
+
+        final DetailAST leftCurly = getLeftCurly();
+        final int[] line = context.getLine(leftCurly.getLineNo() - 1);
+        final int braceIndex = leftCurly.getColumnNo();
+        int firstChildIndex = braceIndex + 1;
+        while (firstChildIndex < line.length && Character.isWhitespace(line[firstChildIndex])) {
+            firstChildIndex++;
+        }
+
+        final int tabWidth = context.getIndentationTabWidth();
+        final int braceColumn = CommonUtil.lengthExpandedTabs(line, braceIndex, tabWidth);
+        if (firstChildIndex < line.length) {
+            final int firstChildColumn = CommonUtil.lengthExpandedTabs(
+                    line, firstChildIndex, tabWidth);
+            expectedIndent = IndentLevel.addAcceptable(expectedIndent, firstChildColumn,
+                    braceColumn + wrappingIndent);
+        }
+        else if (alignWithBraceOnOwnLine && braceColumn == getLineStart(leftCurly)) {
+            expectedIndent = IndentLevel.addAcceptable(expectedIndent,
+                    braceColumn + wrappingIndent);
+        }
+        return expectedIndent;
     }
 
     @Override

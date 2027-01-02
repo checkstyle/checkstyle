@@ -400,7 +400,7 @@ public class LineWrappingHandler {
      * @return the column number for the start of the expression
      */
     private int expandedTabsColumnNo(DetailAST ast) {
-        final String line =
+        final int[] line =
             context.getLine(ast.getLineNo() - 1);
 
         return CommonUtil.lengthExpandedTabs(line, ast.getColumnNo(),
@@ -415,19 +415,9 @@ public class LineWrappingHandler {
      * @return the start of the line for the given expression
      */
     private int getLineStart(DetailAST ast) {
-        final String line = context.getLine(ast.getLineNo() - 1);
-        return getLineStart(line);
-    }
-
-    /**
-     * Get the start of the specified line.
-     *
-     * @param line the specified line number
-     * @return the start of the specified line
-     */
-    private int getLineStart(String line) {
+        final int[] line = context.getLine(ast.getLineNo() - 1);
         int index = 0;
-        while (Character.isWhitespace(line.charAt(index))) {
+        while (Character.isWhitespace(line[index])) {
             index++;
         }
         return CommonUtil.lengthExpandedTabs(line, index, context.getIndentationTabWidth());
