@@ -148,12 +148,11 @@ public class XpathFileGeneratorAuditListenerTest {
                         "messages.properties", null, null, null, getClass(), null);
         final AuditEvent ev = new AuditEvent(this, "Test.java", violation);
 
-        final UnsupportedOperationException exception =
-            getExpectedThrowable(UnsupportedOperationException.class,
-                () -> logger.addException(ev, null));
-        assertWithMessage("Invalid exception message")
-            .that(exception.getMessage())
-            .isEqualTo("Operation is not supported");
+        logger.addException(ev, new IllegalStateException("test"));
+        logger.auditFinished(null);
+        assertWithMessage("Output should be empty")
+            .that(out.toString())
+            .isEmpty();
     }
 
     @Test

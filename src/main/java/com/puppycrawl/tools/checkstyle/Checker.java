@@ -21,8 +21,6 @@ package com.puppycrawl.tools.checkstyle;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.PrintWriter;
-import java.io.StringWriter;
 import java.io.UnsupportedEncodingException;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
@@ -130,6 +128,12 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
 
     /** Controls whether exceptions should halt execution or not. */
     private boolean haltOnException = true;
+
+    /** The exception thrown while processing the current file, if any. */
+    private Throwable fileException;
+
+    /** The violation created for {@link #fileException}, if any. */
+    private Violation fileExceptionViolation;
 
     /** The tab width for column reporting. */
     private int tabWidth = CommonUtil.DEFAULT_TAB_WIDTH;
@@ -284,6 +288,7 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
                 try (FileAuditCompletion completion = new FileAuditCompletion(fileName)) {
                     final SortedSet<Violation> fileViolations = processFile(file);
                     fireErrors(fileName, fileViolations);
+                    fireException(fileName);
                 }
             }
             // -@cs[IllegalCatch] There is no other way to deliver filename that was under
@@ -328,9 +333,12 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
         }
         catch (final IOException ioe) {
             log.debug("IOException occurred.", ioe);
-            fileViolations.add(new Violation(1,
+            final Violation violation = new Violation(1,
                     Definitions.CHECKSTYLE_BUNDLE, EXCEPTION_MSG,
-                    new String[] {ioe.getMessage()}, null, getClass(), null));
+                    new String[] {ioe.getMessage()}, null, getClass(), null);
+            fileViolations.add(violation);
+            fileException = ioe;
+            fileExceptionViolation = violation;
         }
         // -@cs[IllegalCatch] There is no other way to obey haltOnException field
         catch (Exception exc) {
@@ -340,15 +348,13 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
 
             log.debug("Exception occurred.", exc);
 
-            final StringWriter sw = new StringWriter();
-            final PrintWriter pw = new PrintWriter(sw, true);
-
-            exc.printStackTrace(pw);
-
-            fileViolations.add(new Violation(1,
+            final Violation violation = new Violation(1,
                     Definitions.CHECKSTYLE_BUNDLE, EXCEPTION_MSG,
-                    new String[] {sw.getBuffer().toString()},
-                    null, getClass(), null));
+                    new String[] {exc.toString()},
+                    null, getClass(), null);
+            fileViolations.add(violation);
+            fileException = exc;
+            fileExceptionViolation = violation;
         }
         return fileViolations;
     }
@@ -401,6 +407,27 @@ public class Checker extends AbstractAutomaticBean implements MessageDispatcher,
         }
         if (hasNonFilteredViolations && cacheFile != null) {
             cacheFile.remove(fileName);
+        }
+    }
+
+    /**
+     * Notify all listeners about an exception that happened while processing a file.
+     * The exception is reported only when the matching violation passes the filters,
+     * so listeners receive the stack trace exactly when they receive the violation.
+     *
+     * @param fileName the audited file
+     */
+    private void fireException(String fileName) {
+        if (fileException != null) {
+            final String stripped = relativizePathWithCatch(fileName);
+            final AuditEvent event = new AuditEvent(this, stripped, fileExceptionViolation);
+            if (filters.accept(event)) {
+                for (final AuditListener listener : listeners) {
+                    listener.addException(event, fileException);
+                }
+            }
+            fileException = null;
+            fileExceptionViolation = null;
         }
     }
 
