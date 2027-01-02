@@ -1499,23 +1499,25 @@ public class MainTest {
     @Test
     public void testPrintSuppressionAndTabWidthOption(@SysErr Capturable systemErr,
             @SysOut Capturable systemOut) {
-        final String expected = addEndOfLine(
-            "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputMainSuppressionsStringPrinter']]/OBJBLOCK"
-                    + "/METHOD_DEF[./IDENT[@text='getName']]"
-                    + "/SLIST/VARIABLE_DEF[./IDENT[@text='var']]",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputMainSuppressionsStringPrinter']]/OBJBLOCK"
-                    + "/METHOD_DEF[./IDENT[@text='getName']]/SLIST"
-                    + "/VARIABLE_DEF[./IDENT[@text='var']]/MODIFIERS",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputMainSuppressionsStringPrinter']]/OBJBLOCK"
-                    + "/METHOD_DEF[./IDENT[@text='getName']]/SLIST"
-                    + "/VARIABLE_DEF[./IDENT[@text='var']]/TYPE",
-                "/COMPILATION_UNIT/CLASS_DEF"
-                    + "[./IDENT[@text='InputMainSuppressionsStringPrinter']]/OBJBLOCK"
-                    + "/METHOD_DEF[./IDENT[@text='getName']]/SLIST"
-                    + "/VARIABLE_DEF[./IDENT[@text='var']]/TYPE/LITERAL_INT");
+        final String expected = denormalizeLineEnding(
+            """
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputMainSuppressionsStringPrinter']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='getName']]\
+            /SLIST/VARIABLE_DEF[./IDENT[@text='var']]
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputMainSuppressionsStringPrinter']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='getName']]/SLIST\
+            /VARIABLE_DEF[./IDENT[@text='var']]/MODIFIERS
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputMainSuppressionsStringPrinter']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='getName']]/SLIST\
+            /VARIABLE_DEF[./IDENT[@text='var']]/TYPE
+            /COMPILATION_UNIT/CLASS_DEF\
+            [./IDENT[@text='InputMainSuppressionsStringPrinter']]/OBJBLOCK\
+            /METHOD_DEF[./IDENT[@text='getName']]/SLIST\
+            /VARIABLE_DEF[./IDENT[@text='var']]/TYPE/LITERAL_INT
+            """);
 
         assertMainReturnCode(0, getPath("InputMainSuppressionsStringPrinter.java"),
                 "-s", "7:9", "--tabWidth", "2");
