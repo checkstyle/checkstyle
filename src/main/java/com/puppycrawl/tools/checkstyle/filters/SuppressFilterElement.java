@@ -217,9 +217,8 @@ public class SuppressFilterElement implements Filter {
      * @return true if line and column are matching or not set.
      */
     private boolean isLineAndColumnMatching(AuditEvent event) {
-        return lineFilter == null && columnFilter == null
-                || lineFilter != null && lineFilter.accept(event.getLine())
-                || columnFilter != null && columnFilter.accept(event.getColumn());
+        return (lineFilter == null || lineFilter.accept(event.getLine()))
+                && (columnFilter == null || columnFilter.accept(event.getColumn()));
     }
 
     @Override
