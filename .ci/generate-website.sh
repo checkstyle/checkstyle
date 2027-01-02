@@ -16,7 +16,10 @@ echo TARGET_VERSION="$TARGET_VERSION"
 git checkout "checkstyle-$TARGET_VERSION"
 
 echo "Generating web site"
+RELEASE_DATE=$(git log -1 --format=%cI "checkstyle-$TARGET_VERSION")
+echo RELEASE_DATE="$RELEASE_DATE"
 ./mvnw -e --no-transfer-progress site -Pno-validations \
+  -Dproject.build.outputTimestamp="$RELEASE_DATE" \
   -Dmaven.javadoc.skip=false -Djdepend.skip=false
 
 git checkout origin/master
