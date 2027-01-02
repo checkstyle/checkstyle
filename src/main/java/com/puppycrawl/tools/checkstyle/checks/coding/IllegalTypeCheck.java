@@ -33,6 +33,7 @@ import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.FullIdent;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.utils.AnnotationUtil;
+import com.puppycrawl.tools.checkstyle.utils.NullUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
 
 /**
@@ -243,8 +244,8 @@ public final class IllegalTypeCheck extends AbstractCheck {
     private boolean isVerifiable(DetailAST methodOrVariableDef) {
         boolean result = true;
         if (!memberModifiers.isEmpty()) {
-            final DetailAST modifiersAst = methodOrVariableDef
-                    .findFirstToken(TokenTypes.MODIFIERS);
+            final DetailAST modifiersAst = NullUtil.notNull(methodOrVariableDef
+                    .findFirstToken(TokenTypes.MODIFIERS));
             result = isContainVerifiableType(modifiersAst);
         }
         return result;
@@ -554,7 +555,7 @@ public final class IllegalTypeCheck extends AbstractCheck {
      */
     private boolean isCheckedMethod(DetailAST ast) {
         final String methodName =
-            ast.findFirstToken(TokenTypes.IDENT).getText();
+            NullUtil.notNull(ast.findFirstToken(TokenTypes.IDENT)).getText();
         return isVerifiable(ast) && !ignoredMethodNames.contains(methodName)
                 && !AnnotationUtil.hasOverrideAnnotation(ast);
     }
