@@ -50,12 +50,12 @@ public class XpathRegressionGoogleNonConstantFieldNameTest extends AbstractXpath
         };
 
         final List<String> expectedXpathQueries = List.of(
-    """
-    /COMPILATION_UNIT/CLASS_DEF\
-    [./IDENT[@text='InputXpathGoogleNonConstantFieldName']]\
-    /OBJBLOCK/VARIABLE_DEF/IDENT[@text='Foo']\
-    """
-    );
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathGoogleNonConstantFieldName']]\
+                /OBJBLOCK/VARIABLE_DEF/IDENT[@text='Foo']\
+                """
+        );
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathGoogleNonConstantFieldName.java"),
@@ -70,13 +70,13 @@ public class XpathRegressionGoogleNonConstantFieldNameTest extends AbstractXpath
                     "gradle_9_5_1"),
         };
         final List<String> expectedXpathQueries = List.of(
-    """
-    /COMPILATION_UNIT/INTERFACE_DEF\
-    [./IDENT[@text='InputXpathGoogleNonConstantFieldNameInnerClass']]\
-    /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
-    /OBJBLOCK/VARIABLE_DEF/IDENT[@text='gradle_9_5_1']\
-    """
-       );
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF\
+                [./IDENT[@text='InputXpathGoogleNonConstantFieldNameInnerClass']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='Inner']]\
+                /OBJBLOCK/VARIABLE_DEF/IDENT[@text='gradle_9_5_1']\
+                """
+        );
 
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathGoogleNonConstantFieldNameInnerClass.java"),
@@ -90,14 +90,15 @@ public class XpathRegressionGoogleNonConstantFieldNameTest extends AbstractXpath
                     GoogleNonConstantFieldNameCheck.MSG_KEY_INVALID_FORMAT,
                     "f"),
         };
-    final List<String> expectedXpathQueries = List.of(
-    """
-    /COMPILATION_UNIT/CLASS_DEF\
-    [./IDENT[@text='InputXpathGoogleNonConstantFieldNameAnonymousClass']]\
-    /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='run']]/ASSIGN/EXPR\
-    /LITERAL_NEW[./IDENT[@text='Runnable']]/OBJBLOCK/VARIABLE_DEF/IDENT[@text='f']\
-    """
-    );
+        final List<String> expectedXpathQueries = List.of(
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathGoogleNonConstantFieldNameAnonymousClass']]\
+                /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='run']]/ASSIGN/EXPR\
+                /LITERAL_NEW[./IDENT[@text='Runnable']]/OBJBLOCK/VARIABLE_DEF/IDENT[@text='f']\
+                """
+        );
+
         verifyXpathWithInlineConfigParser(
                 getPath("InputXpathGoogleNonConstantFieldNameAnonymousClass.java"),
                 expectedXpathQueries, expectedViolation);
