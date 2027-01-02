@@ -23,6 +23,7 @@ import static com.google.common.truth.Truth.assertWithMessage;
 import static com.puppycrawl.tools.checkstyle.checks.imports.RedundantImportCheck.MSG_DUPLICATE;
 import static com.puppycrawl.tools.checkstyle.checks.imports.RedundantImportCheck.MSG_LANG;
 import static com.puppycrawl.tools.checkstyle.checks.imports.RedundantImportCheck.MSG_SAME;
+import static com.puppycrawl.tools.checkstyle.checks.imports.RedundantImportCheck.MSG_WILDCARD_OVERLAP;
 
 import java.util.Arrays;
 import java.util.List;
@@ -101,6 +102,15 @@ public class RedundantImportCheckTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParser(
                 getNonCompilablePath("InputRedundantImport_UnnamedPackage.java"),
             expected);
+    }
+
+    @Test
+    public void testWildcardOverlap() throws Exception {
+        final List<String> expected = List.of(
+            "9:1: " + getCheckMessage(MSG_WILDCARD_OVERLAP, "java.util.List", "java.util.*"),
+            "11:1: " + getCheckMessage(MSG_WILDCARD_OVERLAP, "java.util.ArrayList", "java.util.*"));
+        verifyWithInlineConfigParser(getPath("InputRedundantImportWildcardOverlap.java"),
+                getPath("InputRedundantImportWildcardOverlapSecondFile.java"), expected, List.of());
     }
 
     @Test
