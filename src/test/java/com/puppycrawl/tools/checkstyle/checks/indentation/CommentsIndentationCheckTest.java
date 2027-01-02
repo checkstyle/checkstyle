@@ -274,6 +274,11 @@ public class CommentsIndentationCheckTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParser(getPath(testInputFile), expected);
     }
 
+    /**
+     * Verifies that {@code visitToken} throws an exception for an unexpected token type. A verify
+     * method cannot be used because {@code TreeWalker} only dispatches acceptable tokens to the
+     * check.
+     */
     @Test
     public void testVisitToken() {
         final CommentsIndentationCheck check = new CommentsIndentationCheck();
