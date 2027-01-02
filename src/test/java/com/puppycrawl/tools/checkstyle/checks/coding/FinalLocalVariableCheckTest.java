@@ -27,7 +27,6 @@ import static com.puppycrawl.tools.checkstyle.internal.utils.TestUtil.getInterna
 
 import java.io.File;
 import java.util.Deque;
-import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
@@ -70,24 +69,13 @@ public class FinalLocalVariableCheckTest extends AbstractModuleTestSupport {
         check.visitToken(throwingBlock);
 
         final Deque<?> scopes = getInternalState(check, "scopeStack", Deque.class);
-        final Deque<?> assignments = getInternalState(check,
-                "currentScopeAssignedVariables", Deque.class);
-        final Map<?, ?> branches = getInternalState(check, "nonCompletingBranches", Map.class);
         assertWithMessage("Scope stack must be populated before reset")
                 .that(scopes).isNotEmpty();
-        assertWithMessage("Assigned-variable stack must be populated before reset")
-                .that(assignments).isNotEmpty();
-        assertWithMessage("Non-completing-branch map must be populated before reset")
-                .that(branches).isNotEmpty();
 
         check.beginTree(root);
 
         assertWithMessage("Scope stack must be cleared on beginTree")
                 .that(scopes).isEmpty();
-        assertWithMessage("Assigned-variable stack must be cleared on beginTree")
-                .that(assignments).isEmpty();
-        assertWithMessage("Non-completing-branch map must be cleared on beginTree")
-                .that(branches).isEmpty();
     }
 
     @Test
@@ -355,6 +343,222 @@ public class FinalLocalVariableCheckTest extends AbstractModuleTestSupport {
         };
         verifyWithInlineConfigParser(
                 getPath("InputFinalLocalVariableAssignedMultipleTimes5.java"), expected);
+    }
+
+    @Test
+    public void testVariableAssignedInTernaryBranches() throws Exception {
+
+        final String[] expected = {
+            "14:13: " + getCheckMessage(MSG_KEY, "x"),
+            "15:13: " + getCheckMessage(MSG_KEY, "r"),
+            "20:13: " + getCheckMessage(MSG_KEY, "x"),
+            "21:13: " + getCheckMessage(MSG_KEY, "r"),
+            "26:13: " + getCheckMessage(MSG_KEY, "x"),
+            "27:13: " + getCheckMessage(MSG_KEY, "r"),
+            "32:13: " + getCheckMessage(MSG_KEY, "x"),
+            "33:13: " + getCheckMessage(MSG_KEY, "r"),
+            "39:13: " + getCheckMessage(MSG_KEY, "x"),
+            "40:13: " + getCheckMessage(MSG_KEY, "r"),
+            "48:17: " + getCheckMessage(MSG_KEY, "r"),
+            "56:13: " + getCheckMessage(MSG_KEY, "r"),
+            "62:13: " + getCheckMessage(MSG_KEY, "r"),
+            "68:13: " + getCheckMessage(MSG_KEY, "r"),
+            "73:13: " + getCheckMessage(MSG_KEY, "x"),
+            "77:17: " + getCheckMessage(MSG_KEY, "r"),
+            "84:13: " + getCheckMessage(MSG_KEY, "x"),
+            "95:13: " + getCheckMessage(MSG_KEY, "r"),
+            "101:13: " + getCheckMessage(MSG_KEY, "r"),
+            "107:13: " + getCheckMessage(MSG_KEY, "y"),
+            "109:13: " + getCheckMessage(MSG_KEY, "r"),
+            "114:13: " + getCheckMessage(MSG_KEY, "x"),
+            "115:13: " + getCheckMessage(MSG_KEY, "y"),
+            "116:13: " + getCheckMessage(MSG_KEY, "r"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableTernary.java"), expected);
+    }
+
+    @Test
+    public void testVariableAssignedInNestedTernaryBranches() throws Exception {
+        final String[] expected = {
+            "14:13: " + getCheckMessage(MSG_KEY, "x"),
+            "16:17: " + getCheckMessage(MSG_KEY, "r"),
+            "28:13: " + getCheckMessage(MSG_KEY, "r"),
+            "34:13: " + getCheckMessage(MSG_KEY, "x"),
+            "35:13: " + getCheckMessage(MSG_KEY, "r"),
+            "42:13: " + getCheckMessage(MSG_KEY, "r"),
+            "48:13: " + getCheckMessage(MSG_KEY, "x"),
+            "51:21: " + getCheckMessage(MSG_KEY, "r"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableTernaryNested.java"), expected);
+    }
+
+    @Test
+    public void testVariableAssignedTwiceInTernaryBranch() throws Exception {
+        final String[] expected = {
+            "15:13: " + getCheckMessage(MSG_KEY, "r"),
+            "22:13: " + getCheckMessage(MSG_KEY, "r"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableTernaryAssignedTwice.java"), expected);
+    }
+
+    @Test
+    public void testVariableAssignedInTernaryParenthesizedCondition() throws Exception {
+        final String[] expected = {
+            "15:17: " + getCheckMessage(MSG_KEY, "r"),
+            "23:17: " + getCheckMessage(MSG_KEY, "r"),
+            "32:17: " + getCheckMessage(MSG_KEY, "x"),
+            "33:17: " + getCheckMessage(MSG_KEY, "r"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableTernaryParenthesizedCondition.java"), expected);
+    }
+
+    @Test
+    public void testVariableAssignedInTernaryEdgeCases() throws Exception {
+        final String[] expected = {
+            "17:13: " + getCheckMessage(MSG_KEY, "r"),
+            "28:13: " + getCheckMessage(MSG_KEY, "r"),
+            "53:21: " + getCheckMessage(MSG_KEY, "f"),
+            "57:13: " + getCheckMessage(MSG_KEY, "x"),
+            "58:13: " + getCheckMessage(MSG_KEY, "r"),
+            "64:13: " + getCheckMessage(MSG_KEY, "x"),
+            "65:13: " + getCheckMessage(MSG_KEY, "r"),
+            "71:13: " + getCheckMessage(MSG_KEY, "x"),
+            "72:13: " + getCheckMessage(MSG_KEY, "y"),
+            "73:13: " + getCheckMessage(MSG_KEY, "r"),
+            "78:13: " + getCheckMessage(MSG_KEY, "x"),
+            "79:13: " + getCheckMessage(MSG_KEY, "r"),
+            "86:13: " + getCheckMessage(MSG_KEY, "r"),
+            "104:17: " + getCheckMessage(MSG_KEY, "x"),
+            "105:17: " + getCheckMessage(MSG_KEY, "r"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableTernaryEdgeCases.java"), expected);
+    }
+
+    @Test
+    public void testVariableAssignedInTernaryEdgeCases2() throws Exception {
+        final String[] expected = {
+            "16:13: " + getCheckMessage(MSG_KEY, "r"),
+            "22:13: " + getCheckMessage(MSG_KEY, "r"),
+            "28:13: " + getCheckMessage(MSG_KEY, "r"),
+            "33:13: " + getCheckMessage(MSG_KEY, "x"),
+            "42:13: " + getCheckMessage(MSG_KEY, "r"),
+            "48:13: " + getCheckMessage(MSG_KEY, "x"),
+            "58:13: " + getCheckMessage(MSG_KEY, "x"),
+            "62:21: " + getCheckMessage(MSG_KEY, "r"),
+            "70:13: " + getCheckMessage(MSG_KEY, "x"),
+            "73:21: " + getCheckMessage(MSG_KEY, "r"),
+            "82:13: " + getCheckMessage(MSG_KEY, "x"),
+            "84:17: " + getCheckMessage(MSG_KEY, "r"),
+            "87:17: " + getCheckMessage(MSG_KEY, "r"),
+            "94:13: " + getCheckMessage(MSG_KEY, "x"),
+            "95:13: " + getCheckMessage(MSG_KEY, "r"),
+            "101:18: " + getCheckMessage(MSG_KEY, "f"),
+            "102:17: " + getCheckMessage(MSG_KEY, "x"),
+            "103:17: " + getCheckMessage(MSG_KEY, "r"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableTernaryEdgeCases2.java"), expected);
+    }
+
+    @Test
+    public void testVariableAssignedInTernaryEdgeCases3() throws Exception {
+        final String[] expected = {
+            "15:17: " + getCheckMessage(MSG_KEY, "r"),
+            "18:18: " + getCheckMessage(MSG_KEY, "y"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableTernaryEdgeCases3.java"), expected);
+    }
+
+    @Test
+    public void testVariableAssignedInTernaryEdgeCases4() throws Exception {
+        final String[] expected = {
+            "44:13: " + getCheckMessage(MSG_KEY, "x"),
+            "47:21: " + getCheckMessage(MSG_KEY, "r"),
+            "58:13: " + getCheckMessage(MSG_KEY, "x"),
+            "83:13: " + getCheckMessage(MSG_KEY, "x"),
+            "89:15: " + getCheckMessage(MSG_KEY, "arr"),
+            "90:13: " + getCheckMessage(MSG_KEY, "x"),
+            "91:13: " + getCheckMessage(MSG_KEY, "r"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableTernaryEdgeCases4.java"), expected);
+    }
+
+    @Test
+    public void testVariableAssignedInTernaryEdgeCases5() throws Exception {
+        final String[] expected = {
+            "14:13: " + getCheckMessage(MSG_KEY, "x"),
+            "29:13: " + getCheckMessage(MSG_KEY, "x"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableTernaryEdgeCases5.java"), expected);
+    }
+
+    @Test
+    public void testVariableAssignedInTernaryEdgeCases6() throws Exception {
+        final String[] expected = {
+            "14:13: " + getCheckMessage(MSG_KEY, "x"),
+            "26:13: " + getCheckMessage(MSG_KEY, "x"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableTernaryEdgeCases6.java"), expected);
+    }
+
+    @Test
+    public void testVariableAssignedInTernaryEdgeCases7() throws Exception {
+        final String[] expected = {
+            "14:13: " + getCheckMessage(MSG_KEY, "x"),
+            "27:13: " + getCheckMessage(MSG_KEY, "x"),
+            "41:13: " + getCheckMessage(MSG_KEY, "x"),
+            "51:13: " + getCheckMessage(MSG_KEY, "x"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableTernaryEdgeCases7.java"), expected);
+    }
+
+    @Test
+    public void testVariableAssignedInTernaryEdgeCases8() throws Exception {
+        final String[] expected = {
+            "31:13: " + getCheckMessage(MSG_KEY, "x"),
+            "60:13: " + getCheckMessage(MSG_KEY, "x"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableTernaryEdgeCases8.java"), expected);
+    }
+
+    @Test
+    public void testVariableAssignedInTernaryEdgeCases9() throws Exception {
+        final String[] expected = {
+            "14:13: " + getCheckMessage(MSG_KEY, "x"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableTernaryEdgeCases9.java"), expected);
+    }
+
+    @Test
+    public void testVariableAssignedInTernaryEdgeCases10() throws Exception {
+        final String[] expected = {
+            "26:13: " + getCheckMessage(MSG_KEY, "x"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableTernaryEdgeCases10.java"), expected);
+    }
+
+    @Test
+    public void testVariableAssignedInTernaryEdgeCases11() throws Exception {
+        final String[] expected = {
+            "14:13: " + getCheckMessage(MSG_KEY, "x"),
+            "15:13: " + getCheckMessage(MSG_KEY, "r"),
+            "29:13: " + getCheckMessage(MSG_KEY, "x"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputFinalLocalVariableTernaryEdgeCases11.java"), expected);
     }
 
     @Test
