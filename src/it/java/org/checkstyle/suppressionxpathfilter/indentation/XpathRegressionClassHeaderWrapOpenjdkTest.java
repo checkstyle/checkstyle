@@ -47,10 +47,12 @@ public class XpathRegressionClassHeaderWrapOpenjdkTest extends AbstractXpathTest
                     ClassHeaderWrapOpenjdkCheck.MSG_KEY_NOT_ON_NEW_LINE, "implements"),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathClassHeaderWrapOpenjdkClass']]"
-                        + "/OBJBLOCK/CLASS_DEF[./IDENT[@text='Nested']]"
-                        + "/IMPLEMENTS_CLAUSE[./IDENT[@text='Comparable']]"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathClassHeaderWrapOpenjdkClass']]\
+                /OBJBLOCK/CLASS_DEF[./IDENT[@text='Nested']]\
+                /IMPLEMENTS_CLAUSE[./IDENT[@text='Comparable']]\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -66,10 +68,12 @@ public class XpathRegressionClassHeaderWrapOpenjdkTest extends AbstractXpathTest
                     ClassHeaderWrapOpenjdkCheck.MSG_KEY_NOT_ON_NEW_LINE, "extends"),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/INTERFACE_DEF"
-                        + "[./IDENT[@text='InputXpathClassHeaderWrapOpenjdkInterface']]"
-                        + "/OBJBLOCK/INTERFACE_DEF[./IDENT[@text='Nested']]"
-                        + "/EXTENDS_CLAUSE[./IDENT[@text='Comparable']]"
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF\
+                [./IDENT[@text='InputXpathClassHeaderWrapOpenjdkInterface']]\
+                /OBJBLOCK/INTERFACE_DEF[./IDENT[@text='Nested']]\
+                /EXTENDS_CLAUSE[./IDENT[@text='Comparable']]\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -85,10 +89,12 @@ public class XpathRegressionClassHeaderWrapOpenjdkTest extends AbstractXpathTest
                     ClassHeaderWrapOpenjdkCheck.MSG_KEY_NOT_ON_NEW_LINE, "implements"),
         };
         final List<String> expectedXpathQueries = Collections.singletonList(
-                "/COMPILATION_UNIT/CLASS_DEF"
-                        + "[./IDENT[@text='InputXpathClassHeaderWrapOpenjdkEnum']]"
-                        + "/OBJBLOCK/ENUM_DEF[./IDENT[@text='Nested']]"
-                        + "/IMPLEMENTS_CLAUSE[./IDENT[@text='Comparable']]"
+                """
+                /COMPILATION_UNIT/CLASS_DEF\
+                [./IDENT[@text='InputXpathClassHeaderWrapOpenjdkEnum']]\
+                /OBJBLOCK/ENUM_DEF[./IDENT[@text='Nested']]\
+                /IMPLEMENTS_CLAUSE[./IDENT[@text='Comparable']]\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
