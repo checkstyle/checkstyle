@@ -435,7 +435,7 @@ public class HiddenFieldCheck extends AbstractCheck {
             // where ${Name} is capitalized version of ${parameterName}
             // therefore this method is potentially a setter
             final DetailAST typeAST = methodAST.findFirstToken(TokenTypes.TYPE);
-            final String returnType = typeAST.getFirstChild().getText();
+            final String returnType = getSimpleName(typeAST.getFirstChild());
             if (typeAST.findFirstToken(TokenTypes.LITERAL_VOID) != null
                     || setterCanReturnItsClass && frame.isEmbeddedIn(returnType)) {
                 // this method has signature
@@ -454,6 +454,23 @@ public class HiddenFieldCheck extends AbstractCheck {
         }
 
         return isSetterMethod;
+    }
+
+    /**
+     * Gets the simple name of a type, without a package or enclosing type prefix.
+     *
+     * @param typeAST a type name node
+     * @return the simple name of the type
+     */
+    private static String getSimpleName(DetailAST typeAST) {
+        final String result;
+        if (typeAST.getType() == TokenTypes.DOT) {
+            result = typeAST.getLastChild().getText();
+        }
+        else {
+            result = typeAST.getText();
+        }
+        return result;
     }
 
     /**
