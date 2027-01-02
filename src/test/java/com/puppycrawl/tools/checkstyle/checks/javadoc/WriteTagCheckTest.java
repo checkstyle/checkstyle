@@ -132,7 +132,7 @@ public class WriteTagCheckTest extends AbstractModuleTestSupport {
     public void testEnum() throws Exception {
         final String[] expected = {
             "17:5: " + getCheckMessage(MSG_MISSING_TAG, "@since"),
-            "24:5: " + getCheckMessage(MSG_MISSING_TAG, "@since"),
+            "25:5: " + getCheckMessage(MSG_MISSING_TAG, "@since"),
         };
         verifyWithInlineConfigParserTwice(
                 getPath("InputWriteTagEnum.java"), expected
