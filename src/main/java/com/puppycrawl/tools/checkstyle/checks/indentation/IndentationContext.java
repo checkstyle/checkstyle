@@ -55,7 +55,7 @@ public final class IndentationContext {
     /** Tab width used for expanded-tabs column calculations. */
     private final int indentationTabWidth;
     /** Provides a source line by zero-based index. */
-    private final IntFunction<String> lineProvider;
+    private final IntFunction<int[]> lineProvider;
     /** Factory that creates handlers for AST nodes. */
     private final HandlerFactory handlerFactory;
     /** Shared line-wrapping handler used by expression handlers. */
@@ -84,7 +84,7 @@ public final class IndentationContext {
                        int throwsIndent,
                        int arrayInitIndent, int lineWrappingIndentation,
                        boolean forceStrictCondition, int indentationTabWidth,
-                       IntFunction<String> lineProvider, HandlerFactory handlerFactory,
+                       IntFunction<int[]> lineProvider, HandlerFactory handlerFactory,
                        LineWrappingHandler lineWrappingHandler, IndentationLogger logger) {
         this.basicOffset = basicOffset;
         this.braceAdjustment = braceAdjustment;
@@ -176,9 +176,9 @@ public final class IndentationContext {
      * Get a source line by zero-based index.
      *
      * @param lineIndex zero-based line index
-     * @return the source line
+     * @return the source line as code points
      */
-    /* package */ String getLine(int lineIndex) {
+    /* package */ int[] getLine(int lineIndex) {
         return lineProvider.apply(lineIndex);
     }
 

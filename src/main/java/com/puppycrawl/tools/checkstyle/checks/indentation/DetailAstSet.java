@@ -23,7 +23,7 @@ import java.util.SortedMap;
 import java.util.TreeMap;
 
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
-import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
+import com.puppycrawl.tools.checkstyle.utils.CodePointUtil;
 
 /**
  * Represents a set of abstract syntax tree.
@@ -132,10 +132,10 @@ public class DetailAstSet {
      * @return the column number for the start of the expression
      */
     protected final int expandedTabsColumnNo(DetailAST ast) {
-        final String line =
+        final int[] line =
             context.getLine(ast.getLineNo() - 1);
 
-        return CommonUtil.lengthExpandedTabs(line, ast.getColumnNo(),
+        return CodePointUtil.lengthExpandedTabs(line, ast.getColumnNo(),
             context.getIndentationTabWidth());
     }
 

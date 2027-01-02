@@ -21,6 +21,7 @@ package com.puppycrawl.tools.checkstyle.checks.indentation;
 
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.CodePointUtil;
 
 /**
  * Handler for annotation array initialization blocks.
@@ -100,7 +101,7 @@ public class AnnotationArrayInitHandler extends BlockParentHandler {
         final int firstLine = getFirstLine(getListChild());
         final int lcurlyPos = expandedTabsColumnNo(leftCurly);
         final int firstChildPos =
-            getNextFirstNonBlankOnLineAfter(firstLine, lcurlyPos);
+            getNextFirstNonBlankOnLineAfter(firstLine, leftCurly.getColumnNo());
 
         // the code is written with old style where curlies are given their own line,
         // the code block should be aligned to lcurly pos + lineWrappingIndent
@@ -129,17 +130,22 @@ public class AnnotationArrayInitHandler extends BlockParentHandler {
      */
     private int getNextFirstNonBlankOnLineAfter(int lineNo, int columnNo) {
         int realColumnNo = columnNo + 1;
-        final String line = getContext().getLine(lineNo - 1);
-        final int lineLength = line.length();
+        final int[] line = getContext().getLine(lineNo - 1);
+        final int lineLength = line.length;
         while (realColumnNo < lineLength
-            && Character.isWhitespace(line.charAt(realColumnNo))) {
+            && Character.isWhitespace(line[realColumnNo])) {
             realColumnNo++;
         }
 
+        final int result;
         if (realColumnNo == lineLength) {
-            realColumnNo = -1;
+            result = NOT_EXIST;
         }
-        return realColumnNo;
+        else {
+            result = CodePointUtil.lengthExpandedTabs(line, realColumnNo,
+                getContext().getIndentationTabWidth());
+        }
+        return result;
     }
 
     /**

@@ -21,6 +21,7 @@ package com.puppycrawl.tools.checkstyle.checks.indentation;
 
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.CodePointUtil;
 
 /**
  * Handler for array initialization blocks.
@@ -110,11 +111,12 @@ public class ArrayInitHandler extends BlockParentHandler {
                     getContext().getLineWrappingIndentation());
 
         final int firstLine = getFirstLine(getListChild());
-        final int lcurlyPos = expandedTabsColumnNo(getLeftCurly());
+        final DetailAST leftCurly = getLeftCurly();
         final int firstChildPos =
-            getNextFirstNonBlankOnLineAfter(firstLine, lcurlyPos);
+            getNextFirstNonBlankOnLineAfter(firstLine, leftCurly.getColumnNo());
 
         if (firstChildPos != NOT_EXIST) {
+            final int lcurlyPos = expandedTabsColumnNo(leftCurly);
             expectedIndent = IndentLevel.addAcceptable(expectedIndent, firstChildPos, lcurlyPos
                     + getLineWrappingIndentation());
         }
@@ -133,17 +135,22 @@ public class ArrayInitHandler extends BlockParentHandler {
      */
     private int getNextFirstNonBlankOnLineAfter(int lineNo, int columnNo) {
         int realColumnNo = columnNo + 1;
-        final int[] line = getContext().getLine(lineNo - 1).codePoints().toArray();
+        final int[] line = getContext().getLine(lineNo - 1);
         final int lineLength = line.length;
         while (realColumnNo < lineLength
                && Character.isWhitespace(line[realColumnNo])) {
             realColumnNo++;
         }
 
+        final int result;
         if (realColumnNo == lineLength) {
-            realColumnNo = NOT_EXIST;
+            result = NOT_EXIST;
         }
-        return realColumnNo;
+        else {
+            result = CodePointUtil.lengthExpandedTabs(line, realColumnNo,
+                getContext().getIndentationTabWidth());
+        }
+        return result;
     }
 
     /**
