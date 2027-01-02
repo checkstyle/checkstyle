@@ -27,6 +27,10 @@ import org.junit.jupiter.api.Test;
 
 public class PropertiesExpanderTest {
 
+    /**
+     * Tests the constructor directly because it validates null input and does not run
+     * any Checkstyle check over a file, so no verify method applies.
+     */
     @Test
     public void testCtorException() {
         try {
@@ -41,6 +45,10 @@ public class PropertiesExpanderTest {
         }
     }
 
+    /**
+     * Tests property resolution directly against a {@link Properties} instance without
+     * running any Checkstyle check over a file, so no verify method applies.
+     */
     @Test
     public void testDefaultProperties() {
         final Properties properties = new Properties(System.getProperties());
