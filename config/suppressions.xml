@@ -153,7 +153,6 @@
   <suppress id="MatchXPathBranchContains" files="/DetailAstImplTest.java"/>
 
   <!-- until https://github.com/checkstyle/checkstyle/issues/21417 -->
-  <suppress id="textBlockForStringLiteralConcatenation" files="/MainTest.java"/>
   <suppress id="textBlockForStringLiteralConcatenation"
             files="/XpathRegressionClassHeaderWrapOpenjdkTest.java"/>
   <suppress id="textBlockForStringLiteralConcatenation"
