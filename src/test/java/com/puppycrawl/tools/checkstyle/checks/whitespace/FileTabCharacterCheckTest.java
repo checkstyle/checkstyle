@@ -153,6 +153,11 @@ public class FileTabCharacterCheckTest extends AbstractModuleTestSupport {
                 getPath("InputFileTabCharacterExtensionsCompoundMismatch.txt"), expected);
     }
 
+    /**
+     * Verifies that calling {@code process} after a failed {@code setFileExtensions("java", null)}
+     * still throws {@link NullPointerException}. A verify method cannot isolate this direct
+     * setter-failure followed by {@code process} sequence.
+     */
     @Test
     public void testFileExtensionsAfterFailedSetter() throws Exception {
         final FileTabCharacterCheck check = new FileTabCharacterCheck();

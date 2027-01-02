@@ -67,6 +67,11 @@ public class FileLengthCheckTest extends AbstractModuleTestSupport {
                 getPath("InputFileLength3.java"), expected);
     }
 
+    /**
+     * Verifies that an invalid {@code max} property value fails during checker initialization
+     * with the expected cause message. A verify method cannot be used because checker creation
+     * throws before any input file is processed.
+     */
     @Test
     public void testArgs() {
         final DefaultConfiguration checkConfig =
@@ -93,6 +98,11 @@ public class FileLengthCheckTest extends AbstractModuleTestSupport {
                 getPath("InputFileLength4.java"), expected);
     }
 
+    /**
+     * Verifies that {@code setFileExtensions} normalizes extension names in
+     * {@code getFileExtensions()} and rejects a {@code null} array. A verify method cannot
+     * directly assert the getter return value or the null-array exception contract.
+     */
     @Test
     public void testExtensions() {
         final FileLengthCheck check = new FileLengthCheck();
