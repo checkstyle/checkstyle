@@ -421,13 +421,13 @@ public class TextBlockGoogleStyleFormattingCheckTest extends AbstractModuleTestS
             "13:25: " + getCheckMessage(MSG_TEXT_BLOCK_CONTENT),
             "14:19: " + getCheckMessage(MSG_CLOSE_QUOTES_ERROR),
             "14:19: " + getCheckMessage(MSG_VERTICALLY_UNALIGNED),
-            "22:22: " + getCheckMessage(MSG_OPEN_QUOTES_ERROR),
-            "22:25: " + getCheckMessage(MSG_TEXT_BLOCK_CONTENT),
-            "23:15: " + getCheckMessage(MSG_CLOSE_QUOTES_ERROR),
-            "23:15: " + getCheckMessage(MSG_VERTICALLY_UNALIGNED),
-            "33:22: " + getCheckMessage(MSG_OPEN_QUOTES_ERROR),
-            "33:25: " + getCheckMessage(MSG_TEXT_BLOCK_CONTENT),
-            "35:9: " + getCheckMessage(MSG_VERTICALLY_UNALIGNED),
+            "23:22: " + getCheckMessage(MSG_OPEN_QUOTES_ERROR),
+            "23:25: " + getCheckMessage(MSG_TEXT_BLOCK_CONTENT),
+            "24:15: " + getCheckMessage(MSG_CLOSE_QUOTES_ERROR),
+            "24:15: " + getCheckMessage(MSG_VERTICALLY_UNALIGNED),
+            "35:22: " + getCheckMessage(MSG_OPEN_QUOTES_ERROR),
+            "35:25: " + getCheckMessage(MSG_TEXT_BLOCK_CONTENT),
+            "37:9: " + getCheckMessage(MSG_VERTICALLY_UNALIGNED),
         };
         verifyWithInlineConfigParser(
                 getPath("InputTextBlockGoogleStyleFormatting9.java"), expected);
