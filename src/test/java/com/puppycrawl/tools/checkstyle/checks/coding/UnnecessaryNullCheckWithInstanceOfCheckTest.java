@@ -285,4 +285,17 @@ public class UnnecessaryNullCheckWithInstanceOfCheckTest extends AbstractModuleT
                 expected);
     }
 
+    @Test
+    public void testParentheses() throws Exception {
+        final String[] expected = {
+            "10:14: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "12:14: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "14:13: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "16:15: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+            "18:14: " + getCheckMessage(MSG_UNNECESSARY_NULLCHECK),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputUnnecessaryNullCheckWithInstanceOfParentheses.java"), expected);
+    }
+
 }
