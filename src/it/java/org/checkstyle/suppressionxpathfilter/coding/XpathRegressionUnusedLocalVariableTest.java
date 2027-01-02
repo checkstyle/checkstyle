@@ -19,7 +19,7 @@
 
 package org.checkstyle.suppressionxpathfilter.coding;
 
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import org.checkstyle.suppressionxpathfilter.AbstractXpathTestSupport;
@@ -44,33 +44,15 @@ public class XpathRegressionUnusedLocalVariableTest extends AbstractXpathTestSup
     @Test
     public void testOne() throws Exception {
         final String[] expectedViolation = {
-            "14:9: " + getCheckMessage(UnusedLocalVariableCheck.class,
+            "14:13: " + getCheckMessage(UnusedLocalVariableCheck.class,
                     UnusedLocalVariableCheck.MSG_UNUSED_NAMED_LOCAL_VARIABLE, "a"),
         };
 
-        final List<String> expectedXpathQueries = Arrays.asList(
+        final List<String> expectedXpathQueries = Collections.singletonList(
                 """
                 /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
                 @text='InputXpathUnusedLocalVariableOne']]/OBJBLOCK/\
-                METHOD_DEF[./IDENT[@text='foo']]/SLIST/VARIABLE_DEF[./IDENT[@text='a']]\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
-                @text='InputXpathUnusedLocalVariableOne']]/OBJBLOCK/\
-                METHOD_DEF[./IDENT[@text='foo']]/SLIST/VARIABLE_DEF[\
-                ./IDENT[@text='a']]/MODIFIERS\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
-                @text='InputXpathUnusedLocalVariableOne']]/OBJBLOCK/\
-                METHOD_DEF[./IDENT[@text='foo']]/SLIST/VARIABLE_DEF[\
-                ./IDENT[@text='a']]/TYPE\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
-                @text='InputXpathUnusedLocalVariableOne']]/OBJBLOCK/\
-                METHOD_DEF[./IDENT[@text='foo']]/SLIST/VARIABLE_DEF[\
-                ./IDENT[@text='a']]/TYPE/LITERAL_INT\
+                METHOD_DEF[./IDENT[@text='foo']]/SLIST/VARIABLE_DEF/IDENT[@text='a']\
                 """
         );
 
@@ -83,33 +65,15 @@ public class XpathRegressionUnusedLocalVariableTest extends AbstractXpathTestSup
     @Test
     public void testTwo() throws Exception {
         final String[] expectedViolation = {
-            "18:9: " + getCheckMessage(UnusedLocalVariableCheck.class,
+            "18:13: " + getCheckMessage(UnusedLocalVariableCheck.class,
                     UnusedLocalVariableCheck.MSG_UNUSED_LOCAL_VARIABLE, "b"),
         };
 
-        final List<String> expectedXpathQueries = Arrays.asList(
+        final List<String> expectedXpathQueries = Collections.singletonList(
                 """
                 /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
                 @text='InputXpathUnusedLocalVariableTwo']]/OBJBLOCK/\
-                METHOD_DEF[./IDENT[@text='foo']]/SLIST/VARIABLE_DEF[./IDENT[@text='b']]\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
-                @text='InputXpathUnusedLocalVariableTwo']]/OBJBLOCK/\
-                METHOD_DEF[./IDENT[@text='foo']]/SLIST/VARIABLE_DEF[\
-                ./IDENT[@text='b']]/MODIFIERS\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
-                @text='InputXpathUnusedLocalVariableTwo']]/OBJBLOCK/\
-                METHOD_DEF[./IDENT[@text='foo']]/SLIST/VARIABLE_DEF[\
-                ./IDENT[@text='b']]/TYPE\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF[\
-                ./IDENT[@text='InputXpathUnusedLocalVariableTwo']]/\
-                OBJBLOCK/METHOD_DEF[./IDENT[@text='foo']]/SLIST/VARIABLE_DEF[\
-                ./IDENT[@text='b']]/TYPE/LITERAL_INT\
+                METHOD_DEF[./IDENT[@text='foo']]/SLIST/VARIABLE_DEF/IDENT[@text='b']\
                 """
         );
 
@@ -122,34 +86,16 @@ public class XpathRegressionUnusedLocalVariableTest extends AbstractXpathTestSup
     @Test
     public void testThree() throws Exception {
         final String[] expectedViolation = {
-            "16:9: " + getCheckMessage(UnusedLocalVariableCheck.class,
+            "16:13: " + getCheckMessage(UnusedLocalVariableCheck.class,
                    UnusedLocalVariableCheck.MSG_UNUSED_NAMED_LOCAL_VARIABLE, "c"),
         };
 
-        final List<String> expectedXpathQueries = Arrays.asList(
+        final List<String> expectedXpathQueries = Collections.singletonList(
                 """
                 /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
                 @text='InputXpathUnusedLocalVariableThree']]/OBJBLOCK/\
                 METHOD_DEF[./IDENT[@text='foo']]/SLIST/LITERAL_DO/SLIST/\
-                VARIABLE_DEF[./IDENT[@text='c']]\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
-                @text='InputXpathUnusedLocalVariableThree']]/OBJBLOCK/\
-                METHOD_DEF[./IDENT[@text='foo']]/SLIST/LITERAL_DO/SLIST/\
-                VARIABLE_DEF[./IDENT[@text='c']]/MODIFIERS\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
-                @text='InputXpathUnusedLocalVariableThree']]/OBJBLOCK/\
-                METHOD_DEF[./IDENT[@text='foo']]/SLIST/LITERAL_DO/SLIST/\
-                VARIABLE_DEF[./IDENT[@text='c']]/TYPE\
-                """,
-                """
-                /COMPILATION_UNIT/CLASS_DEF[./IDENT[\
-                @text='InputXpathUnusedLocalVariableThree']]/OBJBLOCK/\
-                METHOD_DEF[./IDENT[@text='foo']]/SLIST/LITERAL_DO/SLIST/\
-                VARIABLE_DEF[./IDENT[@text='c']]/TYPE/LITERAL_INT\
+                VARIABLE_DEF/IDENT[@text='c']\
                 """
         );
 

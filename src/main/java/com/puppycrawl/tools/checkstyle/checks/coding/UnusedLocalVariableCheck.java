@@ -518,12 +518,12 @@ public class UnusedLocalVariableCheck extends AbstractCheck {
                         && !variableDesc.isInstVarOrClassVar()
                         && !(jdkVersion < JDK_22
                                 && variableDesc.isNamedPatternVar())) {
-                    final DetailAST typeAst = variableDesc.getTypeAst();
+                    final DetailAST identAst = variableDesc.getIdentAst();
                     if (allowUnnamedVariables) {
-                        log(typeAst, MSG_UNUSED_NAMED_LOCAL_VARIABLE, variableDesc.getName());
+                        log(identAst, MSG_UNUSED_NAMED_LOCAL_VARIABLE, variableDesc.getName());
                     }
                     else {
-                        log(typeAst, MSG_UNUSED_LOCAL_VARIABLE, variableDesc.getName());
+                        log(identAst, MSG_UNUSED_LOCAL_VARIABLE, variableDesc.getName());
                     }
                 }
             }
@@ -603,8 +603,8 @@ public class UnusedLocalVariableCheck extends AbstractCheck {
             if (isInstanceVarInInnerClass
                     || parentAst.getType() != TokenTypes.OBJBLOCK) {
                 final DetailAST ident = varDefAst.findFirstToken(TokenTypes.IDENT);
-                final VariableDesc desc = new VariableDesc(ident.getText(),
-                        varDefAst.findFirstToken(TokenTypes.TYPE), findScopeOfVariable(varDefAst));
+                final VariableDesc desc = new VariableDesc(ident.getText(), ident,
+                        findScopeOfVariable(varDefAst));
                 if (isInstanceVarInInnerClass) {
                     desc.registerAsInstOrClassVar();
                 }
@@ -995,9 +995,9 @@ public class UnusedLocalVariableCheck extends AbstractCheck {
         private final String name;
 
         /**
-         * Ast of type {@link TokenTypes#TYPE}.
+         * Ast of type {@link TokenTypes#IDENT}, the name of the variable.
          */
-        private final DetailAST typeAst;
+        private final DetailAST identAst;
 
         /**
          * The scope of variable is determined by the ast of type
@@ -1046,14 +1046,14 @@ public class UnusedLocalVariableCheck extends AbstractCheck {
          * Create a new VariableDesc instance.
          *
          * @param name name of the variable
-         * @param typeAst ast of type {@link TokenTypes#TYPE}
+         * @param identAst ast of type {@link TokenTypes#IDENT}
          * @param scope ast of type {@link TokenTypes#SLIST} or
          *              {@link TokenTypes#LITERAL_FOR} or {@link TokenTypes#OBJBLOCK}
          *              which is enclosing the variable
          */
-        private VariableDesc(String name, DetailAST typeAst, DetailAST scope) {
+        private VariableDesc(String name, DetailAST identAst, DetailAST scope) {
             this.name = name;
-            this.typeAst = typeAst;
+            this.identAst = identAst;
             this.scope = scope;
         }
 
@@ -1067,12 +1067,12 @@ public class UnusedLocalVariableCheck extends AbstractCheck {
         }
 
         /**
-         * Get the associated ast node of type {@link TokenTypes#TYPE}.
+         * Get the associated ast node of type {@link TokenTypes#IDENT}.
          *
-         * @return the associated ast node of type {@code TokenTypes#TYPE}
+         * @return the associated ast node of type {@code TokenTypes#IDENT}
          */
-        /* package */ DetailAST getTypeAst() {
-            return typeAst;
+        /* package */ DetailAST getIdentAst() {
+            return identAst;
         }
 
         /**
