@@ -249,6 +249,52 @@ public class AnnotationUtilTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testContainsAnnotationOnRecordComponent() {
+        final DetailAstImpl astForTest = new DetailAstImpl();
+        astForTest.setType(TokenTypes.RECORD_COMPONENT_DEF);
+        final DetailAstImpl annotations = new DetailAstImpl();
+        final DetailAstImpl annotation = new DetailAstImpl();
+        final DetailAstImpl annotationNameHolder = new DetailAstImpl();
+        final DetailAstImpl annotationName = new DetailAstImpl();
+        annotations.setType(TokenTypes.ANNOTATIONS);
+        annotation.setType(TokenTypes.ANNOTATION);
+        annotationNameHolder.setType(TokenTypes.AT);
+        annotationName.setText("Annotation");
+
+        annotationNameHolder.setNextSibling(annotationName);
+        annotation.setFirstChild(annotationNameHolder);
+        annotations.setFirstChild(annotation);
+        astForTest.setFirstChild(annotations);
+
+        assertWithMessage("Annotation on record component should be found")
+                .that(AnnotationUtil.containsAnnotation(astForTest, "Annotation"))
+                .isTrue();
+    }
+
+    @Test
+    public void testContainsAnnotationOnRecordComponentFalse() {
+        final DetailAstImpl astForTest = new DetailAstImpl();
+        astForTest.setType(TokenTypes.RECORD_COMPONENT_DEF);
+        final DetailAstImpl annotations = new DetailAstImpl();
+        final DetailAstImpl annotation = new DetailAstImpl();
+        final DetailAstImpl annotationNameHolder = new DetailAstImpl();
+        final DetailAstImpl annotationName = new DetailAstImpl();
+        annotations.setType(TokenTypes.ANNOTATIONS);
+        annotation.setType(TokenTypes.ANNOTATION);
+        annotationNameHolder.setType(TokenTypes.AT);
+        annotationName.setText("Annotation");
+
+        annotationNameHolder.setNextSibling(annotationName);
+        annotation.setFirstChild(annotationNameHolder);
+        annotations.setFirstChild(annotation);
+        astForTest.setFirstChild(annotations);
+
+        assertWithMessage("Record component should not contain the queried annotation")
+                .that(AnnotationUtil.containsAnnotation(astForTest, "AnnotationBad"))
+                .isFalse();
+    }
+
+    @Test
     public void testContainsAnnotationWithStringFalse() {
         final DetailAstImpl astForTest = new DetailAstImpl();
         astForTest.setType(TokenTypes.PACKAGE_DEF);
