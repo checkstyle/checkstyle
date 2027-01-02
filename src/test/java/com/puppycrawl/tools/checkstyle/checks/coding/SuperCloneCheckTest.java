@@ -92,6 +92,25 @@ public class SuperCloneCheckTest extends AbstractModuleTestSupport {
     }
 
     @Test
+    public void testInnerStatic() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithInlineConfigParser(
+                getPath("InputSuperCloneInnerStatic.java"), expected);
+    }
+
+    @Test
+    public void testSuperAccessThatIsNotSuperClone() throws Exception {
+        final String[] expected = {
+            "18:26: " + getCheckMessage(MSG_KEY, "clone"),
+            "26:26: " + getCheckMessage(MSG_KEY, "clone"),
+            "33:26: " + getCheckMessage(MSG_KEY, "clone"),
+        };
+
+        verifyWithInlineConfigParser(
+                getPath("InputSuperCloneMutants.java"), expected);
+    }
+
+    @Test
     public void testTokensNotNull() {
         final SuperCloneCheck check = new SuperCloneCheck();
         assertWithMessage("Acceptable tokens should not be null")

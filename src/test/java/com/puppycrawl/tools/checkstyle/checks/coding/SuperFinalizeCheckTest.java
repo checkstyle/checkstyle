@@ -24,6 +24,7 @@ import static com.puppycrawl.tools.checkstyle.checks.coding.SuperFinalizeCheck.M
 import org.junit.jupiter.api.Test;
 
 import com.puppycrawl.tools.checkstyle.AbstractModuleTestSupport;
+import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 
 public class SuperFinalizeCheckTest extends AbstractModuleTestSupport {
 
@@ -60,6 +61,13 @@ public class SuperFinalizeCheckTest extends AbstractModuleTestSupport {
         verifyWithInlineConfigParser(
                 getNonCompilablePath("compact/InputSuperFinalizeCompactSourceFile.java"),
                 expected);
+    }
+
+    @Test
+    public void testInnerStatic() throws Exception {
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithInlineConfigParser(
+                getPath("InputSuperFinalizeInnerStatic.java"), expected);
     }
 
     @Test
