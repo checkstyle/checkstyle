@@ -30,12 +30,10 @@ import static org.mockito.Mockito.mock;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.Writer;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -52,7 +50,6 @@ import org.junit.jupiter.api.io.TempDir;
 import org.mockito.MockedConstruction;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;
-import org.mockito.internal.util.Checks;
 
 import com.puppycrawl.tools.checkstyle.AbstractAutomaticBean.OutputStreamOptions;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
@@ -354,17 +351,9 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
 
     @Test
     public void testProcessNonJavaFilesWithoutException() throws Exception {
-        final TreeWalker treeWalker = new TreeWalker();
-        treeWalker.setTabWidth(1);
-        treeWalker.configure(new DefaultConfiguration("default config"));
-        final File file = new File(getPath("InputTreeWalkerNotJava.xml"));
-        final FileText fileText = new FileText(file, StandardCharsets.ISO_8859_1.name());
-        treeWalker.processFiltered(file, fileText);
-        final Collection<Checks> checks =
-                TestUtil.getInternalStateCollectionChecks(treeWalker, "ordinaryChecks");
-        assertWithMessage("No checks -> No parsing")
-            .that(checks)
-            .isEmpty();
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithExternalXmlConfig(getPath("InputTreeWalkerZeroChecksConfig.xml"),
+                getPath("InputTreeWalkerNotJava.xml"), expected);
     }
 
     @Test
@@ -438,20 +427,9 @@ public class TreeWalkerTest extends AbstractModuleTestSupport {
 
     @Test
     public void testBehaviourWithZeroChecks() throws Exception {
-        final TreeWalker treeWalker = new TreeWalker();
-        final PackageObjectFactory factory = new PackageObjectFactory(
-                new HashSet<>(), Thread.currentThread().getContextClassLoader());
-        treeWalker.setModuleFactory(factory);
-        // create file that should throw exception
-        final File file = new File(temporaryFolder, "file.java");
-        final FileText fileText = new FileText(file, new ArrayList<>());
-
-        treeWalker.processFiltered(file, fileText);
-        final Collection<Checks> checks =
-                TestUtil.getInternalStateCollectionChecks(treeWalker, "ordinaryChecks");
-        assertWithMessage("No checks -> No parsing")
-            .that(checks)
-            .isEmpty();
+        final String[] expected = CommonUtil.EMPTY_STRING_ARRAY;
+        verifyWithExternalXmlConfig(getPath("InputTreeWalkerZeroChecksConfig.xml"),
+                getNonCompilablePath("InputTreeWalkerSkipParsingException.java"), expected);
     }
 
     @Test

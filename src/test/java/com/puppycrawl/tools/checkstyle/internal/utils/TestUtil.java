@@ -28,7 +28,6 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.util.Arrays;
-import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -44,7 +43,6 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.function.Executable;
-import org.mockito.internal.util.Checks;
 
 import com.puppycrawl.tools.checkstyle.AbstractAutomaticBean;
 import com.puppycrawl.tools.checkstyle.PackageNamesLoader;
@@ -405,20 +403,6 @@ public final class TestUtil {
     public static List<Comparable<Object>> getInternalStateListComparable(
             Object instance, String fieldName) {
         return getInternalState(instance, fieldName, List.class);
-    }
-
-    /**
-     * Helper method for casting to Collection.
-     *
-     * @param instance the instance to read
-     * @param fieldName the name of the field
-     * @throws RuntimeException if the field  can't be read
-     * @noinspection unchecked
-     * @noinspectionreason unchecked - unchecked cast is ok on test code
-     */
-    public static Collection<Checks> getInternalStateCollectionChecks(
-            Object instance, String fieldName) {
-        return getInternalState(instance, fieldName, Collection.class);
     }
 
     /**
