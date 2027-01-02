@@ -44,28 +44,51 @@ import com.puppycrawl.tools.checkstyle.api.DetailAST;
  *
  * <p>
  * Basic offset indentation is used for indentation inside code blocks.
- * For any lines that span more than 1, line wrapping indentation is used for those lines
- * after the first. Brace adjustment, case, and throws indentations are all used only if
- * those specific identifiers start the line. If, for example, a brace is used in the
- * middle of the line, its indentation will not take effect. All indentations have an
- * accumulative/recursive effect when they are triggered. If during a line wrapping, another
- * code block is found, and it doesn't end on that same line, then the subsequent lines
- * afterward, in that new code block, are increased on top of the line wrap and any
- * indentations above it.
+ * When a declaration, header, or expression spans multiple lines, line-wrapping
+ * indentation ({@code lineWrappingIndentation}) applies to continuation lines after
+ * the first (for example, wrapped package or import declarations, class
+ * {@code extends}/{@code implements}/{@code permits} clauses, multi-line field or
+ * variable declarations, wrapped method parameters, chained method calls, and wrapped
+ * {@code if}, {@code for}, {@code try}, or {@code synchronized} headers). Dedicated
+ * block and construct handlers control braces, {@code new}, {@code yield}, array
+ * initializers, {@code case}, and {@code default}, while {@code throws} clauses use
+ * {@code throwsIndent}.
  * </p>
  *
  * <p>
- * Example:
+ * Only the code that starts a line is checked: its indentation is validated and
+ * at most one violation is reported per line. The check never asks to split a line
+ * or join lines, so multiple statements on one line or a wrapped expression that
+ * would fit on one line are not reported for line breaking. Every non-comment line
+ * of Java code is expected to satisfy an indentation rule (though edge cases in
+ * complex syntax may still exist), while comment indentation is validated
+ * separately by {@code CommentsIndentation}.
+ * </p>
+ *
+ * <p>
+ * Brace adjustment, case, and throws indentations are applied only when those
+ * tokens start the line; if a brace appears mid-line, {@code braceAdjustment}
+ * does not take effect. When {@code forceStrictCondition} is {@code true}, both
+ * {@code lineWrappingIndentation} and {@code throwsIndent} require the exact configured
+ * offset rather than treating it as a minimum. Indentations accumulate recursively: if a
+ * new block starts inside a wrapped expression and does not end on the same line, lines
+ * inside that block add {@code basicOffset} on top of the active wrapping indentation.
+ * </p>
+ *
+ * <p>
+ * Example (using default {@code basicOffset = 4} and {@code lineWrappingIndentation = 4}):
  * </p>
  * {@snippet :
+ * // Comment indentation is ignored by IndentationCheck.
  * if ((condition1 && condition2)
- *         || (condition3 && condition4)    // line wrap with bigger indentation
- *         ||!(condition5 && condition6)) { // line wrap with bigger indentation
- *   field.doSomething()                    // basic offset
- *       .doSomething()                     // line wrap
- *       .doSomething( c -> {               // line wrap
- *         return c.doSome();               // basic offset
- *       });
+ *         || (condition3 && condition4)   // line wrap (+4 min)
+ *         || !(condition5 && condition6)) {
+ *     int a = 1; int b = 2;               // basicOffset; checks 'int a'
+ *     field.doSomething()                 // basicOffset
+ *         .doSomething()                  // line wrap (+4)
+ *         .doSomething(c -> {             // line wrap
+ *             return c.doSome();          // basicOffset in lambda block
+ *         });
  * }
  * }
  *

@@ -19,28 +19,51 @@
 
  &lt;p&gt;
  Basic offset indentation is used for indentation inside code blocks.
- For any lines that span more than 1, line wrapping indentation is used for those lines
- after the first. Brace adjustment, case, and throws indentations are all used only if
- those specific identifiers start the line. If, for example, a brace is used in the
- middle of the line, its indentation will not take effect. All indentations have an
- accumulative/recursive effect when they are triggered. If during a line wrapping, another
- code block is found, and it doesn't end on that same line, then the subsequent lines
- afterward, in that new code block, are increased on top of the line wrap and any
- indentations above it.
+ When a declaration, header, or expression spans multiple lines, line-wrapping
+ indentation (&lt;code&gt;lineWrappingIndentation&lt;/code&gt;) applies to continuation lines after
+ the first (for example, wrapped package or import declarations, class
+ &lt;code&gt;extends&lt;/code&gt;/&lt;code&gt;implements&lt;/code&gt;/&lt;code&gt;permits&lt;/code&gt; clauses, multi-line field or
+ variable declarations, wrapped method parameters, chained method calls, and wrapped
+ &lt;code&gt;if&lt;/code&gt;, &lt;code&gt;for&lt;/code&gt;, &lt;code&gt;try&lt;/code&gt;, or &lt;code&gt;synchronized&lt;/code&gt; headers). Dedicated
+ block and construct handlers control braces, &lt;code&gt;new&lt;/code&gt;, &lt;code&gt;yield&lt;/code&gt;, array
+ initializers, &lt;code&gt;case&lt;/code&gt;, and &lt;code&gt;default&lt;/code&gt;, while &lt;code&gt;throws&lt;/code&gt; clauses use
+ &lt;code&gt;throwsIndent&lt;/code&gt;.
  &lt;/p&gt;
 
  &lt;p&gt;
- Example:
+ Only the code that starts a line is checked: its indentation is validated and
+ at most one violation is reported per line. The check never asks to split a line
+ or join lines, so multiple statements on one line or a wrapped expression that
+ would fit on one line are not reported for line breaking. Every non-comment line
+ of Java code is expected to satisfy an indentation rule (though edge cases in
+ complex syntax may still exist), while comment indentation is validated
+ separately by &lt;code&gt;CommentsIndentation&lt;/code&gt;.
+ &lt;/p&gt;
+
+ &lt;p&gt;
+ Brace adjustment, case, and throws indentations are applied only when those
+ tokens start the line; if a brace appears mid-line, &lt;code&gt;braceAdjustment&lt;/code&gt;
+ does not take effect. When &lt;code&gt;forceStrictCondition&lt;/code&gt; is &lt;code&gt;true&lt;/code&gt;, both
+ &lt;code&gt;lineWrappingIndentation&lt;/code&gt; and &lt;code&gt;throwsIndent&lt;/code&gt; require the exact configured
+ offset rather than treating it as a minimum. Indentations accumulate recursively: if a
+ new block starts inside a wrapped expression and does not end on the same line, lines
+ inside that block add &lt;code&gt;basicOffset&lt;/code&gt; on top of the active wrapping indentation.
+ &lt;/p&gt;
+
+ &lt;p&gt;
+ Example (using default &lt;code&gt;basicOffset = 4&lt;/code&gt; and &lt;code&gt;lineWrappingIndentation = 4&lt;/code&gt;):
  &lt;/p&gt;
  &lt;div class="wrapper"&gt;&lt;pre class="prettyprint"&gt;&lt;code&gt;
+ // Comment indentation is ignored by IndentationCheck.
  if ((condition1 &amp;amp;&amp;amp; condition2)
-         || (condition3 &amp;amp;&amp;amp; condition4)    // line wrap with bigger indentation
-         ||!(condition5 &amp;amp;&amp;amp; condition6)) { // line wrap with bigger indentation
-   field.doSomething()                    // basic offset
-       .doSomething()                     // line wrap
-       .doSomething( c -&amp;gt; {               // line wrap
-         return c.doSome();               // basic offset
-       });
+         || (condition3 &amp;amp;&amp;amp; condition4)   // line wrap (+4 min)
+         || !(condition5 &amp;amp;&amp;amp; condition6)) {
+     int a = 1; int b = 2;               // basicOffset; checks 'int a'
+     field.doSomething()                 // basicOffset
+         .doSomething()                  // line wrap (+4)
+         .doSomething(c -&amp;gt; {             // line wrap
+             return c.doSome();          // basicOffset in lambda block
+         });
  }
  &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description>
          <properties>

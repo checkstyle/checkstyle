@@ -10,11 +10,14 @@ package com.puppycrawl.tools.checkstyle.checks.indentation.indentation;
 
 // xdoc section - start
 class UseCase1 {
-      int a;               // violation 'level 6, expected level should be 4'
+  // Comment indentation is not checked by Indentation.
+    int a = 1; int b = 2;       // ok, only 'int a' start is checked
 
     void method() {
-        int b = 0;
-          int c = 1;       // violation 'level 10, expected level should be 8'
+        if (a == 1
+                && b == 2) {    // ok, wrapped expression not forced to join
+          int c = 3; // violation 'level 10, expected level should be 12'
+        }
     }
 }
 // xdoc section - end
