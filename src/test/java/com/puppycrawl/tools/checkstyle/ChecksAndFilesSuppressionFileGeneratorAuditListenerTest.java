@@ -34,12 +34,11 @@ import com.puppycrawl.tools.checkstyle.api.SeverityLevel;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
 import com.puppycrawl.tools.checkstyle.api.Violation;
 import com.puppycrawl.tools.checkstyle.checks.blocks.LeftCurlyCheck;
-import com.puppycrawl.tools.checkstyle.checks.javadoc.JavadocVariableCheck;
-import com.puppycrawl.tools.checkstyle.checks.whitespace.MethodParamPadCheck;
 import com.puppycrawl.tools.checkstyle.internal.utils.CloseAndFlushTestByteArrayOutputStream;
 import com.puppycrawl.tools.checkstyle.internal.utils.TestUtil;
 
-public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
+public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest
+        extends AbstractModuleTestSupport {
 
     /** OS specific line separator. */
     private static final String EOL = System.lineSeparator();
@@ -55,14 +54,14 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
     private static final Violation FIRST_MESSAGE = createViolation(3, 51,
             TokenTypes.LCURLY, null, LeftCurlyCheck.class);
 
-    private static final Violation SECOND_MESSAGE = createViolation(5, 5,
-            TokenTypes.VARIABLE_DEF, "JavadocModuleId", JavadocVariableCheck.class);
-
-    private static final Violation THIRD_MESSAGE = createViolation(7, 5,
-            TokenTypes.METHOD_DEF, "MyModule", MethodParamPadCheck.class);
-
     private final CloseAndFlushTestByteArrayOutputStream outStream =
             new CloseAndFlushTestByteArrayOutputStream();
+
+    @Override
+    public String getPackageLocation() {
+        return "com/puppycrawl/tools/checkstyle/"
+                + "checksandfilessuppressionfilegeneratorauditlistener";
+    }
 
     private static Violation createViolation(int lineNumber,
                         int columnNumber, int tokenType,
@@ -173,53 +172,52 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
     }
 
     @Test
-    public void testCorrectOne() {
-        final AuditEvent event1 = createAuditEvent(
-                "InputChecksAndFilesSuppressionFileGeneratorAuditListener.java", FIRST_MESSAGE);
-        final AuditEvent event2 = createAuditEvent(
-                "InputChecksAndFilesSuppressionFileGeneratorAuditListener.java", SECOND_MESSAGE);
+    public void testCorrectOne() throws Exception {
+        final ChecksAndFilesSuppressionFileGeneratorAuditListener listener =
+                new ChecksAndFilesSuppressionFileGeneratorAuditListener(outStream,
+                        OutputStreamOptions.CLOSE);
 
-        final String suppressionXml =
-                """
-                <suppressions>
-                  <suppress
-                      files="InputChecksAndFilesSuppressionFileGeneratorAuditListener\\.java"
-                      checks="LeftCurlyCheck"/>
-                  <suppress
-                      files="InputChecksAndFilesSuppressionFileGeneratorAuditListener\\.java"
-                      id="JavadocModuleId"/>
-                </suppressions>
-                """.replace("\n", EOL);
+        verifyWithInlineConfigParserAndLogger(
+                getPath("InputChecksAndFilesSuppressionFileGeneratorAuditListener.java"),
+                getPath("ExpectedChecksAndFilesSuppressionFileGeneratorAuditListenerOne.xml"),
+                listener,
+                outStream);
 
-        verifyOutput(SUPPRESSION_XML_HEADER + suppressionXml, event1, event2);
+        assertWithMessage("Output stream flush count")
+            .that(outStream.getFlushCount())
+            .isEqualTo(TestUtil.adjustFlushCountForOutputStreamClose(1));
+        assertWithMessage("Output stream close count")
+            .that(outStream.getCloseCount())
+            .isEqualTo(1);
     }
 
     @Test
-    public void testCorrectTwo() {
-        final AuditEvent event1 = createAuditEvent(
-                "InputChecksAndFilesSuppressionFileGeneratorAuditListener.java",
-                5, 5, JavadocVariableCheck.class);
+    public void testCorrectTwo() throws Exception {
+        final ChecksAndFilesSuppressionFileGeneratorAuditListener listener =
+                new ChecksAndFilesSuppressionFileGeneratorAuditListener(outStream,
+                        OutputStreamOptions.CLOSE);
 
-        final AuditEvent event2 = createAuditEvent(
-                "InputChecksAndFilesSuppressionFileGeneratorAuditListener.java", THIRD_MESSAGE);
+        verifyWithInlineConfigParserAndLogger(
+                getPath("InputChecksAndFilesSuppressionFileGeneratorAuditListenerTwo.java"),
+                getPath("ExpectedChecksAndFilesSuppressionFileGeneratorAuditListenerTwo.xml"),
+                listener,
+                outStream);
 
-        final String suppressionXml =
-                """
-                <suppressions>
-                  <suppress
-                      files="InputChecksAndFilesSuppressionFileGeneratorAuditListener\\.java"
-                      checks="JavadocVariableCheck"/>
-                  <suppress
-                      files="InputChecksAndFilesSuppressionFileGeneratorAuditListener\\.java"
-                      id="MyModule"/>
-                </suppressions>
-                """.replace("\n", EOL);
-
-        verifyOutput(SUPPRESSION_XML_HEADER + suppressionXml, event1, event2);
+        assertWithMessage("Output stream flush count")
+            .that(outStream.getFlushCount())
+            .isEqualTo(TestUtil.adjustFlushCountForOutputStreamClose(1));
+        assertWithMessage("Output stream close count")
+            .that(outStream.getCloseCount())
+            .isEqualTo(1);
     }
 
+    /**
+     * Verifies XML escaping of {@code &} in the generated {@code files} value.
+     * The name only travels on the audit event and is never read from disk,
+     * and {@code &} is not a valid Java identifier character for a compilable input class.
+     */
     @Test
-    public void testFileNameWithXmlSpecialCharacter() {
+    public void testFileNameWithXmlSpecialCharacter() throws Exception {
         final AuditEvent event = createAuditEvent(
                 "Input&SuppressionFileGenerator.java", FIRST_MESSAGE);
 
@@ -241,7 +239,7 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
      * disk, so there is no input file for a verify method to validate.
      */
     @Test
-    public void testFileNameWithRegexSpecialCharacter() {
+    public void testFileNameWithRegexSpecialCharacter() throws Exception {
         final AuditEvent event = createAuditEvent(
                 "Input+SuppressionFileGenerator.java", FIRST_MESSAGE);
 
@@ -257,6 +255,11 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
         verifyOutput(SUPPRESSION_XML_HEADER + suppressionXml, event);
     }
 
+    /**
+     * Verifies that an audit event whose path has no file name component (such as {@code "/"})
+     * writes no {@code <suppress>} entry. A verify method requires a regular input file path,
+     * which always has a non-null file name.
+     */
     @Test
     public void testFileNameNullCase() {
         final AuditEvent event1 = new AuditEvent(this, "/", FIRST_MESSAGE);
@@ -289,6 +292,10 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
             .isEmpty();
     }
 
+    /**
+     * Verifies constructor rejection of a {@code null} {@code OutputStreamOptions} argument
+     * before any {@link Checker} or input file is involved.
+     */
     @Test
     public void testNullOutputStreamOptions() {
         final OutputStream out = new ByteArrayOutputStream();
@@ -300,25 +307,9 @@ public class ChecksAndFilesSuppressionFileGeneratorAuditListenerTest {
                 .isEqualTo("Parameter outputStreamOptions can not be null. Use CLOSE or NONE.");
     }
 
-    private AuditEvent createAuditEvent(String fileName, Violation violation) {
+    private AuditEvent createAuditEvent(String fileName, Violation violation) throws Exception {
         return new AuditEvent(this,
                 getPath(fileName), violation);
-    }
-
-    private AuditEvent createAuditEvent(String fileName, int lineNumber, int columnNumber,
-                                        Class<?> sourceClass) {
-        final Violation violation =
-                new Violation(lineNumber, columnNumber, "messages.properties", null,
-                        null, null, sourceClass, null);
-
-        return new AuditEvent(this,
-                getPath(fileName), violation);
-    }
-
-    private static String getPath(String filename) {
-        return "src/test/resources/com/puppycrawl/tools/checkstyle/"
-                + "checksandfilessuppressionfilegeneratorauditlistener/"
-                + filename;
     }
 
     private void verifyOutput(String expected, AuditEvent... events) {
