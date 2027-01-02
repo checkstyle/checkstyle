@@ -46,6 +46,15 @@ import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
  * but following this rule such checks are not required.
  * </p>
  *
+ * <p>
+ * This check does not perform type resolution. It reports {@code equals()} and
+ * {@code equalsIgnoreCase()} only when they are called on a field or variable that is declared as
+ * {@code String} in the same file and is referenced by its name, through {@code this}, or through
+ * its class name. Calls on the result of a method, such as {@code getName().equals("text")}, or on
+ * a field of another object, such as {@code person.name.equals("text")}, are not checked, as the
+ * type of the object is not known.
+ * </p>
+ *
  * @since 5.0
  */
 @FileStatefulCheck
