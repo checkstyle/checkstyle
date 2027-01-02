@@ -12,5 +12,3 @@ com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck.isComm
 com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck.isPrePreviousLineEmpty(com.puppycrawl.tools.checkstyle.api.DetailAST)
 com.puppycrawl.tools.checkstyle.checks.whitespace.EmptyLineSeparatorCheck.isTwoPrecedingPreviousLinesFromCommentEmpty(com.puppycrawl.tools.checkstyle.api.DetailAST)
 com.puppycrawl.tools.checkstyle.checks.whitespace.OpenjdkMethodParameterAlignmentCheck.expandedColumnNo(com.puppycrawl.tools.checkstyle.api.DetailAST)
-com.puppycrawl.tools.checkstyle.checks.whitespace.TypeBodyPaddingCheck.haveBlankLineAfterLeftCurly(com.puppycrawl.tools.checkstyle.api.DetailAST)
-com.puppycrawl.tools.checkstyle.checks.whitespace.TypeBodyPaddingCheck.haveBlankLineBeforeRightCurly(com.puppycrawl.tools.checkstyle.api.DetailAST)

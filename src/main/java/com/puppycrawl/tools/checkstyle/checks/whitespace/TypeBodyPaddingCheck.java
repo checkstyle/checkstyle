@@ -23,6 +23,7 @@ import com.puppycrawl.tools.checkstyle.StatelessCheck;
 import com.puppycrawl.tools.checkstyle.api.AbstractCheck;
 import com.puppycrawl.tools.checkstyle.api.DetailAST;
 import com.puppycrawl.tools.checkstyle.api.TokenTypes;
+import com.puppycrawl.tools.checkstyle.utils.CodePointUtil;
 import com.puppycrawl.tools.checkstyle.utils.CommonUtil;
 import com.puppycrawl.tools.checkstyle.utils.ScopeUtil;
 import com.puppycrawl.tools.checkstyle.utils.TokenUtil;
@@ -216,7 +217,7 @@ public class TypeBodyPaddingCheck extends AbstractCheck {
     private boolean haveBlankLineAfterLeftCurly(DetailAST lcurly) {
         final int nextLineIndex = lcurly.getLineNo();
 
-        return CommonUtil.isBlank(getLine(nextLineIndex));
+        return CodePointUtil.isBlank(getLineCodePoints(nextLineIndex));
     }
 
     /**
@@ -228,10 +229,10 @@ public class TypeBodyPaddingCheck extends AbstractCheck {
      */
     private boolean haveBlankLineBeforeRightCurly(DetailAST rcurly) {
         // The line right before the closing brace must be blank.
-        // getLine uses 0-based index; rcurlyLine is 1-based.
+        // getLineCodePoints uses 0-based index; rcurlyLine is 1-based.
         // Line before rcurly has 0-based index: rcurlyLine - 2.
         final int prevLineIndex = rcurly.getLineNo() - 2;
-        return CommonUtil.isBlank(getLine(prevLineIndex));
+        return CodePointUtil.isBlank(getLineCodePoints(prevLineIndex));
     }
 
     /**

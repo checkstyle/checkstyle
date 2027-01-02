@@ -146,6 +146,16 @@ public class TypeBodyPaddingCheckTest extends AbstractModuleTestSupport {
      * accepts.
      */
     @Test
+    public void testUnicode() throws Exception {
+        final String[] expected = {
+            "20:29: " + getCheckMessage(MSG_AFTER_LCURLY),
+            "22:1: " + getCheckMessage(MSG_BEFORE_RCURLY),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputTypeBodyPaddingUnicode.java"), expected);
+    }
+
+    @Test
     public void testGetAcceptableTokens() {
         final TypeBodyPaddingCheck check = new TypeBodyPaddingCheck();
         final int[] actual = check.getAcceptableTokens();
