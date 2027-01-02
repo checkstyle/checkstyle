@@ -82,10 +82,14 @@ public class XpathRegressionOuterTypeFilenameTest extends AbstractXpathTestSuppo
 
         final List<String> expectedXpathQueries = Arrays.asList(
                 "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT[@text='MyInterface']]",
-                "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT[@text='MyInterface']]"
-                    + "/MODIFIERS",
-                "/COMPILATION_UNIT/INTERFACE_DEF[./IDENT[@text='MyInterface']]"
-                    + "/LITERAL_INTERFACE"
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF[./IDENT[@text='MyInterface']]\
+                /MODIFIERS\
+                """,
+                """
+                /COMPILATION_UNIT/INTERFACE_DEF[./IDENT[@text='MyInterface']]\
+                /LITERAL_INTERFACE\
+                """
         );
 
         verifyXpathWithInlineConfigParser(
