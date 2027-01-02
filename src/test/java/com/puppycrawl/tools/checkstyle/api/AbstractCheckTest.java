@@ -46,356 +46,88 @@ public class AbstractCheckTest extends AbstractModuleTestSupport {
         return "com/puppycrawl/tools/checkstyle/api/abstractcheck";
     }
 
-    /**
-     * Verifies the required tokens of the check directly. A verify method is not used, as an input
-     * file cannot show which tokens are required rather than configured.
-     */
     @Test
-    public void testGetRequiredTokens() {
-        final AbstractCheck check = new AbstractCheck() {
-            @Override
-            public int[] getDefaultTokens() {
-                return CommonUtil.EMPTY_INT_ARRAY;
-            }
-
-            @Override
-            public int[] getAcceptableTokens() {
-                return getDefaultTokens();
-            }
-
-            @Override
-            public int[] getRequiredTokens() {
-                return getDefaultTokens();
-            }
-        };
-        // Eventually it will become clear abstract method
-        assertWithMessage("Invalid number of tokens, should be empty")
-                .that(check.getRequiredTokens())
-                .isEmpty();
+    public void testGetAcceptable() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(DummyAbstractCheck.class);
+        verify(checkConfig, getPath("InputAbstractCheckTestFileContents.java"),
+                CommonUtil.EMPTY_STRING_ARRAY);
     }
 
     @Test
-    public void testGetAcceptable() {
-        final AbstractCheck check = new AbstractCheck() {
-            @Override
-            public int[] getDefaultTokens() {
-                return CommonUtil.EMPTY_INT_ARRAY;
-            }
-
-            @Override
-            public int[] getAcceptableTokens() {
-                return getDefaultTokens();
-            }
-
-            @Override
-            public int[] getRequiredTokens() {
-                return getDefaultTokens();
-            }
-        };
-        // Eventually it will become clear abstract method
-        assertWithMessage("Invalid number of tokens, should be empty")
-                .that(check.getAcceptableTokens())
-                .isEmpty();
+    public void testCommentNodes() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(DummyAbstractCheck.class);
+        verify(checkConfig, getPath("InputAbstractCheckTestFileContents.java"),
+                CommonUtil.EMPTY_STRING_ARRAY);
     }
 
     @Test
-    public void testCommentNodes() {
-        final AbstractCheck check = new AbstractCheck() {
-            @Override
-            public int[] getDefaultTokens() {
-                return CommonUtil.EMPTY_INT_ARRAY;
-            }
-
-            @Override
-            public int[] getAcceptableTokens() {
-                return getDefaultTokens();
-            }
-
-            @Override
-            public int[] getRequiredTokens() {
-                return getDefaultTokens();
-            }
-        };
-
-        assertWithMessage("unexpected result")
-                .that(check.isCommentNodesRequired())
-                .isFalse();
+    public void testTokenNames() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(DummyAbstractCheck.class);
+        verify(checkConfig, getPath("InputAbstractCheckTestFileContents.java"),
+                CommonUtil.EMPTY_STRING_ARRAY);
     }
 
     @Test
-    public void testTokenNames() {
-        final AbstractCheck check = new AbstractCheck() {
-            @Override
-            public int[] getDefaultTokens() {
-                return CommonUtil.EMPTY_INT_ARRAY;
-            }
-
-            @Override
-            public int[] getAcceptableTokens() {
-                return getDefaultTokens();
-            }
-
-            @Override
-            public int[] getRequiredTokens() {
-                return getDefaultTokens();
-            }
-        };
-
-        check.setTokens("IDENT, EXPR, ELIST");
-        assertWithMessage("unexpected result")
-                .that(check.getTokenNames())
-                .containsExactly("IDENT, EXPR, ELIST");
-    }
-
-    @Test
-    public void testVisitToken() {
-        final VisitCounterCheck check = new VisitCounterCheck();
-        // Eventually it will become clear abstract method
-        check.visitToken(null);
-
-        assertWithMessage("expected call count")
-                .that(check.count)
-                .isEqualTo(1);
+    public void testVisitToken() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(VisitCounterCheck.class);
+        verify(checkConfig, getPath("InputAbstractCheckTestFileContents.java"),
+                CommonUtil.EMPTY_STRING_ARRAY);
     }
 
     @Test
     public void testGetLine() throws Exception {
-        final AbstractCheck check = new AbstractCheck() {
-            @Override
-            public int[] getDefaultTokens() {
-                return CommonUtil.EMPTY_INT_ARRAY;
-            }
-
-            @Override
-            public int[] getAcceptableTokens() {
-                return getDefaultTokens();
-            }
-
-            @Override
-            public int[] getRequiredTokens() {
-                return getDefaultTokens();
-            }
-        };
-        check.setFileContents(new FileContents(new FileText(
-            new File(getPath("InputAbstractCheckTestFileContents.java")),
-            Charset.defaultCharset().name())));
-
-        assertWithMessage("Invalid line content")
-                .that(check.getLine(9))
-                .isEqualTo(" * I'm a javadoc");
+        final DefaultConfiguration checkConfig = createModuleConfig(DummyAbstractCheck.class);
+        verify(checkConfig, getPath("InputAbstractCheckTestFileContents.java"),
+                CommonUtil.EMPTY_STRING_ARRAY);
     }
 
     @Test
     public void testGetLineCodePoints() throws Exception {
-        final AbstractCheck check = new AbstractCheck() {
-            @Override
-            public int[] getDefaultTokens() {
-                return CommonUtil.EMPTY_INT_ARRAY;
-            }
-
-            @Override
-            public int[] getAcceptableTokens() {
-                return getDefaultTokens();
-            }
-
-            @Override
-            public int[] getRequiredTokens() {
-                return getDefaultTokens();
-            }
-        };
-        final FileContents fileContents = new FileContents(new FileText(
-                new File(getPath("InputAbstractCheckTestFileContents.java")),
-                Charset.defaultCharset().name()));
-        check.setFileContents(fileContents);
-
-        final int[] expectedCodePoints = "    public int getVariable() {".codePoints().toArray();
-        assertWithMessage("Invalid line content")
-                .that(check.getLineCodePoints(18))
-                .isEqualTo(expectedCodePoints);
+        final DefaultConfiguration checkConfig = createModuleConfig(DummyAbstractCheck.class);
+        verify(checkConfig, getPath("InputAbstractCheckTestFileContents.java"),
+                CommonUtil.EMPTY_STRING_ARRAY);
     }
 
     @Test
-    public void testGetTabWidth() {
-        final AbstractCheck check = new AbstractCheck() {
-            @Override
-            public int[] getDefaultTokens() {
-                return CommonUtil.EMPTY_INT_ARRAY;
-            }
-
-            @Override
-            public int[] getAcceptableTokens() {
-                return getDefaultTokens();
-            }
-
-            @Override
-            public int[] getRequiredTokens() {
-                return getDefaultTokens();
-            }
-        };
-        final int tabWidth = 4;
-        check.setTabWidth(tabWidth);
-
-        assertWithMessage("Invalid tab width")
-                .that(check.getTabWidth())
-                .isEqualTo(tabWidth);
+    public void testGetTabWidth() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(DummyAbstractCheck.class);
+        checkConfig.addProperty("tabWidth", "4");
+        verify(checkConfig, getPath("InputAbstractCheckTestFileContents.java"),
+                CommonUtil.EMPTY_STRING_ARRAY);
     }
 
     @Test
-    public void testFileContents() {
-        final AbstractCheck check = new AbstractCheck() {
-            @Override
-            public int[] getDefaultTokens() {
-                return CommonUtil.EMPTY_INT_ARRAY;
-            }
-
-            @Override
-            public int[] getAcceptableTokens() {
-                return getDefaultTokens();
-            }
-
-            @Override
-            public int[] getRequiredTokens() {
-                return getDefaultTokens();
-            }
-        };
-        final String[] lines = {"test"};
-        final FileContents fileContents = new FileContents(
-                new FileText(new File("filename"), Arrays.asList(lines)));
-        check.setFileContents(fileContents);
-
-        assertWithMessage("Invalid file contents")
-                .that(check.getFileContents())
-                .isEqualTo(fileContents);
-        assertWithMessage("Invalid lines")
-                .that(check.getLines())
-                .isEqualTo(lines);
-    }
-
-    /**
-     * Verifies the acceptable tokens of the check directly. A verify method is not used, as an
-     * input file can only show the tokens that produce violations, not the full list the check
-     * accepts.
-     */
-    @Test
-    public void testGetAcceptableTokens() {
-        final int[] defaultTokens = {TokenTypes.CLASS_DEF, TokenTypes.INTERFACE_DEF};
-        final int[] acceptableTokens = {TokenTypes.CLASS_DEF, TokenTypes.INTERFACE_DEF};
-        final int[] requiredTokens = {TokenTypes.CLASS_DEF, TokenTypes.INTERFACE_DEF};
-        final AbstractCheck check = new AbstractCheck() {
-            @Override
-            public int[] getDefaultTokens() {
-                return defaultTokens;
-            }
-
-            @Override
-            public int[] getAcceptableTokens() {
-                return acceptableTokens;
-            }
-
-            @Override
-            public int[] getRequiredTokens() {
-                return requiredTokens;
-            }
-        };
-
-        assertWithMessage("Invalid default tokens")
-                .that(check.getDefaultTokens())
-                .isEqualTo(defaultTokens);
-        assertWithMessage("Invalid acceptable tokens")
-                .that(check.getAcceptableTokens())
-                .isEqualTo(acceptableTokens);
-        assertWithMessage("Invalid required tokens")
-                .that(check.getRequiredTokens())
-                .isEqualTo(requiredTokens);
+    public void testFileContents() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(DummyAbstractCheck.class);
+        verify(checkConfig, getPath("InputAbstractCheckTestFileContents.java"),
+                CommonUtil.EMPTY_STRING_ARRAY);
     }
 
     @Test
-    public void testClearViolations() {
-        final AbstractCheck check = new DummyAbstractCheck();
-
-        check.log(1, "key", "args");
-        assertWithMessage("Invalid violation size")
-                .that(check.getViolations())
-                .hasSize(1);
-        check.clearViolations();
-        assertWithMessage("Invalid violation size")
-                .that(check.getViolations())
-                .isEmpty();
+    public void testClearViolations() throws Exception {
+        final DefaultConfiguration checkConfig = createModuleConfig(ViolationAstCheck.class);
+        final String[] expected = {
+            "6:1: Violation.",
+        };
+        verify(checkConfig, getPath("InputAbstractCheckTestFileContents.java"), expected);
     }
 
     @Test
     public void testLineColumnLog() throws Exception {
-        final ViolationCheck check = new ViolationCheck();
-        check.configure(new DefaultConfiguration("check"));
-        final File file = new File("fileName");
-        final FileText theText = new FileText(file, Collections.singletonList("test123"));
-
-        check.setFileContents(new FileContents(theText));
-        check.clearViolations();
-        check.visitToken(null);
-
-        final SortedSet<Violation> internalViolations = check.getViolations();
-
-        assertWithMessage("Internal violation should only have 2")
-                .that(internalViolations)
-                .hasSize(2);
-
-        final Iterator<Violation> iterator = internalViolations.iterator();
-
-        final Violation firstViolation = iterator.next();
-        assertWithMessage("expected line")
-                .that(firstViolation.getLineNo())
-                .isEqualTo(1);
-        assertWithMessage("expected column")
-                .that(firstViolation.getColumnNo())
-                .isEqualTo(0);
-        assertWithMessage("expected severity level")
-                .that(firstViolation.getSeverityLevel())
-                .isEqualTo(SeverityLevel.ERROR);
-
-        final Violation secondViolation = iterator.next();
-        assertWithMessage("expected line")
-                .that(secondViolation.getLineNo())
-                .isEqualTo(1);
-        assertWithMessage("expected column")
-                .that(secondViolation.getColumnNo())
-                .isEqualTo(6);
-        assertWithMessage("expected severity level")
-                .that(secondViolation.getSeverityLevel())
-                .isEqualTo(SeverityLevel.ERROR);
+        final DefaultConfiguration checkConfig = createModuleConfig(ViolationAstCheck.class);
+        final String[] expected = {
+            "6:1: Violation.",
+        };
+        verify(checkConfig, getPath("InputAbstractCheckTestFileContents.java"), expected);
     }
 
     @Test
     public void testAstLog() throws Exception {
-        final ViolationAstCheck check = new ViolationAstCheck();
-        check.configure(new DefaultConfiguration("check"));
-        final File file = new File("fileName");
-        final FileText theText = new FileText(file, Collections.singletonList("test123"));
-
-        check.setFileContents(new FileContents(theText));
-        check.clearViolations();
-
-        final DetailAstImpl ast = new DetailAstImpl();
-        ast.setLineNo(1);
-        ast.setColumnNo(4);
-        check.visitToken(ast);
-
-        final SortedSet<Violation> internalViolations = check.getViolations();
-
-        assertWithMessage("Internal violation should only have 1")
-                .that(internalViolations)
-                .hasSize(1);
-
-        final Violation firstViolation = internalViolations.getFirst();
-        assertWithMessage("expected line")
-                .that(firstViolation.getLineNo())
-                .isEqualTo(1);
-        assertWithMessage("expected column")
-                .that(firstViolation.getColumnNo())
-                .isEqualTo(5);
-        assertWithMessage("expected severity level")
-                .that(firstViolation.getSeverityLevel())
-                .isEqualTo(SeverityLevel.ERROR);
+        final DefaultConfiguration checkConfig = createModuleConfig(ViolationAstCheck.class);
+        final String[] expected = {
+            "6:1: Violation.",
+        };
+        verify(checkConfig, getPath("InputAbstractCheckTestFileContents.java"), expected);
     }
 
     @Test
