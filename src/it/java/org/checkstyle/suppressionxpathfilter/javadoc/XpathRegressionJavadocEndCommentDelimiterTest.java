@@ -69,11 +69,13 @@ public class XpathRegressionJavadocEndCommentDelimiterTest extends AbstractXpath
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                    + "[@text='InputXpathJavadocEndCommentDelimiterMultiline']]"
-                    + "/OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/MODIFIERS"
-                    + "/BLOCK_COMMENT_BEGIN[./COMMENT_CONTENT"
-                    + "[@text='*\\n     * Text.\\n     *']]/BLOCK_COMMENT_END"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+            [@text='InputXpathJavadocEndCommentDelimiterMultiline']]\
+            /OBJBLOCK/METHOD_DEF[./IDENT[@text='test']]/MODIFIERS\
+            /BLOCK_COMMENT_BEGIN[./COMMENT_CONTENT\
+            [@text='*\\n     * Text.\\n     *']]/BLOCK_COMMENT_END\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
@@ -90,11 +92,13 @@ public class XpathRegressionJavadocEndCommentDelimiterTest extends AbstractXpath
         };
 
         final List<String> expectedXpathQueries = Collections.singletonList(
-            "/COMPILATION_UNIT/CLASS_DEF[./IDENT"
-                    + "[@text='InputXpathJavadocEndCommentDelimiterField']]"
-                    + "/OBJBLOCK/VARIABLE_DEF[./IDENT[@text='value']]/MODIFIERS"
-                    + "/BLOCK_COMMENT_BEGIN[./COMMENT_CONTENT[@text='* Text. *']]"
-                    + "/BLOCK_COMMENT_END"
+            """
+            /COMPILATION_UNIT/CLASS_DEF[./IDENT\
+            [@text='InputXpathJavadocEndCommentDelimiterField']]\
+            /OBJBLOCK/VARIABLE_DEF[./IDENT[@text='value']]/MODIFIERS\
+            /BLOCK_COMMENT_BEGIN[./COMMENT_CONTENT[@text='* Text. *']]\
+            /BLOCK_COMMENT_END\
+            """
         );
 
         verifyXpathWithInlineConfigParser(
