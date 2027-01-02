@@ -71,23 +71,23 @@ public class NonEmptyAtclauseDescriptionCheckTest
     public void testCheckOne() throws Exception {
         final String[] expected = {
             // this is a case with description that is sequences of spaces
-            "39: " + getCheckMessage(MSG_KEY),
+            "39:12: " + getCheckMessage(MSG_KEY),
             // this is a case with description that is sequences of spaces
-            "40: " + getCheckMessage(MSG_KEY),
+            "40:12: " + getCheckMessage(MSG_KEY),
             // this is a case with description that is sequences of spaces
-            "41: " + getCheckMessage(MSG_KEY),
+            "41:12: " + getCheckMessage(MSG_KEY),
             // this is a case with description that is sequences of spaces
-            "53: " + getCheckMessage(MSG_KEY),
+            "53:12: " + getCheckMessage(MSG_KEY),
             // this is a case with description that is sequences of spaces
-            "54: " + getCheckMessage(MSG_KEY),
+            "54:12: " + getCheckMessage(MSG_KEY),
             // this is a case with description that is sequences of spaces
-            "55: " + getCheckMessage(MSG_KEY),
-            "97: " + getCheckMessage(MSG_KEY),
-            "98: " + getCheckMessage(MSG_KEY),
-            "99: " + getCheckMessage(MSG_KEY),
-            "100: " + getCheckMessage(MSG_KEY),
-            "101: " + getCheckMessage(MSG_KEY),
-            "102: " + getCheckMessage(MSG_KEY),
+            "55:12: " + getCheckMessage(MSG_KEY),
+            "97:12: " + getCheckMessage(MSG_KEY),
+            "98:12: " + getCheckMessage(MSG_KEY),
+            "99:12: " + getCheckMessage(MSG_KEY),
+            "100:12: " + getCheckMessage(MSG_KEY),
+            "101:12: " + getCheckMessage(MSG_KEY),
+            "102:12: " + getCheckMessage(MSG_KEY),
         };
         verifyWithInlineConfigParser(getPath("InputNonEmptyAtclauseDescriptionOne.java"), expected);
     }
@@ -95,7 +95,7 @@ public class NonEmptyAtclauseDescriptionCheckTest
     @Test
     public void testCheckSince() throws Exception {
         final String[] expected = {
-            "28: " + getCheckMessage(MSG_KEY),
+            "28:12: " + getCheckMessage(MSG_KEY),
         };
         verifyWithInlineConfigParser(
                 getPath("InputNonEmptyAtclauseDescriptionSince.java"), expected);
@@ -104,15 +104,15 @@ public class NonEmptyAtclauseDescriptionCheckTest
     @Test
     public void testCheckTwo() throws Exception {
         final String[] expected = {
-            "21: " + getCheckMessage(MSG_KEY),
-            "22: " + getCheckMessage(MSG_KEY),
-            "23: " + getCheckMessage(MSG_KEY),
-            "24: " + getCheckMessage(MSG_KEY),
-            "25: " + getCheckMessage(MSG_KEY),
-            "53: " + getCheckMessage(MSG_KEY),
-            "63: " + getCheckMessage(MSG_KEY),
-            "80: " + getCheckMessage(MSG_KEY),
-            "82: " + getCheckMessage(MSG_KEY),
+            "21:8: " + getCheckMessage(MSG_KEY),
+            "22:8: " + getCheckMessage(MSG_KEY),
+            "23:8: " + getCheckMessage(MSG_KEY),
+            "24:8: " + getCheckMessage(MSG_KEY),
+            "25:8: " + getCheckMessage(MSG_KEY),
+            "53:8: " + getCheckMessage(MSG_KEY),
+            "63:8: " + getCheckMessage(MSG_KEY),
+            "80:8: " + getCheckMessage(MSG_KEY),
+            "82:8: " + getCheckMessage(MSG_KEY),
         };
         verifyWithInlineConfigParser(getPath("InputNonEmptyAtclauseDescriptionTwo.java"), expected);
     }
@@ -143,7 +143,7 @@ public class NonEmptyAtclauseDescriptionCheckTest
     @Test
     public void testNonEmptyAtclauseDescriptionCompactSourceFileDefault() throws Exception {
         final String[] expected = {
-            "16: " + getCheckMessage(MSG_KEY),
+            "16:4: " + getCheckMessage(MSG_KEY),
         };
         verifyWithInlineConfigParser(
                 getNonCompilablePath(

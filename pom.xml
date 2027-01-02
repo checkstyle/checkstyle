@@ -2197,7 +2197,6 @@
                 <exclude>**/JavadocRegexpCheck.class</exclude>
                 <exclude>**/JavadocTagContinuationIndentationCheck.class</exclude>
                 <exclude>**/JavadocTypeCheck.class</exclude>
-                <exclude>**/NonEmptyAtclauseDescriptionCheck.class</exclude>
                 <exclude>**/PreferLiteralJavadocInlineTagCheck.class</exclude>
                 <exclude>**/RequireEmptyLineBeforeBlockTagGroupCheck.class</exclude>
                 <exclude>**/SingleLineJavadocCheck.class</exclude>

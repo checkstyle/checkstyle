@@ -72,7 +72,7 @@ public class NonEmptyAtclauseDescriptionCheck extends AbstractJavadocCheck {
     @Override
     public void visitJavadocToken(DetailNode ast) {
         if (isEmptyTag(ast)) {
-            log(ast.getLineNumber(), MSG_KEY);
+            log(ast, MSG_KEY);
         }
     }
 
