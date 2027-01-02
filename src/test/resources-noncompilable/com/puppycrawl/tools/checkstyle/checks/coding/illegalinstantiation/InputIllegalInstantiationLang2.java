@@ -18,5 +18,5 @@ class Boolean{}
 class Integer{}
 
 class Input2 {
-	String a = new String();
+        String a = new String();
 }
