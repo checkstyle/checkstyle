@@ -16,8 +16,9 @@ tokens = (default)CLASS_DEF, INTERFACE_DEF, PACKAGE_DEF, ENUM_CONSTANT_DEF, \
 
 @SuppressWarnings("unused") @Deprecated int field2 = 0;
 
+// violation 2 lines below '.* incorrect indentation level 4, .* should be 0.'
 @SuppressWarnings("unused")
-    @Deprecated // violation '.* incorrect indentation level 4, .* should be 0.'
+    @Deprecated
 int field3 = 0;
 
 @SuppressWarnings("unused") @Deprecated void method() {

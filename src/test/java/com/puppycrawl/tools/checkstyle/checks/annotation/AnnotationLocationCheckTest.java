@@ -381,7 +381,7 @@ public class AnnotationLocationCheckTest extends AbstractModuleTestSupport {
     @Test
     public void testAnnotationLocationCompactSourceFileMultiple() throws Exception {
         final String[] expected = {
-            "20:5: " + getCheckMessage(MSG_KEY_ANNOTATION_LOCATION, "Deprecated", 4, 0),
+            "21:5: " + getCheckMessage(MSG_KEY_ANNOTATION_LOCATION, "Deprecated", 4, 0),
         };
         verifyWithInlineConfigParser(
                 getNonCompilablePath("compact/InputAnnotationLocationCompactMultiple.java"),
