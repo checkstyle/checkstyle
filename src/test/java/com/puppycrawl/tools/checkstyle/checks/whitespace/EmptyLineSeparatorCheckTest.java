@@ -1202,4 +1202,17 @@ public class EmptyLineSeparatorCheckTest extends AbstractModuleTestSupport {
         );
     }
 
+    @Test
+    public void testUnicodeComments() throws Exception {
+        final String[] expected = {
+            "26:5: " + getCheckMessage(MSG_MULTIPLE_LINES, "VARIABLE_DEF"),
+            "33:5: " + getCheckMessage(MSG_MULTIPLE_LINES, "//"),
+            "39:5: " + getCheckMessage(MSG_MULTIPLE_LINES, "/*"),
+        };
+        verifyWithInlineConfigParser(
+                getPath("InputEmptyLineSeparatorUnicode.java"),
+                expected
+        );
+    }
+
 }
