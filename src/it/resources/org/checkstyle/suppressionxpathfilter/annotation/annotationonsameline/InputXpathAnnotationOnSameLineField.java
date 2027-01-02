@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class InputXpathAnnotationOnSameLineField {
+    // violation below 'Annotation 'Deprecated' should be on the same line with its target.'
     @Deprecated
-    // violation above 'Annotation 'Deprecated' should be on the same line with its target.'
     private List<String> names = new ArrayList<>();
 }

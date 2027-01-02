@@ -81,7 +81,7 @@ public class XpathRegressionAnnotationOnSameLineTest extends AbstractXpathTestSu
     @Test
     public void testTwo() throws Exception {
         final String[] expectedViolation = {
-            "15:5: " + getCheckMessage(AnnotationOnSameLineCheck.class,
+            "16:5: " + getCheckMessage(AnnotationOnSameLineCheck.class,
                 AnnotationOnSameLineCheck.MSG_KEY_ANNOTATION_ON_SAME_LINE, "Deprecated"),
         };
 
